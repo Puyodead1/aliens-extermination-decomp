@@ -23,6 +23,42 @@ int __cdecl main(int argc, char **argv)
     return 0;
 }
 
+// STUB: ABH 0x44b200
+float FSqrt(float x)
+{
+    return 0;
+}
+
+// STUB: ABH 0x44b360
+float VecNormalize(float *v)
+{
+    return 0;
+}
+
+// STUB: ABH 0x44b750
+float VecLength(float *v)
+{
+    return 0;
+}
+
+// STUB: ABH 0x44b8d0
+float VecDot(float *a, float *b)
+{
+    return 0;
+}
+
+// STUB: ABH 0x44f340
+float FastSin(float x)
+{
+    return 0;
+}
+
+// STUB: ABH 0x44f460
+float FastCos(float x)
+{
+    return 0;
+}
+
 // STUB: ABH 0x45d4c0
 void Unk45D4C0(void)
 {

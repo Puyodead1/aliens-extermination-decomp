@@ -99,6 +99,12 @@ void  SetFog(float *color);
 void  Unk4271E0(int i, int count);
 void  ConsolePrint(char *text);                 /* 0x42F3D0 */
 int   __cdecl main(int argc, char **argv);      /* 0x44AA60 */
+float FSqrt(float x);                           /* 0x44B200 */
+float VecNormalize(float *v);                   /* 0x44B360, returns length */
+float VecLength(float *v);                      /* 0x44B750 */
+float VecDot(float *a, float *b);               /* 0x44B8D0 */
+float FastSin(float x);                         /* 0x44F340, polynomial */
+float FastCos(float x);                         /* 0x44F460, polynomial */
 void  Unk45D4C0(void);
 void  Unk480690(int id, int value);
 int   SettingGet(int id);                       /* 0x480700 */
@@ -136,5 +142,15 @@ int   JoyUpdate(UINT id, INPUT_STATE *in);
 int   TimerMicroseconds(void);
 void  StartLog(char *text);
 void  FatalError(char *text);
+
+/* ---- ballistic.c (0x4636E0..0x4641A5) --------------------------------- */
+void  PhysSpring(float *pos, float *vel, float *acc, float k, float dt);
+int   BallisticBySpeed(float *from, float *to, float speed, float gravity, float *out);
+int   BallisticByAngle(float *from, float *to, float angle, float gravity, float *out);
+int   BallisticByRelAngle(float *from, float *to, float angle, float gravity, float *out);
+float BallisticTime(float *from, float *to, float *dir, float angle, float *out);
+float BallisticTimeUp(float *from, float *to, float *up, float scale, float angle,
+                      float *out, float *dir);
+int   InterceptTime(float *from, float *to, float *vel, float *t1, float *t2, float speed);
 
 #endif /* ABH_H */

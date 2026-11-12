@@ -39,8 +39,14 @@ prototypes in `abh.h` carry an explicit `__cdecl`.
 
 ## Codegen notes (VC6, /Od)
 
-- The first declared local sits at `[ebp-4]`; later ones go down. Fastcall
-  parameters are spilled below the locals.
+- Fastcall register parameters are spilled first (ECX to `[ebp-4]`, EDX to
+  `[ebp-8]`). The first declared local comes next and later ones go down.
+- A float assigned in one statement and used first in the next stays on
+  the FPU stack: `x = a + a; x = x / b;` gives `fst x` / `fdiv b`, not
+  `fstp`/`fld`. `x * 2` compiles to `fadd st, st`. `0.5f` is a dword
+  constant, `0.5` a qword one, so the constant size shows the literal type.
+- Temporaries the compiler spills around a call inside an FPU expression
+  are 8-byte slots below the declared locals.
 - Switch temporaries take the lowest slots, after all declared locals.
 - Unused locals still get a slot, so their declaration order matters.
 - `x = (double)a; x = x / b;` emits `fstp`/`fld`; `fst` means the value
@@ -72,5 +78,10 @@ in library code, which `--nolib` excludes from the score:
   original by the next annotation, so it shows 4.55 %.
 - The jump tables inside `memcpy`/`memmove` have the same label names in two
   objects and stay unnamed.
+- The libm wrappers (`atan2`, `fmod`, ...) are identical 0x14-byte stubs
+  apart from a table address, so the byte match in
+  `tools/gen_crt_annotations.py` cannot place them. Such cases go in its
+  `KNOWN` table with the evidence. Library members are not linked in the same
+  order in both images, so position does not settle it either.
 - Literals made only of NULs (`"\0"`, `L"\0"`) are not found by its string
   scan. `""` and `"\x00"` work through STRING annotations; `L"\x00"` doesn't yet.

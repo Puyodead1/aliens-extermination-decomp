@@ -1,4 +1,4 @@
-﻿"""Generate reccmp LIBRARY annotations for statically linked library code.
+"""Generate reccmp LIBRARY annotations for statically linked library code.
 
 For every .text section contribution of a library module (default: LIBCD.lib)
 in the *recompiled* image, take its bytes, mask everything that legitimately
@@ -28,6 +28,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from layout import PE  # noqa: E402
 from reccmp.cvdump import Cvdump  # noqa: E402
 
+# Original addresses of library functions the byte match cannot place on
+# its own (see the hand-resolved pass in main). Evidence per entry:
+#   _atan2 0x497ca0: game code passes two doubles and uses the result as an
+#   angle (0x463A78, ballistic.c); the other copy, 0x498760, is _fmod (FLIRT).
+KNOWN = {
+    "_atan2": 0x497CA0,
+}
 
 LDATA_RE = re.compile(r"S_LDATA32: \[(?P<sec>[0-9A-F]{4}):(?P<off>[0-9A-F]{8})\],"
                       r" Type:\s+\S+, (?P<name>\S+)")
@@ -167,6 +174,17 @@ def main():
             for i, h in zip(idx, hits):
                 c, va, _, names = pending[i]
                 pending[i] = (c, va, [h], names)
+    # Hand-resolved stubs. The libm wrappers are 'mov edx, offset table;
+    # jmp __ctrandisp2' and differ only in the table address, so a wrapper
+    # matches every other one the original links. Library member order is
+    # not the same in both images (LINK pulls members as symbols turn up),
+    # so position does not help either.
+    for i, (c, va, hits, names) in enumerate(pending):
+        if len(hits) > 1:
+            sel = [h for h in hits
+                   if any(KNOWN.get(n) == h + off - c.offset for off, n, _ in names)]
+            if len(sel) == 1:
+                pending[i] = (c, va, sel, names)
 
     matched = []  # (recomp_va, orig_va, size)
     for c, va, hits, names in pending:
@@ -180,7 +198,7 @@ def main():
         elif not hits:
             unmatched.append((obj, [n for _, n, _ in names], c.size))
         else:
-            ambiguous.append((obj, [n for _, n, _ in names], c.size, len(hits)))
+            ambiguous.append((obj, [n for _, n, _ in names], c.size, " ".join(f"{h:#x}" for h in hits)))
 
     # Data: every base relocation inside a matched function pairs a recomp
     # address with the original one at the same position.
@@ -292,7 +310,7 @@ def main():
     for obj, names, size in unmatched:
         sys.stderr.write(f"unmatched: {obj} size {size:#x}: {' '.join(names)}\n")
     for obj, names, size, n in ambiguous:
-        sys.stderr.write(f"ambiguous ({n} hits): {obj} size {size:#x}: {' '.join(names)}\n")
+        sys.stderr.write(f"ambiguous (hits {n}): {obj} size {size:#x}: {' '.join(names)}\n")
     sys.stderr.write(f"{len(results)} symbols matched, {len(unmatched)} unmatched, "
                      f"{len(ambiguous)} ambiguous contributions\n")
 

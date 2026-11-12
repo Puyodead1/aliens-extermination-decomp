@@ -36,6 +36,7 @@ The original object files are not known. Signals, from best to worst:
 | dongle.c | 0x45F490..0x45F7D0 | 0xA05750..0xA05878 | done; compiled **without /Gr** |
 | gs.c | 0x45F800..0x46087D | 0x690F098..0x690FE80 | done; DebugPrintf, data files, gamma, GL/GLUT setup, `gs_init` |
 | hid.c | 0x4608C0..0x462521 | bss 0x690DD80..0x690F098, .data 0x9E8F40..0x9E9008 | done; USB HID guns/I-O board, trigger-key thread, keyboard mapping, Scroll Lock service sequence |
+| ballistic.c | 0x4636E0..0x4641A5 | none | done; launch velocities, intercept time; boundary from the literal at 0x5130B8 and pure float code |
 | dongle library | 0x4AF5C0.. (after LIBCD) | 0xA0A8F8.. | prebuilt, optimised; stubbed in src/lib/dongle.c |
 | main loop | 0x44AA60 | | `main` |
 | pug protocol | 0x466910.. | | PugReceive, PugBuildReply |

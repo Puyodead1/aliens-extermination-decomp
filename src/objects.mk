@@ -7,6 +7,7 @@ OBJECTS := \
 	gs \
 	hid \
 	win32 \
+	ballistic \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).
