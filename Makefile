@@ -63,7 +63,7 @@ SYSLIBS := kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib \
            odbc32.lib odbccp32.lib ws2_32.lib
 TPLIBS  := "$(TP)/openal/lib/OpenAL32.lib" "$(TP)/freealut/lib/alut.lib" \
            winmm.lib opengl32.lib glu32.lib "$(TP)/glut/lib/glut32.lib" \
-           "$(TP)/ddk/lib/hid.lib" setupapi.lib vfw32.lib
+           "$(BUILD)/hid.lib" setupapi.lib vfw32.lib
 LDFLAGS := -nologo -subsystem:windows -incremental:yes -debug -machine:I386 \
            -pdb:"$(BUILD)/abh.pdb" -out:"$(BUILD)/abh.exe"
 
@@ -79,7 +79,7 @@ STUBCFLAGS := -nologo -Zl -Z7 -Od -W3 $(DEFINES) -I"$(ROOT)/include"
 
 # hid.lib is generated from hid.def (the WS2003 SP1 DDK original cannot be
 # shipped). OpenAL32.lib is the original Creative OpenAL 1.1 SDK file.
-GENLIBS := $(TP)/ddk/lib/hid.lib
+GENLIBS := $(BUILD)/hid.lib
 
 .PHONY: all clean compare
 
@@ -105,10 +105,14 @@ $(BUILD)/%.lib: $(BUILD)/lib_%.obj
 $(BUILD)/abh.exe: $(OBJS) $(GENLIBS) $(STUBLIB_FILES)
 	$(LD) $(LDFLAGS) $(OBJS) $(SYSLIBS) $(TPLIBS) $(STUBLIB_FILES)
 
-# Import libraries rebuilt from .def files with LIB.EXE 6.00
-# (see docs/libraries.md for why and how they were derived).
-$(TP)/%.lib: $(TP)/%.def
-	$(LIBEXE) -nologo -machine:I386 -def:"$<" -out:"$@"
+# HID import library (see docs/libraries.md). LIB -def would keep the @N
+# decoration in the import names; LINK -dll with an undecorated .def over
+# stdcall stand-ins gives "undecorate" imports, as in the DDK hid.lib.
+$(BUILD)/hid.lib: $(TP)/ddk/lib/hid.def $(TP)/ddk/lib/hid_exports.c | $(BUILD)
+	@$(CC) -nologo -c -Zl -O1 -Fo"$(BUILD)/hid_exports.obj" "$(TP)/ddk/lib/hid_exports.c"
+	@$(LD) -nologo -dll -noentry -nodefaultlib -machine:I386 \
+		-def:"$(TP)/ddk/lib/hid.def" -out:"$(BUILD)/hid.dll" -implib:"$@" \
+		"$(BUILD)/hid_exports.obj"
 
 # Tells reccmp where the recompiled binary and its PDB are.
 $(BUILD)/reccmp-build.yml: | $(BUILD)
@@ -123,4 +127,3 @@ compare: all
 
 clean:
 	@if exist "$(call win,$(BUILD))" rmdir /s /q "$(call win,$(BUILD))"
-	@if exist "$(call win,$(TP)/ddk/lib/hid.lib)" del "$(call win,$(TP)/ddk/lib/hid.lib)"

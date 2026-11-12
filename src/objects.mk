@@ -5,6 +5,7 @@ OBJECTS := \
 	game \
 	dongle \
 	gs \
+	hid \
 	win32 \
 	stubs
 

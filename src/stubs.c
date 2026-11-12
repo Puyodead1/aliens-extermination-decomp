@@ -7,6 +7,11 @@
  */
 #include "abh.h"
 
+// STUB: ABH 0x4271e0
+void Unk4271E0(int i, int count)
+{
+}
+
 // STUB: ABH 0x42f3d0
 void ConsolePrint(char *text)
 {
@@ -34,6 +39,11 @@ int PugBuildReply(char *buf)
     return 0;
 }
 
+// STUB: ABH 0x480690
+void Unk480690(int id, int value)
+{
+}
+
 // STUB: ABH 0x480700
 int SettingGet(int id)
 {
@@ -48,6 +58,12 @@ void Unk48D6F0(int arg)
 // STUB: ABH 0x493880
 void Unk493880(void)
 {
+}
+
+// STUB: ABH 0x493c30
+int Unk493C30(void)
+{
+    return 0;
 }
 
 // STUB: ABH 0x493f40

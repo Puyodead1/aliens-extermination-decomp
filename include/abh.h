@@ -96,12 +96,15 @@ void  GsSwapBuffers(void);
 void  SetFog(float *color);
 
 /* ---- not decompiled yet (src/stubs.c) ---------------------------------- */
+void  Unk4271E0(int i, int count);
 void  ConsolePrint(char *text);                 /* 0x42F3D0 */
 int   __cdecl main(int argc, char **argv);      /* 0x44AA60 */
 void  Unk45D4C0(void);
+void  Unk480690(int id, int value);
 int   SettingGet(int id);                       /* 0x480700 */
 void  Unk48D6F0(int arg);
 void  Unk493880(void);
+int   Unk493C30(void);                          /* button bits */
 void  __cdecl MouseButton(int button, int state, int x, int y);   /* 0x493F40 */
 void  __cdecl MouseMotion(int x, int y);                          /* 0x494050 */
 void  __cdecl KeyDown(unsigned char key, int x, int y);           /* 0x4940B0 */

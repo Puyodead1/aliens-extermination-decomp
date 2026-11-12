@@ -11,8 +11,6 @@ __pycache__/
 /game/
 # Build output
 /build/
-/3rdparty/ddk/lib/hid.lib
-/3rdparty/ddk/lib/hid.exp
 reccmp-user.yml
 reccmp-build.yml
 *.ncb

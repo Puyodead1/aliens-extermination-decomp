@@ -17,6 +17,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
 | dongle.c (0x45F490..0x45F7D0) | 6 | 100 % |
 | gs.c (0x45F800..0x46087D) | 18 + 2 glut.h wrappers | 100 % |
+| hid.c (0x4608C0..0x462521) | 23 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 

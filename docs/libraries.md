@@ -15,7 +15,7 @@ those hints differ between library versions.
 | glut32.lib | GLUT 3.7.6 (Nate Robins, Nov 2001) | hints match | `3rdparty/glut` |
 | alut.lib | freealut 1.0.1 | shipped alut.dll is byte-identical to the 1.0.1 release; hints match | `3rdparty/freealut` |
 | OpenAL32.lib | Creative OpenAL 1.1 Core SDK | its extra exports `EAXGet`/`EAXSet` explain hints that are +2 against other OpenAL libs | `3rdparty/openal` |
-| hid.lib | Windows DDK (XP export list) | generated from `3rdparty/ddk/lib/hid.def`, stdcall `@N` names | `.def` only |
+| hid.lib | Windows DDK (XP export list) | hints match; generated from `3rdparty/ddk/lib/hid.def` | `.def` + stand-in source |
 | ws2_32.lib | VC98 | imported by ordinal (inet_ntoa = 12) | from MSVC600 |
 
 ## Notes
@@ -29,7 +29,13 @@ those hints differ between library versions.
   what the game uses: HidD_GetAttributes, HidD_GetHidGuid,
   HidD_GetPreparsedData, HidD_FreePreparsedData, HidP_GetCaps. Struct
   layouts follow the DDK (`HIDP_CAPS` 64 bytes, `HIDD_ATTRIBUTES` 12 bytes).
-  `hid.lib` is built from `hid.def` by `LIB.EXE 6.00` at build time.
+  `build/hid.lib` is generated at build time: `LINK -dll` over
+  `hid_exports.c` (empty stdcall stand-ins) with the undecorated `hid.def`.
+  This gives "undecorate" import entries, so abh.exe imports
+  `HidD_GetAttributes`, not `HidD_GetAttributes@8`. `LIB -def` with
+  decorated names produces the same hints but keeps the `@N` in the import
+  name, and the exe would then fail to load (HID.DLL exports plain names).
+  reccmp shows that difference as a call-target mismatch.
 - **Dongle / HASP**: abh.exe *does* statically link a dongle library, placed
   after LIBCD at 0x4AF5C0. It is optimised release code: accessors over a
   record that `hasp()` (0x4AF9D0, services 1/5/50) reads from a HASP4 key.
