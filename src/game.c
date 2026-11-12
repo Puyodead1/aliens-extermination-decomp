@@ -87,6 +87,10 @@ int g_unk71635A0;
 // GLOBAL: ABH 0x71635bc
 float g_viewMatrix[16];
 
+/* World-to-view matrix used for culling. */
+// GLOBAL: ABH 0x716363c
+float g_unk716363C[16];
+
 // GLOBAL: ABH 0x7163758
 float g_frustLeft;
 
@@ -150,6 +154,16 @@ int g_activePlayers;
 /* Size unknown. */
 // GLOBAL: ABH 0x7163910
 int g_playerPresent[2];
+
+/* Set when a level starts (SkinLevelStart). */
+// GLOBAL: ABH 0x7163920
+int g_unk7163920;
+
+// GLOBAL: ABH 0x716392c
+SKIN *g_skinTab;
+
+// GLOBAL: ABH 0x7163930
+int g_skinCount;
 
 /* Cycles 0..2 to vary the pickup sound. */
 // GLOBAL: ABH 0x7163a10

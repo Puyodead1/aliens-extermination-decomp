@@ -214,7 +214,7 @@ typedef struct BODY {
     char unk0A4[0xB0 - 0xA4];
     AI_CTRL ai;                     /* 0x0B0 */
     char unk164[0x25C - 0x164];
-    void *anim;                     /* 0x25C */
+    int texId;                      /* 0x25C: replacement texture */
 } BODY;
 
 /* Result of a shot hitting a creature. */
@@ -232,7 +232,7 @@ struct ACTOR {
     char unk000[0x0C];
     int unk00C;
     ACTOR_DEF *def;                 /* 0x010 */
-    char unk014[0x18 - 0x14];
+    int unk014;                     /* 0x014: 0x10000 = has a skeleton */
     int state;                      /* 0x018 */
     float health;                   /* 0x01C: 1.0 = full */
     char unk020[0x24 - 0x20];
@@ -248,7 +248,11 @@ struct ACTOR {
     VEC3 pos;                       /* 0x05C */
     VEC3 ang;                       /* 0x068 */
     float scale[3];                 /* 0x074 */
-    char unk080[0xBC - 0x80];
+    char unk080[0xA4 - 0x80];
+    float unkA4;                    /* 0x0A4: horizontal extent for culling */
+    float unkA8;                    /* 0x0A8: vertical extent */
+    float unkAC;                    /* 0x0AC: near distance, > 99 never culled */
+    VEC3 viewPos;                   /* 0x0B0: position in view space */
     VEC3 bez[4];                    /* 0x0BC: rocket flight curve */
     float bezT;                     /* 0x0EC: 0..1 along bez */
     float bezStep;                  /* 0x0F0 */
@@ -379,21 +383,50 @@ typedef struct MESH_VERT {
     VEC3 binormal;                  /* 0x34 */
 } MESH_VERT;
 
-/* Skinned mesh (skin.c, draw.c). */
+/* Skinned mesh (skins.c), 0x4C bytes; the arrays point into the loaded
+ * .mxs file. */
 typedef struct MESH {
-    int unk00;
-    int unk04;                      /* 0x04: passed to the animation lookup */
-    int unk08;
-    int prims;                      /* 0x0C: passed to the draw call */
+    void *tex1;                     /* 0x00 */
+    void *tex2;                     /* 0x04 */
+    int mode;                       /* 0x08: 0xB00 */
+    int prims;                      /* 0x0C */
     int vertCount;                  /* 0x10 */
     MESH_VERT *verts;               /* 0x14 */
-    char unk18[0x2C - 0x18];
+    int idxCount;                   /* 0x18 */
+    int *idx;                       /* 0x1C */
+    int unk20;
+    int unk24;
+    int unk28;
     int bones;                      /* 0x2C */
-    char unk30[0x34 - 0x30];
+    char *boneData;                 /* 0x30: 0x60 bytes per bone */
     int seamCount;                  /* 0x34 */
     int *seams;                     /* 0x38: (source, copy) vertex index pairs */
     int *skin;                      /* 0x3C: skin stream (SkinTransform) */
+    int unk40;
+    char *unk44;
+    int unk48;                      /* 0x48: set by SkinAttach */
 } MESH;
+
+/* Skin table entry (skins.c), 0x128 bytes. */
+typedef struct SKIN {
+    char file[0x40];                /* 0x00: .mxs */
+    char tex1[0x40];                /* 0x40 */
+    int tex1Id;                     /* 0x80 */
+    char tex2[0x40];                /* 0x84 */
+    int tex2Id;                     /* 0xC4 */
+    int unkC8;
+    int needed;                     /* 0xCC: wanted by the current level */
+    int loaded;                     /* 0xD0 */
+    int keep;                       /* 0xD4: survives a level change */
+    int stage;                      /* 0xD8: SkinLoadStep progress */
+    MESH mesh;                      /* 0xDC */
+} SKIN;
+
+/* Spawn file record (spawn object after skins.c); only the type is known. */
+typedef struct SPAWN {
+    char unk00[0x28];
+    int type;                       /* 0x28: level code, see SkinPreload */
+} SPAWN;
 
 /* Bone influence in a skin stream, 0x2C bytes. */
 typedef struct SKIN_INF {
@@ -468,6 +501,10 @@ extern float g_unk520E28[4];            /* colour, owner unknown */
 extern ACTOR *g_unk716345C;             /* actor picked in the debug view */
 extern int g_unk71635A0;
 extern unsigned int g_unk71637D0;       /* debug view switches */
+extern float g_unk716363C[16];          /* culling view matrix */
+extern int g_unk7163920;
+extern SKIN *g_skinTab;                 /* 0x716392C */
+extern int g_skinCount;                 /* 0x7163930 */
 extern int g_unkA05728;                /* owner unknown, only its address is used */
 extern void *g_memPool;
 extern int g_clearBlack;
@@ -679,6 +716,15 @@ void  Unk487060(int a, int b);
 void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
                 float x1, float y1, float u1, float v1);
 
+/* Called from skins.c; names and return types provisional. */
+void  Unk450980(int type);                                      /* preload actor type */
+void  Unk452020(int type, int tex1, int tex2);
+void  Unk4731A0(int *skin, SKEL *skel, MESH_VERT *verts, int bones);
+int   Unk473470(void);                                          /* spawn record count */
+SPAWN *Unk4734A0(int i);
+void  Unk47A480(char *file, int id, int flags);                 /* load texture */
+void  Unk47AEB0(int id);
+
 /* Called from draw.c; names and return types provisional. */
 void  Unk42D1C0(void);                                          /* profiler frame start */
 void  Unk42D210(int n);                                         /* profiler mark */
@@ -687,12 +733,12 @@ int   Unk444780(VEC3 *pos, int light, float *m, int n);
 void  Unk4440D0(VEC3 *pos, float s);
 void  Unk472000(int *skin, SKEL *skel, MESH_VERT *verts, int bones);
 void  Unk472880(int *skin, SKEL *skel, MESH_VERT *verts, int bones, BODY_PART *parts);
-void  Unk47ACB0(void *anim, int n);
-void *Unk47AF00(void *anim);
+void  Unk47ACB0(void *tex, void *tex2);
+void *Unk47AF00(int id);                                        /* texture by id */
 void  Unk48A3F0(MESH *mesh);
 void  Unk48A6C0(MESH *mesh);
 void  Unk48A790(MESH *mesh);
-void  Unk48C400(float *color, float a);
+void  Unk48C400(float a, float *color);
 void  Unk48C4A0(VEC3 *v, float *rect, float a);
 void  Unk48D890(int mode, int prims, MESH_VERT *verts);
 void  Unk48F300(MESH *mesh);
@@ -885,6 +931,20 @@ int   SceneGetUnk4C(char *name);
 int   SceneFindArea(char *name);
 int   SceneListAreas(SCENE_REC **first);
 void  SceneDrawAreas(void);
+
+/* ---- skins.c (0x470190..0x471FDB, more to come) ----------------------- */
+extern SKIN g_skins[59];
+void  SkinPreload(int level);
+int   SkinInit(void);
+int   SkinLevelStart(int level);
+void  SkinUnk471740(void);
+void  SkinAttach(BODY *body, int idx, int lod, int flags);
+void  SkinAttachExtra(BODY *body, int idx);
+void  SkinAttachShadow(BODY *body, int idx);
+int   SkinLoadStep(SKIN *s);
+int   SkinLoadFile(MESH *mesh, char *file);
+int   ActorCulled(ACTOR *a);
+void  SkinUpdateRigid(BODY *body, MESH *mesh);
 
 /* ---- draw.c (0x46F5F0..0x47013B) -------------------------------------- */
 int   ActorDrawSimple(ACTOR *a);

@@ -516,6 +516,16 @@ int ModelGet(int id)
     return 0;
 }
 
+// STUB: ABH 0x450980
+void Unk450980(int type)
+{
+}
+
+// STUB: ABH 0x452020
+void Unk452020(int type, int tex1, int tex2)
+{
+}
+
 // STUB: ABH 0x452e60
 void Unk452E60(int n)
 {
@@ -601,6 +611,23 @@ void Unk472880(int *skin, SKEL *skel, MESH_VERT *verts, int bones, BODY_PART *pa
 {
 }
 
+// STUB: ABH 0x4731a0
+void Unk4731A0(int *skin, SKEL *skel, MESH_VERT *verts, int bones)
+{
+}
+
+// STUB: ABH 0x473470
+int Unk473470(void)
+{
+    return 0;
+}
+
+// STUB: ABH 0x4734a0
+SPAWN *Unk4734A0(int i)
+{
+    return 0;
+}
+
 // STUB: ABH 0x473bd0
 ACTOR *Unk473BD0(ACTOR *a, int type, ACTOR_DEF *def)
 {
@@ -676,18 +703,28 @@ void Unk479A70(int n, float x, float y, unsigned int color)
 {
 }
 
+// STUB: ABH 0x47a480
+void Unk47A480(char *file, int id, int flags)
+{
+}
+
 // STUB: ABH 0x47a900
 void Unk47A900(char *name, int n)
 {
 }
 
 // STUB: ABH 0x47acb0
-void Unk47ACB0(void *anim, int n)
+void Unk47ACB0(void *tex, void *tex2)
+{
+}
+
+// STUB: ABH 0x47aeb0
+void Unk47AEB0(int id)
 {
 }
 
 // STUB: ABH 0x47af00
-void *Unk47AF00(void *anim)
+void *Unk47AF00(int id)
 {
     return 0;
 }
@@ -827,7 +864,7 @@ void Unk48A790(MESH *mesh)
 }
 
 // STUB: ABH 0x48c400
-void Unk48C400(float *color, float a)
+void Unk48C400(float a, float *color)
 {
 }
 
