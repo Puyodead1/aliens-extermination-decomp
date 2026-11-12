@@ -57,8 +57,8 @@ typedef struct WEAPON {
 typedef struct PLAYER {
     int id;                        /* 0x000: index in g_players */
     int state;                      /* 0x004: PLAYER_* */
-    int unk008;
-    unsigned int color;             /* 0x00C: 0xAA00 player 1, 0xAA0000 player 2 */
+    struct PLAYER *unk008;          /* 0x008: aim (0x2C4) and buttons (0x0C4) are read here */
+    unsigned int color;            /* 0x00C: 0xAA00 player 1, 0xAA0000 player 2 */
     int unk010;
     char name[4];                   /* 0x014: high-score initials */
     float unk018;
@@ -108,8 +108,9 @@ typedef struct PLAYER {
     };
     char unk2AC[0x2B0 - 0x2AC];
     int unk2B0;
-    char unk2B4[0x2C8 - 0x2B4];
-    float unk2C8;
+    char unk2B4[0x2C4 - 0x2B4];
+    float unk2C4;                   /* 0x2C4: gun aim x, -1..1 */
+    float unk2C8;                   /* 0x2C8: gun aim y, 99 = off screen */
     int unk2CC;
     int unk2D0;
     char unk2D4[0x2F0 - 0x2D4];
@@ -356,6 +357,23 @@ typedef struct IMAGE {
     float u0, v0, u1, v1;           /* 0x20 */
 } IMAGE;
 
+/* Level button on the select screen (select.c), 0x38 bytes. */
+typedef struct SELECT {
+    unsigned int level;             /* 0x00: level bit */
+    float x, y;                     /* 0x04: centre */
+    int img;                        /* 0x0C: image, level not played */
+    int imgSel;                     /* 0x10: image, highlighted */
+    int imgDone;                    /* 0x14: image, level completed */
+    int enabled;                    /* 0x18 */
+    int hover;                      /* 0x1C: a gun points at it */
+    unsigned int alpha;             /* 0x20 */
+    unsigned int step;              /* 0x24 */
+    unsigned int pulse;             /* 0x28: highlight alpha */
+    unsigned int pulseStep;         /* 0x2C */
+    int pulseDir;                   /* 0x30: also the blink count once chosen */
+    int state;                      /* 0x34: fade-in stage */
+} SELECT;
+
 /* Weighted table entry for DropPick: entries are tried until the random
  * percentage is <= chance. */
 typedef struct DROP {
@@ -408,6 +426,11 @@ extern float g_frustLeft, g_frustRight, g_frustBottom, g_frustTop,
              g_frustNear, g_frustFar;
 extern char g_tmpStr[];
 extern int g_unk7162420;                /* frame step */
+extern unsigned int g_unk7162424;       /* frame counter */
+extern int g_selectShown;               /* 0x7163A14: select screen faded in */
+extern int g_selectChosen;              /* 0x7163A18 */
+extern int g_selectIndex;               /* 0x7163A1C: chosen button, -1 = none */
+extern unsigned int g_levelsDone;       /* 0x71638B8: level bits */
 extern int g_unk71633EC;
 extern int g_unk7163814;
 extern int g_unk7163904;
@@ -607,6 +630,18 @@ void  Unk487060(int a, int b);
 void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
                 float x1, float y1, float u1, float v1);
 
+/* Called from select.c; names and return types provisional. */
+void  Unk4243F0(unsigned int level);            /* start a level */
+void  Unk479A70(int n, float x, float y, unsigned int color);
+void  Unk4814D0(int player);
+void  Unk481610(int player);
+void  Unk490780(int tex, float x0, float y0, float u0, float v0,
+                float x1, float y1, float u1, float v1, unsigned int color);
+void  Unk493900(int n);
+void  Unk4939F0(void);
+void  Unk493B30(int n);
+void  Unk496840(int flags);
+
 /* Called from pug.c PugHandle; names and return types provisional. */
 void  Unk43C0C0(int arg);
 void  Unk43C420(void);
@@ -777,7 +812,17 @@ int   SceneFindArea(char *name);
 int   SceneListAreas(SCENE_REC **first);
 void  SceneDrawAreas(void);
 
-/* ---- script.c (0x46BF70..0x46DBF4) ------------------------------------ */
+/* ---- select.c (0x46DC10..0x46ED7A) ------------------------------------ */
+extern IMAGE g_selectImages[];
+extern SELECT g_select[];
+void  SelectStart(void);
+void  SelectDefault(void);
+void  SelectReset(void);
+void  SelectDrawImage(int img, float x, float y, unsigned int color);
+void  SelectDraw(void);
+void  SelectCheck(PLAYER *p);
+
+/* ---- script.c (0x46BF70..0x46DBF4)------------------------------------ */
 extern MESSAGE g_msgs[];
 int   LockdownActive(void);
 void  ScriptSpecial(int n);

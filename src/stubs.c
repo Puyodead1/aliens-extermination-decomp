@@ -78,6 +78,11 @@ void Unk423A00(int flags)
 {
 }
 
+// STUB: ABH 0x4243f0
+void Unk4243F0(unsigned int level)
+{
+}
+
 // STUB: ABH 0x4271e0
 void Unk4271E0(int i, int count)
 {
@@ -621,6 +626,11 @@ void Unk4798A0(int id, float x, float y)
 {
 }
 
+// STUB: ABH 0x479a70
+void Unk479A70(int n, float x, float y, unsigned int color)
+{
+}
+
 // STUB: ABH 0x47a900
 void Unk47A900(char *name, int n)
 {
@@ -662,6 +672,16 @@ int SettingGet(int id)
 float SettingGetF(int id)
 {
     return 0;
+}
+
+// STUB: ABH 0x4814d0
+void Unk4814D0(int player)
+{
+}
+
+// STUB: ABH 0x481610
+void Unk481610(int player)
+{
 }
 
 // STUB: ABH 0x486060
@@ -755,6 +775,11 @@ void Unk4905C0(int tex, float x0, float y0, float u0, float v0, float x1, float 
 {
 }
 
+// STUB: ABH 0x490780
+void Unk490780(int tex, float x0, float y0, float u0, float v0, float x1, float y1, float u1, float v1, unsigned int color)
+{
+}
+
 // STUB: ABH 0x492ec0
 void Unk492EC0(int arg)
 {
@@ -777,6 +802,21 @@ void Unk493010(int n, int x, int y)
 
 // STUB: ABH 0x493880
 void Unk493880(void)
+{
+}
+
+// STUB: ABH 0x493900
+void Unk493900(int n)
+{
+}
+
+// STUB: ABH 0x4939f0
+void Unk4939F0(void)
+{
+}
+
+// STUB: ABH 0x493b30
+void Unk493B30(int n)
 {
 }
 
@@ -815,6 +855,11 @@ void Unk4957E0(void)
 void *PoolAlloc(void *pool, int size)
 {
     return 0;
+}
+
+// STUB: ABH 0x496840
+void Unk496840(int flags)
+{
 }
 
 // STUB: ABH 0x496ac0

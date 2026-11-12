@@ -53,6 +53,9 @@ char g_tmpStr[256];
 // GLOBAL: ABH 0x7162420
 int g_unk7162420;
 
+// GLOBAL: ABH 0x7162424
+unsigned int g_unk7162424;
+
 // GLOBAL: ABH 0x7162430
 unsigned int g_gameFlags;
 
@@ -112,6 +115,10 @@ int g_bossDead;
 // GLOBAL: ABH 0x71638b4
 int g_gameMode;
 
+/* Bit per completed level (1, 2, 4, 8; 0x10 final). */
+// GLOBAL: ABH 0x71638b8
+unsigned int g_levelsDone;
+
 // GLOBAL: ABH 0x71638d4
 void *g_memPool;
 
@@ -132,6 +139,15 @@ int g_playerPresent[2];
 /* Cycles 0..2 to vary the pickup sound. */
 // GLOBAL: ABH 0x7163a10
 int g_pickupSound;
+
+// GLOBAL: ABH 0x7163a14
+int g_selectShown;
+
+// GLOBAL: ABH 0x7163a18
+int g_selectChosen;
+
+// GLOBAL: ABH 0x7163a1c
+int g_selectIndex;
 
 // GLOBAL: ABH 0x7163f48
 int g_optLog;

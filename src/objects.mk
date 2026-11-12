@@ -15,6 +15,7 @@ OBJECTS := \
 	rocket \
 	scene \
 	script \
+	select \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).
