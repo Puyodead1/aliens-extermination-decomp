@@ -305,6 +305,57 @@ typedef struct SCENE_REC {
     int unk4C;
 } SCENE_REC;
 
+/* Script command (script.c), 0x80 bytes; .scr files are arrays of these. */
+typedef struct SCRIPT_CMD {
+    float frame;                    /* 0x00: camera frame the command fires at */
+    unsigned int type;              /* 0x04 */
+    int unk08;
+    int lockIdx;                    /* 0x0C: lockdown index, set at load */
+    float f10;                      /* 0x10 */
+    char unk14[0x20 - 0x14];
+    int a20;                        /* 0x20 */
+    int a24;                        /* 0x24 */
+    int flags;                      /* 0x28 */
+    int unk2C;
+    int minLoop;                    /* 0x30: lockdown timer needed to fire */
+    char unk34[0x40 - 0x34];
+    char name[0x40];                /* 0x40: lockdown name */
+} SCRIPT_CMD;
+
+/* Lockdown (camera hold) point, 0x28 bytes. */
+typedef struct LOCKDOWN {
+    char name[0x20];
+    int index;                      /* 0x20 */
+    ACTOR_CB fn;                    /* 0x24: returns nonzero to keep holding */
+} LOCKDOWN;
+
+/* On-screen mission message, 0x38 bytes. */
+typedef struct MESSAGE {
+    char *text;
+    float x;                        /* 0x04: offset from the screen centre */
+    float y;
+    int duration;                   /* 0x0C: frames */
+    int img;                        /* 0x10: g_images index */
+    int unk14;                      /* hold the camera while shown */
+    int unk18;
+    int unk1C;                      /* draw as image instead of text box */
+    int unk20;                      /* time by the clock instead of frames */
+    int unk24;
+    int unk28;
+    unsigned int start;             /* 0x2C: TimerMicroseconds at start */
+    int done;                       /* 0x30 */
+    int unk34;                      /* 0x34: may be skipped */
+} MESSAGE;
+
+/* Texture atlas entry, 0x30 bytes. */
+typedef struct IMAGE {
+    float x, y;
+    float w, h;                     /* 0x08 */
+    float unk10, unk14;
+    float ox, oy;                   /* 0x18: origin */
+    float u0, v0, u1, v1;           /* 0x20 */
+} IMAGE;
+
 /* Weighted table entry for DropPick: entries are tried until the random
  * percentage is <= chance. */
 typedef struct DROP {
@@ -356,6 +407,11 @@ extern float g_fogStart, g_fogEnd, g_fogScale;
 extern float g_frustLeft, g_frustRight, g_frustBottom, g_frustTop,
              g_frustNear, g_frustFar;
 extern char g_tmpStr[];
+extern int g_unk7162420;                /* frame step */
+extern int g_unk71633EC;
+extern int g_unk7163814;
+extern int g_unk7163904;
+extern IMAGE g_unk9F06C0[];             /* image table, owner unknown */
 void ParseCommandLine(char *cmdline);
 int  LogEnabled(void);
 
@@ -472,9 +528,6 @@ void  Unk44BFE0(VEC3 *v, float *m, VEC3 *out);
 void  Unk44C4D0(VEC3 *v, float *m, VEC3 *out);
 void  Unk45D530(int n);
 void  Unk45DA10(int n);
-void  Unk46C760(float x);
-void  Unk46C7F0(char *name, ACTOR_CB fn);
-int   Unk46D450(void);
 void  Unk46FAE0(ACTOR *a, float *rect);
 int   Unk46FC20(ACTOR *a);
 ACTOR *Unk473BD0(ACTOR *a, int type, ACTOR_DEF *def);
@@ -503,6 +556,56 @@ void  Unk489930(VEC3 *out, VEC3 *in);
 
 /* Called from scene.c; names and return types provisional. */
 void  Unk42F430(SCENE_REC *rec, float *color);
+
+/* Called from script.c; names and return types provisional. */
+void  Unk423A00(int flags);
+void  Unk42B200(int n);
+void  Unk42BEF0(int n);
+void  Unk42C040(int n);
+void  Unk42C0C0(int n);
+void  Unk42F2E0(char *title);                   /* debug panel title */
+void  Unk42F360(char *line);                    /* debug panel line */
+int   Unk439E30(int lock);
+void  Unk440F40(void);
+void  Unk4410C0(void);
+void  Unk441110(void);
+void  Unk442150(void);
+void  Unk4421E0(void);
+void  Unk442270(void);
+void  Unk442300(void);
+void  Unk442390(void);
+void  Unk442420(void);
+void  Unk4424B0(void);
+void  Unk442500(void);
+void  Unk442550(void);
+void  Unk442650(void);
+void  Unk4426F0(void);
+void  Unk4427A0(void);
+void  Unk442850(void);
+void  Unk442900(void);
+void  Unk4429B0(void);
+void  Unk442A60(void);
+void  Unk442B10(void);
+void  Unk452E60(int n);
+void  Unk4533F0(int n);
+void  Unk458500(int n);
+void  Unk459450(int n);
+void  Unk45D860(int n);
+void  Unk45D8D0(int n, int m);
+void  Unk45D950(int id, int n);
+void  Unk45DAC0(int n);
+void  Unk45E950(int n, int flags);
+int   Unk4773A0(float frame, int lock);
+void  Unk476D90(void);
+void  Unk4798A0(int id, float x, float y);
+int   Unk47E120(char *text, int n, float x, float y);
+void  Unk47E500(char *text, float *w, float *h);   /* text size */
+void  Unk486060(int n);
+void  Unk486600(float f);
+void  Unk486C50(float frame);
+void  Unk487060(int a, int b);
+void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
+                float x1, float y1, float u1, float v1);
 
 /* Called from pug.c PugHandle; names and return types provisional. */
 void  Unk43C0C0(int arg);
@@ -673,6 +776,32 @@ int   SceneGetUnk4C(char *name);
 int   SceneFindArea(char *name);
 int   SceneListAreas(SCENE_REC **first);
 void  SceneDrawAreas(void);
+
+/* ---- script.c (0x46BF70..0x46DBF4) ------------------------------------ */
+extern MESSAGE g_msgs[];
+int   LockdownActive(void);
+void  ScriptSpecial(int n);
+void  MessageEnd(void);
+void  MessageSkip(int unused);
+void  MessageStart(int n);
+int   MessageWaits(void);
+void  MessageDraw(void);
+void  ScriptSeek(float frame);
+void  LockdownSetCallback(char *name, ACTOR_CB fn);
+int   LockDefault(int lock);
+int   ScriptExec(SCRIPT_CMD *cmd);
+int   ScriptRun(float from, float to);
+int   LockdownTimer(void);
+int   ScriptUnk46D480(void);
+int   __cdecl ScriptCompare(const void *a, const void *b);
+void  ScriptSort(void);
+int   ScriptPrepare(void);
+int   ScriptReset(void);
+int   ScriptGameStart(int level);
+int   ScriptLoad(char *name);
+int   LockdownFind(char *name);
+void  ScriptDebugDraw(void);
+void  ScriptStop(void);
 
 /* ---- win32.c (0x4625B0..0x4636B0) ------------------------------------- */
 int   PugIsConnected(void);

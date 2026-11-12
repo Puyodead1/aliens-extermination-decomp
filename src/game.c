@@ -40,9 +40,18 @@ VEC3 g_listenerPos;
 // GLOBAL: ABH 0xa05728
 int g_unkA05728;
 
+/* Texture atlas entries for the HUD; owner unknown, contents not reproduced
+ * yet (initialised .data in the original). Size unknown. */
+// GLOBAL: ABH 0x9f06c0
+IMAGE g_unk9F06C0[1];
+
 /* Shared scratch string, used all over the game. Size unknown. */
 // GLOBAL: ABH 0x6a2e1e0
 char g_tmpStr[256];
+
+/* Frames advanced this tick. */
+// GLOBAL: ABH 0x7162420
+int g_unk7162420;
 
 // GLOBAL: ABH 0x7162430
 unsigned int g_gameFlags;
@@ -50,6 +59,9 @@ unsigned int g_gameFlags;
 /* Debug switches; bit 0x4000000 forces a fixed fog. */
 // GLOBAL: ABH 0x71633e0
 unsigned int g_debugFlags;
+
+// GLOBAL: ABH 0x71633ec
+int g_unk71633EC;
 
 // GLOBAL: ABH 0x7163574
 int g_unk7163574;
@@ -87,6 +99,9 @@ unsigned int g_blinkFlags;
 int g_clearBlack;
 
 /* Bit per player, cleared when the player joins. */
+// GLOBAL: ABH 0x7163814
+int g_unk7163814;
+
 // GLOBAL: ABH 0x71638ac
 unsigned int g_playerMask;
 
@@ -99,6 +114,9 @@ int g_gameMode;
 
 // GLOBAL: ABH 0x71638d4
 void *g_memPool;
+
+// GLOBAL: ABH 0x7163904
+int g_unk7163904;
 
 // GLOBAL: ABH 0x7163908
 int g_numPlayers;

@@ -25,6 +25,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | queen.c (0x466A70..0x46A65F) | 54 | 100 % |
 | rocket.c (0x46A660..0x46B54C) | 11 | 100 % |
 | scene.c (0x46B700..0x46BF48) | 12 | 100 % |
+| script.c (0x46BF70..0x46DBF4) | 23 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 

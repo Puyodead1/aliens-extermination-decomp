@@ -315,7 +315,7 @@ int QueenEvt109(ACTOR *a)
     if (g_qBusy) {
         g_qBusy = 0;
         g_qHurt = 0;
-        Unk46C760(5101.0f);
+        ScriptSeek(5101.0f);
         return 0;
     }
     return 1;
@@ -374,16 +374,16 @@ int QueenInit(ACTOR *a)
     g_qGuardBody[1] = 0;
     g_qGuardDef[0] = 0;
     g_qGuardDef[1] = 0;
-    Unk46C7F0("101_Boss_Spit", QueenEvt101);
-    Unk46C7F0("102_Boss_Slash", QueenEvt102);
-    Unk46C7F0("103_run", QueenEvt103);
-    Unk46C7F0("104_Boss_Spit_Up_Top", QueenEvt104);
-    Unk46C7F0("105_Boss_Drop_And_Spit", QueenEvt105);
-    Unk46C7F0("107_Boss_Slash", QueenEvt107Slash);
-    Unk46C7F0("107_Boss_Spit_Top", QueenEvt107Spit);
-    Unk46C7F0("109_Boss_Drop_Spit", QueenEvt109);
-    Unk46C7F0("Boss_Warriors_01", QueenEvtWarriors1);
-    Unk46C7F0("Boss_Warriors_02", QueenEvtWarriors2);
+    LockdownSetCallback("101_Boss_Spit", QueenEvt101);
+    LockdownSetCallback("102_Boss_Slash", QueenEvt102);
+    LockdownSetCallback("103_run", QueenEvt103);
+    LockdownSetCallback("104_Boss_Spit_Up_Top", QueenEvt104);
+    LockdownSetCallback("105_Boss_Drop_And_Spit", QueenEvt105);
+    LockdownSetCallback("107_Boss_Slash", QueenEvt107Slash);
+    LockdownSetCallback("107_Boss_Spit_Top", QueenEvt107Spit);
+    LockdownSetCallback("109_Boss_Drop_Spit", QueenEvt109);
+    LockdownSetCallback("Boss_Warriors_01", QueenEvtWarriors1);
+    LockdownSetCallback("Boss_Warriors_02", QueenEvtWarriors2);
     a->pos = g_qStages[0].pos;
     a->ang = g_qStages[0].ang;
     g_qInited = 1;
@@ -935,7 +935,7 @@ int QueenUpdate(ACTOR *a)
         break;
     case 0x403:
         Unk479430(a);
-        if (g_qStage == 3 && Unk46D450() >= 5)
+        if (g_qStage == 3 && LockdownTimer() >= 5)
             QueenAdvanceCb(a);
         break;
     case 0x101:
@@ -1088,8 +1088,8 @@ int Queen2Init(ACTOR *a)
     a->health = 1.0f;
     Unk479130(a, a->def->path);
     Unk47A900("queen_weightedTexD1.tga", 0x22);
-    Unk46C7F0("queen enter", Queen2Entered);
-    Unk46C7F0("last straw", Queen2LastStraw);
+    LockdownSetCallback("queen enter", Queen2Entered);
+    LockdownSetCallback("last straw", Queen2LastStraw);
     Queen2Run(a);
     AiSetState(ai, 1);
     a->onHitTest = Queen2HitTest;

@@ -14,6 +14,7 @@ OBJECTS := \
 	queen \
 	rocket \
 	scene \
+	script \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).
