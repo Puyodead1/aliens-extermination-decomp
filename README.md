@@ -20,6 +20,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | hid.c (0x4608C0..0x462521) | 23 | 100 % |
 | ballistic.c (0x4636E0..0x4641A5) | 7 | 100 % |
 | player.c (0x464230..0x464E3D) | 17 | 100 % |
+| pickup.c (0x464E50..0x465E06) | 11 | 100 % |
 | pug.c (0x465E30..0x466A4B) | 7 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |

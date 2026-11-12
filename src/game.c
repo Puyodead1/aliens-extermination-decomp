@@ -7,6 +7,14 @@
 #include "abh.h"
 #include <string.h>
 
+/* Owner unknown; only its address is used (ACTOR.unk010). */
+// GLOBAL: ABH 0x670e760
+int g_unk670E760;
+
+/* Owner unknown; passed to SoundPlay3D as the position. */
+// GLOBAL: ABH 0x6910c90
+VEC3 g_listenerPos;
+
 /* Shared scratch string, used all over the game. Size unknown. */
 // GLOBAL: ABH 0x6a2e1e0
 char g_tmpStr[256];
@@ -20,6 +28,9 @@ unsigned int g_debugFlags;
 
 // GLOBAL: ABH 0x7163574
 int g_unk7163574;
+
+// GLOBAL: ABH 0x71635bc
+float g_viewMatrix[16];
 
 // GLOBAL: ABH 0x7163758
 float g_frustLeft;
@@ -58,6 +69,10 @@ int g_numPlayers;
 /* Size unknown. */
 // GLOBAL: ABH 0x7163910
 int g_playerPresent[2];
+
+/* Cycles 0..2 to vary the pickup sound. */
+// GLOBAL: ABH 0x7163a10
+int g_pickupSound;
 
 // GLOBAL: ABH 0x7163f48
 int g_optLog;

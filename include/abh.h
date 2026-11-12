@@ -101,6 +101,88 @@ typedef struct PLAYER {
 #define PLAYER_CONTINUE 8
 #define PLAYER_GAMEOVER 16
 
+typedef struct VEC3 {
+    float x, y, z;
+} VEC3;
+
+/* Animation state of a model instance. */
+typedef struct MODEL_STATE {
+    int unk00;
+    int unk04;
+    int anim;                       /* 0x08 */
+    char unk0C[0x28 - 0x0C];
+    void (*onAnimEnd)();            /* 0x28 */
+} MODEL_STATE;
+
+/* Per-type part of an actor (0x3E0 bytes at ACTOR+0x1E0). */
+typedef struct ACTOR_INST {
+    float matrix[16];               /* 0x000 */
+    char unk040[0x80 - 0x40];
+    MODEL_STATE *model;             /* 0x080 */
+    char unk084[0x3DC - 0x84];
+    unsigned int timer;             /* 0x3DC */
+} ACTOR_INST;
+
+/* Game object (enemies, pickups, ...). Only the fields used so far are
+ * named; the size is at least 0x5D8. */
+typedef struct ACTOR ACTOR;
+struct ACTOR {
+    char unk000[0x0C];
+    int unk00C;
+    void *unk010;
+    char unk014[0x18 - 0x14];
+    int state;                      /* 0x018 */
+    char unk01C[0x54 - 0x1C];
+    unsigned int type;              /* 0x054 */
+    char unk058[0x5C - 0x58];
+    VEC3 pos;                       /* 0x05C */
+    char unk068[0x6C - 0x68];
+    float rot;                      /* 0x06C */
+    char unk070[0x74 - 0x70];
+    float scale[3];                 /* 0x074 */
+    char unk080[0x130 - 0x80];
+    int moving;                     /* 0x130 */
+    VEC3 vel;                       /* 0x134 */
+    float unk140;
+    float gravity;                  /* 0x144 */
+    float unk148;
+    char unk14C[0x194 - 0x14C];
+    int unk194;
+    char unk198[0x1C0 - 0x198];
+    unsigned int age;               /* 0x1C0: frames */
+    char unk1C4[0x1D0 - 0x1C4];
+    float spin[2];                  /* 0x1D0 */
+    char unk1D8[0x1E0 - 0x1D8];
+    ACTOR_INST inst;                /* 0x1E0 */
+    int  (*onInit)(ACTOR *a);       /* 0x5C0 */
+    int unk5C4;
+    int unk5C8;
+    int  (*onTouch)(ACTOR *a, PLAYER *p, char *hit);   /* 0x5CC */
+    void (*onUpdate)(ACTOR *a);     /* 0x5D0 */
+    int  (*onDraw)(ACTOR *a);       /* 0x5D4 */
+};
+
+/* Particle effect description, 0xA4 bytes (FxSpawn). */
+typedef struct FX_DESC {
+    char unk00[0x0C];
+    int unk0C;
+    char unk10[0x30 - 0x10];
+    int kind;                       /* 0x30 */
+    VEC3 pos;                       /* 0x34 */
+    char unk40[0x50 - 0x40];
+    VEC3 color;                     /* 0x50: 0..255 */
+    char unk5C[0x74 - 0x5C];
+    float size;                     /* 0x74 */
+    char unk78[0xA4 - 0x78];
+} FX_DESC;
+
+/* Weighted table entry for DropPick: entries are tried until the random
+ * percentage is <= chance. */
+typedef struct DROP {
+    int chance;
+    int type;
+} DROP;
+
 /* Streamed file load (gs.c fload_*). */
 typedef struct FLOAD {
     int state;                      /* 0x00: FLOAD_* */
@@ -124,6 +206,10 @@ extern int g_gameMode;                  /* 0x71638B4 */
 extern int g_numPlayers;                /* 0x7163908 */
 extern int g_playerPresent[];           /* 0x7163910 */
 extern PLAYER g_players[];              /* 0x7164840 */
+extern float g_viewMatrix[16];          /* 0x71635BC */
+extern int g_pickupSound;               /* 0x7163A10 */
+extern VEC3 g_listenerPos;              /* 0x6910C90, owner unknown */
+extern int g_unk670E760;                /* owner unknown, only its address is used */
 extern void *g_memPool;
 extern int g_clearBlack;
 extern float g_clearAlpha, g_clearRed, g_clearGreen, g_clearBlue;
@@ -197,9 +283,33 @@ void *PoolAlloc(void *pool, int size);          /* 0x496000 */
 void  ZsysPowerup(void);                        /* 0x496AC0 */
 void  __cdecl Display(void);                    /* 0x496E10 */
 
+void  Unk417A30(PLAYER *p, float x);
+void  Unk419020(PLAYER *p, int n);
+void  Unk435390(PLAYER *p);
+void  ActorRemove(ACTOR *a);                    /* 0x439910 */
+ACTOR *ActorAlloc(int type);                    /* 0x43A080 */
+ACTOR *ActorFirst(void);                        /* 0x43A260 */
+ACTOR *ActorNext(ACTOR *a);                     /* 0x43A290 */
 void  Unk43D390(PLAYER *p);
+void  Unk43D8F0(PLAYER *p);
 void  Unk43D9B0(PLAYER *p);
 void  Unk43DE50(PLAYER *p);
+void  FxSpawn(FX_DESC *fx);                     /* 0x444A30 */
+void  GlLoadMatrix(float *m);                   /* 0x44AEF0 */
+float Unk44B260(float x);
+float VecSetLength(float *v, float len);        /* 0x44B460 */
+void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
+void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
+int   ModelGet(int id);                         /* 0x4503D0 */
+void  Unk456B30(ACTOR *a);
+void  Unk456FF0(ACTOR *a);
+void  SoundPlay3D(int id, int channel, int flags, float volume, float pitch,
+                  VEC3 pos);                    /* 0x45DC30 */
+void  Unk46AE20(PLAYER *p);
+void  Unk47C090(PLAYER *p, unsigned int type, char *hit);
+void  Unk486D60(VEC3 *out);
+void  Unk48A480(void);                          /* MODEL_STATE.onAnimEnd */
+void  ModelDraw(int model);                     /* 0x48EC80 */
 
 /* Called from pug.c PugHandle; names and return types provisional. */
 void  Unk43C0C0(int arg);
@@ -243,7 +353,20 @@ int  PlayerMaskIsSet(int id);
 int  PlayersMaskCount(void);
 void PlayerSetDead(PLAYER *p);
 
-/* ---- pug.c (0x465E30..0x466A4B)--------------------------------------- */
+/* ---- pickup.c (0x464E50..0x465E06) ----------------------------------- */
+int  PickupInit(ACTOR *a);
+int  PickupSparkle(ACTOR *a);
+void PickupAnimate(ACTOR *a);
+void PickupUpdate(ACTOR *a);
+int  PickupTouch(ACTOR *a, PLAYER *p, char *hit);
+int  PickupSpawn(int type, float *pos, int unused);
+int  PickupToss(int type, int unused, VEC3 pos);
+int  PickupTossForward(int type, int unused, VEC3 pos);
+DROP *DropPick(DROP *table);
+int  PickupDraw(ACTOR *a);
+int  PickupsRemove(void);
+
+/* ---- pug.c (0x465E30..0x466A4B) --------------------------------------- */
 int  PugReset(void);
 void PugQueue(char *src, int len);
 void PugSend(char type, unsigned short len, char *data);

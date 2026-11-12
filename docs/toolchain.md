@@ -56,6 +56,9 @@ prototypes in `abh.h` carry an explicit `__cdecl`.
 - The last `break` of a `switch` emits no `jmp`.
 - `switch` case bodies are emitted in source order, so the order of the
   bodies in the binary gives the order of the `case` labels.
+- A `for` loop puts its increment right after the init, behind a `jmp`
+  over it to the test. A loop whose step sits at the bottom of the body
+  (`init; while (c) { ...; step; }`) has no such `jmp`.
 - An `(unsigned char)` cast passed to an `unsigned short` parameter gives
   `xor dx,dx; mov dl,al` (and warning C4761).
 - `x = (double)a; x = x / b;` emits `fstp`/`fld`; `fst` means the value

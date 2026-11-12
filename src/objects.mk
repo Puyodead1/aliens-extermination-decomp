@@ -9,6 +9,7 @@ OBJECTS := \
 	win32 \
 	ballistic \
 	player \
+	pickup \
 	pug \
 	stubs
 
