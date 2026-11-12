@@ -42,6 +42,7 @@ The original object files are not known. Signals, from best to worst:
 | player.c | 0x464230..0x464E3D | uses game block 0x7162430..0x7164840 | done; PLAYER records (0x394 bytes), join/continue, statistics. Boundary: the next functions work on actor records instead |
 | pickup.c | 0x464E50..0x465E06 | float consts 0x5130F0..; 0x7163A10 (g_pickupSound, in game block) | done; power-up actors (types 0x200A9..0x200AC, 0x20141). 0x670E760 and 0x6910C90 are referenced but owned elsewhere |
 | pug.c | 0x465E30..0x466A4B | bss 0x68BFC04, 0x68C95AC..0x68F95E0 | done; debug-link packet framing, ring buffer, command dispatch; the bss is interleaved with other objects' variables |
+| queen.c | 0x466A70..0x46A65F | consts 0x5130F8..0x513280, .data 0x9E9030..0x9E97B8, bss 0x68BFB60..0x68BFBE8 | done; Alien Queen boss (main fight with ten stages and two warrior guards, plus a second chase/bite appearance). Unreferenced .data gaps at 0x9E940C (4 bytes) and 0x9E9668..0x9E96A8 (0x40 bytes) belong to unknown variables. 0x520EF8/0x520F08 (colours) and 0xA05728 are referenced but owned elsewhere |
 
 ## Open questions
 

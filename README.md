@@ -22,6 +22,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | player.c (0x464230..0x464E3D) | 17 | 100 % |
 | pickup.c (0x464E50..0x465E06) | 11 | 100 % |
 | pug.c (0x465E30..0x466A4B) | 7 | 100 % |
+| queen.c (0x466A70..0x46A65F) | 54 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 
@@ -59,7 +60,7 @@ cd build
 | `src/lib/libcd.h` | generated CRT annotations, never compiled |
 | `include/abh.h` | shared prototypes and structures |
 | `3rdparty/` | GLUT, freealut, OpenAL, HID headers/libs |
-| `tools/` | setup script, helper scripts, reccmp patch |
+| `tools/` | setup script, helper scripts (`disasm.py`, `dumpdata.py`, `layout.py`, `sort_stubs.py`), reccmp patch |
 | `docs/` | findings and conventions |
 
 ## Documentation

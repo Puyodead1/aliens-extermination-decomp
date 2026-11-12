@@ -53,7 +53,7 @@ void PickupAnimate(ACTOR *a)
     case 1:
         s = a->age * 0.10471976f;
         s = Unk44B260(cos(s)) * 0.1f;
-        a->rot = a->rot + 0.034906585f;
+        a->ang.y = a->ang.y + 0.034906585f;
         a->scale[0] = 1.0f + s;
         a->scale[1] = 1.0f + s;
         a->scale[2] = 1.0f + s;
@@ -150,7 +150,7 @@ int PickupSpawn(int type, float *pos, int unused)
     if (!a)
         return 0;
     a->unk00C = -1;
-    a->unk010 = &g_unk670E760;
+    a->def = &g_unk670E760;
     a->pos.x = pos[0];
     a->pos.y = pos[1];
     a->pos.z = pos[2];
@@ -175,7 +175,7 @@ int PickupToss(int type, int unused, VEC3 pos)
     if (!a)
         return 0;
     a->unk00C = -1;
-    a->unk010 = &g_unk670E760;
+    a->def = &g_unk670E760;
     a->pos = pos;
     a->onDraw = PickupDraw;
     a->onUpdate = PickupUpdate;
@@ -209,7 +209,7 @@ int PickupTossForward(int type, int unused, VEC3 pos)
     if (!a)
         return 0;
     a->unk00C = -1;
-    a->unk010 = &g_unk670E760;
+    a->def = &g_unk670E760;
     a->pos = pos;
     a->onDraw = PickupDraw;
     a->onUpdate = PickupUpdate;

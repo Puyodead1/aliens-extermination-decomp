@@ -7,9 +7,65 @@
  */
 #include "abh.h"
 
+// STUB: ABH 0x4050c0
+void AiSetState(AI_CTRL *ai, unsigned int state)
+{
+}
+
+// STUB: ABH 0x406150
+void Unk406150(ACTOR *a, float start, float end)
+{
+}
+
+// STUB: ABH 0x4062b0
+void Unk4062B0(ACTOR *a, float start, float end)
+{
+}
+
+// STUB: ABH 0x406410
+void Unk406410(ACTOR *a, float start, float end)
+{
+}
+
+// STUB: ABH 0x4064e0
+void Unk4064E0(ACTOR *a, float start, float end, ACTOR_CB done)
+{
+}
+
+// STUB: ABH 0x406590
+void Unk406590(ACTOR *a, float speed)
+{
+}
+
+// STUB: ABH 0x4067e0
+void Unk4067E0(ACTOR *a, float frame, ACTOR_CB fn)
+{
+}
+
+// STUB: ABH 0x406860
+void Unk406860(ACTOR *a, float frame, ACTOR_CB fn)
+{
+}
+
+// STUB: ABH 0x406990
+void Unk406990(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x417a30
 void Unk417A30(PLAYER *p, float x)
 {
+}
+
+// STUB: ABH 0x417aa0
+void Unk417AA0(ACTOR *a, float x, int n)
+{
+}
+
+// STUB: ABH 0x4181c0
+int Unk4181C0(ACTOR *a)
+{
+    return 0;
 }
 
 // STUB: ABH 0x419020
@@ -27,8 +83,33 @@ void ConsolePrint(char *text)
 {
 }
 
+// STUB: ABH 0x430580
+void Unk430580(unsigned int color)
+{
+}
+
+// STUB: ABH 0x430e80
+void Unk430E80(int font, char *text, float x, float y)
+{
+}
+
 // STUB: ABH 0x435390
 void Unk435390(PLAYER *p)
+{
+}
+
+// STUB: ABH 0x435cd0
+void Unk435CD0(int n, VEC3 *pos, void *p, int type, int m)
+{
+}
+
+// STUB: ABH 0x4380f0
+void Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float size)
+{
+}
+
+// STUB: ABH 0x438640
+void Unk438640(VEC3 *pos, char *p)
 {
 }
 
@@ -105,6 +186,11 @@ void FxSpawn(FX_DESC *fx)
 {
 }
 
+// STUB: ABH 0x44a9d0
+void Unk44A9D0(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x44aa60
 int __cdecl main(int argc, char **argv)
 {
@@ -140,6 +226,12 @@ float VecSetLength(float *v, float len)
     return 0;
 }
 
+// STUB: ABH 0x44b560
+float Unk44B560(VEC3 *a, VEC3 *b)
+{
+    return 0;
+}
+
 // STUB: ABH 0x44b750
 float VecLength(float *v)
 {
@@ -154,6 +246,16 @@ float VecDot(float *a, float *b)
 
 // STUB: ABH 0x44b950
 void MatMul(float *a, float *b, float *out)
+{
+}
+
+// STUB: ABH 0x44bfe0
+void Unk44BFE0(VEC3 *v, float *m, VEC3 *out)
+{
+}
+
+// STUB: ABH 0x44c4d0
+void Unk44C4D0(VEC3 *v, float *m, VEC3 *out)
 {
 }
 
@@ -195,6 +297,16 @@ void Unk45D4C0(void)
 {
 }
 
+// STUB: ABH 0x45d530
+void Unk45D530(int n)
+{
+}
+
+// STUB: ABH 0x45da10
+void Unk45DA10(int n)
+{
+}
+
 // STUB: ABH 0x45dc30
 void SoundPlay3D(int id, int channel, int flags, float volume, float pitch, VEC3 pos)
 {
@@ -213,6 +325,39 @@ int Unk46B900(int arg)
 
 // STUB: ABH 0x46be20
 int Unk46BE20(char **list)
+{
+    return 0;
+}
+
+// STUB: ABH 0x46c760
+void Unk46C760(float x)
+{
+}
+
+// STUB: ABH 0x46c7f0
+void Unk46C7F0(char *name, ACTOR_CB fn)
+{
+}
+
+// STUB: ABH 0x46d450
+int Unk46D450(void)
+{
+    return 0;
+}
+
+// STUB: ABH 0x46fae0
+void Unk46FAE0(ACTOR *a, float *rect)
+{
+}
+
+// STUB: ABH 0x46fc20
+int Unk46FC20(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x473bd0
+ACTOR *Unk473BD0(ACTOR *a, int type, ACTOR_DEF *def)
 {
     return 0;
 }
@@ -243,8 +388,40 @@ void Unk477BC0(int arg)
 {
 }
 
+// STUB: ABH 0x478940
+ACTOR *Unk478940(ACTOR_DEF *def, BODY *body)
+{
+    return 0;
+}
+
+// STUB: ABH 0x479130
+void Unk479130(ACTOR *a, char *path)
+{
+}
+
+// STUB: ABH 0x479200
+void Unk479200(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x479430
+int Unk479430(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x47a900
+void Unk47A900(char *name, int n)
+{
+}
+
 // STUB: ABH 0x47c090
 void Unk47C090(PLAYER *p, unsigned int type, char *hit)
+{
+}
+
+// STUB: ABH 0x47f370
+void Unk47F370(int n, float health, float armor, int flag, int m)
 {
 }
 
@@ -257,6 +434,17 @@ void Unk480690(int id, int value)
 int SettingGet(int id)
 {
     return 0;
+}
+
+// STUB: ABH 0x480740
+float SettingGetF(int id)
+{
+    return 0;
+}
+
+// STUB: ABH 0x4865a0
+void Unk4865A0(float *rect)
+{
 }
 
 // STUB: ABH 0x4866a0
@@ -310,6 +498,11 @@ void ModelDraw(int model)
 {
 }
 
+// STUB: ABH 0x490380
+void Unk490380(float x0, float y0, float x1, float y1, unsigned int c1, unsigned int c2, float alpha)
+{
+}
+
 // STUB: ABH 0x492ec0
 void Unk492EC0(int arg)
 {
@@ -322,6 +515,11 @@ void Unk492F90(float x)
 
 // STUB: ABH 0x492fd0
 void Unk492FD0(float x)
+{
+}
+
+// STUB: ABH 0x493010
+void Unk493010(int n, int x, int y)
 {
 }
 
@@ -375,4 +573,10 @@ void ZsysPowerup(void)
 // STUB: ABH 0x496e10
 void __cdecl Display(void)
 {
+}
+
+// STUB: ABH 0x4977f0
+int Unk4977F0(int n)
+{
+    return 0;
 }

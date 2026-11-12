@@ -41,6 +41,14 @@ prototypes in `abh.h` carry an explicit `__cdecl`.
 
 - Fastcall register parameters are spilled first (ECX to `[ebp-4]`, EDX to
   `[ebp-8]`). The first declared local comes next and later ones go down.
+- Arguments are evaluated right to left, register ones included. So the
+  point where a call site loads EDX gives that parameter's position among
+  the stack (float) arguments: `mov edx, cb` before all the pushes means
+  the pointer is the *last* parameter (`f(a, float, float, cb)`), and
+  EDX loaded between two pushes puts it between those two floats.
+- A register argument that has to survive a call made while evaluating
+  another argument is kept in ESI: `SoundPlay3D(Unk4977F0(n) + 0xE0, -1, ...)`
+  gives `or esi,-1` before the inner call and `mov edx,esi` after it.
 - A float assigned in one statement and used first in the next stays on
   the FPU stack: `x = a + a; x = x / b;` gives `fst x` / `fdiv b`, not
   `fstp`/`fld`. `x * 2` compiles to `fadd st, st`. `0.5f` is a dword

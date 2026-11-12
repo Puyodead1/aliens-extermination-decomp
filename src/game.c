@@ -7,13 +7,24 @@
 #include "abh.h"
 #include <string.h>
 
-/* Owner unknown; only its address is used (ACTOR.unk010). */
+/* Colours passed to the queen's breath effect; owner unknown. */
+// GLOBAL: ABH 0x520ef8
+float g_unk520EF8[4] = { 0.5f, 0.7f, 0, 0 };
+
+// GLOBAL: ABH 0x520f08
+float g_unk520F08[4] = { 0.4f, 0.4f, 0.3f, 0 };
+
+/* Owner unknown; only its address is used (ACTOR.def of pickups). */
 // GLOBAL: ABH 0x670e760
-int g_unk670E760;
+ACTOR_DEF g_unk670E760;
 
 /* Owner unknown; passed to SoundPlay3D as the position. */
 // GLOBAL: ABH 0x6910c90
 VEC3 g_listenerPos;
+
+/* Owner unknown; only its address is used (queen hit effects). */
+// GLOBAL: ABH 0xa05728
+int g_unkA05728;
 
 /* Shared scratch string, used all over the game. Size unknown. */
 // GLOBAL: ABH 0x6a2e1e0
@@ -28,6 +39,10 @@ unsigned int g_debugFlags;
 
 // GLOBAL: ABH 0x7163574
 int g_unk7163574;
+
+/* Nonzero while the game is paused; AI timers stop. */
+// GLOBAL: ABH 0x7163580
+int g_paused;
 
 // GLOBAL: ABH 0x71635bc
 float g_viewMatrix[16];
@@ -50,12 +65,20 @@ float g_frustNear;
 // GLOBAL: ABH 0x716376c
 float g_frustFar;
 
+/* Bit 3 toggles for blinking text. */
+// GLOBAL: ABH 0x71637d4
+unsigned int g_blinkFlags;
+
 // GLOBAL: ABH 0x71637bc
 int g_clearBlack;
 
 /* Bit per player, cleared when the player joins. */
 // GLOBAL: ABH 0x71638ac
 unsigned int g_playerMask;
+
+/* Set when a boss dies. */
+// GLOBAL: ABH 0x71638b0
+int g_bossDead;
 
 // GLOBAL: ABH 0x71638b4
 int g_gameMode;
@@ -65,6 +88,10 @@ void *g_memPool;
 
 // GLOBAL: ABH 0x7163908
 int g_numPlayers;
+
+/* 1 for a one-player game; scales boss toughness. */
+// GLOBAL: ABH 0x716390c
+int g_activePlayers;
 
 /* Size unknown. */
 // GLOBAL: ABH 0x7163910
@@ -109,6 +136,9 @@ float g_fogEnd;
 
 // GLOBAL: ABH 0x7163f78
 float g_fogScale;
+
+// GLOBAL: ABH 0x7163f7c
+int g_unk7163F7C;
 
 /* Size unknown; the game sets up two. */
 // GLOBAL: ABH 0x7164840

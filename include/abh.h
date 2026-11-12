@@ -123,22 +123,94 @@ typedef struct ACTOR_INST {
     unsigned int timer;             /* 0x3DC */
 } ACTOR_INST;
 
+/* AI parameter block inside ACTOR_DEF (+0x70); AI_CTRL.params points here. */
+typedef struct AI_PARAMS {
+    int unk00;
+    int unk04;
+    int unk08;
+    float unk0C;
+    int unk10;
+    int unk14;
+    int unk18;
+    int unk1C;
+    int unk20;
+} AI_PARAMS;
+
+/* Per-type actor definition (ACTOR.def). Size at least 0x250. */
+typedef struct ACTOR_DEF {
+    char unk000[0x0C];
+    unsigned int flags;             /* 0x00C */
+    char unk010[0x70 - 0x10];
+    AI_PARAMS ai;                   /* 0x070 */
+    char unk094[0x230 - 0x94];
+    char path[0x20];                /* 0x230: path name for the mover */
+} ACTOR_DEF;
+
+/* AI state machine of a creature (BODY.ai). */
+typedef struct AI_CTRL {
+    unsigned int timer;             /* 0x00: frames in the current state */
+    char unk04[0x24 - 0x04];
+    float frame;                    /* 0x24: current animation frame */
+    char unk28[0xA4 - 0x28];
+    int unkA4;
+    int unkA8;
+    AI_PARAMS *params;              /* 0xAC */
+    unsigned int state;             /* 0xB0 */
+} AI_CTRL;
+
+/* Animated skeleton of a creature. */
+typedef struct SKEL {
+    char unk000[0x30];
+    VEC3 pos;                       /* 0x030 */
+    char unk03C[0x500 - 0x3C];
+    float matrix[16];               /* 0x500 */
+} SKEL;
+
+/* Per-part hit state; flash counts down after a hit. */
+typedef struct BODY_PART {
+    int unk0;
+    int flash;
+} BODY_PART;
+
+/* Creature body (ACTOR.body). */
+typedef struct BODY {
+    char unk000[0x9C];
+    SKEL *skel;                     /* 0x09C */
+    BODY_PART *parts;               /* 0x0A0 */
+    char unk0A4[0xB0 - 0xA4];
+    AI_CTRL ai;                     /* 0x0B0 */
+} BODY;
+
+/* Result of a shot hitting a creature. */
+typedef struct HIT {
+    char unk00[0x28];
+    int part;                       /* 0x28: BODY.parts index */
+    VEC3 pos;                       /* 0x2C */
+} HIT;
+
 /* Game object (enemies, pickups, ...). Only the fields used so far are
- * named; the size is at least 0x5D8. */
+ * named; the size is at least 0x5E8. */
 typedef struct ACTOR ACTOR;
+typedef int (*ACTOR_CB)(ACTOR *a);
 struct ACTOR {
     char unk000[0x0C];
     int unk00C;
-    void *unk010;
+    ACTOR_DEF *def;                 /* 0x010 */
     char unk014[0x18 - 0x14];
     int state;                      /* 0x018 */
-    char unk01C[0x54 - 0x1C];
+    float health;                   /* 0x01C: 1.0 = full */
+    char unk020[0x24 - 0x20];
+    float unk024;
+    char unk028[0x30 - 0x28];
+    int unk030;
+    float unk034;                   /* 0x034: path speed */
+    char unk038[0x40 - 0x38];
+    int unk040;
+    char unk044[0x54 - 0x44];
     unsigned int type;              /* 0x054 */
     char unk058[0x5C - 0x58];
     VEC3 pos;                       /* 0x05C */
-    char unk068[0x6C - 0x68];
-    float rot;                      /* 0x06C */
-    char unk070[0x74 - 0x70];
+    VEC3 ang;                       /* 0x068 */
     float scale[3];                 /* 0x074 */
     char unk080[0x130 - 0x80];
     int moving;                     /* 0x130 */
@@ -148,11 +220,14 @@ struct ACTOR {
     float unk148;
     char unk14C[0x194 - 0x14C];
     int unk194;
-    char unk198[0x1C0 - 0x198];
+    char unk198[0x1BC - 0x198];
+    int unk1BC;
     unsigned int age;               /* 0x1C0: frames */
-    char unk1C4[0x1D0 - 0x1C4];
+    int unk1C4;
+    char unk1C8[0x1D0 - 0x1C8];
     float spin[2];                  /* 0x1D0 */
-    char unk1D8[0x1E0 - 0x1D8];
+    BODY *body;                     /* 0x1D8 */
+    char unk1DC[0x1E0 - 0x1DC];
     ACTOR_INST inst;                /* 0x1E0 */
     int  (*onInit)(ACTOR *a);       /* 0x5C0 */
     int unk5C4;
@@ -160,6 +235,8 @@ struct ACTOR {
     int  (*onTouch)(ACTOR *a, PLAYER *p, char *hit);   /* 0x5CC */
     void (*onUpdate)(ACTOR *a);     /* 0x5D0 */
     int  (*onDraw)(ACTOR *a);       /* 0x5D4 */
+    char unk5D8[0x5E4 - 0x5D8];
+    int  (*onHitTest)(ACTOR *a, VEC3 *p, float radius);   /* 0x5E4 */
 };
 
 /* Particle effect description, 0xA4 bytes (FxSpawn). */
@@ -209,7 +286,15 @@ extern PLAYER g_players[];              /* 0x7164840 */
 extern float g_viewMatrix[16];          /* 0x71635BC */
 extern int g_pickupSound;               /* 0x7163A10 */
 extern VEC3 g_listenerPos;              /* 0x6910C90, owner unknown */
-extern int g_unk670E760;                /* owner unknown, only its address is used */
+extern ACTOR_DEF g_unk670E760;          /* owner unknown, only its address is used */
+extern int g_paused;                    /* 0x7163580 */
+extern int g_bossDead;                  /* 0x71638B0 */
+extern int g_activePlayers;             /* 0x716390C */
+extern unsigned int g_blinkFlags;       /* 0x71637D4: bit 3 toggles */
+extern int g_unk7163F7C;
+extern float g_unk520EF8[4];            /* colours, owner unknown */
+extern float g_unk520F08[4];
+extern int g_unkA05728;                 /* owner unknown, only its address is used */
 extern void *g_memPool;
 extern int g_clearBlack;
 extern float g_clearAlpha, g_clearRed, g_clearGreen, g_clearBlue;
@@ -311,6 +396,48 @@ void  Unk486D60(VEC3 *out);
 void  Unk48A480(void);                          /* MODEL_STATE.onAnimEnd */
 void  ModelDraw(int model);                     /* 0x48EC80 */
 
+/* Called from queen.c; names and return types provisional. */
+void  AiSetState(AI_CTRL *ai, unsigned int state);              /* 0x4050C0 */
+void  Unk406150(ACTOR *a, float start, float end);
+void  Unk4062B0(ACTOR *a, float start, float end);
+void  Unk406410(ACTOR *a, float start, float end);
+void  Unk4064E0(ACTOR *a, float start, float end, ACTOR_CB done);
+void  Unk406590(ACTOR *a, float speed);
+void  Unk4067E0(ACTOR *a, float frame, ACTOR_CB fn);
+void  Unk406860(ACTOR *a, float frame, ACTOR_CB fn);
+void  Unk406990(ACTOR *a);
+void  Unk417AA0(ACTOR *a, float x, int n);
+int   Unk4181C0(ACTOR *a);
+void  Unk430580(unsigned int color);
+void  Unk430E80(int font, char *text, float x, float y);
+void  Unk435CD0(int n, VEC3 *pos, void *p, int type, int m);
+void  Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float size);
+void  Unk438640(VEC3 *pos, char *p);
+void  Unk44A9D0(ACTOR *a);
+float Unk44B560(VEC3 *a, VEC3 *b);                              /* distance */
+void  Unk44BFE0(VEC3 *v, float *m, VEC3 *out);
+void  Unk44C4D0(VEC3 *v, float *m, VEC3 *out);
+void  Unk45D530(int n);
+void  Unk45DA10(int n);
+void  Unk46C760(float x);
+void  Unk46C7F0(char *name, ACTOR_CB fn);
+int   Unk46D450(void);
+void  Unk46FAE0(ACTOR *a, float *rect);
+int   Unk46FC20(ACTOR *a);
+ACTOR *Unk473BD0(ACTOR *a, int type, ACTOR_DEF *def);
+ACTOR *Unk478940(ACTOR_DEF *def, BODY *body);
+void  Unk479130(ACTOR *a, char *path);
+void  Unk479200(ACTOR *a);
+int   Unk479430(ACTOR *a);
+void  Unk47A900(char *name, int n);
+void  Unk47F370(int n, float health, float armor, int flag, int m);
+float SettingGetF(int id);                                      /* 0x480740 */
+void  Unk4865A0(float *rect);
+void  Unk490380(float x0, float y0, float x1, float y1,
+                unsigned int c1, unsigned int c2, float alpha);
+void  Unk493010(int n, int x, int y);
+int   Unk4977F0(int n);
+
 /* Called from pug.c PugHandle; names and return types provisional. */
 void  Unk43C0C0(int arg);
 void  Unk43C420(void);
@@ -374,6 +501,84 @@ void PugHandle(unsigned char type, char *data, unsigned short len);
 int  PugParse(void);
 int  PugReceive(char *buf, int len);
 int  PugBuildReply(char *buf);
+
+/* ---- queen.c (0x466A70..0x46A65F) ------------------------------------- */
+typedef struct QANIM {
+    char name[0x40];
+    float start;
+    float hit;
+    float end;
+} QANIM;
+
+typedef struct QSTAGE {
+    int dist;                       /* path distance that starts the stage */
+    VEC3 pos;
+    VEC3 ang;
+    char path[0x20];
+} QSTAGE;
+
+typedef struct QMOVE {
+    int unk00;
+    float start;
+    float end;
+    float event;                    /* frame of the attack event */
+    int next;                       /* ACTOR.unk1BC */
+} QMOVE;
+
+QANIM *QueenAnimFind(int id);
+int  QueenRoarSound(ACTOR *a);
+int  QueenBreath(ACTOR *a);
+int  QueenEvt101(ACTOR *a);
+int  QueenEvt102(ACTOR *a);
+int  QueenEvt103(ACTOR *a);
+int  QueenEvt104(ACTOR *a);
+int  QueenEvt105(ACTOR *a);
+int  QueenEvt106(ACTOR *a);
+int  QueenEvt107Slash(ACTOR *a);
+int  QueenEvt107Spit(ACTOR *a);
+int  QueenEvt109(ACTOR *a);
+int  QueenEvtWarriors1(ACTOR *a);
+int  QueenEvtWarriors2(ACTOR *a);
+int  QueenActivate(ACTOR *a);
+int  QueenInit(ACTOR *a);
+int  QueenDraw(ACTOR *a);
+int  QueenDie(ACTOR *a);
+int  QueenHurt(ACTOR *a, float dmg, float armorDmg);
+int  QueenShot(ACTOR *a, VEC3 *pos, int unused);
+int  QueenHit(ACTOR *a, char *src, HIT *hit);
+int  QueenRoar(ACTOR *a);
+int  QueenAttack(ACTOR *a);
+int  QueenStrike(ACTOR *a);
+int  QueenFollowPath(ACTOR *a, char *path, float speed);
+int  QueenMove(ACTOR *a);
+int  QueenSpawnGuards(ACTOR *a);
+int  QueenGuardGone(ACTOR *g);
+int  QueenGuardsDead(ACTOR *a);
+int  QueenChooseMove(ACTOR *a);
+int  QueenNextStage(ACTOR *a);
+int  QueenAdvance(ACTOR *a);
+int  QueenAdvanceCb(ACTOR *a);
+int  QueenUpdate(ACTOR *a);
+int  QueenDrawHud(ACTOR *a);
+int  QueenDrop(VEC3 pos);
+int  Queen2Nop(ACTOR *a);
+int  Queen2Breath(ACTOR *a);
+int  Queen2Entered(ACTOR *a);
+int  Queen2LastStraw(ACTOR *a);
+int  Queen2Init(ACTOR *a);
+int  Queen2Draw(ACTOR *a);
+int  Queen2Die(ACTOR *a);
+int  Queen2Hurt(ACTOR *a);
+int  Queen2HitTest(ACTOR *a, VEC3 *p, float radius);
+int  Queen2Hit(ACTOR *a, char *src, HIT *hit);
+int  Queen2Strike(ACTOR *a);
+int  Queen2Run(ACTOR *a);
+int  Queen2Stop(ACTOR *a);
+int  Queen2RunCb(ACTOR *a);
+int  Queen2Roar(ACTOR *a);
+int  Queen2RoarCb(ACTOR *a);
+int  Queen2Bite(ACTOR *a);
+int  Queen2Update(ACTOR *a);
 
 /* ---- win32.c (0x4625B0..0x4636B0) ------------------------------------- */
 int   PugIsConnected(void);
