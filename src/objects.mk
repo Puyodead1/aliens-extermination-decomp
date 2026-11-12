@@ -8,6 +8,7 @@ OBJECTS := \
 	hid \
 	win32 \
 	ballistic \
+	player \
 	pug \
 	stubs
 

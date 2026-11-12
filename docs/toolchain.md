@@ -51,6 +51,9 @@ prototypes in `abh.h` carry an explicit `__cdecl`.
 - Unused locals still get a slot, so their declaration order matters.
 - `c += x` on a `char` adds bytes (`mov al,c; add al,x`); `c = c + x`
   widens both to int first (`and 0FFh`, `movzx`/`xor`+`mov`).
+- `return (a & b) != 0;` compiles to `neg/sbb/neg`; the
+  `test; jz; mov eax,1; jmp; xor eax,eax` form is `if (a & b) return 1; return 0;`.
+- The last `break` of a `switch` emits no `jmp`.
 - `switch` case bodies are emitted in source order, so the order of the
   bodies in the binary gives the order of the `case` labels.
 - An `(unsigned char)` cast passed to an `unsigned short` parameter gives

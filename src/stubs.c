@@ -42,6 +42,21 @@ void Unk43CB10(char **data, int *count, int arg)
 {
 }
 
+// STUB: ABH 0x43d390
+void Unk43D390(PLAYER *p)
+{
+}
+
+// STUB: ABH 0x43d9b0
+void Unk43D9B0(PLAYER *p)
+{
+}
+
+// STUB: ABH 0x43de50
+void Unk43DE50(PLAYER *p)
+{
+}
+
 // STUB: ABH 0x44aa60
 int __cdecl main(int argc, char **argv)
 {

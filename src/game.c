@@ -11,6 +11,9 @@
 // GLOBAL: ABH 0x6a2e1e0
 char g_tmpStr[256];
 
+// GLOBAL: ABH 0x7162430
+unsigned int g_gameFlags;
+
 /* Debug switches; bit 0x4000000 forces a fixed fog. */
 // GLOBAL: ABH 0x71633e0
 unsigned int g_debugFlags;
@@ -39,8 +42,22 @@ float g_frustFar;
 // GLOBAL: ABH 0x71637bc
 int g_clearBlack;
 
+/* Bit per player, cleared when the player joins. */
+// GLOBAL: ABH 0x71638ac
+unsigned int g_playerMask;
+
+// GLOBAL: ABH 0x71638b4
+int g_gameMode;
+
 // GLOBAL: ABH 0x71638d4
 void *g_memPool;
+
+// GLOBAL: ABH 0x7163908
+int g_numPlayers;
+
+/* Size unknown. */
+// GLOBAL: ABH 0x7163910
+int g_playerPresent[2];
 
 // GLOBAL: ABH 0x7163f48
 int g_optLog;
@@ -77,6 +94,10 @@ float g_fogEnd;
 
 // GLOBAL: ABH 0x7163f78
 float g_fogScale;
+
+/* Size unknown; the game sets up two. */
+// GLOBAL: ABH 0x7164840
+PLAYER g_players[2];
 
 // FUNCTION: ABH 0x423c30
 void ParseCommandLine(char *cmdline)
