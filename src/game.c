@@ -7,6 +7,10 @@
 #include "abh.h"
 #include <string.h>
 
+/* Colour for the debug area outlines (scene.c) and 0x42D86B; owner unknown. */
+// GLOBAL: ABH 0x520e68
+float g_unk520E68[4] = { 0, 1.0f, 1.0f, 0 };
+
 /* Colours passed to the queen's breath effect; owner unknown. */
 // GLOBAL: ABH 0x520ef8
 float g_unk520EF8[4] = { 0.5f, 0.7f, 0, 0 };

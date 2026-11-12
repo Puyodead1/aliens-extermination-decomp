@@ -147,7 +147,7 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
             PugSend(0x13, 0x2E4, buf);
         break;
     case 163:
-        n = Unk46BE20(&list);
+        n = SceneListAreas((SCENE_REC **)&list);
         if (n)
             PugSend(0x16, n * 0x50, list);
         break;
@@ -160,7 +160,7 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
         break;
     case 5:
         memcpy(&n, data, 4);
-        g_unk7163574 = Unk46B900(n);
+        g_unk7163574 = (int)SceneFindId(n);
         break;
     case 23:
         memcpy(&arg, data, 4);

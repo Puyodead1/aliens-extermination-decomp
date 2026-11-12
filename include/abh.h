@@ -296,6 +296,15 @@ typedef struct BLAST {
     int unk2C;
 } BLAST;
 
+/* Scene file record (scene.c), 0x50 bytes. */
+typedef struct SCENE_REC {
+    char name[0x40];
+    int type;                       /* 0x40: 1 = area */
+    int count;                      /* 0x44: items in the data block */
+    int id;                         /* 0x48 */
+    int unk4C;
+} SCENE_REC;
+
 /* Weighted table entry for DropPick: entries are tried until the random
  * percentage is <= chance. */
 typedef struct DROP {
@@ -338,6 +347,7 @@ extern int g_unk7163F7C;
 extern float g_unk520EF8[4];            /* colours, owner unknown */
 extern float g_unk520F08[4];
 extern float g_axisX[4], g_axisY[4], g_axisZ[4];   /* 0x520F18.., owner unknown */
+extern float g_unk520E68[4];            /* colour, owner unknown */
 extern int g_unkA05728;                 /* owner unknown, only its address is used */
 extern void *g_memPool;
 extern int g_clearBlack;
@@ -491,14 +501,15 @@ void  Unk44D840(float *m, VEC3 *ang, VEC3 *pos, float *scale);
 void  Unk44FEC0(VEC3 *ang, VEC3 *dir);
 void  Unk489930(VEC3 *out, VEC3 *in);
 
+/* Called from scene.c; names and return types provisional. */
+void  Unk42F430(SCENE_REC *rec, float *color);
+
 /* Called from pug.c PugHandle; names and return types provisional. */
 void  Unk43C0C0(int arg);
 void  Unk43C420(void);
 void  Unk43C4E0(void);
 void  Unk43C5A0(void);
 void  Unk43CB10(char **data, int *count, int arg);
-int   Unk46B900(int arg);
-int   Unk46BE20(char **list);                   /* returns count of 0x50-byte records */
 void  Unk477550(char *data);
 int   Unk477690(int arg, char *buf);            /* fills 0x2E4 bytes */
 void  Unk477710(int arg);
@@ -645,6 +656,23 @@ int  RocketInit(ACTOR *a);
 int  RocketHitTest(ACTOR *a, VEC3 *p, float radius);
 int  RocketGive(PLAYER *p);
 int  RocketFire(PLAYER *p);
+
+/* ---- scene.c (0x46B700..0x46BF48) ------------------------------------- */
+extern void *g_sceneData[];
+extern SCENE_REC g_sceneRecs[];
+extern int g_sceneCount;
+int   SceneReadA(FILE *fp, int n);
+int   SceneReadB(FILE *fp, int n);
+SCENE_REC *SceneFindId(int id);
+int   SceneLoad(char *name);
+void *SceneGetDataA(char *name);
+int   SceneGetCountA(char *name);
+void *SceneGetDataB(char *name);
+int   SceneGetCountB(char *name);
+int   SceneGetUnk4C(char *name);
+int   SceneFindArea(char *name);
+int   SceneListAreas(SCENE_REC **first);
+void  SceneDrawAreas(void);
 
 /* ---- win32.c (0x4625B0..0x4636B0) ------------------------------------- */
 int   PugIsConnected(void);

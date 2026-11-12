@@ -89,6 +89,11 @@ void ConsolePrint(char *text)
 {
 }
 
+// STUB: ABH 0x42f430
+void Unk42F430(SCENE_REC *rec, float *color)
+{
+}
+
 // STUB: ABH 0x430580
 void Unk430580(unsigned int color)
 {
@@ -347,18 +352,6 @@ void Unk45DA10(int n)
 // STUB: ABH 0x45dc30
 void SoundPlay3D(int id, int channel, int flags, float volume, float pitch, VEC3 pos)
 {
-}
-
-// STUB: ABH 0x46b900
-int Unk46B900(int arg)
-{
-    return 0;
-}
-
-// STUB: ABH 0x46be20
-int Unk46BE20(char **list)
-{
-    return 0;
 }
 
 // STUB: ABH 0x46c760
