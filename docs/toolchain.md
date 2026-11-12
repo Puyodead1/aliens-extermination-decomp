@@ -56,7 +56,7 @@ prototypes in `abh.h` carry an explicit `__cdecl`.
   `WIN32_LEAN_AND_MEAN`; glut.h then declares `exit()` without noreturn.
 - `static` functions defined in headers (glut.h's `glutInit_ATEXIT_HACK`,
   `glutCreateWindow_ATEXIT_HACK`) are emitted only when referenced, placed
-  right after the first function that references them. They are annotated
+  right after the function that references them (one case so far). They are annotated
   `LIBRARY` in the file that uses them.
 
 ## reccmp
