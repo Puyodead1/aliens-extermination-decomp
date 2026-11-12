@@ -30,6 +30,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | skin.c (0x46EE20..0x46F5CF) | 6 | 100 % |
 | draw.c (0x46F5F0..0x47013B) | 7 | 100 % |
 | skins.c (0x470190..0x473460) | 15 | 100 % |
+| spawn.c (0x473470..0x476D69, SpawnActor not done yet) | 14 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 

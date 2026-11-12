@@ -150,7 +150,7 @@ int PickupSpawn(int type, float *pos, int unused)
     if (!a)
         return 0;
     a->unk00C = -1;
-    a->def = &g_unk670E760;
+    a->def = &g_spawnNone;
     a->pos.x = pos[0];
     a->pos.y = pos[1];
     a->pos.z = pos[2];
@@ -175,7 +175,7 @@ int PickupToss(int type, int unused, VEC3 pos)
     if (!a)
         return 0;
     a->unk00C = -1;
-    a->def = &g_unk670E760;
+    a->def = &g_spawnNone;
     a->pos = pos;
     a->onDraw = PickupDraw;
     a->onUpdate = PickupUpdate;
@@ -209,7 +209,7 @@ int PickupTossForward(int type, int unused, VEC3 pos)
     if (!a)
         return 0;
     a->unk00C = -1;
-    a->def = &g_unk670E760;
+    a->def = &g_spawnNone;
     a->pos = pos;
     a->onDraw = PickupDraw;
     a->onUpdate = PickupUpdate;

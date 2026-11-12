@@ -92,6 +92,9 @@
 // LIBRARY: ABH 0x4990a0 SYMBOL
 // _fread
 
+// LIBRARY: ABH 0x499270 SYMBOL
+// _fwrite
+
 // LIBRARY: ABH 0x499490 SYMBOL
 // _malloc
 

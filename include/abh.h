@@ -164,14 +164,30 @@ typedef struct AI_PARAMS {
     int unk20;
 } AI_PARAMS;
 
-/* Per-type actor definition (ACTOR.def). Size at least 0x250. */
+/* Spawn file record (spawn.c), 0x2E4 bytes; ACTOR.def points at the one
+ * an actor was spawned from. */
 typedef struct ACTOR_DEF {
-    char unk000[0x0C];
+    char unk000[0x04];
+    unsigned int actorFlags;        /* 0x004: copied to ACTOR.unk00C */
+    int maxPlayers;                 /* 0x008: skipped with more players; 0 = any, >9 = none */
     unsigned int flags;             /* 0x00C */
-    char unk010[0x70 - 0x10];
+    struct ACTOR *actor;            /* 0x010: actor spawned from this record */
+    char unk014[0x24 - 0x14];
+    int skip;                       /* 0x024: single-player spawns still to skip */
+    int type;                       /* 0x028: actor type, see SkinPreload */
+    char name[0x20];                /* 0x02C */
+    float time;                     /* 0x04C: frame it spawns at (sort key) */
+    float order;                    /* 0x050: second sort key */
+    float unk054;
+    VEC3 pos;                       /* 0x058 */
+    VEC3 ang;                       /* 0x064 */
     AI_PARAMS ai;                   /* 0x070 */
     char unk094[0x230 - 0x94];
-    char path[0x20];                /* 0x230: path name for the mover */
+    char path[0x80];                /* 0x230: path name for the mover */
+    void *pathData;                 /* 0x2B0: SceneGetDataB(path) */
+    char unk2B4[0x2C0 - 0x2B4];
+    char lockdown[0x20];            /* 0x2C0 */
+    int lockdownId;                 /* 0x2E0: LockdownFind(lockdown) */
 } ACTOR_DEF;
 
 /* AI state machine of a creature (BODY.ai). */
@@ -247,7 +263,8 @@ struct ACTOR {
     float unk034;                   /* 0x034: path speed */
     char unk038[0x40 - 0x38];
     int unk040;
-    char unk044[0x54 - 0x44];
+    ACTOR *parent;                  /* 0x044: SpawnChild */
+    char unk048[0x54 - 0x48];
     unsigned int type;              /* 0x054 */
     char unk058[0x5C - 0x58];
     VEC3 pos;                       /* 0x05C */
@@ -427,12 +444,6 @@ typedef struct SKIN {
     MESH mesh;                      /* 0xDC */
 } SKIN;
 
-/* Spawn file record (spawn object after skins.c); only the type is known. */
-typedef struct SPAWN {
-    char unk00[0x28];
-    int type;                       /* 0x28: level code, see SkinPreload */
-} SPAWN;
-
 /* Bone influence in a skin stream, 0x2C bytes. */
 typedef struct SKIN_INF {
     int index;                      /* 0x00: vertex */
@@ -492,7 +503,7 @@ extern PLAYER g_players[];              /* 0x7164840 */
 extern float g_viewMatrix[16];          /* 0x71635BC */
 extern int g_pickupSound;               /* 0x7163A10 */
 extern VEC3 g_listenerPos;              /* 0x6910C90, owner unknown */
-extern ACTOR_DEF g_unk670E760;          /* owner unknown, only its address is used */
+extern ACTOR_DEF g_spawnNone;           /* spawn.c */
 extern int g_paused;                    /* 0x7163580 */
 extern int g_bossDead;                  /* 0x71638B0 */
 extern int g_activePlayers;             /* 0x716390C */
@@ -644,7 +655,6 @@ void  Unk44BFE0(VEC3 *v, float *m, VEC3 *out);
 void  Unk44C4D0(VEC3 *v, float *m, VEC3 *out);
 void  Unk45D530(int n);
 void  Unk45DA10(int n);
-ACTOR *Unk473BD0(ACTOR *a, int type, ACTOR_DEF *def);
 ACTOR *Unk478940(ACTOR_DEF *def, BODY *body);
 void  Unk479130(ACTOR *a, char *path);
 void  Unk479200(ACTOR *a);
@@ -724,8 +734,6 @@ void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
 /* Called from skins.c; names and return types provisional. */
 void  Unk450980(int type);                                      /* preload actor type */
 void  Unk452020(int type, int tex1, int tex2);
-int   Unk473470(void);                                          /* spawn record count */
-SPAWN *Unk4734A0(int i);
 void  Unk47A480(char *file, int id, int flags);                 /* load texture */
 void  Unk47AEB0(int id);
 
@@ -1032,5 +1040,22 @@ float BallisticTime(float *from, float *to, float *dir, float angle, float *out)
 float BallisticTimeUp(float *from, float *to, float *up, float scale, float angle,
                       float *out, float *dir);
 int   InterceptTime(float *from, float *to, float *vel, float *t1, float *t2, float speed);
+
+/* spawn.c */
+int   SpawnCount(void);
+ACTOR_DEF *SpawnGet(int i);
+int   __cdecl SpawnCompare(const void *pa, const void *pb);
+void  SpawnSort(void);
+void  SpawnResolve(void);
+void  SpawnLoad(char *name);
+void  SpawnSave(char *name);
+void  SpawnRewind(void);
+void  SpawnReset(void);
+void  SpawnGameStart(int level);
+ACTOR_DEF *SpawnNew(void);
+ACTOR *SpawnChild(ACTOR *parent, int type, ACTOR_DEF *def);
+ACTOR *SpawnActor(ACTOR_DEF *def);
+void  SpawnSkipTo(float time);
+int   SpawnSkip(ACTOR_DEF *def, int players);
 
 #endif /* ABH_H */

@@ -601,20 +601,8 @@ void Unk45E950(int n, int flags)
 {
 }
 
-// STUB: ABH 0x473470
-int Unk473470(void)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4734a0
-SPAWN *Unk4734A0(int i)
-{
-    return 0;
-}
-
-// STUB: ABH 0x473bd0
-ACTOR *Unk473BD0(ACTOR *a, int type, ACTOR_DEF *def)
+// STUB: ABH 0x473ce0
+ACTOR *SpawnActor(ACTOR_DEF *def)
 {
     return 0;
 }

@@ -32,10 +32,6 @@ float g_axisY[4] = { 0, 1.0f, 0, 0 };
 // GLOBAL: ABH 0x520f38
 float g_axisZ[4] = { 0, 0, 1.0f, 0 };
 
-/* Owner unknown; only its address is used (ACTOR.def of pickups). */
-// GLOBAL: ABH 0x670e760
-ACTOR_DEF g_unk670E760;
-
 /* Owner unknown; passed to SoundPlay3D as the position. */
 // GLOBAL: ABH 0x6910c90
 VEC3 g_listenerPos;

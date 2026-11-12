@@ -418,7 +418,7 @@ int SkinLevelStart(int level)
 {
     int i;
     int n;
-    SPAWN *sp;
+    ACTOR_DEF *sp;
     SKIN *s;
 
     g_skinCount = 59;
@@ -435,9 +435,9 @@ int SkinLevelStart(int level)
             Unk47AEB0(s->tex2Id);
         }
     }
-    n = Unk473470();
+    n = SpawnCount();
     for (i = 0; i < n; i++) {
-        sp = Unk4734A0(i);
+        sp = SpawnGet(i);
         SkinPreload(sp->type);
     }
     return 0;

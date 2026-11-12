@@ -664,7 +664,7 @@ int QueenSpawnGuards(ACTOR *a)
 
     for (i = 0; i < 2; i++) {
         if (!g_qGuards[i]) {
-            g_qGuards[i] = Unk473BD0(a, 0x10010, a->def);
+            g_qGuards[i] = SpawnChild(a, 0x10010, a->def);
             g_qGuardBody[i] = g_qGuards[0]->body;
             g_qGuardDef[i] = g_qGuards[0]->def;
         } else {
