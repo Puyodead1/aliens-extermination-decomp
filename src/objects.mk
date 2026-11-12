@@ -2,5 +2,14 @@
 # The original link order is being reconstructed from the image layout
 # (see docs/layout.md); stubs.c is temporary and goes away as code is matched.
 OBJECTS := \
+	game \
+	dongle \
 	win32 \
 	stubs
+
+# Objects compiled without /Gr (cdecl by default).
+NOGR_OBJECTS := dongle
+
+# Stand-ins for prebuilt libraries that cannot be obtained (src/lib/<name>.c),
+# each built into build/<name>.lib.
+STUBLIBS := dongle

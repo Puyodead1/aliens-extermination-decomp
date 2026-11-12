@@ -7,18 +7,21 @@ compiler and libraries, into code identical function by function to the
 original.
 
 `abhRelease.exe` and `abhBrutal.exe` are HASP dongle-protected and out of
-scope. HASP is skipped entirely: abh.exe neither links nor needs it.
+scope. abh.exe links and calls the dongle library too, but the library is
+not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 
 ## Status
 
 | Object | Functions | Match |
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
-| C runtime (LIBCD.LIB, VC6 SP6) | 250 annotated | byte-identical, not compared |
+| dongle.c (0x45F490..0x45F7D0) | 6 | 100 % |
+| game.c (provisional) | 2 | 100 % |
+| C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 
 Everything else is still a stub ([src/stubs.c](src/stubs.c)). The work
 proceeds outward from the entry point:
-`WinMainCRTStartup` → `WinMain` → `ParseCommandLine`, `VersionInit`, `main`.
+`WinMainCRTStartup` → `WinMain` → `ParseCommandLine`, `DongleStart`, `main`.
 
 ## Building
 

@@ -46,7 +46,12 @@ INCDIRS := -I"$(ROOT)/include" \
            -I"$(TP)/openal/include" \
            -I"$(TP)/freealut/include" \
            -I"$(TP)/ddk/include"
-CFLAGS  := -nologo -Gr -MLd -W3 -Gm -ZI -Od -GZ $(DEFINES) $(INCDIRS) \
+# Most objects were built with /Gr. Objects listed in NOGR_OBJECTS
+# (src/objects.mk) were not: their functions lack the push/pop ecx that /Gr
+# puts around the stack fill and take their arguments on the stack.
+# (Recursive variables: $@ is only known inside the recipe.)
+CALLCONV = $(if $(filter $(basename $(notdir $@)),$(NOGR_OBJECTS)),,-Gr)
+CFLAGS   = -nologo $(CALLCONV) -MLd -W3 -Gm -ZI -Od -GZ $(DEFINES) $(INCDIRS) \
            -Fd"$(BUILD)/vc60.pdb"
 
 # --- linker ---------------------------------------------------------------
@@ -67,6 +72,11 @@ LDFLAGS := -nologo -subsystem:windows -incremental:yes -debug -machine:I386 \
 include src/objects.mk
 OBJS := $(patsubst %,$(BUILD)/%.obj,$(OBJECTS))
 
+# Stub libraries: no /ZI (and so no /Gy), like a prebuilt release library,
+# so the incremental linker does not route calls to them through thunks.
+STUBLIB_FILES := $(patsubst %,$(BUILD)/%.lib,$(STUBLIBS))
+STUBCFLAGS := -nologo -Zl -Z7 -Od -W3 $(DEFINES) -I"$(ROOT)/include"
+
 # hid.lib is generated from hid.def (the WS2003 SP1 DDK original cannot be
 # shipped). OpenAL32.lib is the original Creative OpenAL 1.1 SDK file.
 GENLIBS := $(TP)/ddk/lib/hid.lib
@@ -81,8 +91,19 @@ $(BUILD):
 $(BUILD)/%.obj: src/%.c | $(BUILD)
 	@$(CC) $(CFLAGS) -c -Fo"$@" "$<"
 
-$(BUILD)/abh.exe: $(OBJS) $(GENLIBS)
-	$(LD) $(LDFLAGS) $(OBJS) $(SYSLIBS) $(TPLIBS)
+# Every source includes abh.h; flag changes need a clean build.
+$(OBJS) $(patsubst %,$(BUILD)/lib_%.obj,$(STUBLIBS)): include/abh.h src/objects.mk
+
+$(BUILD)/lib_%.obj: src/lib/%.c | $(BUILD)
+	@$(CC) $(STUBCFLAGS) -c -Fo"$@" "$<"
+
+$(BUILD)/%.lib: $(BUILD)/lib_%.obj
+	@$(LIBEXE) -nologo -out:"$@" "$<"
+
+# The dongle library came after LIBCD in the original, so stub libraries
+# go last.
+$(BUILD)/abh.exe: $(OBJS) $(GENLIBS) $(STUBLIB_FILES)
+	$(LD) $(LDFLAGS) $(OBJS) $(SYSLIBS) $(TPLIBS) $(STUBLIB_FILES)
 
 # Import libraries rebuilt from .def files with LIB.EXE 6.00
 # (see docs/libraries.md for why and how they were derived).

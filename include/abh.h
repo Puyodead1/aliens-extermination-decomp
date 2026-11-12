@@ -29,12 +29,29 @@ typedef struct INPUT_STATE {
     int joyEnabled;                 /* 0x310 */
 } INPUT_STATE;
 
-/* ---- cmdline.c (0x423C30..) -------------------------------------------- */
+/* ---- game.c (provisional, 0x423C30..) ---------------------------------- */
+extern int g_optLog, g_optFullscreen, g_optMessages, g_optNoAvi, g_optNoOverload;
 void ParseCommandLine(char *cmdline);
 int  LogEnabled(void);
 
-/* ---- version.c (0x45F490..) -------------------------------------------- */
-void VersionInit(void);
+/* ---- dongle.c (0x45F490..0x45F7D0), compiled without /Gr --------------- */
+void  __cdecl DongleRead(void);
+void  __cdecl DonglePoll(void);
+DWORD WINAPI DongleThread(LPVOID param);
+int   __cdecl DongleIsValid(void);
+int   __cdecl DongleStart(void);
+char *__cdecl DongleRegionName(void);
+
+/* ---- dongle library (not decompiled, src/lib/dongle.c) ------------------ */
+unsigned char __cdecl DongleOpen(void);
+unsigned char __cdecl DongleCheck(void);
+char *__cdecl DongleGetRegion(void);
+char *__cdecl DongleGetGame(void);
+char *__cdecl DongleGetVersion(void);
+int   __cdecl DongleGetNumber(void);
+char *__cdecl DongleGetField1(void);
+char *__cdecl DongleGetField2(void);
+char *__cdecl DongleGetField3(void);
 
 /* ---- debug output (0x45F800) ------------------------------------------ */
 void __cdecl DebugPrintf(const char *fmt, ...);

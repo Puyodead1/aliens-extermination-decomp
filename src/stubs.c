@@ -7,26 +7,10 @@
  */
 #include "abh.h"
 
-// STUB: ABH 0x423c30
-void ParseCommandLine(char *cmdline)
-{
-}
-
-// STUB: ABH 0x423da0
-int LogEnabled(void)
-{
-    return 0;
-}
-
 // STUB: ABH 0x44aa60
 int __cdecl main(int argc, char **argv)
 {
     return 0;
-}
-
-// STUB: ABH 0x45f740
-void VersionInit(void)
-{
 }
 
 // STUB: ABH 0x45f800

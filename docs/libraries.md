@@ -30,7 +30,18 @@ those hints differ between library versions.
   HidD_GetPreparsedData, HidD_FreePreparsedData, HidP_GetCaps. Struct
   layouts follow the DDK (`HIDP_CAPS` 64 bytes, `HIDD_ATTRIBUTES` 12 bytes).
   `hid.lib` is built from `hid.def` by `LIB.EXE 6.00` at build time.
-- **HASP**: not linked by abh.exe; skipped.
+- **Dongle / HASP**: abh.exe *does* statically link a dongle library, placed
+  after LIBCD at 0x4AF5C0. It is optimised release code: accessors over a
+  record that `hasp()` (0x4AF9D0, services 1/5/50) reads from a HASP4 key.
+  The game's `dongle.c` checks game "ALIENS", version "1.0" and region
+  US/JP, and repeats the check from a thread every 15 s. The result is used:
+  code at 0x496E4B calls `DongleIsValid()` and takes a different path when
+  it fails. That path is not analysed yet, so it is still open why this
+  build runs without a key. `DongleRegionName()` is used around 0x482E2F.
+  The library cannot be obtained and is out of scope. `src/lib/dongle.c`
+  provides empty stand-ins for the nine entry points the game calls, built
+  into `build/dongle.lib` without /ZI so calls stay direct. LIBRARY
+  annotations keep them out of the score.
 - **Sources**: the GLUT 3.7.6 and freealut 1.0.1 source archives are only for
   reference and are not needed to build (prebuilt import libs match). They
   are kept locally in `tools/dl/`, which is not checked in.

@@ -270,7 +270,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     char *dst;
 
     ParseCommandLine(lpCmdLine);
-    VersionInit();
+    DongleStart();
     QueryPerformanceFrequency(&g_perfFrequency);
     g_perfScale = (double)g_perfFrequency.QuadPart;
     g_perfScale = g_perfScale / 1000000.0;

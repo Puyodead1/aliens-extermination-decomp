@@ -29,6 +29,14 @@ link -subsystem:windows -incremental:yes -debug -machine:I386
 | `-debug` | implies `/OPT:NOREF`, so library objects are linked whole |
 | `-W3 -Gm`, defines | VC6 AppWizard Win32 Debug defaults (no binary evidence either way) |
 
+### Per-object exceptions
+
+Not every object used the same settings. A /Gr function saves ECX around
+the stack fill (`push ecx` … `rep stosd` … `pop ecx`) even when it has no
+parameters. Without /Gr that pair is missing. Objects built without /Gr are
+listed in `NOGR_OBJECTS` in `src/objects.mk` (so far: dongle.c). Their
+prototypes in `abh.h` carry an explicit `__cdecl`.
+
 ## Codegen notes (VC6, /Od)
 
 - The first declared local sits at `[ebp-4]`; later ones go down. Fastcall

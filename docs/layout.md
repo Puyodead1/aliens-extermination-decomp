@@ -32,8 +32,10 @@ The original object files are not known. Signals, from best to worst:
 | Object | Functions | Data | Notes |
 |---|---|---|---|
 | win32.c | 0x4625B0..0x463670 | 0x68F95E4..0x68FAA30, g_pugBuf 0x68FDD80 | done |
-| cmdline? | 0x423C30.. | | ParseCommandLine, LogEnabled |
-| version? | 0x45F490.. | | VersionInit, DebugPrintf at 0x45F800 |
+| game.c (provisional) | 0x423C30, 0x423DA0 | options 0x7163F48..0x7163F58 | part of a large object using 0x7162000..0x7165000 |
+| dongle.c | 0x45F490..0x45F7D0 | 0xA05750..0xA05878 | done; compiled **without /Gr** |
+| debug output | 0x45F800.. | 0x690Fxxx | DebugPrintf, log file path |
+| dongle library | 0x4AF5C0.. (after LIBCD) | 0xA0A8F8.. | prebuilt, optimised; stubbed in src/lib/dongle.c |
 | main loop | 0x44AA60 | | `main` |
 | pug protocol | 0x466910.. | | PugReceive, PugBuildReply |
 
