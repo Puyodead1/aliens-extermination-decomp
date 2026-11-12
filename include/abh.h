@@ -173,13 +173,14 @@ typedef struct AI_PARAMS {
     int unk18;
     int unk1C;
     int unk20;
+    char unk24[0x1C0 - 0x24];       /* the rest is a stream of opcode words */
 } AI_PARAMS;
 
 /* Spawn file record (spawn.c), 0x2E4 bytes; ACTOR.def points at the one
  * an actor was spawned from. */
 typedef struct ACTOR_DEF {
-    char unk000[0x04];
-    unsigned int actorFlags;        /* 0x004: copied to ACTOR.unk00C */
+    unsigned int unk000;            /* 0x000: 0x2000000 when placed in the editor */
+    int id;                         /* 0x004: unique id (g_spawnNextId), copied to ACTOR.unk00C */
     int maxPlayers;                 /* 0x008: skipped with more players; 0 = any, >9 = none */
     unsigned int flags;             /* 0x00C */
     struct ACTOR *actor;            /* 0x010: actor spawned from this record */
@@ -189,11 +190,10 @@ typedef struct ACTOR_DEF {
     char name[0x20];                /* 0x02C */
     float time;                     /* 0x04C: frame it spawns at (sort key) */
     float order;                    /* 0x050: second sort key */
-    float unk054;
+    float endTime;                  /* 0x054: frame it is removed at */
     VEC3 pos;                       /* 0x058 */
     VEC3 ang;                       /* 0x064 */
     AI_PARAMS ai;                   /* 0x070 */
-    char unk094[0x230 - 0x94];
     char path[0x80];                /* 0x230: path name for the mover */
     void *pathData;                 /* 0x2B0: SceneGetDataB(path) */
     char unk2B4[0x2C0 - 0x2B4];
@@ -278,7 +278,9 @@ struct ACTOR {
     int unk03C;
     int unk040;
     ACTOR *parent;                  /* 0x044: SpawnChild */
-    char unk048[0x54 - 0x48];
+    char unk048[0x4C - 0x48];
+    int unk04C;                     /* 0x04C: was on screen (SpawnUpdate pop-out check) */
+    char unk050[0x54 - 0x50];
     unsigned int type;              /* 0x054 */
     char unk058[0x5C - 0x58];
     VEC3 pos;                       /* 0x05C */
@@ -530,6 +532,7 @@ extern float g_axisX[4], g_axisY[4], g_axisZ[4];   /* 0x520F18.., owner unknown 
 extern float g_unk520E68[4];            /* colour, owner unknown */
 extern float g_unk520E28[4];            /* colour, owner unknown */
 extern ACTOR *g_unk716345C;             /* actor picked in the debug view */
+extern float g_unk71636FC[16];          /* camera rotation (editor placement) */
 extern int g_unk71635A0;
 extern unsigned int g_unk71637D0;       /* debug view switches */
 extern float g_unk716363C[16];          /* culling view matrix */
@@ -736,8 +739,6 @@ void  Unk45D8D0(int n, int m);
 void  Unk45D950(int id, int n);
 void  Unk45DAC0(int n);
 void  Unk45E950(int n, int flags);
-int   Unk4773A0(float frame, int lock);
-void  Unk476D90(void);
 void  Unk4798A0(int id, float x, float y);
 int   Unk47E120(char *text, int n, float x, float y);
 void  Unk47E500(char *text, float *w, float *h);   /* text size */
@@ -795,10 +796,6 @@ void  Unk43C420(void);
 void  Unk43C4E0(void);
 void  Unk43C5A0(void);
 void  Unk43CB10(char **data, int *count, int arg);
-void  Unk477550(char *data);
-int   Unk477690(int arg, char *buf);            /* fills 0x2E4 bytes */
-void  Unk477710(int arg);
-void  Unk4777C0(void);
 void  Unk477BC0(int arg);
 void  Unk4866A0(float x);
 void  Unk486AD0(int x);
@@ -1204,5 +1201,22 @@ ACTOR *SpawnChild(ACTOR *parent, int type, ACTOR_DEF *def);
 ACTOR *SpawnActor(ACTOR_DEF *def);
 void  SpawnSkipTo(float time);
 int   SpawnSkip(ACTOR_DEF *def, int players);
+void  SpawnSkipFlagged(void);
+int   SpawnHlvSlot(ACTOR_DEF *def);
+int   SpawnHlvTaken(ACTOR_DEF *def);
+void  SpawnUpdate(float prev, float frame);
+int   SpawnLockdownDue(float frame, int lock);
+int   SpawnPending(int id);
+ACTOR_DEF *SpawnFind(int id);
+void  SpawnEdit(ACTOR_DEF *src);
+int   SpawnCopy(int id, void *out);
+void  SpawnSetUnk4C(int v);
+void  SpawnPlace(int type);
+void  SpawnDuplicate(void);
+int   SpawnNewId(void);
+ACTOR *SpawnAtCamera(int type);
+int   Unk439A90(void);                  /* counts live creatures */
+void  Unk43BF50(ACTOR *a);              /* editor: pick */
+void  Unk43CBD0(int type);              /* editor: retype the picked actor */
 
 #endif /* ABH_H */

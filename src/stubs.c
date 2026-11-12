@@ -649,6 +649,12 @@ void ActorRemove(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x439a90
+int Unk439A90(void)
+{
+    return 0;
+}
+
 // STUB: ABH 0x439e30
 int Unk439E30(int lock)
 {
@@ -678,6 +684,11 @@ void Unk43A540(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x43bf50
+void Unk43BF50(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x43c0c0
 void Unk43C0C0(int arg)
 {
@@ -700,6 +711,11 @@ void Unk43C5A0(void)
 
 // STUB: ABH 0x43cb10
 void Unk43CB10(char **data, int *count, int arg)
+{
+}
+
+// STUB: ABH 0x43cbd0
+void Unk43CBD0(int type)
 {
 }
 
@@ -829,7 +845,7 @@ void Unk4440D0(VEC3 *pos, float s)
 }
 
 // STUB: ABH 0x444780
-int Unk444780(VEC3 *pos, int light, float *m, int n)
+int Unk444780(VEC3 *pos, int light, float *m, float ground)
 {
     return 0;
 }
@@ -1264,38 +1280,6 @@ void SoundPlay3D(int id, int channel, int flags, float volume, float pitch, VEC3
 
 // STUB: ABH 0x45e950
 void Unk45E950(int n, int flags)
-{
-}
-
-// STUB: ABH 0x476d90
-void Unk476D90(void)
-{
-}
-
-// STUB: ABH 0x4773a0
-int Unk4773A0(float frame, int lock)
-{
-    return 0;
-}
-
-// STUB: ABH 0x477550
-void Unk477550(char *data)
-{
-}
-
-// STUB: ABH 0x477690
-int Unk477690(int arg, char *buf)
-{
-    return 0;
-}
-
-// STUB: ABH 0x477710
-void Unk477710(int arg)
-{
-}
-
-// STUB: ABH 0x4777c0
-void Unk4777C0(void)
 {
 }
 

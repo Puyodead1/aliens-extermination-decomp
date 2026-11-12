@@ -31,9 +31,9 @@ int g_spawnUnk4C;
 // GLOBAL: ABH 0x670ea60
 ACTOR_DEF g_spawns[2048];
 
-/* Third word of the file header, kept for SpawnSave. */
+/* Next record id (SpawnNewId); the third word of the file header. */
 // GLOBAL: ABH 0x6880a60
-int g_spawnHdr2;
+int g_spawnNextId;
 
 // FUNCTION: ABH 0x473470
 int SpawnCount(void)
@@ -102,7 +102,7 @@ void SpawnLoad(char *name)
     } else {
         fread(hdr, sizeof(hdr), 1, fp);
         g_spawnCount = hdr[0];
-        g_spawnHdr2 = hdr[2];
+        g_spawnNextId = hdr[2];
         fread(g_spawns, sizeof(ACTOR_DEF), g_spawnCount, fp);
         fclose(fp);
         SpawnSort();
@@ -128,7 +128,7 @@ void SpawnSave(char *name)
     }
     hdr[0] = g_spawnCount;
     hdr[1] = 0x100;
-    hdr[2] = g_spawnHdr2;
+    hdr[2] = g_spawnNextId;
     fwrite(hdr, sizeof(hdr), 1, fp);
     fwrite(g_spawns, sizeof(ACTOR_DEF), g_spawnCount, fp);
     fclose(fp);
@@ -155,7 +155,7 @@ void SpawnReset(void)
     g_spawnUnk4C = -1;
     g_spawnUnk44 = 0;
     memset(&g_spawnNone, 0, sizeof(ACTOR_DEF));
-    g_spawnNone.unk054 = 999999.0f;
+    g_spawnNone.endTime = 999999.0f;
 }
 
 /* level is one of the level-select bits. */
@@ -207,7 +207,7 @@ ACTOR *SpawnChild(ACTOR *parent, int type, ACTOR_DEF *def)
 
     d = PoolAlloc((void *)2, sizeof(ACTOR_DEF));
     memcpy(d, def, sizeof(ACTOR_DEF));
-    d->actorFlags = parent->unk00C & 0x1000000;
+    d->id = parent->unk00C & 0x1000000;
     strcpy(d->name, "CHILD");
     d->type = type;
     d->ai.unk00 = 0;
@@ -264,7 +264,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
     if (a == NULL)
         return NULL;
     def->actor = a;
-    a->unk00C = def->actorFlags;
+    a->unk00C = def->id;
     a->def = def;
     a->pos.x = def->pos.x;
     a->pos.y = def->pos.y;
@@ -965,4 +965,315 @@ int SpawnSkip(ACTOR_DEF *def, int players)
         return 1;
     }
     return 0;
+}
+
+/* Steps g_spawnNext past records flagged 0x10. */
+// FUNCTION: ABH 0x476d90
+void SpawnSkipFlagged(void)
+{
+    while ((g_spawnNext->flags & 0x10) && g_spawnNext < g_spawns + g_spawnCount)
+        g_spawnNext++;
+}
+
+/* Which HLV seat (1..6) a record occupies: opcode 0x1002B in its AI
+ * stream, else the path name. 0 = none. */
+// FUNCTION: ABH 0x476e10
+int SpawnHlvSlot(ACTOR_DEF *def)
+{
+    int *p;
+    unsigned int op;
+    int n;
+
+    p = (int *)&def->ai;
+    while (*p) {
+        op = *p;
+        p++;
+        n = (op & 0xF0000) >> 16;
+        if (op == 0x1002B)
+            return *p;
+        p += n;
+    }
+    if (!strcmp(def->path, "HLV_BACK_1"))
+        return 1;
+    if (!strcmp(def->path, "HLV_BACK_2"))
+        return 2;
+    if (!strcmp(def->path, "HLV_BACK_3"))
+        return 3;
+    if (!strcmp(def->path, "HLV_FRONT_3"))
+        return 4;
+    if (!strcmp(def->path, "HLV_FRONT_2"))
+        return 5;
+    if (!strcmp(def->path, "HLV_FRONT_1"))
+        return 6;
+    return 0;
+}
+
+/* Nonzero when a live creature already holds def's HLV seat. */
+// FUNCTION: ABH 0x476fc0
+int SpawnHlvTaken(ACTOR_DEF *def)
+{
+    int slot;
+    int other;
+    ACTOR *a;
+
+    slot = SpawnHlvSlot(def);
+    a = ActorFirst();
+    while (a) {
+        if (a->type == 0x10000 && a->state == 1) {
+            other = SpawnHlvSlot(a->def);
+            if (slot == other)
+                return 1;
+        }
+        a = ActorNext(a);
+    }
+    return 0;
+}
+
+/* Per-frame spawning: drops records more than 60 frames overdue, spawns
+ * the ones due by frame, and removes actors whose end time has passed. */
+// FUNCTION: ABH 0x477070
+void SpawnUpdate(float prev, float frame)
+{
+    ACTOR *a;
+    int n;
+    int ok;
+    ACTOR_DEF *d;
+
+    n = Unk439A90();
+    if (g_spawnNext < g_spawns + g_spawnCount) {
+        if (g_spawnNext->flags & 0x10)
+            goto due;
+        while ((g_spawnNext->flags & 1) || prev - 60.0f > g_spawnNext->time) {
+            if (g_spawnNext->flags & 1)
+                ;
+            else
+                DebugPrintf("OOD SPAWN");
+            g_spawnNext++;
+        }
+due:
+        while (frame >= g_spawnNext->time && LockdownTimer() >= g_spawnNext->order
+               && !SpawnSkip(g_spawnNext, n) && g_spawnNext < g_spawns + g_spawnCount) {
+            ok = 1;
+            if (g_spawnNext->flags & 1)
+                ok = 0;
+            if (frame >= g_spawnNext->endTime)
+                ok = 0;
+            if ((g_spawnNext->flags & 2) && g_activePlayers < 2)
+                ok = 0;
+            if (g_spawnNext->flags & 0x40) {
+                if (g_activePlayers == 1) {
+                    if (n >= 2)
+                        ok = 0;
+                } else {
+                    if (n >= 3)
+                        ok = 0;
+                }
+                if (SpawnHlvTaken(g_spawnNext))
+                    ok = 0;
+            }
+            if (ok)
+                SpawnActor(g_spawnNext);
+            g_spawnNext++;
+            n = Unk439A90();
+        }
+    }
+    a = ActorFirst();
+    while (a) {
+        if (a->def && frame > a->def->endTime) {
+            ActorRemove(a);
+            if ((g_debugFlags & 0x2000000) && 1 && a->unk04C) {
+                d = a->def;
+                DebugPrintf("Pop-out detected. Adjusting...");
+                d->endTime += 60.0f;
+            }
+        }
+        a = ActorNext(a);
+    }
+}
+
+/* Nonzero when a record due by frame waits on lockdown lock. */
+// FUNCTION: ABH 0x4773a0
+int SpawnLockdownDue(float frame, int lock)
+{
+    ACTOR_DEF *d;
+
+    d = g_spawnNext;
+    while (d < g_spawns + g_spawnCount && d->time <= frame) {
+        if (d->lockdownId == lock)
+            return 1;
+        d++;
+    }
+    return 0;
+}
+
+/* Meant to look a few records ahead for id; the count is never
+ * decremented, so it scans to the end. Unused. */
+// FUNCTION: ABH 0x477440
+int SpawnPending(int id)
+{
+    int n;
+    ACTOR_DEF *d;
+
+    n = 10;
+    d = g_spawnNext;
+    while (d < g_spawns + g_spawnCount && n > 0) {
+        if (d->id == id)
+            return 1;
+        d++;
+    }
+    return 0;
+}
+
+// FUNCTION: ABH 0x4774d0
+ACTOR_DEF *SpawnFind(int id)
+{
+    int i;
+    ACTOR_DEF *d;
+
+    for (i = 0; i < g_spawnCount; i++) {
+        d = &g_spawns[i];
+        if (d->id == id)
+            return d;
+    }
+    return NULL;
+}
+
+/* Editor (PUG 20): overwrites the record with src's id and moves the
+ * picked actor to match. */
+// FUNCTION: ABH 0x477550
+void SpawnEdit(ACTOR_DEF *src)
+{
+    ACTOR_DEF *d;
+    unsigned int type;
+    char path[32];
+
+    d = SpawnFind(src->id);
+    if (d == NULL)
+        return;
+    type = d->type;
+    strcpy(path, d->path);
+    memcpy(d, src, sizeof(ACTOR_DEF));
+    if (g_unk716345C) {
+        if (g_unk716345C->def == d && src->type != type)
+            Unk43CBD0(src->type);
+        g_unk716345C->pos.x = d->pos.x;
+        g_unk716345C->pos.y = d->pos.y;
+        g_unk716345C->pos.z = d->pos.z;
+        g_unk716345C->ang.x = d->ang.x;
+        g_unk716345C->ang.y = d->ang.y;
+        g_unk716345C->ang.z = d->ang.z;
+    }
+}
+
+/* Editor (PUG 161/162): copies record id to out. */
+// FUNCTION: ABH 0x477690
+int SpawnCopy(int id, void *out)
+{
+    ACTOR_DEF *d;
+
+    d = SpawnFind(id);
+    if (d == NULL)
+        return 0;
+    memcpy(out, d, sizeof(ACTOR_DEF));
+    return 1;
+}
+
+/* Editor (PUG 24). */
+// FUNCTION: ABH 0x477710
+void SpawnSetUnk4C(int v)
+{
+    g_spawnUnk4C = v;
+}
+
+/* Editor: places a new actor of type (default 0x20000) and picks it. */
+// FUNCTION: ABH 0x477750
+void SpawnPlace(int type)
+{
+    ACTOR *a;
+
+    if (type == 0)
+        type = 0x20000;
+    a = SpawnAtCamera(type);
+    if (a)
+        Unk43BF50(a);
+}
+
+/* Editor (PUG 25): clones the picked actor half a unit to its right. */
+// FUNCTION: ABH 0x4777c0
+void SpawnDuplicate(void)
+{
+    ACTOR *a;
+    VEC3 ofs;
+    int type;
+
+    if (g_unk716345C == NULL)
+        return;
+    type = g_unk716345C->def->type;
+    a = SpawnAtCamera(type);
+    if (a) {
+        ofs.x = 0.5f;
+        ofs.y = 0.0f;
+        ofs.z = 0.0f;
+        Unk44BFE0(&ofs, g_unk71636FC, &ofs);
+        a->pos.x = ofs.x + g_unk716345C->pos.x;
+        a->def->pos.x = a->pos.x;
+        a->pos.y = ofs.y + g_unk716345C->pos.y;
+        a->def->pos.y = a->pos.y;
+        a->pos.z = ofs.z + g_unk716345C->pos.z;
+        a->def->pos.z = a->pos.z;
+        a->def->ang.x = g_unk716345C->ang.x;
+        a->def->ang.y = g_unk716345C->ang.y;
+        a->def->ang.z = g_unk716345C->ang.z;
+        a->def->time = g_unk716345C->def->time;
+        a->def->endTime = g_unk716345C->def->endTime;
+        memcpy(&a->def->ai, &g_unk716345C->def->ai, sizeof(AI_PARAMS));
+        g_unk716345C = a;
+    }
+}
+
+// FUNCTION: ABH 0x477990
+int SpawnNewId(void)
+{
+    int id;
+
+    id = g_spawnNextId++;
+    return id;
+}
+
+/* Editor: a new record five units in front of the camera, due 20 frames
+ * ago, spawned at once. */
+// FUNCTION: ABH 0x4779e0
+ACTOR *SpawnAtCamera(int type)
+{
+    ACTOR_DEF *d;
+    VEC3 cam;
+    float frame;
+
+    Unk486D60(&cam);
+    frame = Unk486CE0();
+    d = SpawnNew();
+    d->id = SpawnNewId();
+    d->unk000 = 0x2000000;
+    strcpy(d->name, "NEW SPAWN");
+    d->time = frame - 20.0f;
+    if (d->time < 2.0f)
+        d->time = 2.0f;
+    d->endTime = frame + 400.0f;
+    d->order = 0.0f;
+    d->type = type;
+    d->pos.x = 0.0f;
+    d->pos.y = 0.0f;
+    d->pos.z = 5.0f;
+    Unk44BFE0(&d->pos, g_unk71636FC, &d->pos);
+    d->pos.x = cam.x + d->pos.x;
+    d->pos.y = cam.y + d->pos.y;
+    d->pos.z = cam.z + d->pos.z;
+    d->lockdownId = -1;
+    d->pos.y -= 1.0f;
+    d->ang.x = 0.0f;
+    d->ang.y = 0.0f;
+    d->ang.z = 0.0f;
+    d->ai.unk00 = 1;
+    d->ai.unk04 = 0;
+    return SpawnActor(d);
 }

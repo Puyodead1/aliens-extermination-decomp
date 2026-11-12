@@ -149,7 +149,7 @@ void ScriptSpecial(int n)
         Unk442500();
         break;
     case 32:
-        Unk476D90();
+        SpawnSkipFlagged();
         break;
     case 33:
         Unk442650();
@@ -324,7 +324,7 @@ int LockDefault(int lock)
         return 1;
     if (Unk439E30(lock))
         return 1;
-    if (Unk4773A0(Unk486CE0(), lock))
+    if (SpawnLockdownDue(Unk486CE0(), lock))
         return 1;
     if (g_lockTimer < 60)
         return 1;

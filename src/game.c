@@ -98,6 +98,9 @@ float g_viewMatrix[16];
 // GLOBAL: ABH 0x716363c
 float g_unk716363C[16];
 
+// GLOBAL: ABH 0x71636fc
+float g_unk71636FC[16];
+
 // GLOBAL: ABH 0x7163758
 float g_frustLeft;
 

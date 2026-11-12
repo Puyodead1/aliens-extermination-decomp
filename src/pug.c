@@ -138,12 +138,12 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
         break;
     case 161:
         memcpy(&arg, data, 4);
-        if (Unk477690(arg, buf))
+        if (SpawnCopy(arg, buf))
             PugSend(0x11, 0x2E4, buf);
         break;
     case 162:
         memcpy(&arg, data, 4);
-        if (Unk477690(arg, buf))
+        if (SpawnCopy(arg, buf))
             PugSend(0x13, 0x2E4, buf);
         break;
     case 163:
@@ -156,7 +156,7 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
         Unk43C0C0(arg);
         break;
     case 20:
-        Unk477550(data);
+        SpawnEdit((ACTOR_DEF *)data);
         break;
     case 5:
         memcpy(&n, data, 4);
@@ -168,10 +168,10 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
         break;
     case 24:
         memcpy(&arg, data, 4);
-        Unk477710(arg);
+        SpawnSetUnk4C(arg);
         break;
     case 25:
-        Unk4777C0();
+        SpawnDuplicate();
         break;
     case 27:
         Unk43C420();
