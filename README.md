@@ -1,0 +1,60 @@
+# ABH decompilation
+
+Matching decompilation of `abh.exe`, the December 2006 **debug build** of
+*Aliens: Extermination* (Global VR arcade, PC hardware). This is an archival
+and preservation project: the aim is C source that builds, with the original
+compiler and libraries, into code identical function by function to the
+original.
+
+`abhRelease.exe` and `abhBrutal.exe` are HASP dongle-protected and out of
+scope. HASP is skipped entirely: abh.exe neither links nor needs it.
+
+## Status
+
+| Object | Functions | Match |
+|---|---|---|
+| win32.c (0x4625B0..0x463670) | 18 | 100 % |
+| C runtime (LIBCD.LIB, VC6 SP6) | 250 annotated | byte-identical, not compared |
+
+Everything else is still a stub ([src/stubs.c](src/stubs.c)). The work
+proceeds outward from the entry point:
+`WinMainCRTStartup` → `WinMain` → `ParseCommandLine`, `VersionInit`, `main`.
+
+## Building
+
+```
+powershell -ExecutionPolicy Bypass -File tools\setup.ps1
+copy <game dir>\abh.exe orig\abh.exe
+mingw32-make compare
+```
+
+`tools/setup.ps1` fetches the VC6 SP6 compiler, the VC98 headers/libraries,
+reccmp (pinned + one patch) and a Python venv. Third-party SDK files the
+game links against are checked in under `3rdparty/`.
+
+`mingw32-make compare` builds `build/abh.exe` and runs reccmp with
+`--nolib`, so only our own code is scored. For one function's diff:
+
+```
+cd build
+..\tools\venv\Scripts\reccmp-reccmp.exe --target ABH --verbose 0x462d50
+```
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/*.c` | one file per original object, `src/objects.mk` gives link order |
+| `src/stubs.c` | placeholders carrying original addresses (temporary) |
+| `src/lib/libcd.h` | generated CRT annotations, never compiled |
+| `include/abh.h` | shared prototypes and structures |
+| `3rdparty/` | GLUT, freealut, OpenAL, HID headers/libs |
+| `tools/` | setup script, helper scripts, reccmp patch |
+| `docs/` | findings and conventions |
+
+## Documentation
+
+- [docs/toolchain.md](docs/toolchain.md): compiler, flags and the evidence for them
+- [docs/libraries.md](docs/libraries.md): every linked library, its version and how it was identified
+- [docs/conventions.md](docs/conventions.md): how to write matching code, annotations and naming
+- [docs/layout.md](docs/layout.md): image layout, object boundaries, open questions

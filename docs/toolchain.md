@@ -1,0 +1,59 @@
+# Toolchain
+
+| Tool | Version | Source |
+|---|---|---|
+| CL.EXE | 12.00.8804 | OmniBlade `msvc6.6.tar.gz` (VC6 SP6) |
+| C1/C1XX/C2 | 12.00.9782 | same |
+| LINK.EXE / LIB.EXE | 6.00.8447 | same |
+| Headers, LIBCD.LIB, Win32 import libs | VC98 (SP6 CRT) | github.com/itsmattkc/MSVC600 |
+
+The PE header gives linker 6.0. The CRT code in the original is
+byte-identical to VC6 SP6 `LIBCD.LIB` (all 250 linked functions match after
+masking addresses, see `tools/gen_crt_annotations.py`), which confirms SP6.
+
+## Flags
+
+```
+cl -Gr -MLd -W3 -Gm -ZI -Od -GZ -DWIN32 -D_DEBUG -D_WINDOWS -D_MBCS
+link -subsystem:windows -incremental:yes -debug -machine:I386
+```
+
+| Flag | Evidence |
+|---|---|
+| `-Od` | no optimisation anywhere; every local lives on the stack |
+| `-ZI` | 0x40-byte extra frame with `0xCCCCCCCC` fill, hot-patch padding between functions |
+| `-GZ` | `__chkesp` after calls through `__imp_` pointers; stack fill |
+| `-Gr` | game functions take their first two integer args in ECX/EDX; variadics and `main` are cdecl |
+| `-MLd` | single-threaded debug static CRT (LIBCD) is linked |
+| `-incremental:yes` | 1538-entry jump-thunk table (ILT) at 0x401005 |
+| `-debug` | implies `/OPT:NOREF`, so library objects are linked whole |
+| `-W3 -Gm`, defines | VC6 AppWizard Win32 Debug defaults (no binary evidence either way) |
+
+## Codegen notes (VC6, /Od)
+
+- The first declared local sits at `[ebp-4]`; later ones go down. Fastcall
+  parameters are spilled below the locals.
+- Switch temporaries take the lowest slots, after all declared locals.
+- Unused locals still get a slot, so their declaration order matters.
+- `x = (double)a; x = x / b;` emits `fstp`/`fld`; `fst` means the value
+  stayed on the FPU stack, i.e. a single expression.
+- Only calls through `__imp_` pointers (DECLSPEC_IMPORT) get a `__chkesp`
+  check. Whether a header uses DECLSPEC_IMPORT therefore shows in the code:
+  win32.c needs `winsock2.h`, because `winsock.h` gives plain thunk calls.
+  HID functions are declared without DECLSPEC_IMPORT.
+
+## reccmp
+
+Pinned to isledecomp/reccmp `a0f494c` with
+`tools/patches/reccmp-empty-string.patch`. Without the patch reccmp never
+matches the literal `""`, because the match routine skips empty text.
+
+reccmp already handles VC6 PDBs. The MSVC 6 limitations met so far are all
+in library code, which `--nolib` excludes from the score:
+
+- `strchr` falls through into `___from_strstr_to_strchr`. reccmp sizes the
+  original by the next annotation, so it shows 4.55 %.
+- The jump tables inside `memcpy`/`memmove` have the same label names in two
+  objects and stay unnamed.
+- Literals made only of NULs (`"\0"`, `L"\0"`) are not found by its string
+  scan. `""` and `"\x00"` work through STRING annotations; `L"\x00"` doesn't yet.

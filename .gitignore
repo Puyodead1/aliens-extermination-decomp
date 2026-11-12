@@ -1,0 +1,20 @@
+# Toolchain, downloads and venv are fetched by tools/setup.ps1
+/tools/msvc6/
+/tools/MSVC600/
+/tools/reccmp/
+/tools/venv/
+/tools/dl/
+/tools/msvc6.6.tar.gz
+__pycache__/
+# Original game files (not redistributable)
+/orig/
+/game/
+# Build output
+/build/
+/3rdparty/ddk/lib/hid.lib
+/3rdparty/ddk/lib/hid.exp
+reccmp-user.yml
+reccmp-build.yml
+*.ncb
+*.opt
+*.plg

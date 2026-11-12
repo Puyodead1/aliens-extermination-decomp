@@ -1,0 +1,6 @@
+targets:
+  ABH:
+    filename: abh.exe
+    source-root: src
+    hash:
+      sha256: 036c8508664b6935739f976927b8e503725d40306242bf66777770a926f1c301

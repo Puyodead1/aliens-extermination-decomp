@@ -1,0 +1,23 @@
+diff --git a/reccmp/compare/match_msvc.py b/reccmp/compare/match_msvc.py
+index bd2d489..cd13967 100644
+--- a/reccmp/compare/match_msvc.py
++++ b/reccmp/compare/match_msvc.py
+@@ -376,7 +376,8 @@ def match_strings(db: EntityDb, report: ReccmpReportProtocol = reccmp_report_nop
+             continue
+ 
+         text = ent.get("name")
+-        if not text:
++        # ABH patch: "" is a valid literal (VC6 CRT pushes it), match it too.
++        if text is None:
+             continue
+ 
+         assert ent.recomp_addr is not None
+@@ -388,7 +389,7 @@ def match_strings(db: EntityDb, report: ReccmpReportProtocol = reccmp_report_nop
+                 continue
+ 
+             text = ent.get("name")
+-            if not text:
++            if text is None:
+                 continue
+ 
+             verified = ent.get("verified", False)

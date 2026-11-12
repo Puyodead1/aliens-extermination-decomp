@@ -1,0 +1,46 @@
+# Image layout
+
+`orig/abh.exe`, sha256 `036c8508…c301`. Base 0x400000.
+
+| Range | Contents |
+|---|---|
+| 0x401005.. | incremental-link thunk table, 1538 `jmp` entries |
+| ..0x497B70 | game code (objects in link order) |
+| 0x497B70..0x4AE8C0+ | LIBCD.LIB objects (first/last annotated CRT function) |
+| .rdata (0x51xxxx) | strings, float constants, CRT tables |
+| .data / .bss | game and CRT globals, very large (win32.c bss at 0x68F95E4, CRT `__sbh_threshold` at 0x7166FEC) |
+
+Use `python -I tools/layout.py orig/abh.exe` to list each function's
+.rdata/.data references, and `--ilt` to list the thunk table.
+
+## Finding object boundaries
+
+The original object files are not known. Signals, from best to worst:
+
+1. **.bss/.data usage**: each object's variables form one contiguous
+   block, and its functions reference only that block (plus extern ones).
+   win32.c: functions 0x4625B0..0x463670 ↔ bss 0x68F95E4..0x68FAA30.
+2. **String literal blocks**: each object's literals are contiguous. Within
+   a function the first-used literal gets the *highest* address. Blocks
+   ascend across functions and objects, so literal order alone does not
+   show where one object ends.
+3. Function gaps don't help: /ZI pads every function the same way.
+4. The ILT is hash-ordered and carries no layout information.
+
+## Known objects
+
+| Object | Functions | Data | Notes |
+|---|---|---|---|
+| win32.c | 0x4625B0..0x463670 | 0x68F95E4..0x68FAA30, g_pugBuf 0x68FDD80 | done |
+| cmdline? | 0x423C30.. | | ParseCommandLine, LogEnabled |
+| version? | 0x45F490.. | | VersionInit, DebugPrintf at 0x45F800 |
+| main loop | 0x44AA60 | | `main` |
+| pug protocol | 0x466910.. | | PugReceive, PugBuildReply |
+
+## Open questions
+
+- Exact boundaries for most objects; they are settled one object at a time
+  as its code gets decompiled.
+- IDA misses some functions that are reached only through ILT thunks
+  (e.g. FpuSetup at 0x462C50 had to be created by hand). Walk the ILT
+  (`layout.py --ilt`) to get the full function list.
