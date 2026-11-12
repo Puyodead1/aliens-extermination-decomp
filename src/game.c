@@ -7,6 +7,10 @@
 #include "abh.h"
 #include <string.h>
 
+/* Shadow colour (green) for the debug shadow-mesh draw; owner unknown. */
+// GLOBAL: ABH 0x520e28
+float g_unk520E28[4] = { 0, 1.0f, 0, 0 };
+
 /* Colour for the debug area outlines (scene.c) and 0x42D86B; owner unknown. */
 // GLOBAL: ABH 0x520e68
 float g_unk520E68[4] = { 0, 1.0f, 1.0f, 0 };
@@ -66,12 +70,19 @@ unsigned int g_debugFlags;
 // GLOBAL: ABH 0x71633ec
 int g_unk71633EC;
 
+/* Actor picked in the debug view. */
+// GLOBAL: ABH 0x716345c
+ACTOR *g_unk716345C;
+
 // GLOBAL: ABH 0x7163574
 int g_unk7163574;
 
 /* Nonzero while the game is paused; AI timers stop. */
 // GLOBAL: ABH 0x7163580
 int g_paused;
+
+// GLOBAL: ABH 0x71635a0
+int g_unk71635A0;
 
 // GLOBAL: ABH 0x71635bc
 float g_viewMatrix[16];
@@ -93,6 +104,10 @@ float g_frustNear;
 
 // GLOBAL: ABH 0x716376c
 float g_frustFar;
+
+/* Debug view switches; bit 0x20 outlines the picked actor. */
+// GLOBAL: ABH 0x71637d0
+unsigned int g_unk71637D0;
 
 /* Bit 3 toggles for blinking text. */
 // GLOBAL: ABH 0x71637d4

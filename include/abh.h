@@ -200,13 +200,21 @@ typedef struct BODY_PART {
     int flash;
 } BODY_PART;
 
+struct MESH;
+
 /* Creature body (ACTOR.body). */
 typedef struct BODY {
-    char unk000[0x9C];
+    char unk000[0x80];
+    struct MESH *meshes[4];         /* 0x080: by ACTOR.lod */
+    struct MESH *extra;             /* 0x090: drawn on top (e.g. a held item) */
+    struct MESH *shadow;            /* 0x094: shadow volume mesh */
+    char unk098[0x9C - 0x98];
     SKEL *skel;                     /* 0x09C */
     BODY_PART *parts;               /* 0x0A0 */
     char unk0A4[0xB0 - 0xA4];
     AI_CTRL ai;                     /* 0x0B0 */
+    char unk164[0x25C - 0x164];
+    void *anim;                     /* 0x25C */
 } BODY;
 
 /* Result of a shot hitting a creature. */
@@ -254,9 +262,12 @@ struct ACTOR {
     float unk140;
     float gravity;                  /* 0x144 */
     float unk148;
-    char unk14C[0x194 - 0x14C];
+    char unk14C[0x180 - 0x14C];
+    int unk180;
+    char unk184[0x194 - 0x184];
     int unk194;
-    char unk198[0x1BC - 0x198];
+    char unk198[0x1B8 - 0x198];
+    int lod;                        /* 0x1B8: BODY.meshes index */
     int unk1BC;
     unsigned int age;               /* 0x1C0: frames */
     int unk1C4;
@@ -368,13 +379,20 @@ typedef struct MESH_VERT {
     VEC3 binormal;                  /* 0x34 */
 } MESH_VERT;
 
-/* Skinned mesh (skin.c); only the seam fields are known. */
+/* Skinned mesh (skin.c, draw.c). */
 typedef struct MESH {
-    char unk00[0x14];
+    int unk00;
+    int unk04;                      /* 0x04: passed to the animation lookup */
+    int unk08;
+    int prims;                      /* 0x0C: passed to the draw call */
+    int vertCount;                  /* 0x10 */
     MESH_VERT *verts;               /* 0x14 */
-    char unk18[0x34 - 0x18];
+    char unk18[0x2C - 0x18];
+    int bones;                      /* 0x2C */
+    char unk30[0x34 - 0x30];
     int seamCount;                  /* 0x34 */
     int *seams;                     /* 0x38: (source, copy) vertex index pairs */
+    int *skin;                      /* 0x3C: skin stream (SkinTransform) */
 } MESH;
 
 /* Bone influence in a skin stream, 0x2C bytes. */
@@ -446,7 +464,11 @@ extern float g_unk520EF8[4];            /* colours, owner unknown */
 extern float g_unk520F08[4];
 extern float g_axisX[4], g_axisY[4], g_axisZ[4];   /* 0x520F18.., owner unknown */
 extern float g_unk520E68[4];            /* colour, owner unknown */
-extern int g_unkA05728;                 /* owner unknown, only its address is used */
+extern float g_unk520E28[4];            /* colour, owner unknown */
+extern ACTOR *g_unk716345C;             /* actor picked in the debug view */
+extern int g_unk71635A0;
+extern unsigned int g_unk71637D0;       /* debug view switches */
+extern int g_unkA05728;                /* owner unknown, only its address is used */
 extern void *g_memPool;
 extern int g_clearBlack;
 extern float g_clearAlpha, g_clearRed, g_clearGreen, g_clearBlue;
@@ -580,8 +602,6 @@ void  Unk44BFE0(VEC3 *v, float *m, VEC3 *out);
 void  Unk44C4D0(VEC3 *v, float *m, VEC3 *out);
 void  Unk45D530(int n);
 void  Unk45DA10(int n);
-void  Unk46FAE0(ACTOR *a, float *rect);
-int   Unk46FC20(ACTOR *a);
 ACTOR *Unk473BD0(ACTOR *a, int type, ACTOR_DEF *def);
 ACTOR *Unk478940(ACTOR_DEF *def, BODY *body);
 void  Unk479130(ACTOR *a, char *path);
@@ -658,6 +678,25 @@ void  Unk486C50(float frame);
 void  Unk487060(int a, int b);
 void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
                 float x1, float y1, float u1, float v1);
+
+/* Called from draw.c; names and return types provisional. */
+void  Unk42D1C0(void);                                          /* profiler frame start */
+void  Unk42D210(int n);                                         /* profiler mark */
+void  Unk42EB70(BODY *body);
+int   Unk444780(VEC3 *pos, int light, float *m, int n);
+void  Unk4440D0(VEC3 *pos, float s);
+void  Unk472000(int *skin, SKEL *skel, MESH_VERT *verts, int bones);
+void  Unk472880(int *skin, SKEL *skel, MESH_VERT *verts, int bones, BODY_PART *parts);
+void  Unk47ACB0(void *anim, int n);
+void *Unk47AF00(void *anim);
+void  Unk48A3F0(MESH *mesh);
+void  Unk48A6C0(MESH *mesh);
+void  Unk48A790(MESH *mesh);
+void  Unk48C400(float *color, float a);
+void  Unk48C4A0(VEC3 *v, float *rect, float a);
+void  Unk48D890(int mode, int prims, MESH_VERT *verts);
+void  Unk48F300(MESH *mesh);
+void  Unk48F3B0(MESH *mesh);
 
 /* Called from skin.c; weighted variants of Unk44BFE0/Unk44C4D0. */
 void  Unk44C0E0(VEC3 *v, float *m, VEC3 *out, float w);
@@ -846,6 +885,15 @@ int   SceneGetUnk4C(char *name);
 int   SceneFindArea(char *name);
 int   SceneListAreas(SCENE_REC **first);
 void  SceneDrawAreas(void);
+
+/* ---- draw.c (0x46F5F0..0x47013B) -------------------------------------- */
+int   ActorDrawSimple(ACTOR *a);
+int   ActorDrawCreature(ACTOR *a);
+int   ActorDrawHighlight(ACTOR *a, float *rect);
+int   ActorDrawParts(ACTOR *a);
+int   ActorDrawAnimParts(ACTOR *a);
+int   ActorDrawAnim(ACTOR *a);
+int   ActorDrawShadow(ACTOR *a);
 
 /* ---- skin.c (0x46EE20..0x46F5CF) -------------------------------------- */
 void  SkinCopySeams(MESH *mesh);

@@ -1,0 +1,207 @@
+/*
+ * draw.c - draw callbacks for skinned actors: skin the body mesh for the
+ * current level of detail, rebuild seams and binormals, then render it
+ * (plus the debug outline, an extra mesh and the shadow volume).
+ */
+#include "abh.h"
+
+// FUNCTION: ABH 0x46f5f0
+int ActorDrawSimple(ACTOR *a)
+{
+    BODY *body;
+    MESH *mesh;
+
+    body = a->body;
+    mesh = body->meshes[a->lod];
+    GlLoadMatrix(g_viewMatrix);
+    Unk4440D0(&body->skel->pos, 1.0f);
+    Unk48A790(mesh);
+    Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+    SkinCopySeams2(mesh);
+    SkinBinormalsFlat(mesh->verts, mesh->vertCount);
+    if (a == g_unk716345C && (g_unk71637D0 & 0x20)) {
+        Unk48D890(0xB01, mesh->prims, mesh->verts);
+    }
+    Unk48F300(mesh);
+    return 0;
+}
+
+// FUNCTION: ABH 0x46f720
+int ActorDrawCreature(ACTOR *a)
+{
+    BODY *body;
+    MESH *mesh;
+
+    body = a->body;
+    mesh = body->meshes[a->lod];
+    Unk42D1C0();
+    GlLoadMatrix(g_viewMatrix);
+    Unk42D210(0x10);
+    Unk4440D0(&body->skel->pos, 1.0f);
+    if (a->state != 4) {
+        Unk48A6C0(mesh);
+        Unk42D210(0xE);
+        if (g_debugFlags & 0x80000000) {
+            Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+            Unk42D210(0xF);
+            SkinCopySeams2(mesh);
+            Unk42D210(0x11);
+            SkinBinormalsFlat(mesh->verts, mesh->vertCount);
+        } else {
+            Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+            Unk42D210(0xF);
+            SkinCopySeams(mesh);
+            Unk42D210(0x11);
+            SkinBinormals(mesh->verts, mesh->vertCount);
+        }
+    } else {
+        Unk48A3F0(mesh);
+        Unk48D890(0xB02, mesh->prims, mesh->verts);
+        Unk42D210(0xE);
+        Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+        Unk42D210(0xF);
+        SkinCopySeams(mesh);
+        Unk42D210(0x11);
+    }
+    if (a == g_unk716345C && (g_unk71637D0 & 0x20)) {
+        Unk48D890(0xB01, mesh->prims, mesh->verts);
+    }
+    Unk42D210(0x14);
+    Unk48F300(mesh);
+    Unk42D210(0x12);
+    if (g_debugFlags & 0x10000000) {
+        Unk42EB70(body);
+    }
+    if (body->extra) {
+        mesh = body->extra;
+        Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+        SkinCopySeams(mesh);
+        SkinBinormals(mesh->verts, mesh->vertCount);
+        Unk48A6C0(mesh);
+        Unk48F300(mesh);
+    }
+    if ((g_debugFlags & 0x10) && body->shadow) {
+        mesh = body->shadow;
+        Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+        SkinCopySeams(mesh);
+        Unk48D890(0x205, mesh->prims, mesh->verts);
+        Unk48C400(g_unk520E28, 1.0f);
+        Unk48F3B0(mesh);
+    }
+    return 0;
+}
+
+// FUNCTION: ABH 0x46fae0
+int ActorDrawHighlight(ACTOR *a, float *rect)
+{
+    BODY *body;
+    MESH *mesh;
+    VEC3 v;
+
+    body = a->body;
+    mesh = body->meshes[a->lod];
+    GlLoadMatrix(g_viewMatrix);
+    Unk4440D0(&body->skel->pos, 1.0f);
+    Unk48A6C0(mesh);
+    Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+    SkinCopySeams(mesh);
+    SkinBinormals(mesh->verts, mesh->vertCount);
+    Unk48D890(0xF10, mesh->prims, mesh->verts);
+    v.x = 0;
+    v.y = 1.0f;
+    v.z = 0;
+    Unk48C4A0(&v, rect, 1.0f);
+    Unk48F300(mesh);
+    return 0;
+}
+
+// FUNCTION: ABH 0x46fc20
+int ActorDrawParts(ACTOR *a)
+{
+    BODY *body;
+    MESH *mesh;
+
+    body = a->body;
+    mesh = body->meshes[a->lod];
+    GlLoadMatrix(g_viewMatrix);
+    Unk4440D0(&body->skel->pos, 1.0f);
+    Unk48A6C0(mesh);
+    Unk472880(mesh->skin, body->skel, mesh->verts, mesh->bones, body->parts);
+    SkinCopySeamsAll(mesh);
+    SkinBinormals(mesh->verts, mesh->vertCount);
+    Unk48D890(0xB12, 6, mesh->verts);
+    Unk48F300(mesh);
+    if ((g_debugFlags & 0x10) && body->shadow) {
+        mesh = body->shadow;
+        Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+        SkinCopySeams(mesh);
+        Unk48D890(0x205, mesh->prims, mesh->verts);
+        Unk48C400(g_unk520E28, 1.0f);
+        Unk48F3B0(mesh);
+    }
+    return 0;
+}
+
+// FUNCTION: ABH 0x46fdd0
+int ActorDrawAnimParts(ACTOR *a)
+{
+    BODY *body;
+    MESH *mesh;
+
+    body = a->body;
+    mesh = body->meshes[a->lod];
+    GlLoadMatrix(g_viewMatrix);
+    Unk4440D0(&body->skel->pos, 1.0f);
+    Unk48A6C0(mesh);
+    Unk47ACB0(Unk47AF00(body->anim), mesh->unk04);
+    Unk472880(mesh->skin, body->skel, mesh->verts, mesh->bones, body->parts);
+    SkinCopySeams(mesh);
+    SkinBinormals(mesh->verts, mesh->vertCount);
+    Unk48D890(0xB12, 6, mesh->verts);
+    Unk48F300(mesh);
+    return 0;
+}
+
+// FUNCTION: ABH 0x46ff10
+int ActorDrawAnim(ACTOR *a)
+{
+    BODY *body;
+    MESH *mesh;
+
+    body = a->body;
+    mesh = body->meshes[a->lod];
+    GlLoadMatrix(g_viewMatrix);
+    Unk4440D0(&body->skel->pos, 1.0f);
+    Unk48A6C0(mesh);
+    Unk47ACB0(Unk47AF00(body->anim), mesh->unk04);
+    Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+    SkinCopySeams(mesh);
+    SkinBinormals(mesh->verts, mesh->vertCount);
+    Unk48F300(mesh);
+    return 0;
+}
+
+// FUNCTION: ABH 0x470020
+int ActorDrawShadow(ACTOR *a)
+{
+    BODY *body;
+    MESH *mesh;
+    float m[16];
+    float view[16];
+
+    Unk42D1C0();
+    body = a->body;
+    Unk4440D0(&body->skel->pos, 1.0f);
+    Unk42D210(0xE);
+    if (body->shadow && Unk444780(&a->pos, g_unk71635A0, m, a->unk180)) {
+        mesh = body->shadow;
+        MatMul(g_viewMatrix, m, view);
+        GlLoadMatrix(view);
+        SkinTransform(mesh->skin, (float (*)[16])body->skel, mesh->verts, mesh->bones);
+        SkinCopySeams(mesh);
+        Unk48D890(0x609, mesh->prims, mesh->verts);
+        Unk48F300(mesh);
+    }
+    Unk42D210(0x13);
+    return 0;
+}

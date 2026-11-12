@@ -114,6 +114,21 @@ void Unk42C0C0(int n)
 {
 }
 
+// STUB: ABH 0x42d1c0
+void Unk42D1C0(void)
+{
+}
+
+// STUB: ABH 0x42d210
+void Unk42D210(int n)
+{
+}
+
+// STUB: ABH 0x42eb70
+void Unk42EB70(BODY *body)
+{
+}
+
 // STUB: ABH 0x42f2e0
 void Unk42F2E0(char *title)
 {
@@ -349,6 +364,17 @@ void Unk442B10(void)
 {
 }
 
+// STUB: ABH 0x4440d0
+void Unk4440D0(VEC3 *pos, float s)
+{
+}
+
+// STUB: ABH 0x444780
+int Unk444780(VEC3 *pos, int light, float *m, int n)
+{
+    return 0;
+}
+
 // STUB: ABH 0x444a30
 void FxSpawn(FX_DESC *fx)
 {
@@ -565,15 +591,14 @@ void Unk45E950(int n, int flags)
 {
 }
 
-// STUB: ABH 0x46fae0
-void Unk46FAE0(ACTOR *a, float *rect)
+// STUB: ABH 0x472000
+void Unk472000(int *skin, SKEL *skel, MESH_VERT *verts, int bones)
 {
 }
 
-// STUB: ABH 0x46fc20
-int Unk46FC20(ACTOR *a)
+// STUB: ABH 0x472880
+void Unk472880(int *skin, SKEL *skel, MESH_VERT *verts, int bones, BODY_PART *parts)
 {
-    return 0;
 }
 
 // STUB: ABH 0x473bd0
@@ -654,6 +679,17 @@ void Unk479A70(int n, float x, float y, unsigned int color)
 // STUB: ABH 0x47a900
 void Unk47A900(char *name, int n)
 {
+}
+
+// STUB: ABH 0x47acb0
+void Unk47ACB0(void *anim, int n)
+{
+}
+
+// STUB: ABH 0x47af00
+void *Unk47AF00(void *anim)
+{
+    return 0;
 }
 
 // STUB: ABH 0x47c090
@@ -770,8 +806,33 @@ void Unk489930(VEC3 *out, VEC3 *in)
 {
 }
 
+// STUB: ABH 0x48a3f0
+void Unk48A3F0(MESH *mesh)
+{
+}
+
 // STUB: ABH 0x48a480
 void Unk48A480(void)
+{
+}
+
+// STUB: ABH 0x48a6c0
+void Unk48A6C0(MESH *mesh)
+{
+}
+
+// STUB: ABH 0x48a790
+void Unk48A790(MESH *mesh)
+{
+}
+
+// STUB: ABH 0x48c400
+void Unk48C400(float *color, float a)
+{
+}
+
+// STUB: ABH 0x48c4a0
+void Unk48C4A0(VEC3 *v, float *rect, float a)
 {
 }
 
@@ -780,8 +841,23 @@ void Unk48D6F0(int arg)
 {
 }
 
+// STUB: ABH 0x48d890
+void Unk48D890(int mode, int prims, MESH_VERT *verts)
+{
+}
+
 // STUB: ABH 0x48ec80
 void ModelDraw(int model)
+{
+}
+
+// STUB: ABH 0x48f300
+void Unk48F300(MESH *mesh)
+{
+}
+
+// STUB: ABH 0x48f3b0
+void Unk48F3B0(MESH *mesh)
 {
 }
 

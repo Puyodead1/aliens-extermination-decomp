@@ -401,7 +401,7 @@ int QueenDraw(ACTOR *a)
     ai = &body->ai;
     if ((ai->state & 0xF00) == 0x100)
         return QueenDrawHud(a);
-    r = Unk46FC20(a);
+    r = ActorDrawParts(a);
     return r;
 }
 
@@ -984,7 +984,7 @@ int QueenDrawHud(ACTOR *a)
     r[1] = 600.0f - r[1];
     r[3] = 600.0f - r[3];
     color = 0xFF00;
-    Unk46FAE0(a, r);
+    ActorDrawHighlight(a, r);
     if (ai->state == 0x103) {
         SetOrtho();
         if (g_unk7163F7C == 1) {
@@ -1110,7 +1110,7 @@ int Queen2Draw(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    r = Unk46FC20(a);
+    r = ActorDrawParts(a);
     return r;
 }
 
