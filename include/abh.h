@@ -140,6 +140,8 @@ typedef struct MODEL_STATE {
     int anim;                       /* 0x08 */
     char unk0C[0x28 - 0x0C];
     void (*onAnimEnd)();            /* 0x28 */
+    int unk2C;
+    int frames;                     /* 0x30 */
 } MODEL_STATE;
 
 /* Per-type part of an actor (0x3E0 bytes at ACTOR+0x1E0). */
@@ -147,7 +149,16 @@ typedef struct ACTOR_INST {
     float matrix[16];               /* 0x000 */
     char unk040[0x80 - 0x40];
     MODEL_STATE *model;             /* 0x080 */
-    char unk084[0x3DC - 0x84];
+    char unk084[0x3B8 - 0x84];
+    int unk3B8;
+    float unk3BC;
+    float unk3C0;
+    float unk3C4;
+    float unk3C8;
+    float unk3CC;
+    int unk3D0;                     /* 0x3D0: a type code (SpawnActor) */
+    int unk3D4;
+    int unk3D8;
     unsigned int timer;             /* 0x3DC */
 } ACTOR_INST;
 
@@ -174,7 +185,7 @@ typedef struct ACTOR_DEF {
     struct ACTOR *actor;            /* 0x010: actor spawned from this record */
     char unk014[0x24 - 0x14];
     int skip;                       /* 0x024: single-player spawns still to skip */
-    int type;                       /* 0x028: actor type, see SkinPreload */
+    unsigned int type;              /* 0x028: actor type, see SkinPreload */
     char name[0x20];                /* 0x02C */
     float time;                     /* 0x04C: frame it spawns at (sort key) */
     float order;                    /* 0x050: second sort key */
@@ -195,9 +206,10 @@ typedef struct AI_CTRL {
     unsigned int timer;             /* 0x00: frames in the current state */
     char unk04[0x24 - 0x04];
     float frame;                    /* 0x24: current animation frame */
-    char unk28[0xA4 - 0x28];
+    char unk28[0xA0 - 0x28];
+    int unkA0;
     int unkA4;
-    int unkA8;
+    AI_PARAMS *defParams;           /* 0xA8: the spawn record's */
     AI_PARAMS *params;              /* 0xAC */
     unsigned int state;             /* 0xB0 */
 } AI_CTRL;
@@ -258,10 +270,12 @@ struct ACTOR {
     float health;                   /* 0x01C: 1.0 = full */
     char unk020[0x24 - 0x20];
     float unk024;
-    char unk028[0x30 - 0x28];
+    int unk028;
+    float unk02C;
     int unk030;
     float unk034;                   /* 0x034: path speed */
-    char unk038[0x40 - 0x38];
+    char unk038[0x3C - 0x38];
+    int unk03C;
     int unk040;
     ACTOR *parent;                  /* 0x044: SpawnChild */
     char unk048[0x54 - 0x48];
@@ -289,7 +303,7 @@ struct ACTOR {
     float gravity;                  /* 0x144 */
     float unk148;
     char unk14C[0x180 - 0x14C];
-    int unk180;
+    float unk180;                   /* 0x180: ground height below the spawn point */
     char unk184[0x194 - 0x184];
     int unk194;
     char unk198[0x1B8 - 0x198];
@@ -297,14 +311,15 @@ struct ACTOR {
     int unk1BC;
     unsigned int age;               /* 0x1C0: frames */
     int unk1C4;
-    char unk1C8[0x1D0 - 0x1C8];
+    int unk1C8;
+    int unk1CC;
     float spin[2];                  /* 0x1D0 */
     BODY *body;                     /* 0x1D8 */
     char unk1DC[0x1E0 - 0x1DC];
     ACTOR_INST inst;                /* 0x1E0 */
     int  (*onInit)(ACTOR *a);       /* 0x5C0 */
     int unk5C4;
-    int unk5C8;
+    int  (*unk5C8)(ACTOR *a);       /* 0x5C8 */
     int  (*onTouch)(ACTOR *a, PLAYER *p, char *hit);   /* 0x5CC */
     void (*onUpdate)(ACTOR *a);     /* 0x5D0 */
     int  (*onDraw)(ACTOR *a);       /* 0x5D4 */
@@ -521,7 +536,9 @@ extern float g_unk716363C[16];          /* culling view matrix */
 extern int g_unk7163920;
 extern SKIN *g_skinTab;                 /* 0x716392C */
 extern int g_skinCount;                 /* 0x7163930 */
-extern int g_unkA05728;                /* owner unknown, only its address is used */
+extern VEC3 g_unkA05728;               /* owner unknown, a zero vector */
+extern float g_rotY90[4];               /* 0x520F48: Euler angles, quarter turn about Y */
+extern int g_unkA058B8, g_unkA058BC;    /* SpawnActor counters, owner unknown */
 extern void *g_memPool;
 extern int g_clearBlack;
 extern float g_clearAlpha, g_clearRed, g_clearGreen, g_clearBlue;
@@ -741,7 +758,7 @@ void  Unk47AEB0(int id);
 void  Unk42D1C0(void);                                          /* profiler frame start */
 void  Unk42D210(int n);                                         /* profiler mark */
 void  Unk42EB70(BODY *body);
-int   Unk444780(VEC3 *pos, int light, float *m, int n);
+int   Unk444780(VEC3 *pos, int light, float *m, float ground);
 void  Unk4440D0(VEC3 *pos, float s);
 void  Unk47ACB0(void *tex, void *tex2);
 void *Unk47AF00(int id);                                        /* texture by id */
@@ -1040,6 +1057,136 @@ float BallisticTime(float *from, float *to, float *dir, float angle, float *out)
 float BallisticTimeUp(float *from, float *to, float *up, float scale, float angle,
                       float *out, float *dir);
 int   InterceptTime(float *from, float *to, float *vel, float *t1, float *t2, float speed);
+
+/* Called from spawn.c (SpawnActor): actor callbacks and setup helpers. */
+int   Unk407930(ACTOR *a);
+void  Unk407A40(ACTOR *a);
+int   Unk4089D0(ACTOR *a);
+int   Unk408B00(ACTOR *a, VEC3 *p, float radius);
+int   Unk408E10(ACTOR *a, PLAYER *p, char *hit);
+void  Unk409680(ACTOR *a);
+int   Unk40A970(ACTOR *a);
+int   Unk40AAD0(ACTOR *a);
+int   Unk40AE90(ACTOR *a, VEC3 *p, float radius);
+int   Unk40B320(ACTOR *a, PLAYER *p, char *hit);
+void  Unk40C510(ACTOR *a);
+int   Unk40CD80(ACTOR *a);
+int   Unk40CE40(ACTOR *a);
+int   Unk40D320(ACTOR *a, PLAYER *p, char *hit);
+void  Unk40D430(ACTOR *a);
+int   Unk40D9C0(ACTOR *a);
+int   Unk40DDC0(ACTOR *a);
+int   Unk40E470(ACTOR *a, VEC3 *p, float radius);
+int   Unk40E630(ACTOR *a, PLAYER *p, char *hit);
+void  Unk40FB40(ACTOR *a);
+int   Unk410730(ACTOR *a);
+int   Unk410A40(ACTOR *a, VEC3 *p, float radius);
+int   Unk410C00(ACTOR *a, PLAYER *p, char *hit);
+void  Unk411390(ACTOR *a);
+int   Unk4119A0(ACTOR *a);
+int   Unk411B70(ACTOR *a);
+int   Unk411DE0(ACTOR *a, VEC3 *p, float radius);
+int   Unk411EA0(ACTOR *a, PLAYER *p, char *hit);
+void  Unk4123D0(ACTOR *a);
+int   Unk4128C0(ACTOR *a);
+int   Unk412AA0(ACTOR *a);
+int   Unk412B30(ACTOR *a, VEC3 *p, float radius);
+int   Unk412D00(ACTOR *a, PLAYER *p, char *hit);
+void  Unk412FC0(ACTOR *a);
+int   Unk413330(ACTOR *a);
+int   Unk413410(ACTOR *a, PLAYER *p, char *hit);
+void  Unk413530(ACTOR *a);
+int   Unk4136B0(ACTOR *a);
+int   Unk413B40(ACTOR *a);
+int   Unk413C20(ACTOR *a, VEC3 *p, float radius);
+int   Unk413FA0(ACTOR *a, PLAYER *p, char *hit);
+void  Unk414CA0(ACTOR *a);
+void  Unk415230(ACTOR *a);
+int   Unk415F70(ACTOR *a);
+int   Unk416120(ACTOR *a, PLAYER *p, char *hit);
+void  Unk416B40(ACTOR *a);
+int   Unk4198E0(ACTOR *a);
+int   Unk419A40(ACTOR *a);
+int   Unk419DD0(ACTOR *a, VEC3 *p, float radius);
+int   Unk419E90(ACTOR *a, PLAYER *p, char *hit);
+void  Unk41A0D0(ACTOR *a);
+int   Unk41A740(ACTOR *a);
+int   Unk41AA30(ACTOR *a);
+int   Unk41AB10(ACTOR *a, VEC3 *p, float radius);
+int   Unk41AC70(ACTOR *a, PLAYER *p, char *hit);
+void  Unk41BB70(ACTOR *a);
+int   Unk41C700(ACTOR *a);
+int   Unk41C810(ACTOR *a);
+int   Unk41CF40(ACTOR *a, VEC3 *p, float radius);
+int   Unk41D0E0(ACTOR *a, PLAYER *p, char *hit);
+void  Unk41E2D0(ACTOR *a);
+int   Unk41EC00(ACTOR *a);
+int   Unk41ECF0(ACTOR *a);
+int   Unk41EE00(ACTOR *a, PLAYER *p, char *hit);
+void  Unk41EE70(ACTOR *a);
+int   Unk41F210(ACTOR *a);
+int   Unk41F3A0(ACTOR *a, PLAYER *p, char *hit);
+void  Unk41F890(ACTOR *a);
+int   Unk41FB00(ACTOR *a);
+int   Unk41FC40(ACTOR *a);
+void  Unk41FD20(ACTOR *a);
+int   Unk4206F0(ACTOR *a, VEC3 *p, float radius);
+int   Unk420830(ACTOR *a, PLAYER *p, char *hit);
+void  Unk422AF0(ACTOR *a);
+int   Unk4266E0(ACTOR *a, PLAYER *p, char *hit);
+int   Unk42B150(VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal);
+int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
+int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
+void  Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h, int n);
+void  Unk43A540(ACTOR *a);
+void  Unk447F70(ACTOR *a);
+int   Unk448910(ACTOR *a, VEC3 *p, float radius);
+int   Unk4489C0(ACTOR *a, PLAYER *p, char *hit);
+int   Unk449850(ACTOR *a);
+int   Unk449DA0(ACTOR *a);
+void  Unk44D700(float *m, VEC3 *ang, VEC3 *pos);
+void  Unk452B90(ACTOR *a);
+void  Unk452C60(ACTOR *a);
+int   Unk452D20(ACTOR *a);
+int   Unk453480(ACTOR *a, PLAYER *p, char *hit);
+int   Unk453C10(ACTOR *a, PLAYER *p, char *hit);
+int   Unk4541B0(ACTOR *a, PLAYER *p, char *hit);
+int   Unk4545A0(ACTOR *a, PLAYER *p, char *hit);
+int   Unk454800(ACTOR *a, PLAYER *p, char *hit);
+int   Unk454970(ACTOR *a, PLAYER *p, char *hit);
+int   Unk454B00(ACTOR *a, PLAYER *p, char *hit);
+int   Unk454CB0(ACTOR *a, PLAYER *p, char *hit);
+int   Unk455F80(ACTOR *a, PLAYER *p, char *hit);
+void  Unk456060(ACTOR *a);
+int   Unk456170(ACTOR *a, PLAYER *p, char *hit);
+int   Unk456250(ACTOR *a, PLAYER *p, char *hit);
+int   Unk456340(ACTOR *a, PLAYER *p, char *hit);
+int   Unk456430(ACTOR *a, PLAYER *p, char *hit);
+int   Unk456530(ACTOR *a, PLAYER *p, char *hit);
+int   Unk4568D0(ACTOR *a, PLAYER *p, char *hit);
+void  Unk456D30(ACTOR *a);
+void  Unk456D80(ACTOR *a);
+void  Unk456E20(ACTOR *a);
+void  Unk456EC0(ACTOR *a);
+int   Unk4571D0(ACTOR *a, VEC3 *p, float radius);
+int   Unk457460(ACTOR *a, PLAYER *p, char *hit);
+int   Unk45A110(ACTOR *a, PLAYER *p, char *hit);
+int   Unk45A170(ACTOR *a, PLAYER *p, char *hit);
+int   Unk45B640(ACTOR *a, PLAYER *p, char *hit);
+int   Unk45C140(ACTOR *a, PLAYER *p, char *hit);
+int   Unk45CD80(ACTOR *a, PLAYER *p, char *hit);
+void  Unk477CF0(ACTOR *a);
+void  Unk477DE0(ACTOR *a);
+void  Unk477ED0(ACTOR *a);
+void  Unk477FD0(ACTOR *a);
+void  Unk4780C0(ACTOR *a);
+void  Unk4781B0(ACTOR *a);
+void  Unk4782A0(ACTOR *a);
+void  Unk478390(ACTOR *a);
+void  Unk478480(ACTOR *a);
+void  Unk478570(ACTOR *a);
+void  Unk478840(ACTOR *a);
+void  Unk4795B0(ACTOR *a);
 
 /* spawn.c */
 int   SpawnCount(void);

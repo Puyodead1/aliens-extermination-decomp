@@ -52,6 +52,270 @@ void Unk406990(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x407930
+int Unk407930(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x407a40
+void Unk407A40(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x4089d0
+int Unk4089D0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x408b00
+int Unk408B00(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x408e10
+int Unk408E10(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x409680
+void Unk409680(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x40a970
+int Unk40A970(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40aad0
+int Unk40AAD0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40ae90
+int Unk40AE90(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40b320
+int Unk40B320(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40c510
+void Unk40C510(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x40cd80
+int Unk40CD80(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40ce40
+int Unk40CE40(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40d320
+int Unk40D320(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40d430
+void Unk40D430(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x40d9c0
+int Unk40D9C0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40ddc0
+int Unk40DDC0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40e470
+int Unk40E470(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40e630
+int Unk40E630(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40fb40
+void Unk40FB40(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x410730
+int Unk410730(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x410a40
+int Unk410A40(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x410c00
+int Unk410C00(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x411390
+void Unk411390(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x4119a0
+int Unk4119A0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x411b70
+int Unk411B70(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x411de0
+int Unk411DE0(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x411ea0
+int Unk411EA0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x4123d0
+void Unk4123D0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x4128c0
+int Unk4128C0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x412aa0
+int Unk412AA0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x412b30
+int Unk412B30(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x412d00
+int Unk412D00(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x412fc0
+void Unk412FC0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x413330
+int Unk413330(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x413410
+int Unk413410(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x413530
+void Unk413530(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x4136b0
+int Unk4136B0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x413b40
+int Unk413B40(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x413c20
+int Unk413C20(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x413fa0
+int Unk413FA0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x414ca0
+void Unk414CA0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x415230
+void Unk415230(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x415f70
+int Unk415F70(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x416120
+int Unk416120(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x416b40
+void Unk416B40(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x417a30
 void Unk417A30(PLAYER *p, float x)
 {
@@ -73,6 +337,167 @@ void Unk419020(PLAYER *p, int n)
 {
 }
 
+// STUB: ABH 0x4198e0
+int Unk4198E0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x419a40
+int Unk419A40(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x419dd0
+int Unk419DD0(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x419e90
+int Unk419E90(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41a0d0
+void Unk41A0D0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x41a740
+int Unk41A740(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41aa30
+int Unk41AA30(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41ab10
+int Unk41AB10(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41ac70
+int Unk41AC70(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41bb70
+void Unk41BB70(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x41c700
+int Unk41C700(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41c810
+int Unk41C810(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41cf40
+int Unk41CF40(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41d0e0
+int Unk41D0E0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41e2d0
+void Unk41E2D0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x41ec00
+int Unk41EC00(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41ecf0
+int Unk41ECF0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41ee00
+int Unk41EE00(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41ee70
+void Unk41EE70(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x41f210
+int Unk41F210(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41f3a0
+int Unk41F3A0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41f890
+void Unk41F890(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x41fb00
+int Unk41FB00(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41fc40
+int Unk41FC40(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41fd20
+void Unk41FD20(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x4206f0
+int Unk4206F0(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x420830
+int Unk420830(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x422af0
+void Unk422AF0(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x423a00
 void Unk423A00(int flags)
 {
@@ -83,6 +508,12 @@ void Unk4243F0(unsigned int level)
 {
 }
 
+// STUB: ABH 0x4266e0
+int Unk4266E0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4271e0
 void Unk4271E0(int i, int count)
 {
@@ -90,6 +521,12 @@ void Unk4271E0(int i, int count)
 
 // STUB: ABH 0x42a580
 int Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move)
+{
+    return 0;
+}
+
+// STUB: ABH 0x42b150
+int Unk42B150(VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal)
 {
     return 0;
 }
@@ -112,6 +549,18 @@ void Unk42C040(int n)
 // STUB: ABH 0x42c0c0
 void Unk42C0C0(int n)
 {
+}
+
+// STUB: ABH 0x42ca60
+int Unk42CA60(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x42cba0
+int Unk42CBA0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
 }
 
 // STUB: ABH 0x42d1c0
@@ -190,6 +639,11 @@ void Unk438640(VEC3 *pos, char *p)
 {
 }
 
+// STUB: ABH 0x4391b0
+void Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h, int n)
+{
+}
+
 // STUB: ABH 0x439910
 void ActorRemove(ACTOR *a)
 {
@@ -217,6 +671,11 @@ ACTOR *ActorFirst(void)
 ACTOR *ActorNext(ACTOR *a)
 {
     return 0;
+}
+
+// STUB: ABH 0x43a540
+void Unk43A540(ACTOR *a)
+{
 }
 
 // STUB: ABH 0x43c0c0
@@ -380,6 +839,35 @@ void FxSpawn(FX_DESC *fx)
 {
 }
 
+// STUB: ABH 0x447f70
+void Unk447F70(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x448910
+int Unk448910(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x4489c0
+int Unk4489C0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x449850
+int Unk449850(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x449da0
+int Unk449DA0(ACTOR *a)
+{
+    return 0;
+}
+
 // STUB: ABH 0x44a9d0
 void Unk44A9D0(ACTOR *a)
 {
@@ -483,6 +971,11 @@ void Unk44C6A0(VEC3 *v, float *m, VEC3 *out, float w)
 {
 }
 
+// STUB: ABH 0x44d700
+void Unk44D700(float *m, VEC3 *ang, VEC3 *pos)
+{
+}
+
 // STUB: ABH 0x44d840
 void Unk44D840(float *m, VEC3 *ang, VEC3 *pos, float *scale)
 {
@@ -526,6 +1019,22 @@ void Unk452020(int type, int tex1, int tex2)
 {
 }
 
+// STUB: ABH 0x452b90
+void Unk452B90(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x452c60
+void Unk452C60(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x452d20
+int Unk452D20(ACTOR *a)
+{
+    return 0;
+}
+
 // STUB: ABH 0x452e60
 void Unk452E60(int n)
 {
@@ -536,14 +1045,141 @@ void Unk4533F0(int n)
 {
 }
 
+// STUB: ABH 0x453480
+int Unk453480(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x453c10
+int Unk453C10(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x4541b0
+int Unk4541B0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x4545a0
+int Unk4545A0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x454800
+int Unk454800(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x454970
+int Unk454970(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x454b00
+int Unk454B00(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x454cb0
+int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x455f80
+int Unk455F80(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x456060
+void Unk456060(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x456170
+int Unk456170(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x456250
+int Unk456250(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x456340
+int Unk456340(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x456430
+int Unk456430(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x456530
+int Unk456530(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x4568d0
+int Unk4568D0(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
 // STUB: ABH 0x456b30
 void Unk456B30(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x456d30
+void Unk456D30(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x456d80
+void Unk456D80(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x456e20
+void Unk456E20(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x456ec0
+void Unk456EC0(ACTOR *a)
 {
 }
 
 // STUB: ABH 0x456ff0
 void Unk456FF0(ACTOR *a)
 {
+}
+
+// STUB: ABH 0x4571d0
+int Unk4571D0(ACTOR *a, VEC3 *p, float radius)
+{
+    return 0;
+}
+
+// STUB: ABH 0x457460
+int Unk457460(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
 }
 
 // STUB: ABH 0x458500
@@ -554,6 +1190,36 @@ void Unk458500(int n)
 // STUB: ABH 0x459450
 void Unk459450(int n)
 {
+}
+
+// STUB: ABH 0x45a110
+int Unk45A110(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x45a170
+int Unk45A170(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x45b640
+int Unk45B640(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x45c140
+int Unk45C140(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x45cd80
+int Unk45CD80(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
 }
 
 // STUB: ABH 0x45d4c0
@@ -601,12 +1267,6 @@ void Unk45E950(int n, int flags)
 {
 }
 
-// STUB: ABH 0x473ce0
-ACTOR *SpawnActor(ACTOR_DEF *def)
-{
-    return 0;
-}
-
 // STUB: ABH 0x476d90
 void Unk476D90(void)
 {
@@ -644,6 +1304,61 @@ void Unk477BC0(int arg)
 {
 }
 
+// STUB: ABH 0x477cf0
+void Unk477CF0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x477de0
+void Unk477DE0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x477ed0
+void Unk477ED0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x477fd0
+void Unk477FD0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x4780c0
+void Unk4780C0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x4781b0
+void Unk4781B0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x4782a0
+void Unk4782A0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x478390
+void Unk478390(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x478480
+void Unk478480(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x478570
+void Unk478570(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x478840
+void Unk478840(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x478940
 ACTOR *Unk478940(ACTOR_DEF *def, BODY *body)
 {
@@ -664,6 +1379,11 @@ void Unk479200(ACTOR *a)
 int Unk479430(ACTOR *a)
 {
     return 0;
+}
+
+// STUB: ABH 0x4795b0
+void Unk4795B0(ACTOR *a)
+{
 }
 
 // STUB: ABH 0x4798a0

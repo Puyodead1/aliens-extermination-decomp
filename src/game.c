@@ -32,13 +32,24 @@ float g_axisY[4] = { 0, 1.0f, 0, 0 };
 // GLOBAL: ABH 0x520f38
 float g_axisZ[4] = { 0, 0, 1.0f, 0 };
 
+/* Euler angles: a quarter turn about Y; owner unknown (SpawnActor). */
+// GLOBAL: ABH 0x520f48
+float g_rotY90[4] = { 0, 1.5707964f, 0, 0 };
+
 /* Owner unknown; passed to SoundPlay3D as the position. */
 // GLOBAL: ABH 0x6910c90
 VEC3 g_listenerPos;
 
 /* Owner unknown; only its address is used (queen hit effects). */
 // GLOBAL: ABH 0xa05728
-int g_unkA05728;
+VEC3 g_unkA05728;
+
+/* Counters used by SpawnActor to vary actors; owner unknown. */
+// GLOBAL: ABH 0xa058b8
+int g_unkA058B8;
+
+// GLOBAL: ABH 0xa058bc
+int g_unkA058BC;
 
 /* Texture atlas entries for the HUD; owner unknown, contents not reproduced
  * yet (initialised .data in the original). Size unknown. */
