@@ -7,6 +7,38 @@
 #include "abh.h"
 #include <string.h>
 
+/* Shared scratch string, used all over the game. Size unknown. */
+// GLOBAL: ABH 0x6a2e1e0
+char g_tmpStr[256];
+
+/* Debug switches; bit 0x4000000 forces a fixed fog. */
+// GLOBAL: ABH 0x71633e0
+unsigned int g_debugFlags;
+
+// GLOBAL: ABH 0x7163758
+float g_frustLeft;
+
+// GLOBAL: ABH 0x716375c
+float g_frustRight;
+
+// GLOBAL: ABH 0x7163760
+float g_frustBottom;
+
+// GLOBAL: ABH 0x7163764
+float g_frustTop;
+
+// GLOBAL: ABH 0x7163768
+float g_frustNear;
+
+// GLOBAL: ABH 0x716376c
+float g_frustFar;
+
+// GLOBAL: ABH 0x71637bc
+int g_clearBlack;
+
+// GLOBAL: ABH 0x71638d4
+void *g_memPool;
+
 // GLOBAL: ABH 0x7163f48
 int g_optLog;
 
@@ -21,6 +53,27 @@ int g_optNoAvi;
 
 // GLOBAL: ABH 0x7163f58
 int g_optNoOverload;
+
+// GLOBAL: ABH 0x7163f60
+float g_clearAlpha;
+
+// GLOBAL: ABH 0x7163f64
+float g_clearRed;
+
+// GLOBAL: ABH 0x7163f68
+float g_clearGreen;
+
+// GLOBAL: ABH 0x7163f6c
+float g_clearBlue;
+
+// GLOBAL: ABH 0x7163f70
+float g_fogStart;
+
+// GLOBAL: ABH 0x7163f74
+float g_fogEnd;
+
+// GLOBAL: ABH 0x7163f78
+float g_fogScale;
 
 // FUNCTION: ABH 0x423c30
 void ParseCommandLine(char *cmdline)

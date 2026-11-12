@@ -49,6 +49,15 @@ prototypes in `abh.h` carry an explicit `__cdecl`.
   check. Whether a header uses DECLSPEC_IMPORT therefore shows in the code:
   win32.c needs `winsock2.h`, because `winsock.h` gives plain thunk calls.
   HID functions are declared without DECLSPEC_IMPORT.
+- VC98 `stdlib.h` declares `exit()` `__declspec(noreturn)`. Then VC6 drops
+  the `add esp,4` after the call and any code after it. Where the original
+  keeps them (gs.c `GsShutdown`), stdlib.h was not included. A full
+  `windows.h` includes it through `rpcndr.h`, so such files use
+  `WIN32_LEAN_AND_MEAN`; glut.h then declares `exit()` without noreturn.
+- `static` functions defined in headers (glut.h's `glutInit_ATEXIT_HACK`,
+  `glutCreateWindow_ATEXIT_HACK`) are emitted only when referenced, placed
+  right after the first function that references them. They are annotated
+  `LIBRARY` in the file that uses them.
 
 ## reccmp
 

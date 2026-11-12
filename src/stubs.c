@@ -7,14 +7,19 @@
  */
 #include "abh.h"
 
+// STUB: ABH 0x42f3d0
+void ConsolePrint(char *text)
+{
+}
+
 // STUB: ABH 0x44aa60
 int __cdecl main(int argc, char **argv)
 {
     return 0;
 }
 
-// STUB: ABH 0x45f800
-void __cdecl DebugPrintf(const char *fmt, ...)
+// STUB: ABH 0x45d4c0
+void Unk45D4C0(void)
 {
 }
 
@@ -27,4 +32,61 @@ void PugReceive(char *buf, int len)
 int PugBuildReply(char *buf)
 {
     return 0;
+}
+
+// STUB: ABH 0x480700
+int SettingGet(int id)
+{
+    return 0;
+}
+
+// STUB: ABH 0x48d6f0
+void Unk48D6F0(int arg)
+{
+}
+
+// STUB: ABH 0x493880
+void Unk493880(void)
+{
+}
+
+// STUB: ABH 0x493f40
+void __cdecl MouseButton(int button, int state, int x, int y)
+{
+}
+
+// STUB: ABH 0x494050
+void __cdecl MouseMotion(int x, int y)
+{
+}
+
+// STUB: ABH 0x4940b0
+void __cdecl KeyDown(unsigned char key, int x, int y)
+{
+}
+
+// STUB: ABH 0x494590
+void __cdecl SpecialKeyDown(int key, int x, int y)
+{
+}
+
+// STUB: ABH 0x4957e0
+void Unk4957E0(void)
+{
+}
+
+// STUB: ABH 0x496000
+void *PoolAlloc(void *pool, int size)
+{
+    return 0;
+}
+
+// STUB: ABH 0x496ac0
+void ZsysPowerup(void)
+{
+}
+
+// STUB: ABH 0x496e10
+void __cdecl Display(void)
+{
 }

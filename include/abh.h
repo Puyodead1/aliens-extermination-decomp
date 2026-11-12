@@ -12,6 +12,8 @@
 #define ABH_H
 
 #include <windows.h>
+#include <mmsystem.h>   /* JOYINFOEX, for files using WIN32_LEAN_AND_MEAN */
+#include <stdio.h>
 
 /* ---- provisional structures ------------------------------------------- */
 
@@ -29,8 +31,29 @@ typedef struct INPUT_STATE {
     int joyEnabled;                 /* 0x310 */
 } INPUT_STATE;
 
+/* Streamed file load (gs.c fload_*). */
+typedef struct FLOAD {
+    int state;                      /* 0x00: FLOAD_* */
+    FILE *fp;                       /* 0x04 */
+    int pos;                        /* 0x08 */
+    int size;                       /* 0x0C */
+    char *buf;                      /* 0x10 */
+} FLOAD;
+
+#define FLOAD_READING 2
+#define FLOAD_READ    3
+#define FLOAD_DONE    4
+
 /* ---- game.c (provisional, 0x423C30..) ---------------------------------- */
 extern int g_optLog, g_optFullscreen, g_optMessages, g_optNoAvi, g_optNoOverload;
+extern unsigned int g_debugFlags;
+extern void *g_memPool;
+extern int g_clearBlack;
+extern float g_clearAlpha, g_clearRed, g_clearGreen, g_clearBlue;
+extern float g_fogStart, g_fogEnd, g_fogScale;
+extern float g_frustLeft, g_frustRight, g_frustBottom, g_frustTop,
+             g_frustNear, g_frustFar;
+extern char g_tmpStr[];
 void ParseCommandLine(char *cmdline);
 int  LogEnabled(void);
 
@@ -53,11 +76,40 @@ char *__cdecl DongleGetField1(void);
 char *__cdecl DongleGetField2(void);
 char *__cdecl DongleGetField3(void);
 
-/* ---- debug output (0x45F800) ------------------------------------------ */
+/* ---- gs.c (0x45F800..0x46087D) ---------------------------------------- */
 void __cdecl DebugPrintf(const char *fmt, ...);
+char *MakeTempFileName(char *prefix);
+FILE *DataOpen(char *name, char *mode);
+int   fload_alloc(char *name, void **buf);
+int   fload_open(char *name, FLOAD *fl);
+int   fload_partial(FLOAD *fl, unsigned int timeLimit);
+void  SetGamma(int level);
+void  ApplyGammaSetting(void);
+void  GlFinish(void);
+void  SetPerspective(void);
+void  SetOrtho(void);
+void  __cdecl Reshape(int width, int height);
+int   gs_init(int argc, char **argv);
+int   GsShutdown(void);
+void  GlSetup(void);
+void  GsSwapBuffers(void);
+void  SetFog(float *color);
 
-/* ---- main loop (0x44AA60) --------------------------------------------- */
-int __cdecl main(int argc, char **argv);
+/* ---- not decompiled yet (src/stubs.c) ---------------------------------- */
+void  ConsolePrint(char *text);                 /* 0x42F3D0 */
+int   __cdecl main(int argc, char **argv);      /* 0x44AA60 */
+void  Unk45D4C0(void);
+int   SettingGet(int id);                       /* 0x480700 */
+void  Unk48D6F0(int arg);
+void  Unk493880(void);
+void  __cdecl MouseButton(int button, int state, int x, int y);   /* 0x493F40 */
+void  __cdecl MouseMotion(int x, int y);                          /* 0x494050 */
+void  __cdecl KeyDown(unsigned char key, int x, int y);           /* 0x4940B0 */
+void  __cdecl SpecialKeyDown(int key, int x, int y);              /* 0x494590 */
+void  Unk4957E0(void);
+void *PoolAlloc(void *pool, int size);          /* 0x496000 */
+void  ZsysPowerup(void);                        /* 0x496AC0 */
+void  __cdecl Display(void);                    /* 0x496E10 */
 
 /* ---- pug protocol (0x466910..) ---------------------------------------- */
 void PugReceive(char *buf, int len);

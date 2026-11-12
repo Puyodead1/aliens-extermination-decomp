@@ -35,8 +35,8 @@ those hints differ between library versions.
   record that `hasp()` (0x4AF9D0, services 1/5/50) reads from a HASP4 key.
   The game's `dongle.c` checks game "ALIENS", version "1.0" and region
   US/JP, and repeats the check from a thread every 15 s. The result is used:
-  code at 0x496E4B calls `DongleIsValid()` and takes a different path when
-  it fails. That path is not analysed yet, so it is still open why this
+  the GLUT display callback (0x496E10) calls `DongleIsValid()` at 0x496E4B
+  and takes a different path when it fails. That path is not analysed yet, so it is still open why this
   build runs without a key. `DongleRegionName()` is used around 0x482E2F.
   The library cannot be obtained and is out of scope. `src/lib/dongle.c`
   provides empty stand-ins for the nine entry points the game calls, built
