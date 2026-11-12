@@ -357,6 +357,35 @@ typedef struct IMAGE {
     float u0, v0, u1, v1;           /* 0x20 */
 } IMAGE;
 
+/* Mesh vertex (skin.c), 0x40 bytes. */
+typedef struct MESH_VERT {
+    VEC3 pos;                       /* 0x00 */
+    VEC3 normal;                    /* 0x0C */
+    float u, v;                     /* 0x18 */
+    float side;                     /* 0x20: binormal sign */
+    int unk24;
+    VEC3 tangent;                   /* 0x28 */
+    VEC3 binormal;                  /* 0x34 */
+} MESH_VERT;
+
+/* Skinned mesh (skin.c); only the seam fields are known. */
+typedef struct MESH {
+    char unk00[0x14];
+    MESH_VERT *verts;               /* 0x14 */
+    char unk18[0x34 - 0x18];
+    int seamCount;                  /* 0x34 */
+    int *seams;                     /* 0x38: (source, copy) vertex index pairs */
+} MESH;
+
+/* Bone influence in a skin stream, 0x2C bytes. */
+typedef struct SKIN_INF {
+    int index;                      /* 0x00: vertex */
+    float weight;                   /* 0x04 */
+    VEC3 pos;                       /* 0x08 */
+    VEC3 normal;                    /* 0x14 */
+    VEC3 tangent;                   /* 0x20 */
+} SKIN_INF;
+
 /* Level button on the select screen (select.c), 0x38 bytes. */
 typedef struct SELECT {
     unsigned int level;             /* 0x00: level bit */
@@ -630,6 +659,12 @@ void  Unk487060(int a, int b);
 void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
                 float x1, float y1, float u1, float v1);
 
+/* Called from skin.c; weighted variants of Unk44BFE0/Unk44C4D0. */
+void  Unk44C0E0(VEC3 *v, float *m, VEC3 *out, float w);
+void  Unk44C1E0(VEC3 *v, float *m, VEC3 *out, float w);
+void  Unk44C5B0(VEC3 *v, float *m, VEC3 *out, float w);
+void  Unk44C6A0(VEC3 *v, float *m, VEC3 *out, float w);
+
 /* Called from select.c; names and return types provisional. */
 void  Unk4243F0(unsigned int level);            /* start a level */
 void  Unk479A70(int n, float x, float y, unsigned int color);
@@ -812,7 +847,15 @@ int   SceneFindArea(char *name);
 int   SceneListAreas(SCENE_REC **first);
 void  SceneDrawAreas(void);
 
-/* ---- select.c (0x46DC10..0x46ED7A) ------------------------------------ */
+/* ---- skin.c (0x46EE20..0x46F5CF) -------------------------------------- */
+void  SkinCopySeams(MESH *mesh);
+void  SkinCopySeams2(MESH *mesh);
+void  SkinCopySeamsAll(MESH *mesh);
+void  SkinTransform(int *data, float (*mats)[16], MESH_VERT *verts, int bones);
+void  SkinBinormals(MESH_VERT *v, int n);
+void  SkinBinormalsFlat(MESH_VERT *v, int n);
+
+/* ---- select.c (0x46DC10..0x46ED7A)------------------------------------ */
 extern IMAGE g_selectImages[];
 extern SELECT g_select[];
 void  SelectStart(void);

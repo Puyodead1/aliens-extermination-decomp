@@ -427,6 +427,16 @@ void Unk44BFE0(VEC3 *v, float *m, VEC3 *out)
 {
 }
 
+// STUB: ABH 0x44c0e0
+void Unk44C0E0(VEC3 *v, float *m, VEC3 *out, float w)
+{
+}
+
+// STUB: ABH 0x44c1e0
+void Unk44C1E0(VEC3 *v, float *m, VEC3 *out, float w)
+{
+}
+
 // STUB: ABH 0x44c3f0
 void Unk44C3F0(VEC3 *v, float *m, VEC3 *out)
 {
@@ -434,6 +444,16 @@ void Unk44C3F0(VEC3 *v, float *m, VEC3 *out)
 
 // STUB: ABH 0x44c4d0
 void Unk44C4D0(VEC3 *v, float *m, VEC3 *out)
+{
+}
+
+// STUB: ABH 0x44c5b0
+void Unk44C5B0(VEC3 *v, float *m, VEC3 *out, float w)
+{
+}
+
+// STUB: ABH 0x44c6a0
+void Unk44C6A0(VEC3 *v, float *m, VEC3 *out, float w)
 {
 }
 

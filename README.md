@@ -27,6 +27,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | scene.c (0x46B700..0x46BF48) | 12 | 100 % |
 | script.c (0x46BF70..0x46DBF4) | 23 | 100 % |
 | select.c (0x46DC10..0x46ED7A) | 6 | 100 % |
+| skin.c (0x46EE20..0x46F5CF) | 6 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 

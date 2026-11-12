@@ -16,6 +16,7 @@ OBJECTS := \
 	scene \
 	script \
 	select \
+	skin \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).
