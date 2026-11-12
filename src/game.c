@@ -14,6 +14,16 @@ float g_unk520EF8[4] = { 0.5f, 0.7f, 0, 0 };
 // GLOBAL: ABH 0x520f08
 float g_unk520F08[4] = { 0.4f, 0.4f, 0.3f, 0 };
 
+/* Unit axes; owner unknown (used by rocket.c). */
+// GLOBAL: ABH 0x520f18
+float g_axisX[4] = { 1.0f, 0, 0, 0 };
+
+// GLOBAL: ABH 0x520f28
+float g_axisY[4] = { 0, 1.0f, 0, 0 };
+
+// GLOBAL: ABH 0x520f38
+float g_axisZ[4] = { 0, 0, 1.0f, 0 };
+
 /* Owner unknown; only its address is used (ACTOR.def of pickups). */
 // GLOBAL: ABH 0x670e760
 ACTOR_DEF g_unk670E760;

@@ -78,6 +78,12 @@ void Unk4271E0(int i, int count)
 {
 }
 
+// STUB: ABH 0x42a580
+int Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move)
+{
+    return 0;
+}
+
 // STUB: ABH 0x42f3d0
 void ConsolePrint(char *text)
 {
@@ -93,6 +99,12 @@ void Unk430E80(int font, char *text, float x, float y)
 {
 }
 
+// STUB: ABH 0x4335d0
+BLAST *Unk4335D0(VEC3 *pos, float radius, float damage, PLAYER *owner)
+{
+    return 0;
+}
+
 // STUB: ABH 0x435390
 void Unk435390(PLAYER *p)
 {
@@ -100,6 +112,11 @@ void Unk435390(PLAYER *p)
 
 // STUB: ABH 0x435cd0
 void Unk435CD0(int n, VEC3 *pos, void *p, int type, int m)
+{
+}
+
+// STUB: ABH 0x437560
+void Unk437560(int kind, VEC3 *pos, VEC3 *ang)
 {
 }
 
@@ -214,6 +231,11 @@ float Unk44B260(float x)
     return 0;
 }
 
+// STUB: ABH 0x44b2b0
+void Unk44B2B0(VEC3 *out, VEC3 *a, VEC3 *b)
+{
+}
+
 // STUB: ABH 0x44b360
 float VecNormalize(float *v)
 {
@@ -254,8 +276,18 @@ void Unk44BFE0(VEC3 *v, float *m, VEC3 *out)
 {
 }
 
+// STUB: ABH 0x44c3f0
+void Unk44C3F0(VEC3 *v, float *m, VEC3 *out)
+{
+}
+
 // STUB: ABH 0x44c4d0
 void Unk44C4D0(VEC3 *v, float *m, VEC3 *out)
+{
+}
+
+// STUB: ABH 0x44d840
+void Unk44D840(float *m, VEC3 *ang, VEC3 *pos, float *scale)
 {
 }
 
@@ -274,6 +306,11 @@ float FastSin(float x)
 float FastCos(float x)
 {
     return 0;
+}
+
+// STUB: ABH 0x44fec0
+void Unk44FEC0(VEC3 *ang, VEC3 *dir)
+{
 }
 
 // STUB: ABH 0x4503d0
@@ -309,11 +346,6 @@ void Unk45DA10(int n)
 
 // STUB: ABH 0x45dc30
 void SoundPlay3D(int id, int channel, int flags, float volume, float pitch, VEC3 pos)
-{
-}
-
-// STUB: ABH 0x46ae20
-void Unk46AE20(PLAYER *p)
 {
 }
 
@@ -480,6 +512,11 @@ float Unk486CE0(void)
 
 // STUB: ABH 0x486d60
 void Unk486D60(VEC3 *out)
+{
+}
+
+// STUB: ABH 0x489930
+void Unk489930(VEC3 *out, VEC3 *in)
 {
 }
 

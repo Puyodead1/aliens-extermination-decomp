@@ -122,7 +122,7 @@ int PickupTouch(ACTOR *a, PLAYER *p, char *hit)
         break;
     case 0x200AC:
         p->stats[15]++;
-        Unk46AE20(p);
+        RocketGive(p);
         SoundPlay3D(0xAD, -1, 0, 1.0f, 1.0f, g_listenerPos);
         break;
     case 0x200AB:

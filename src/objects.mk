@@ -12,6 +12,7 @@ OBJECTS := \
 	pickup \
 	pug \
 	queen \
+	rocket \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).

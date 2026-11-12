@@ -38,8 +38,24 @@ typedef struct PLAYER_SLOT {
     char unk10[0x30 - 0x10];
 } PLAYER_SLOT;
 
+typedef struct VEC3 {
+    float x, y, z;
+} VEC3;
+
+/* Special weapon of a player (PLAYER+0x2FC). */
+typedef struct WEAPON {
+    int type;                       /* 0x00: 6 = rocket launcher */
+    int unk04;
+    int unk08;
+    int ammo;                       /* 0x0C: 9999999 = unlimited */
+    int unk10;
+    int unk14;
+    int unk18;
+    float rockets;                  /* 0x1C */
+} WEAPON;
+
 typedef struct PLAYER {
-    int id;                         /* 0x000: index in g_players */
+    int id;                        /* 0x000: index in g_players */
     int state;                      /* 0x004: PLAYER_* */
     int unk008;
     unsigned int color;             /* 0x00C: 0xAA00 player 1, 0xAA0000 player 2 */
@@ -81,8 +97,16 @@ typedef struct PLAYER {
     int unk1B4;
     int unk1B8;
     char unk1BC[0x1E8 - 0x1BC];
-    PLAYER_SLOT slots[4];           /* 0x1E8 */
-    char unk2A8[0x2B0 - 0x2A8];
+    union {
+        PLAYER_SLOT slots[4];       /* 0x1E8 */
+        struct {
+            char unk1E8[0x288 - 0x1E8];
+            VEC3 gunPos;            /* 0x288: inside slots[3] (layout unclear) */
+            char unk294[0x2A0 - 0x294];
+            VEC3 aimDir;            /* 0x2A0: runs past slots[3] */
+        };
+    };
+    char unk2AC[0x2B0 - 0x2AC];
     int unk2B0;
     char unk2B4[0x2C8 - 0x2B4];
     float unk2C8;
@@ -92,7 +116,14 @@ typedef struct PLAYER {
     float unk2F0;
     int unk2F4;
     int unk2F8;
-    char unk2FC[0x394 - 0x2FC];
+    WEAPON weapon;                  /* 0x2FC */
+    char unk31C[0x344 - 0x31C];
+    int lockState;                  /* 0x344: 2 = rocket target locked */
+    struct ACTOR *lockTarget;       /* 0x348 */
+    int unk34C;
+    VEC3 lockPos;                   /* 0x350: world point aimed at */
+    VEC3 unk35C;                    /* 0x35C */
+    char unk368[0x394 - 0x368];
 } PLAYER;
 
 #define PLAYER_IDLE     1
@@ -100,10 +131,6 @@ typedef struct PLAYER {
 #define PLAYER_DEAD     4
 #define PLAYER_CONTINUE 8
 #define PLAYER_GAMEOVER 16
-
-typedef struct VEC3 {
-    float x, y, z;
-} VEC3;
 
 /* Animation state of a model instance. */
 typedef struct MODEL_STATE {
@@ -212,7 +239,15 @@ struct ACTOR {
     VEC3 pos;                       /* 0x05C */
     VEC3 ang;                       /* 0x068 */
     float scale[3];                 /* 0x074 */
-    char unk080[0x130 - 0x80];
+    char unk080[0xBC - 0x80];
+    VEC3 bez[4];                    /* 0x0BC: rocket flight curve */
+    float bezT;                     /* 0x0EC: 0..1 along bez */
+    float bezStep;                  /* 0x0F0 */
+    char unk0F4[0x118 - 0xF4];
+    ACTOR *target;                  /* 0x118: rocket homing target */
+    VEC3 targetOfs;                 /* 0x11C: aim point in target space */
+    PLAYER *owner;                  /* 0x128 */
+    char unk12C[0x130 - 0x12C];
     int moving;                     /* 0x130 */
     VEC3 vel;                       /* 0x134 */
     float unk140;
@@ -235,7 +270,9 @@ struct ACTOR {
     int  (*onTouch)(ACTOR *a, PLAYER *p, char *hit);   /* 0x5CC */
     void (*onUpdate)(ACTOR *a);     /* 0x5D0 */
     int  (*onDraw)(ACTOR *a);       /* 0x5D4 */
-    char unk5D8[0x5E4 - 0x5D8];
+    int unk5D8;
+    int  (*onEffect)(ACTOR *a);     /* 0x5DC */
+    int unk5E0;
     int  (*onHitTest)(ACTOR *a, VEC3 *p, float radius);   /* 0x5E4 */
 };
 
@@ -252,6 +289,12 @@ typedef struct FX_DESC {
     float size;                     /* 0x74 */
     char unk78[0xA4 - 0x78];
 } FX_DESC;
+
+/* Explosion returned by Unk4335D0. */
+typedef struct BLAST {
+    char unk00[0x2C];
+    int unk2C;
+} BLAST;
 
 /* Weighted table entry for DropPick: entries are tried until the random
  * percentage is <= chance. */
@@ -294,6 +337,7 @@ extern unsigned int g_blinkFlags;       /* 0x71637D4: bit 3 toggles */
 extern int g_unk7163F7C;
 extern float g_unk520EF8[4];            /* colours, owner unknown */
 extern float g_unk520F08[4];
+extern float g_axisX[4], g_axisY[4], g_axisZ[4];   /* 0x520F18.., owner unknown */
 extern int g_unkA05728;                 /* owner unknown, only its address is used */
 extern void *g_memPool;
 extern int g_clearBlack;
@@ -390,7 +434,6 @@ void  Unk456B30(ACTOR *a);
 void  Unk456FF0(ACTOR *a);
 void  SoundPlay3D(int id, int channel, int flags, float volume, float pitch,
                   VEC3 pos);                    /* 0x45DC30 */
-void  Unk46AE20(PLAYER *p);
 void  Unk47C090(PLAYER *p, unsigned int type, char *hit);
 void  Unk486D60(VEC3 *out);
 void  Unk48A480(void);                          /* MODEL_STATE.onAnimEnd */
@@ -437,6 +480,16 @@ void  Unk490380(float x0, float y0, float x1, float y1,
                 unsigned int c1, unsigned int c2, float alpha);
 void  Unk493010(int n, int x, int y);
 int   Unk4977F0(int n);
+
+/* Called from rocket.c; names and return types provisional. */
+int   Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move);       /* hit test */
+BLAST *Unk4335D0(VEC3 *pos, float radius, float damage, PLAYER *owner);
+void  Unk437560(int kind, VEC3 *pos, VEC3 *ang);        /* smoke puff */
+void  Unk44B2B0(VEC3 *out, VEC3 *a, VEC3 *b);           /* cross product */
+void  Unk44C3F0(VEC3 *v, float *m, VEC3 *out);
+void  Unk44D840(float *m, VEC3 *ang, VEC3 *pos, float *scale);
+void  Unk44FEC0(VEC3 *ang, VEC3 *dir);
+void  Unk489930(VEC3 *out, VEC3 *in);
 
 /* Called from pug.c PugHandle; names and return types provisional. */
 void  Unk43C0C0(int arg);
@@ -579,6 +632,19 @@ int  Queen2Roar(ACTOR *a);
 int  Queen2RoarCb(ACTOR *a);
 int  Queen2Bite(ACTOR *a);
 int  Queen2Update(ACTOR *a);
+
+/* ---- rocket.c (0x46A660..0x46B54C) ------------------------------------ */
+int  Bezier2(VEC3 *p0, VEC3 *p1, VEC3 *p2, float t, VEC3 *out);
+int  Bezier3(VEC3 *p0, VEC3 *p1, VEC3 *p2, VEC3 *p3, float t, VEC3 *out);
+void RocketsForget(ACTOR *gone);
+int  RocketEffect(ACTOR *a);
+int  RocketTouch(ACTOR *a, PLAYER *p, char *hit);
+int  RocketHitAliens(ACTOR *a);
+int  RocketUpdate(ACTOR *a);
+int  RocketInit(ACTOR *a);
+int  RocketHitTest(ACTOR *a, VEC3 *p, float radius);
+int  RocketGive(PLAYER *p);
+int  RocketFire(PLAYER *p);
 
 /* ---- win32.c (0x4625B0..0x4636B0) ------------------------------------- */
 int   PugIsConnected(void);

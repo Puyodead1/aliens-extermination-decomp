@@ -43,6 +43,7 @@ The original object files are not known. Signals, from best to worst:
 | pickup.c | 0x464E50..0x465E06 | float consts 0x5130F0..; 0x7163A10 (g_pickupSound, in game block) | done; power-up actors (types 0x200A9..0x200AC, 0x20141). 0x670E760 and 0x6910C90 are referenced but owned elsewhere |
 | pug.c | 0x465E30..0x466A4B | bss 0x68BFC04, 0x68C95AC..0x68F95E0 | done; debug-link packet framing, ring buffer, command dispatch; the bss is interleaved with other objects' variables |
 | queen.c | 0x466A70..0x46A65F | consts 0x5130F8..0x513280, .data 0x9E9030..0x9E97B8, bss 0x68BFB60..0x68BFBE8 | done; Alien Queen boss (main fight with ten stages and two warrior guards, plus a second chase/bite appearance). Unreferenced .data gaps at 0x9E940C (4 bytes) and 0x9E9668..0x9E96A8 (0x40 bytes) belong to unknown variables. 0x520EF8/0x520F08 (colours) and 0xA05728 are referenced but owned elsewhere |
+| rocket.c | 0x46A660..0x46B54C | consts 0x513280..0x51328C | done; player homing rockets (type 0x2003D) on a cubic Bezier path, rocket-launcher pickup. 0x1B3 bytes of 0xCC padding follow before 0x46B700. The unit axes at 0x520F18..0x520F48 are referenced but owned elsewhere |
 
 ## Open questions
 
