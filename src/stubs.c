@@ -17,6 +17,31 @@ void ConsolePrint(char *text)
 {
 }
 
+// STUB: ABH 0x43c0c0
+void Unk43C0C0(int arg)
+{
+}
+
+// STUB: ABH 0x43c420
+void Unk43C420(void)
+{
+}
+
+// STUB: ABH 0x43c4e0
+void Unk43C4E0(void)
+{
+}
+
+// STUB: ABH 0x43c5a0
+void Unk43C5A0(void)
+{
+}
+
+// STUB: ABH 0x43cb10
+void Unk43CB10(char **data, int *count, int arg)
+{
+}
+
 // STUB: ABH 0x44aa60
 int __cdecl main(int argc, char **argv)
 {
@@ -64,15 +89,42 @@ void Unk45D4C0(void)
 {
 }
 
-// STUB: ABH 0x466910
-void PugReceive(char *buf, int len)
+// STUB: ABH 0x46b900
+int Unk46B900(int arg)
+{
+    return 0;
+}
+
+// STUB: ABH 0x46be20
+int Unk46BE20(char **list)
+{
+    return 0;
+}
+
+// STUB: ABH 0x477550
+void Unk477550(char *data)
 {
 }
 
-// STUB: ABH 0x4669e0
-int PugBuildReply(char *buf)
+// STUB: ABH 0x477690
+int Unk477690(int arg, char *buf)
 {
     return 0;
+}
+
+// STUB: ABH 0x477710
+void Unk477710(int arg)
+{
+}
+
+// STUB: ABH 0x4777c0
+void Unk4777C0(void)
+{
+}
+
+// STUB: ABH 0x477bc0
+void Unk477BC0(int arg)
+{
 }
 
 // STUB: ABH 0x480690
@@ -86,8 +138,54 @@ int SettingGet(int id)
     return 0;
 }
 
+// STUB: ABH 0x4866a0
+void Unk4866A0(float x)
+{
+}
+
+// STUB: ABH 0x486ad0
+void Unk486AD0(int x)
+{
+}
+
+// STUB: ABH 0x486b20
+void Unk486B20(void)
+{
+}
+
+// STUB: ABH 0x486b60
+void Unk486B60(void)
+{
+}
+
+// STUB: ABH 0x486bb0
+void Unk486BB0(float x)
+{
+}
+
+// STUB: ABH 0x486ce0
+float Unk486CE0(void)
+{
+    return 0;
+}
+
 // STUB: ABH 0x48d6f0
 void Unk48D6F0(int arg)
+{
+}
+
+// STUB: ABH 0x492ec0
+void Unk492EC0(int arg)
+{
+}
+
+// STUB: ABH 0x492f90
+void Unk492F90(float x)
+{
+}
+
+// STUB: ABH 0x492fd0
+void Unk492FD0(float x)
 {
 }
 

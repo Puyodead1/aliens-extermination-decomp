@@ -49,6 +49,12 @@ prototypes in `abh.h` carry an explicit `__cdecl`.
   are 8-byte slots below the declared locals.
 - Switch temporaries take the lowest slots, after all declared locals.
 - Unused locals still get a slot, so their declaration order matters.
+- `c += x` on a `char` adds bytes (`mov al,c; add al,x`); `c = c + x`
+  widens both to int first (`and 0FFh`, `movzx`/`xor`+`mov`).
+- `switch` case bodies are emitted in source order, so the order of the
+  bodies in the binary gives the order of the `case` labels.
+- An `(unsigned char)` cast passed to an `unsigned short` parameter gives
+  `xor dx,dx; mov dl,al` (and warning C4761).
 - `x = (double)a; x = x / b;` emits `fstp`/`fld`; `fst` means the value
   stayed on the FPU stack, i.e. a single expression.
 - Only calls through `__imp_` pointers (DECLSPEC_IMPORT) get a `__chkesp`

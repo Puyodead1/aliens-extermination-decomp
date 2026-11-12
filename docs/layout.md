@@ -39,7 +39,7 @@ The original object files are not known. Signals, from best to worst:
 | ballistic.c | 0x4636E0..0x4641A5 | none | done; launch velocities, intercept time; boundary from the literal at 0x5130B8 and pure float code |
 | dongle library | 0x4AF5C0.. (after LIBCD) | 0xA0A8F8.. | prebuilt, optimised; stubbed in src/lib/dongle.c |
 | main loop | 0x44AA60 | | `main` |
-| pug protocol | 0x466910.. | | PugReceive, PugBuildReply |
+| pug.c | 0x465E30..0x466A4B | bss 0x68BFC04, 0x68C95AC..0x68F95E0 | done; debug-link packet framing, ring buffer, command dispatch; the bss is interleaved with other objects' variables |
 
 ## Open questions
 

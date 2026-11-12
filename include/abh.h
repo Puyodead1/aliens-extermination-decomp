@@ -47,6 +47,7 @@ typedef struct FLOAD {
 /* ---- game.c (provisional, 0x423C30..) ---------------------------------- */
 extern int g_optLog, g_optFullscreen, g_optMessages, g_optNoAvi, g_optNoOverload;
 extern unsigned int g_debugFlags;
+extern int g_unk7163574;                /* set by pug packet 5 */
 extern void *g_memPool;
 extern int g_clearBlack;
 extern float g_clearAlpha, g_clearRed, g_clearGreen, g_clearBlue;
@@ -120,8 +121,36 @@ void *PoolAlloc(void *pool, int size);          /* 0x496000 */
 void  ZsysPowerup(void);                        /* 0x496AC0 */
 void  __cdecl Display(void);                    /* 0x496E10 */
 
-/* ---- pug protocol (0x466910..) ---------------------------------------- */
-void PugReceive(char *buf, int len);
+/* Called from pug.c PugHandle; names and return types provisional. */
+void  Unk43C0C0(int arg);
+void  Unk43C420(void);
+void  Unk43C4E0(void);
+void  Unk43C5A0(void);
+void  Unk43CB10(char **data, int *count, int arg);
+int   Unk46B900(int arg);
+int   Unk46BE20(char **list);                   /* returns count of 0x50-byte records */
+void  Unk477550(char *data);
+int   Unk477690(int arg, char *buf);            /* fills 0x2E4 bytes */
+void  Unk477710(int arg);
+void  Unk4777C0(void);
+void  Unk477BC0(int arg);
+void  Unk4866A0(float x);
+void  Unk486AD0(int x);
+void  Unk486B20(void);
+void  Unk486B60(void);
+void  Unk486BB0(float x);
+float Unk486CE0(void);
+void  Unk492EC0(int arg);
+void  Unk492F90(float x);
+void  Unk492FD0(float x);
+
+/* ---- pug.c (0x465E30..0x466A4B) --------------------------------------- */
+int  PugReset(void);
+void PugQueue(char *src, int len);
+void PugSend(char type, unsigned short len, char *data);
+void PugHandle(unsigned char type, char *data, unsigned short len);
+int  PugParse(void);
+int  PugReceive(char *buf, int len);
 int  PugBuildReply(char *buf);
 
 /* ---- win32.c (0x4625B0..0x4636B0) ------------------------------------- */

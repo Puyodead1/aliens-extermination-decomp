@@ -19,6 +19,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | gs.c (0x45F800..0x46087D) | 18 + 2 glut.h wrappers | 100 % |
 | hid.c (0x4608C0..0x462521) | 23 | 100 % |
 | ballistic.c (0x4636E0..0x4641A5) | 7 | 100 % |
+| pug.c (0x465E30..0x466A4B) | 7 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 

@@ -15,6 +15,9 @@ char g_tmpStr[256];
 // GLOBAL: ABH 0x71633e0
 unsigned int g_debugFlags;
 
+// GLOBAL: ABH 0x7163574
+int g_unk7163574;
+
 // GLOBAL: ABH 0x7163758
 float g_frustLeft;
 
