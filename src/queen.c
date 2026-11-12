@@ -619,9 +619,9 @@ int QueenStrike(ACTOR *a)
 // FUNCTION: ABH 0x4682d0
 int QueenFollowPath(ACTOR *a, char *path, float speed)
 {
-    Unk479130(a, path);
-    a->unk034 = speed / 60.0f;
-    Unk479430(a);
+    PathStart(a, path);
+    a->pathSpeed = speed / 60.0f;
+    PathUpdateSpeed(a);
     return 0;
 }
 
@@ -668,7 +668,7 @@ int QueenSpawnGuards(ACTOR *a)
             g_qGuardBody[i] = g_qGuards[0]->body;
             g_qGuardDef[i] = g_qGuards[0]->def;
         } else {
-            g_qGuards[i] = Unk478940(g_qGuardDef[i], g_qGuardBody[i]);
+            g_qGuards[i] = SpawnActorBody(g_qGuardDef[i], g_qGuardBody[i]);
         }
         g = g_qGuards[i];
         gb = g->body;
@@ -930,11 +930,11 @@ int QueenUpdate(ACTOR *a)
     case 0x20B:
         break;
     case 0x406:
-        if (Unk479430(a))
+        if (PathUpdateSpeed(a))
             QueenChooseMove(a);
         break;
     case 0x403:
-        Unk479430(a);
+        PathUpdateSpeed(a);
         if (g_qStage == 3 && LockdownTimer() >= 5)
             QueenAdvanceCb(a);
         break;
@@ -1086,7 +1086,7 @@ int Queen2Init(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     a->health = 1.0f;
-    Unk479130(a, a->def->path);
+    PathStart(a, a->def->path);
     Unk47A900("queen_weightedTexD1.tga", 0x22);
     LockdownSetCallback("queen enter", Queen2Entered);
     LockdownSetCallback("last straw", Queen2LastStraw);
@@ -1207,7 +1207,7 @@ int Queen2Run(ACTOR *a)
         Unk4062B0(a, 784.0f, 824.0f);
     else
         Unk4062B0(a, 1248.0f, 1288.0f);
-    a->unk034 = 0.4f;
+    a->pathSpeed = 0.4f;
     g_q2Health = 1.0f;
     return 0;
 }
@@ -1300,7 +1300,7 @@ int Queen2Update(ACTOR *a)
     }
     switch (ai->state) {
     case 1:
-        Unk479200(a);
+        PathStep(a);
         if (d < 8.0f) {
             AiSetState(ai, 2);
             Unk4064E0(a, 1350.0f, 1650.0f, Queen2RunCb);
@@ -1311,16 +1311,16 @@ int Queen2Update(ACTOR *a)
         break;
     case 3:
         if (g_q2LastStraw) {
-            if (a->unk024 < 1900.0f)
-                a->unk024 = a->unk024 + 1.0f;
-            if (a->unk024 > 1900.0f) {
-                a->unk024 = a->unk024 - 1.0f;
+            if (a->pathT < 1900.0f)
+                a->pathT = a->pathT + 1.0f;
+            if (a->pathT > 1900.0f) {
+                a->pathT = a->pathT - 1.0f;
                 g_q2Leave = 1;
             }
-            a->unk030 = 0;
-            Unk479200(a);
+            a->pathStep = 0.0f;
+            PathStep(a);
         } else {
-            Unk479430(a);
+            PathUpdateSpeed(a);
         }
         if (d < 8.0f) {
             if (g_q2LastStraw)

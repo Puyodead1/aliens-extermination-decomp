@@ -164,7 +164,7 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
         break;
     case 23:
         memcpy(&arg, data, 4);
-        Unk477BC0(arg);
+        SpawnDelete(arg);
         break;
     case 24:
         memcpy(&arg, data, 4);

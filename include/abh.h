@@ -42,6 +42,12 @@ typedef struct VEC3 {
     float x, y, z;
 } VEC3;
 
+/* A path or keyframe sample (scene paths, model animation), 0x18 bytes. */
+typedef struct PATH_KEY {
+    VEC3 pos;
+    VEC3 ang;
+} PATH_KEY;
+
 /* Special weapon of a player (PLAYER+0x2FC). */
 typedef struct WEAPON {
     int type;                       /* 0x00: 6 = rocket launcher */
@@ -140,7 +146,7 @@ typedef struct MODEL_STATE {
     int anim;                       /* 0x08 */
     char unk0C[0x28 - 0x0C];
     void (*onAnimEnd)();            /* 0x28 */
-    int unk2C;
+    PATH_KEY *keys;                 /* 0x2C: keyframes (PathAnimate) */
     int frames;                     /* 0x30 */
 } MODEL_STATE;
 
@@ -149,7 +155,11 @@ typedef struct ACTOR_INST {
     float matrix[16];               /* 0x000 */
     char unk040[0x80 - 0x40];
     MODEL_STATE *model;             /* 0x080 */
-    char unk084[0x3B8 - 0x84];
+    char unk084[0x394 - 0x84];
+    struct ACTOR *attach;           /* 0x394: actor this part rides on */
+    int bone;                       /* 0x398: bone of attach */
+    VEC3 attachOfs;                 /* 0x39C: offset in bone space */
+    char unk3A8[0x3B8 - 0x3A8];
     int unk3B8;
     float unk3BC;
     float unk3C0;
@@ -269,13 +279,13 @@ struct ACTOR {
     int state;                      /* 0x018 */
     float health;                   /* 0x01C: 1.0 = full */
     char unk020[0x24 - 0x20];
-    float unk024;
-    int unk028;
-    float unk02C;
-    int unk030;
-    float unk034;                   /* 0x034: path speed */
-    char unk038[0x3C - 0x38];
-    int unk03C;
+    float pathT;                    /* 0x024: position along pathKeys */
+    float pathStart;                /* 0x028: PathStep wraps back to it */
+    float pathEnd;                  /* 0x02C: last key */
+    float pathStep;                 /* 0x030: added to pathT per frame */
+    float pathSpeed;                /* 0x034: units per frame (PathUpdateSpeed) */
+    float pathFrame;                /* 0x038: camera frame at PathStart */
+    PATH_KEY *pathKeys;             /* 0x03C */
     int unk040;
     ACTOR *parent;                  /* 0x044: SpawnChild */
     char unk048[0x4C - 0x48];
@@ -286,7 +296,9 @@ struct ACTOR {
     VEC3 pos;                       /* 0x05C */
     VEC3 ang;                       /* 0x068 */
     float scale[3];                 /* 0x074 */
-    char unk080[0xA4 - 0x80];
+    VEC3 basePos;                   /* 0x080: PathAnimate origin */
+    VEC3 baseAng;                   /* 0x08C */
+    char unk098[0xA4 - 0x98];
     float unkA4;                    /* 0x0A4: horizontal extent for culling */
     float unkA8;                    /* 0x0A8: vertical extent */
     float unkAC;                    /* 0x0AC: near distance, > 99 never culled */
@@ -675,10 +687,6 @@ void  Unk44BFE0(VEC3 *v, float *m, VEC3 *out);
 void  Unk44C4D0(VEC3 *v, float *m, VEC3 *out);
 void  Unk45D530(int n);
 void  Unk45DA10(int n);
-ACTOR *Unk478940(ACTOR_DEF *def, BODY *body);
-void  Unk479130(ACTOR *a, char *path);
-void  Unk479200(ACTOR *a);
-int   Unk479430(ACTOR *a);
 void  Unk47A900(char *name, int n);
 void  Unk47F370(int n, float health, float armor, int flag, int m);
 float SettingGetF(int id);                                      /* 0x480740 */
@@ -796,7 +804,6 @@ void  Unk43C420(void);
 void  Unk43C4E0(void);
 void  Unk43C5A0(void);
 void  Unk43CB10(char **data, int *count, int arg);
-void  Unk477BC0(int arg);
 void  Unk4866A0(float x);
 void  Unk486AD0(int x);
 void  Unk486B20(void);
@@ -1172,18 +1179,6 @@ int   Unk45A170(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45B640(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45C140(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45CD80(ACTOR *a, PLAYER *p, char *hit);
-void  Unk477CF0(ACTOR *a);
-void  Unk477DE0(ACTOR *a);
-void  Unk477ED0(ACTOR *a);
-void  Unk477FD0(ACTOR *a);
-void  Unk4780C0(ACTOR *a);
-void  Unk4781B0(ACTOR *a);
-void  Unk4782A0(ACTOR *a);
-void  Unk478390(ACTOR *a);
-void  Unk478480(ACTOR *a);
-void  Unk478570(ACTOR *a);
-void  Unk478840(ACTOR *a);
-void  Unk4795B0(ACTOR *a);
 
 /* spawn.c */
 int   SpawnCount(void);
@@ -1215,6 +1210,36 @@ void  SpawnPlace(int type);
 void  SpawnDuplicate(void);
 int   SpawnNewId(void);
 ACTOR *SpawnAtCamera(int type);
+void  SpawnDelete(int id);
+void  SpawnAttach20070(ACTOR *a);
+void  SpawnAttach20071(ACTOR *a);
+void  SpawnAttach20043_477ED0(ACTOR *a);
+void  SpawnAttach20043_477FD0(ACTOR *a);
+void  SpawnAttach20044(ACTOR *a);
+void  SpawnAttach20045(ACTOR *a);
+void  SpawnAttach20046(ACTOR *a);
+void  SpawnAttach20041(ACTOR *a);
+void  SpawnAttach20072(ACTOR *a);
+void  SpawnAttach20092(ACTOR *a);
+void  SpawnAttach20040(ACTOR *a);
+void  SpawnAttach2001D(ACTOR *a);
+void  SpawnAttach2013F(ACTOR *a);
+ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body);
+void  PathSlerp(ACTOR *a);
+void  PathLerp(ACTOR *a);
+void  PathStart(ACTOR *a, char *name);
+int   PathStep(ACTOR *a);
+int   PathSync(ACTOR *a);
+int   PathSyncLerp(ACTOR *a);
+int   PathUpdateSpeed(ACTOR *a);
+int   PathAnimate(ACTOR *a);
+int   PathAnimateFixed(ACTOR *a);
+ACTOR *Unk43A110(int type, BODY *body);  /* ActorAlloc onto an existing body */
+void  Unk44EA30(float *q, VEC3 *ang);    /* quaternion from Euler angles */
+void  Unk44BAB0(float *q0, float *q1, float *out, float t);   /* slerp */
+void  Unk44FA90(VEC3 *ang, float *q);    /* Euler angles from quaternion */
+ACTOR *Unk4395F0(int id);              /* finds the actor spawned from record id */
+void  Unk456A30(ACTOR *a);              /* onUpdate: follow ACTOR_INST.attach */
 int   Unk439A90(void);                  /* counts live creatures */
 void  Unk43BF50(ACTOR *a);              /* editor: pick */
 void  Unk43CBD0(int type);              /* editor: retype the picked actor */

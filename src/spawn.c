@@ -1,8 +1,11 @@
 /*
  * spawn.c - spawn files (.spn): the per-level list of ACTOR_DEF records,
- * sorted by spawn time, and the actor setup for each spawned type.
+ * sorted by spawn time, the actor setup for each spawned type, and
+ * actors following scene paths and keyframes. The original file was
+ * probably gameobj.c ("DIV0 gameobj_update_spline_speed").
  */
 #include "abh.h"
+#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -350,8 +353,8 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onHitTest = Unk41CF40;
         a->onDraw = Unk41C810;
         SkinAttachShadow(body, 0x29);
-        Unk478840(a);
-        Unk477ED0(a);
+        SpawnAttach2013F(a);
+        SpawnAttach20043_477ED0(a);
         break;
     case 0x10004:
         a->onTouch = Unk416120;
@@ -359,23 +362,23 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onInit = Unk415F70;
         SkinAttachExtra(body, 5);
         SkinAttachShadow(body, 10);
-        Unk477FD0(a);
+        SpawnAttach20043_477FD0(a);
         switch (g_unkA058B8 % 14) {
         case 1:
-            Unk477CF0(a);
-            Unk477DE0(a);
+            SpawnAttach20070(a);
+            SpawnAttach20071(a);
             break;
         case 5:
-            Unk477CF0(a);
+            SpawnAttach20070(a);
             break;
         case 9:
-            Unk477DE0(a);
+            SpawnAttach20071(a);
             break;
         default:
-            Unk478390(a);
+            SpawnAttach20041(a);
         }
         g_unkA058B8++;
-        Unk4780C0(a);
+        SpawnAttach20044(a);
         break;
     case 0x10005:
         a->onTouch = Unk416120;
@@ -383,11 +386,11 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onInit = Unk415F70;
         SkinAttachExtra(body, 0xC);
         SkinAttachShadow(body, 10);
-        Unk477FD0(a);
-        Unk4781B0(a);
-        Unk4782A0(a);
-        Unk478390(a);
-        Unk478480(a);
+        SpawnAttach20043_477FD0(a);
+        SpawnAttach20045(a);
+        SpawnAttach20046(a);
+        SpawnAttach20041(a);
+        SpawnAttach20072(a);
         break;
     case 0x10009:
         a->onTouch = Unk416120;
@@ -395,9 +398,9 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onInit = Unk415F70;
         SkinAttachExtra(body, 0xD);
         SkinAttachShadow(body, 10);
-        Unk477FD0(a);
-        Unk478570(a);
-        Unk478390(a);
+        SpawnAttach20043_477FD0(a);
+        SpawnAttach20092(a);
+        SpawnAttach20041(a);
         break;
     case 0x1000A:
         a->onTouch = Unk416120;
@@ -405,7 +408,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onInit = Unk415F70;
         SkinAttachExtra(body, 0xF);
         SkinAttachShadow(body, 10);
-        Unk477FD0(a);
+        SpawnAttach20043_477FD0(a);
         break;
     case 0x10006:
         a->onTouch = Unk408E10;
@@ -710,7 +713,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
     case 0x20140:
         a->onUpdate = Unk456D30;
         a->onTouch = Unk456250;
-        Unk479130(a, a->def->path);
+        PathStart(a, a->def->path);
         break;
     case 0x20011:
         inst = &a->inst;
@@ -849,7 +852,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
     case 0x200FE:
         a->onTouch = Unk456250;
         a->onUpdate = Unk456D30;
-        Unk479130(a, a->def->path);
+        PathStart(a, a->def->path);
         break;
     case 0x201E6:
         a->onTouch = Unk456250;
@@ -857,7 +860,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
     case 0x201E5:
         a->onTouch = Unk456250;
         a->onUpdate = Unk456D30;
-        Unk479130(a, a->def->path);
+        PathStart(a, a->def->path);
         break;
     case 0x20098:
         Unk44D700(mat, &def->ang, &def->pos);
@@ -915,12 +918,12 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         inst = &a->inst;
         if (inst->model->frames) {
             Unk43A540(a);
-            a->unk03C = inst->model->unk2C;
-            a->unk028 = 0;
-            a->unk024 = 0.0f;
-            a->unk030 = 0;
-            a->unk02C = (float)inst->model->frames;
-            Unk4795B0(a);
+            a->pathKeys = inst->model->keys;
+            a->pathStart = 0.0f;
+            a->pathT = 0.0f;
+            a->pathStep = 0.0f;
+            a->pathEnd = (float)inst->model->frames;
+            PathAnimate(a);
         }
     }
     if (g_debugFlags & 0x2000000) {
@@ -1276,4 +1279,596 @@ ACTOR *SpawnAtCamera(int type)
     d->ai.unk00 = 1;
     d->ai.unk04 = 0;
     return SpawnActor(d);
+}
+
+/* Editor (PUG 23): deletes record id and its actor. */
+// FUNCTION: ABH 0x477bc0
+void SpawnDelete(int id)
+{
+    ACTOR_DEF *d;
+    ACTOR *a;
+    int n;
+
+    d = SpawnFind(id);
+    if (d == NULL)
+        return;
+    n = (int)&g_spawns[g_spawnCount - 1] - (int)d;
+    n /= sizeof(ACTOR_DEF);
+    if (n)
+        memmove(d, d + 1, n * sizeof(ACTOR_DEF));
+    g_spawnCount--;
+    if (g_spawnNext == d && g_spawnNext < g_spawns + g_spawnCount)
+        d++;
+    a = Unk4395F0(id);
+    if (a)
+        ActorRemove(a);
+}
+
+/* Parts pinned to a bone of a creature (weapons, gear); Unk456A30 keeps
+ * them there. */
+// FUNCTION: ABH 0x477cf0
+void SpawnAttach20070(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20070, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 6;
+    inst->attachOfs.x = 0.081f;
+    inst->attachOfs.y = 0.026f;
+    inst->attachOfs.z = 0.0f;
+    c->ang.x = 1.0531666f;
+    c->ang.y = 1.5707964f;
+    c->ang.z = 0.0f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x477de0
+void SpawnAttach20071(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20071, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 6;
+    inst->attachOfs.x = 0.046f;
+    inst->attachOfs.y = 0.034f;
+    inst->attachOfs.z = 0.0f;
+    c->ang.x = 1.0531666f;
+    c->ang.y = 1.5707964f;
+    c->ang.z = 0.0f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x477ed0
+void SpawnAttach20043_477ED0(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20043, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 31;
+    inst->attachOfs.x = -0.127f;
+    inst->attachOfs.y = 0.013f;
+    inst->attachOfs.z = -0.051f;
+    c->ang.x = -1.6010778f;
+    c->ang.y = -0.010855948f;
+    c->ang.z = 2.05f;
+    c->onUpdate = Unk456A30;
+    c->state = 8;
+}
+
+// FUNCTION: ABH 0x477fd0
+void SpawnAttach20043_477FD0(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20043, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 31;
+    inst->attachOfs.x = -0.127f;
+    inst->attachOfs.y = 0.013f;
+    inst->attachOfs.z = -0.051f;
+    c->ang.x = -1.6010778f;
+    c->ang.y = -0.010855948f;
+    c->ang.z = 1.85f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x4780c0
+void SpawnAttach20044(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20044, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 2;
+    inst->attachOfs.x = 0.032f;
+    inst->attachOfs.y = -0.147f;
+    inst->attachOfs.z = 0.134f;
+    c->ang.x = 0.3567802f;
+    c->ang.y = 1.220055f;
+    c->ang.z = -1.4336833f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x4781b0
+void SpawnAttach20045(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20045, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 4;
+    inst->attachOfs.x = -0.029f;
+    inst->attachOfs.y = 0.111f;
+    inst->attachOfs.z = 0.16f;
+    c->ang.x = -3.1415927f;
+    c->ang.y = -0.021659538f;
+    c->ang.z = 2.005907f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x4782a0
+void SpawnAttach20046(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20046, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 0;
+    inst->attachOfs.x = 0.009f;
+    inst->attachOfs.y = 0.04f;
+    inst->attachOfs.z = -0.228f;
+    c->ang.x = 2.26364f;
+    c->ang.y = 1.2754344f;
+    c->ang.z = 0.7041706f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x478390
+void SpawnAttach20041(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20041, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 6;
+    inst->attachOfs.x = 0.07f;
+    inst->attachOfs.y = 0.029f;
+    inst->attachOfs.z = 0.0f;
+    c->ang.x = 1.0531666f;
+    c->ang.y = 1.5707964f;
+    c->ang.z = 0.0f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x478480
+void SpawnAttach20072(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20072, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 16;
+    inst->attachOfs.x = -0.016f;
+    inst->attachOfs.y = 0.003f;
+    inst->attachOfs.z = -0.004f;
+    c->ang.x = 2.65496f;
+    c->ang.y = -0.11922344f;
+    c->ang.z = -0.2822721f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x478570
+void SpawnAttach20092(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20092, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 7;
+    inst->attachOfs.x = 0.104f;
+    inst->attachOfs.y = 0.038f;
+    inst->attachOfs.z = 0.024f;
+    c->ang.x = 0.0f;
+    c->ang.y = 1.181553f;
+    c->ang.z = 0.72703433f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x478660
+void SpawnAttach20040(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x20040, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 20;
+    inst->attachOfs.x = -0.1f;
+    inst->attachOfs.y = 0.104f;
+    inst->attachOfs.z = 0.0f;
+    c->ang.x = -0.09669124f;
+    c->ang.y = 1.5707964f;
+    c->ang.z = 0.0f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x478750
+void SpawnAttach2001D(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x2001D, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 14;
+    inst->attachOfs.x = 0.43f;
+    inst->attachOfs.y = 0.0f;
+    inst->attachOfs.z = 0.0f;
+    c->ang.x = -0.09669124f;
+    c->ang.y = 1.5707964f;
+    c->ang.z = 0.0f;
+    c->onUpdate = Unk456A30;
+}
+
+// FUNCTION: ABH 0x478840
+void SpawnAttach2013F(ACTOR *a)
+{
+    ACTOR *c;
+    ACTOR_INST *inst;
+
+    c = SpawnChild(a, 0x2013F, a->def);
+    inst = &c->inst;
+    inst->attach = a;
+    inst->bone = 6;
+    inst->attachOfs.x = 0.117f;
+    inst->attachOfs.y = -0.075f;
+    inst->attachOfs.z = 0.036f;
+    c->ang.x = 1.0531666f;
+    c->ang.y = 1.5707964f;
+    c->ang.z = 0.0f;
+    c->onUpdate = Unk456A30;
+    c->state = 8;
+}
+
+/* SpawnActor for a body that already exists (queen guards): only the
+ * types that can be respawned that way get callbacks. */
+// FUNCTION: ABH 0x478940
+ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body)
+{
+    ACTOR *a;
+    BODY *b;
+    VEC3 down;
+    VEC3 hit;
+    VEC3 normal;
+
+    a = Unk43A110(def->type, body);
+    if (a == NULL)
+        return NULL;
+    def->actor = a;
+    a->unk00C = def->id;
+    a->def = def;
+    a->pos.x = def->pos.x;
+    a->pos.y = def->pos.y;
+    a->pos.z = def->pos.z;
+    a->ang.x = def->ang.x;
+    a->ang.y = def->ang.y;
+    a->ang.z = def->ang.z;
+    down.x = 0.0f;
+    down.y = -50.0f;
+    down.z = 0.0f;
+    if (Unk42B150(&a->pos, &down, &hit, &normal))
+        a->unk180 = hit.y;
+    else
+        a->unk180 = a->pos.y;
+    if (def->flags & 0x20)
+        a->unk1C8 = 1;
+    a->state = 1;
+
+    switch (a->unk014) {
+    case 0x10000:
+        b = a->body;
+        b->ai.state = 1;
+        b->ai.defParams = &def->ai;
+        b->ai.params = b->ai.defParams;
+        b->ai.unkA4 = 1;
+        b->ai.unkA0 = 0;
+        break;
+    case 0x20000:
+        a->onTouch = Unk4568D0;
+        a->health = 0.1f;
+        break;
+    }
+
+    switch (def->type) {
+    case 0x1000F:
+        a->onTouch = Unk40D320;
+        a->onUpdate = Unk40D430;
+        a->onInit = Unk40CD80;
+        a->unk5C8 = Unk40CE40;
+        SkinAttachShadow(b, 0x2A);
+        break;
+    case 0x40000:
+        a->onUpdate = Unk41A0D0;
+        a->onInit = Unk419A40;
+        a->onTouch = Unk419E90;
+        a->onDraw = Unk4198E0;
+        a->onHitTest = Unk419DD0;
+        break;
+    case 0x40001:
+        a->onUpdate = Unk4123D0;
+        a->onInit = Unk411B70;
+        a->onTouch = Unk411EA0;
+        a->onDraw = Unk4119A0;
+        a->onHitTest = Unk411DE0;
+        break;
+    case 0x200A9: case 0x200AA: case 0x200AB: case 0x200AC: case 0x20141:
+        a->onDraw = PickupDraw;
+        a->onUpdate = PickupAnimate;
+        a->onTouch = PickupTouch;
+        a->onInit = PickupInit;
+        break;
+    }
+
+    if (a->onInit)
+        a->onInit(a);
+    return a;
+}
+
+/* Places a on its path at pathT: position lerped, angles slerped between
+ * the two nearest keys. */
+// FUNCTION: ABH 0x478d50
+void PathSlerp(ACTOR *a)
+{
+    PATH_KEY *k0;
+    PATH_KEY *k1;
+    int hi;
+    int lo;
+    float q0[4];
+    float q1[4];
+    float q[4];
+    float f;
+    VEC3 ang;
+
+    if (g_paused)
+        return;
+    if (a->pathKeys == NULL) {
+        DebugPrintf("Spline set to NULL");
+        return;
+    }
+    lo = (int)floor(a->pathT);
+    k0 = &a->pathKeys[lo];
+    Unk44EA30(q0, &k0->ang);
+    hi = (int)ceil(a->pathT);
+    k1 = &a->pathKeys[hi];
+    Unk44EA30(q1, &k1->ang);
+    f = fmod(a->pathT, 1.0);
+    Unk44BAB0(q0, q1, q, f);
+    Unk44FA90(&ang, q);
+    a->pos.x = (1.0f - f) * k0->pos.x + f * k1->pos.x;
+    a->pos.y = (1.0f - f) * k0->pos.y + f * k1->pos.y;
+    a->pos.z = (1.0f - f) * k0->pos.z + f * k1->pos.z;
+    a->ang.x = ang.x;
+    a->ang.y = ang.y;
+    a->ang.z = ang.z;
+}
+
+/* PathSlerp with the angles lerped too. */
+// FUNCTION: ABH 0x478f40
+void PathLerp(ACTOR *a)
+{
+    PATH_KEY *k0;
+    PATH_KEY *k1;
+    int hi;
+    int lo;
+    float f;
+
+    if (g_paused)
+        return;
+    if (a->pathKeys == NULL) {
+        DebugPrintf("Spline set to NULL");
+        return;
+    }
+    lo = (int)floor(a->pathT);
+    k0 = &a->pathKeys[lo];
+    hi = (int)ceil(a->pathT);
+    k1 = &a->pathKeys[hi];
+    f = fmod(a->pathT, 1.0);
+    a->pos.x = (1.0f - f) * k0->pos.x + f * k1->pos.x;
+    a->pos.y = (1.0f - f) * k0->pos.y + f * k1->pos.y;
+    a->pos.z = (1.0f - f) * k0->pos.z + f * k1->pos.z;
+    a->ang.x = (1.0f - f) * k0->ang.x + f * k1->ang.x;
+    a->ang.y = (1.0f - f) * k0->ang.y + f * k1->ang.y;
+    a->ang.z = (1.0f - f) * k0->ang.z + f * k1->ang.z;
+}
+
+/* Puts a at the start of scene path name. */
+// FUNCTION: ABH 0x479130
+void PathStart(ACTOR *a, char *name)
+{
+    a->pathKeys = SceneGetDataB(name);
+    if (a->pathKeys == NULL)
+        return;
+    a->pathStart = 0.0f;
+    a->pathEnd = SceneGetCountB(name) - 1;
+    a->pathT = 0.0f;
+    a->pathStep = 1.0f;
+    a->pathSpeed = 0.016666668f;
+    a->pathFrame = SceneGetUnk4C(name);
+    PathSlerp(a);
+}
+
+/* One key per frame; wraps to pathStart. Nonzero on wrap. */
+// FUNCTION: ABH 0x479200
+int PathStep(ACTOR *a)
+{
+    int done;
+
+    done = 0;
+    PathSlerp(a);
+    if (!g_paused)
+        a->pathT += a->pathStep;
+    if (a->pathT >= a->pathEnd) {
+        done = 1;
+        a->pathT = a->pathStart;
+    }
+    return done;
+}
+
+/* Keys locked to the camera frame since PathStart. Nonzero at the end. */
+// FUNCTION: ABH 0x4792b0
+int PathSync(ACTOR *a)
+{
+    float t;
+    int done;
+
+    done = 0;
+    t = Unk486CE0();
+    if ((t -= a->pathFrame) < 0.0f)
+        t = 0.0f;
+    if (t >= a->pathEnd) {
+        t = a->pathEnd - 1.0f;
+        done = 1;
+    }
+    a->pathT = t;
+    PathSlerp(a);
+    return done;
+}
+
+// FUNCTION: ABH 0x479370
+int PathSyncLerp(ACTOR *a)
+{
+    float t;
+    int done;
+
+    done = 0;
+    t = Unk486CE0();
+    if ((t -= a->pathFrame) < 0.0f)
+        t = 0.0f;
+    if (t >= a->pathEnd) {
+        t = a->pathEnd - 1.0f;
+        done = 1;
+    }
+    a->pathT = t;
+    PathLerp(a);
+    return done;
+}
+
+/* Moves at pathSpeed units per frame whatever the key spacing. Nonzero
+ * at the end (or without a path). */
+// FUNCTION: ABH 0x479430
+int PathUpdateSpeed(ACTOR *a)
+{
+    PATH_KEY *k0;
+    PATH_KEY *k1;
+    int i;
+    float d;
+
+    PathSlerp(a);
+    if (a->pathKeys == NULL) {
+        DebugPrintf("Spline set to NULL");
+        return 1;
+    }
+    if (a->pathT >= a->pathEnd) {
+        a->pathStep = 0.0f;
+    } else {
+        i = (int)a->pathT;
+        k0 = &a->pathKeys[i];
+        k1 = &a->pathKeys[i + 1];
+        if ((d = Unk44B560(&k0->pos, &k1->pos)) != 0.0f) {
+            a->pathStep = a->pathSpeed / d;
+        } else {
+            DebugPrintf("DIV0 gameobj_update_spline_speed");
+            a->pathStep = 0.1f;
+        }
+    }
+    if (!g_paused)
+        a->pathT += a->pathStep;
+    if (a->pathT >= a->pathEnd) {
+        a->pathT = a->pathEnd;
+        return 1;
+    }
+    return 0;
+}
+
+/* Model keyframes relative to the spawn pose (basePos/baseAng).
+ * Nonzero at the last key. */
+// FUNCTION: ABH 0x4795b0
+int PathAnimate(ACTOR *a)
+{
+    PATH_KEY *k;
+    int i;
+    VEC3 p;
+    float mat[16];
+
+    i = (int)a->pathT;
+    k = &a->pathKeys[i];
+    p.x = k->pos.x;
+    p.y = k->pos.y;
+    p.z = k->pos.z;
+    a->ang.x = a->baseAng.x + k->ang.x;
+    a->ang.y = a->baseAng.y + k->ang.y;
+    a->ang.z = a->baseAng.z + k->ang.z;
+    MatrixFromEuler(mat, &a->baseAng);
+    Unk44BFE0(&p, mat, &p);
+    a->pos.x = p.x + a->basePos.x;
+    a->pos.y = p.y + a->basePos.y;
+    a->pos.z = p.z + a->basePos.z;
+    a->pathT += g_unk7162420 * a->pathStep;
+    if (a->pathT >= a->pathEnd) {
+        a->pathT = a->pathEnd - 1.0f;
+        return 1;
+    }
+    return 0;
+}
+
+/* PathAnimate keeping the current angles. */
+// FUNCTION: ABH 0x479750
+int PathAnimateFixed(ACTOR *a)
+{
+    PATH_KEY *k;
+    int i;
+    VEC3 p;
+    float mat[16];
+
+    i = (int)a->pathT;
+    k = &a->pathKeys[i];
+    p.x = k->pos.x;
+    p.y = k->pos.y;
+    p.z = k->pos.z;
+    MatrixFromEuler(mat, &a->ang);
+    Unk44BFE0(&p, mat, &p);
+    a->pos.x = p.x + a->basePos.x;
+    a->pos.y = p.y + a->basePos.y;
+    a->pos.z = p.z + a->basePos.z;
+    a->pathT += g_unk7162420 * a->pathStep;
+    if (a->pathT >= a->pathEnd) {
+        a->pathT = a->pathEnd - 1.0f;
+        return 1;
+    }
+    return 0;
 }

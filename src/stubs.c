@@ -644,6 +644,12 @@ void Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h,
 {
 }
 
+// STUB: ABH 0x4395f0
+ACTOR *Unk4395F0(int id)
+{
+    return 0;
+}
+
 // STUB: ABH 0x439910
 void ActorRemove(ACTOR *a)
 {
@@ -663,6 +669,12 @@ int Unk439E30(int lock)
 
 // STUB: ABH 0x43a080
 ACTOR *ActorAlloc(int type)
+{
+    return 0;
+}
+
+// STUB: ABH 0x43a110
+ACTOR *Unk43A110(int type, BODY *body)
 {
     return 0;
 }
@@ -952,6 +964,11 @@ void MatMul(float *a, float *b, float *out)
 {
 }
 
+// STUB: ABH 0x44bab0
+void Unk44BAB0(float *q0, float *q1, float *out, float t)
+{
+}
+
 // STUB: ABH 0x44bfe0
 void Unk44BFE0(VEC3 *v, float *m, VEC3 *out)
 {
@@ -1002,6 +1019,11 @@ void MatrixFromEuler(float *m, VEC3 *ang)
 {
 }
 
+// STUB: ABH 0x44ea30
+void Unk44EA30(float *q, VEC3 *ang)
+{
+}
+
 // STUB: ABH 0x44f340
 float FastSin(float x)
 {
@@ -1012,6 +1034,11 @@ float FastSin(float x)
 float FastCos(float x)
 {
     return 0;
+}
+
+// STUB: ABH 0x44fa90
+void Unk44FA90(VEC3 *ang, float *q)
+{
 }
 
 // STUB: ABH 0x44fec0
@@ -1156,6 +1183,11 @@ int Unk4568D0(ACTOR *a, PLAYER *p, char *hit)
     return 0;
 }
 
+// STUB: ABH 0x456a30
+void Unk456A30(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x456b30
 void Unk456B30(ACTOR *a)
 {
@@ -1280,93 +1312,6 @@ void SoundPlay3D(int id, int channel, int flags, float volume, float pitch, VEC3
 
 // STUB: ABH 0x45e950
 void Unk45E950(int n, int flags)
-{
-}
-
-// STUB: ABH 0x477bc0
-void Unk477BC0(int arg)
-{
-}
-
-// STUB: ABH 0x477cf0
-void Unk477CF0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x477de0
-void Unk477DE0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x477ed0
-void Unk477ED0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x477fd0
-void Unk477FD0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x4780c0
-void Unk4780C0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x4781b0
-void Unk4781B0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x4782a0
-void Unk4782A0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x478390
-void Unk478390(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x478480
-void Unk478480(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x478570
-void Unk478570(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x478840
-void Unk478840(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x478940
-ACTOR *Unk478940(ACTOR_DEF *def, BODY *body)
-{
-    return 0;
-}
-
-// STUB: ABH 0x479130
-void Unk479130(ACTOR *a, char *path)
-{
-}
-
-// STUB: ABH 0x479200
-void Unk479200(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x479430
-int Unk479430(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4795b0
-void Unk4795B0(ACTOR *a)
 {
 }
 

@@ -71,6 +71,15 @@
 // LIBRARY: ABH 0x4984c0 SYMBOL
 // _sprintf
 
+// LIBRARY: ABH 0x498620 SYMBOL
+// _floor
+
+// LIBRARY: ABH 0x498760 SYMBOL
+// _fmod
+
+// LIBRARY: ABH 0x4987a0 SYMBOL
+// _ceil
+
 // LIBRARY: ABH 0x4988e0 SYMBOL
 // __CIsqrt
 
