@@ -56,6 +56,10 @@ int g_unkA058BC;
 // GLOBAL: ABH 0x9f06c0
 IMAGE g_unk9F06C0[1];
 
+/* glActiveTextureARB, from wglGetProcAddress (set at 0x491F17). */
+// GLOBAL: ABH 0x6090be0
+void (__stdcall *g_glActiveTextureARB)(unsigned int unit);
+
 /* Shared scratch string, used all over the game. Size unknown. */
 // GLOBAL: ABH 0x6a2e1e0
 char g_tmpStr[256];

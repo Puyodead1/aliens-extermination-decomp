@@ -153,7 +153,7 @@ int ActorDrawAnimParts(ACTOR *a)
     GlLoadMatrix(g_viewMatrix);
     Unk4440D0(&body->skel->pos, 1.0f);
     Unk48A6C0(mesh);
-    Unk47ACB0(Unk47AF00(body->texId), mesh->tex2);
+    TexBind2(TexGet(body->texId), mesh->tex2);
     SkinTransformFlash(mesh->skin, body->skel, mesh->verts, mesh->bones, body->parts);
     SkinCopySeams(mesh);
     SkinBinormals(mesh->verts, mesh->vertCount);
@@ -173,7 +173,7 @@ int ActorDrawAnim(ACTOR *a)
     GlLoadMatrix(g_viewMatrix);
     Unk4440D0(&body->skel->pos, 1.0f);
     Unk48A6C0(mesh);
-    Unk47ACB0(Unk47AF00(body->texId), mesh->tex2);
+    TexBind2(TexGet(body->texId), mesh->tex2);
     SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
     SkinCopySeams(mesh);
     SkinBinormals(mesh->verts, mesh->vertCount);

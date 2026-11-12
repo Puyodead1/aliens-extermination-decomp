@@ -269,11 +269,11 @@ void MessageDraw(void)
             x = 400.0f + m->x - w / 2.0f;
             y = 300.0f + m->y - h / 2.0f;
             Unk490380(x - b, y - b, x + w + b, y + h + b * 2, 0xff00, 0xb0000000, 2.0f);
-            Unk4798A0(0x27, 400.0f, y - b);
+            SpriteDraw(0x27, 400.0f, y - b);
             if (m->unk34)
-                Unk4798A0(0x2c, 400.0f, y + h + b * 2);
+                SpriteDraw(0x2c, 400.0f, y + h + b * 2);
             else
-                Unk4798A0(0x2b, 400.0f, y + h + b * 2);
+                SpriteDraw(0x2b, 400.0f, y + h + b * 2);
             if (m->unk20) {
                 elapsed = (TimerMicroseconds() - m->start) / 16666;
                 if (Unk47E120(m->text, elapsed, x, y))

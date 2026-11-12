@@ -1004,6 +1004,16 @@ void Unk44C6A0(VEC3 *v, float *m, VEC3 *out, float w)
 {
 }
 
+// STUB: ABH 0x44c8a0
+void Unk44C8A0(float *m, float x, float y, float z)
+{
+}
+
+// STUB: ABH 0x44cea0
+void Unk44CEA0(float angle, float *m)
+{
+}
+
 // STUB: ABH 0x44d700
 void Unk44D700(float *m, VEC3 *ang, VEC3 *pos)
 {
@@ -1315,42 +1325,6 @@ void Unk45E950(int n, int flags)
 {
 }
 
-// STUB: ABH 0x4798a0
-void Unk4798A0(int id, float x, float y)
-{
-}
-
-// STUB: ABH 0x479a70
-void Unk479A70(int n, float x, float y, unsigned int color)
-{
-}
-
-// STUB: ABH 0x47a480
-void Unk47A480(char *file, int id, int flags)
-{
-}
-
-// STUB: ABH 0x47a900
-void Unk47A900(char *name, int n)
-{
-}
-
-// STUB: ABH 0x47acb0
-void Unk47ACB0(void *tex, void *tex2)
-{
-}
-
-// STUB: ABH 0x47aeb0
-void Unk47AEB0(int id)
-{
-}
-
-// STUB: ABH 0x47af00
-void *Unk47AF00(int id)
-{
-    return 0;
-}
-
 // STUB: ABH 0x47c090
 void Unk47C090(PLAYER *p, unsigned int type, char *hit)
 {
@@ -1535,6 +1509,11 @@ void Unk490780(int tex, float x0, float y0, float u0, float v0, float x1, float 
 {
 }
 
+// STUB: ABH 0x490940
+void Unk490940(int tex, float x0, float y0, float u0, float v0, float x1, float y1, float u1, float v1, unsigned int color, float *m)
+{
+}
+
 // STUB: ABH 0x492ec0
 void Unk492EC0(int arg)
 {
@@ -1608,6 +1587,12 @@ void Unk4957E0(void)
 
 // STUB: ABH 0x496000
 void *PoolAlloc(void *pool, int size)
+{
+    return 0;
+}
+
+// STUB: ABH 0x496100
+int PoolRelease(void *pool, void *top)
 {
     return 0;
 }

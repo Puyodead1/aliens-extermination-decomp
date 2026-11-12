@@ -75,7 +75,7 @@ void SelectStart(void)
             Unk4243F0(2);
     } else if (SettingGet(0x19)) {
         Unk493900(2);
-        Unk47A900("selectscreen.tga", 0x381);
+        TexReload("selectscreen.tga", 0x381);
         Unk423A00(0x4000);
     } else {
         for (i = 0; i < g_numPlayers; i++) {
@@ -280,7 +280,7 @@ void SelectDraw(void)
         for (i = 0; i < g_numPlayers; i++) {
             p = &g_players[i];
             if (p->state == PLAYER_DEAD)
-                Unk479A70(1, p->slots[3].x, p->slots[3].y, p->color3);
+                SpriteDrawColor(1, p->slots[3].x, p->slots[3].y, p->color3);
         }
         secs = t / 60 + 1;
         sprintf(g_tmpStr, "%d", secs);

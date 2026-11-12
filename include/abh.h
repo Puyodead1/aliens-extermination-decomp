@@ -414,6 +414,20 @@ typedef struct MESSAGE {
     int unk34;                      /* 0x34: may be skipped */
 } MESSAGE;
 
+/* Texture slot (tex.c), 0x68 bytes. */
+typedef struct TEXTURE {
+    int unk00;
+    unsigned int flags;             /* 0x04: bit 0 loaded */
+    void *pool;                     /* 0x08: g_memPool when loaded */
+    int w, h;                       /* 0x0C */
+    char name[64];                  /* 0x14 */
+    unsigned int glId;              /* 0x54 */
+    unsigned char *data;            /* 0x58: pixels, until uploaded */
+    int components;                 /* 0x5C: GL_RGB / GL_RGBA */
+    int format;                     /* 0x60: GL_BGR_EXT / GL_BGRA_EXT */
+    int bpp;                        /* 0x64: bytes per pixel */
+} TEXTURE;
+
 /* Texture atlas entry, 0x30 bytes. */
 typedef struct IMAGE {
     float x, y;
@@ -555,6 +569,8 @@ extern VEC3 g_unkA05728;               /* owner unknown, a zero vector */
 extern float g_rotY90[4];               /* 0x520F48: Euler angles, quarter turn about Y */
 extern int g_unkA058B8, g_unkA058BC;    /* SpawnActor counters, owner unknown */
 extern void *g_memPool;
+extern void (__stdcall *g_glActiveTextureARB)(unsigned int unit);
+extern TEXTURE g_textures[];
 extern int g_clearBlack;
 extern float g_clearAlpha, g_clearRed, g_clearGreen, g_clearBlue;
 extern float g_fogStart, g_fogEnd, g_fogScale;
@@ -570,6 +586,8 @@ extern unsigned int g_levelsDone;       /* 0x71638B8: level bits */
 extern int g_unk71633EC;
 extern int g_unk7163814;
 extern int g_unk7163904;
+extern IMAGE g_sprites[];                /* HUD atlas, texture 1 */
+extern IMAGE g_sprites46[];
 extern IMAGE g_unk9F06C0[];             /* image table, owner unknown */
 void ParseCommandLine(char *cmdline);
 int  LogEnabled(void);
@@ -634,6 +652,7 @@ void  __cdecl KeyDown(unsigned char key, int x, int y);           /* 0x4940B0 */
 void  __cdecl SpecialKeyDown(int key, int x, int y);              /* 0x494590 */
 void  Unk4957E0(void);
 void *PoolAlloc(void *pool, int size);          /* 0x496000 */
+int   PoolRelease(void *pool, void *top);       /* 0x496100: free back to top */
 void  ZsysPowerup(void);                        /* 0x496AC0 */
 void  __cdecl Display(void);                    /* 0x496E10 */
 
@@ -687,7 +706,6 @@ void  Unk44BFE0(VEC3 *v, float *m, VEC3 *out);
 void  Unk44C4D0(VEC3 *v, float *m, VEC3 *out);
 void  Unk45D530(int n);
 void  Unk45DA10(int n);
-void  Unk47A900(char *name, int n);
 void  Unk47F370(int n, float health, float armor, int flag, int m);
 float SettingGetF(int id);                                      /* 0x480740 */
 void  Unk4865A0(float *rect);
@@ -747,7 +765,6 @@ void  Unk45D8D0(int n, int m);
 void  Unk45D950(int id, int n);
 void  Unk45DAC0(int n);
 void  Unk45E950(int n, int flags);
-void  Unk4798A0(int id, float x, float y);
 int   Unk47E120(char *text, int n, float x, float y);
 void  Unk47E500(char *text, float *w, float *h);   /* text size */
 void  Unk486060(int n);
@@ -760,8 +777,6 @@ void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
 /* Called from skins.c; names and return types provisional. */
 void  Unk450980(int type);                                      /* preload actor type */
 void  Unk452020(int type, int tex1, int tex2);
-void  Unk47A480(char *file, int id, int flags);                 /* load texture */
-void  Unk47AEB0(int id);
 
 /* Called from draw.c; names and return types provisional. */
 void  Unk42D1C0(void);                                          /* profiler frame start */
@@ -769,8 +784,6 @@ void  Unk42D210(int n);                                         /* profiler mark
 void  Unk42EB70(BODY *body);
 int   Unk444780(VEC3 *pos, int light, float *m, float ground);
 void  Unk4440D0(VEC3 *pos, float s);
-void  Unk47ACB0(void *tex, void *tex2);
-void *Unk47AF00(int id);                                        /* texture by id */
 void  Unk48A3F0(MESH *mesh);
 void  Unk48A6C0(MESH *mesh);
 void  Unk48A790(MESH *mesh);
@@ -788,9 +801,42 @@ void  Unk44C6A0(VEC3 *v, float *m, VEC3 *out, float w);
 
 /* Called from select.c; names and return types provisional. */
 void  Unk4243F0(unsigned int level);            /* start a level */
-void  Unk479A70(int n, float x, float y, unsigned int color);
 void  Unk4814D0(int player);
 void  Unk481610(int player);
+void *TexUnkData(void);
+void  TexFree(TEXTURE *t);
+void  TexFreePool(void *pool);
+void  TexMakeChecker(void);
+int   TexInit(void);
+TEXTURE *TexLoad(char *file, unsigned int id, int flags);
+void  TexClamp(void);
+TEXTURE *TexReload(char *name, int id);
+void  TexBind(TEXTURE *t);
+void  TexBind2(TEXTURE *t0, TEXTURE *t1);
+void  TexBindUnit2(TEXTURE *t);
+void  TexBindId(int id);
+TEXTURE *TexGet(int id);
+int   TexLoaded(int id);
+void  TgaReadPixels(FILE *fp, int n, int bpp, unsigned char *dst);
+int   TgaLoad(char *name, TEXTURE *t);
+int   TexMemUsed(void);
+int   TgaParse(unsigned char *src, TEXTURE *t);
+TEXTURE *TexFromTga(unsigned char *src, int id, int flags);
+void  GlObjReset(void);
+unsigned int GlGenList(void);
+unsigned int GlGenTexture(void);
+void  GlFreeAll(int unused);
+void  SpriteDraw(int id, float x, float y);
+void  SpriteDrawScaled(int id, float x, float y, float scale, unsigned int color);
+void  SpriteDrawColor(int id, float x, float y, unsigned int color);
+void  SpriteDrawColor379(int id, float x, float y, unsigned int color);
+void  SpriteDrawDir(int id, float x, float y, float dir, unsigned int color);
+void  SpriteDrawRot(int id, float x, float y, float angle, float scale, unsigned int color);
+void  SpriteDrawRot46(int id, float x, float y, float angle, float scale, unsigned int color);
+void  Unk44CEA0(float angle, float *m);            /* rotation about z */
+void  Unk44C8A0(float *m, float x, float y, float z);   /* scale */
+void  Unk490940(int tex, float x0, float y0, float u0, float v0,
+                float x1, float y1, float u1, float v1, unsigned int color, float *m);
 void  Unk490780(int tex, float x0, float y0, float u0, float v0,
                 float x1, float y1, float u1, float v1, unsigned int color);
 void  Unk493900(int n);

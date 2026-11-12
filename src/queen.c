@@ -1087,7 +1087,7 @@ int Queen2Init(ACTOR *a)
     ai = &body->ai;
     a->health = 1.0f;
     PathStart(a, a->def->path);
-    Unk47A900("queen_weightedTexD1.tga", 0x22);
+    TexReload("queen_weightedTexD1.tga", 0x22);
     LockdownSetCallback("queen enter", Queen2Entered);
     LockdownSetCallback("last straw", Queen2LastStraw);
     Queen2Run(a);

@@ -31,6 +31,8 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | draw.c (0x46F5F0..0x47013B) | 7 | 100 % |
 | skins.c (0x470190..0x473460) | 15 | 100 % |
 | spawn.c (0x473470..0x479858) | 53 | 100 % |
+| sprite.c (0x4798A0..0x479F9D) | 7 | 100 % |
+| tex.c (0x479FE0..0x47BB45) | 23 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 

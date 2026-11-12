@@ -385,7 +385,7 @@ void SkinPreload(int level)
     case 0x10012:
         s = g_skinTab + 52;
         s->needed = 1;
-        Unk47A480("Victim_A_WeightedTex1D.tga", 0x37C, 0);
+        TexLoad("Victim_A_WeightedTex1D.tga", 0x37C, 0);
         SkinPreload(0x10006);
     }
 }
@@ -431,8 +431,8 @@ int SkinLevelStart(int level)
             s->loaded = 0;
             s->stage = 0;
         } else {
-            Unk47AEB0(s->tex1Id);
-            Unk47AEB0(s->tex2Id);
+            TexBindId(s->tex1Id);
+            TexBindId(s->tex2Id);
         }
     }
     n = SpawnCount();
@@ -509,20 +509,20 @@ int SkinLoadStep(SKIN *s)
     switch (s->stage) {
     case 0:
         if (s->tex1[0]) {
-            Unk47A480(s->tex1, s->tex1Id, 0);
+            TexLoad(s->tex1, s->tex1Id, 0);
         }
         break;
     case 1:
         if (s->tex2[0] && s->tex2Id) {
-            Unk47A480(s->tex2, s->tex2Id, 0);
+            TexLoad(s->tex2, s->tex2Id, 0);
         }
         break;
     case 2:
         SkinLoadFile(mesh, s->file);
         break;
     case 3:
-        mesh->tex1 = Unk47AF00(s->tex1Id);
-        mesh->tex2 = Unk47AF00(s->tex2Id);
+        mesh->tex1 = TexGet(s->tex1Id);
+        mesh->tex2 = TexGet(s->tex2Id);
         s->loaded = 1;
         if (!g_memPool) {
             s->keep = 1;

@@ -20,6 +20,8 @@ OBJECTS := \
 	draw \
 	skins \
 	spawn \
+	sprite \
+	tex \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).
