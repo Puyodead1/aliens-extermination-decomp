@@ -16,7 +16,7 @@ int ActorDrawSimple(ACTOR *a)
     GlLoadMatrix(g_viewMatrix);
     Unk4440D0(&body->skel->pos, 1.0f);
     Unk48A790(mesh);
-    Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+    SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
     SkinCopySeams2(mesh);
     SkinBinormalsFlat(mesh->verts, mesh->vertCount);
     if (a == g_unk716345C && (g_unk71637D0 & 0x20)) {
@@ -42,13 +42,13 @@ int ActorDrawCreature(ACTOR *a)
         Unk48A6C0(mesh);
         Unk42D210(0xE);
         if (g_debugFlags & 0x80000000) {
-            Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+            SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
             Unk42D210(0xF);
             SkinCopySeams2(mesh);
             Unk42D210(0x11);
             SkinBinormalsFlat(mesh->verts, mesh->vertCount);
         } else {
-            Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+            SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
             Unk42D210(0xF);
             SkinCopySeams(mesh);
             Unk42D210(0x11);
@@ -58,7 +58,7 @@ int ActorDrawCreature(ACTOR *a)
         Unk48A3F0(mesh);
         Unk48D890(0xB02, mesh->prims, mesh->verts);
         Unk42D210(0xE);
-        Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+        SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
         Unk42D210(0xF);
         SkinCopySeams(mesh);
         Unk42D210(0x11);
@@ -74,7 +74,7 @@ int ActorDrawCreature(ACTOR *a)
     }
     if (body->extra) {
         mesh = body->extra;
-        Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+        SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
         SkinCopySeams(mesh);
         SkinBinormals(mesh->verts, mesh->vertCount);
         Unk48A6C0(mesh);
@@ -82,7 +82,7 @@ int ActorDrawCreature(ACTOR *a)
     }
     if ((g_debugFlags & 0x10) && body->shadow) {
         mesh = body->shadow;
-        Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+        SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
         SkinCopySeams(mesh);
         Unk48D890(0x205, mesh->prims, mesh->verts);
         Unk48C400(1.0f, g_unk520E28);
@@ -103,7 +103,7 @@ int ActorDrawHighlight(ACTOR *a, float *rect)
     GlLoadMatrix(g_viewMatrix);
     Unk4440D0(&body->skel->pos, 1.0f);
     Unk48A6C0(mesh);
-    Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+    SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
     SkinCopySeams(mesh);
     SkinBinormals(mesh->verts, mesh->vertCount);
     Unk48D890(0xF10, mesh->prims, mesh->verts);
@@ -126,14 +126,14 @@ int ActorDrawParts(ACTOR *a)
     GlLoadMatrix(g_viewMatrix);
     Unk4440D0(&body->skel->pos, 1.0f);
     Unk48A6C0(mesh);
-    Unk472880(mesh->skin, body->skel, mesh->verts, mesh->bones, body->parts);
+    SkinTransformFlash(mesh->skin, body->skel, mesh->verts, mesh->bones, body->parts);
     SkinCopySeamsAll(mesh);
     SkinBinormals(mesh->verts, mesh->vertCount);
     Unk48D890(0xB12, 6, mesh->verts);
     Unk48F300(mesh);
     if ((g_debugFlags & 0x10) && body->shadow) {
         mesh = body->shadow;
-        Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+        SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
         SkinCopySeams(mesh);
         Unk48D890(0x205, mesh->prims, mesh->verts);
         Unk48C400(1.0f, g_unk520E28);
@@ -154,7 +154,7 @@ int ActorDrawAnimParts(ACTOR *a)
     Unk4440D0(&body->skel->pos, 1.0f);
     Unk48A6C0(mesh);
     Unk47ACB0(Unk47AF00(body->texId), mesh->tex2);
-    Unk472880(mesh->skin, body->skel, mesh->verts, mesh->bones, body->parts);
+    SkinTransformFlash(mesh->skin, body->skel, mesh->verts, mesh->bones, body->parts);
     SkinCopySeams(mesh);
     SkinBinormals(mesh->verts, mesh->vertCount);
     Unk48D890(0xB12, 6, mesh->verts);
@@ -174,7 +174,7 @@ int ActorDrawAnim(ACTOR *a)
     Unk4440D0(&body->skel->pos, 1.0f);
     Unk48A6C0(mesh);
     Unk47ACB0(Unk47AF00(body->texId), mesh->tex2);
-    Unk472000(mesh->skin, body->skel, mesh->verts, mesh->bones);
+    SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
     SkinCopySeams(mesh);
     SkinBinormals(mesh->verts, mesh->vertCount);
     Unk48F300(mesh);
@@ -197,7 +197,7 @@ int ActorDrawShadow(ACTOR *a)
         mesh = body->shadow;
         MatMul(g_viewMatrix, m, view);
         GlLoadMatrix(view);
-        SkinTransform(mesh->skin, (float (*)[16])body->skel, mesh->verts, mesh->bones);
+        SkinTransform(mesh->skin, body->skel, mesh->verts, mesh->bones);
         SkinCopySeams(mesh);
         Unk48D890(0x609, mesh->prims, mesh->verts);
         Unk48F300(mesh);

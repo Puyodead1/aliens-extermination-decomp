@@ -186,11 +186,16 @@ typedef struct AI_CTRL {
     unsigned int state;             /* 0xB0 */
 } AI_CTRL;
 
-/* Animated skeleton of a creature. */
+/* Animated skeleton of a creature: one 4x4 matrix per bone. pos is the
+ * translation row of the root bone. */
 typedef struct SKEL {
-    char unk000[0x30];
-    VEC3 pos;                       /* 0x030 */
-    char unk03C[0x500 - 0x3C];
+    union {
+        float bones[20][16];        /* 0x000 */
+        struct {
+            char unk000[0x30];
+            VEC3 pos;               /* 0x030 */
+        };
+    };
     float matrix[16];               /* 0x500 */
 } SKEL;
 
@@ -378,7 +383,7 @@ typedef struct MESH_VERT {
     VEC3 normal;                    /* 0x0C */
     float u, v;                     /* 0x18 */
     float side;                     /* 0x20: binormal sign */
-    int unk24;
+    float glow;                     /* 0x24: hit flash (SkinTransformFlash) */
     VEC3 tangent;                   /* 0x28 */
     VEC3 binormal;                  /* 0x34 */
 } MESH_VERT;
@@ -719,7 +724,6 @@ void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
 /* Called from skins.c; names and return types provisional. */
 void  Unk450980(int type);                                      /* preload actor type */
 void  Unk452020(int type, int tex1, int tex2);
-void  Unk4731A0(int *skin, SKEL *skel, MESH_VERT *verts, int bones);
 int   Unk473470(void);                                          /* spawn record count */
 SPAWN *Unk4734A0(int i);
 void  Unk47A480(char *file, int id, int flags);                 /* load texture */
@@ -731,8 +735,6 @@ void  Unk42D210(int n);                                         /* profiler mark
 void  Unk42EB70(BODY *body);
 int   Unk444780(VEC3 *pos, int light, float *m, int n);
 void  Unk4440D0(VEC3 *pos, float s);
-void  Unk472000(int *skin, SKEL *skel, MESH_VERT *verts, int bones);
-void  Unk472880(int *skin, SKEL *skel, MESH_VERT *verts, int bones, BODY_PART *parts);
 void  Unk47ACB0(void *tex, void *tex2);
 void *Unk47AF00(int id);                                        /* texture by id */
 void  Unk48A3F0(MESH *mesh);
@@ -945,6 +947,9 @@ int   SkinLoadStep(SKIN *s);
 int   SkinLoadFile(MESH *mesh, char *file);
 int   ActorCulled(ACTOR *a);
 void  SkinUpdateRigid(BODY *body, MESH *mesh);
+void  SkinTransformFast(int *data, SKEL *skel, MESH_VERT *verts, int bones);
+void  SkinTransformFlash(int *data, SKEL *skel, MESH_VERT *verts, int bones, BODY_PART *parts);
+void  SkinTransformRigid(int *data, SKEL *skel, MESH_VERT *verts, int bones);
 
 /* ---- draw.c (0x46F5F0..0x47013B) -------------------------------------- */
 int   ActorDrawSimple(ACTOR *a);
@@ -959,7 +964,7 @@ int   ActorDrawShadow(ACTOR *a);
 void  SkinCopySeams(MESH *mesh);
 void  SkinCopySeams2(MESH *mesh);
 void  SkinCopySeamsAll(MESH *mesh);
-void  SkinTransform(int *data, float (*mats)[16], MESH_VERT *verts, int bones);
+void  SkinTransform(int *data, SKEL *skel, MESH_VERT *verts, int bones);
 void  SkinBinormals(MESH_VERT *v, int n);
 void  SkinBinormalsFlat(MESH_VERT *v, int n);
 

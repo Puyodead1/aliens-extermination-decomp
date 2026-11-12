@@ -83,7 +83,7 @@ void SkinCopySeamsAll(MESH *mesh)
         d->tangent.x = s->tangent.x;
         d->tangent.y = s->tangent.y;
         d->tangent.z = s->tangent.z;
-        d->unk24 = s->unk24;
+        d->glow = s->glow;
     }
 }
 
@@ -93,7 +93,7 @@ void SkinCopySeamsAll(MESH *mesh)
  * vertices with a weight.
  */
 // FUNCTION: ABH 0x46f160
-void SkinTransform(int *data, float (*mats)[16], MESH_VERT *verts, int bones)
+void SkinTransform(int *data, SKEL *skel, MESH_VERT *verts, int bones)
 {
     int i;
     float *m;
@@ -104,7 +104,7 @@ void SkinTransform(int *data, float (*mats)[16], MESH_VERT *verts, int bones)
 
     p = data;
     for (i = 0; i < bones; i++) {
-        m = mats[i];
+        m = skel->bones[i];
         n = *p;
         p++;
         e = (SKIN_INF *)p;

@@ -630,6 +630,263 @@ int ActorCulled(ACTOR *a)
 // FUNCTION: ABH 0x471f80
 void SkinUpdateRigid(BODY *body, MESH *mesh)
 {
-    Unk4731A0(mesh->skin, body->skel, mesh->verts, mesh->bones);
+    SkinTransformRigid(mesh->skin, body->skel, mesh->verts, mesh->bones);
     SkinCopySeams(mesh);
+}
+
+/* Transforms by the bone matrix m, written out for speed. */
+#define XF_POINT(m, c)  (x * m[c] + y * m[4 + c] + z * m[8 + c] + m[12 + c])
+#define XF_DIR(m, c)    (x * m[c] + y * m[4 + c] + z * m[8 + c])
+#define LOAD(vec)       x = (vec).x; y = (vec).y; z = (vec).z
+
+/* SkinTransform with the matrix products inlined. */
+// FUNCTION: ABH 0x472000
+void SkinTransformFast(int *data, SKEL *skel, MESH_VERT *verts, int bones)
+{
+    float x;
+    float y;
+    float z;
+    float w;
+    int i;
+    float *m;
+    int n;
+    MESH_VERT *v;
+    SKIN_INF *e;
+    int *p;
+
+    p = data;
+    for (i = 0; i < bones; i++) {
+        m = skel->bones[i];
+        n = *p;
+        p++;
+        e = (SKIN_INF *)p;
+        while (n > 0) {
+            v = &verts[e->index];
+            LOAD(e->pos);
+            v->pos.x = XF_POINT(m, 0);
+            v->pos.y = XF_POINT(m, 1);
+            v->pos.z = XF_POINT(m, 2);
+            LOAD(e->normal);
+            v->normal.x = XF_DIR(m, 0);
+            v->normal.y = XF_DIR(m, 1);
+            v->normal.z = XF_DIR(m, 2);
+            LOAD(e->tangent);
+            v->tangent.x = XF_DIR(m, 0);
+            v->tangent.y = XF_DIR(m, 1);
+            v->tangent.z = XF_DIR(m, 2);
+            n--;
+            e++;
+        }
+        p = (int *)e;
+        n = *p;
+        p++;
+        e = (SKIN_INF *)p;
+        while (n > 0) {
+            v = &verts[e->index];
+            w = e->weight;
+            LOAD(e->pos);
+            v->pos.x = XF_POINT(m, 0) * w;
+            v->pos.y = XF_POINT(m, 1) * w;
+            v->pos.z = XF_POINT(m, 2) * w;
+            LOAD(e->normal);
+            v->normal.x = XF_DIR(m, 0) * w;
+            v->normal.y = XF_DIR(m, 1) * w;
+            v->normal.z = XF_DIR(m, 2) * w;
+            LOAD(e->tangent);
+            v->tangent.x = XF_DIR(m, 0) * w;
+            v->tangent.y = XF_DIR(m, 1) * w;
+            v->tangent.z = XF_DIR(m, 2) * w;
+            n--;
+            e++;
+        }
+        p = (int *)e;
+        n = *p;
+        p++;
+        e = (SKIN_INF *)p;
+        while (n > 0) {
+            v = &verts[e->index];
+            w = e->weight;
+            LOAD(e->pos);
+            v->pos.x += XF_POINT(m, 0) * w;
+            v->pos.y += XF_POINT(m, 1) * w;
+            v->pos.z += XF_POINT(m, 2) * w;
+            LOAD(e->normal);
+            v->normal.x += XF_DIR(m, 0) * w;
+            v->normal.y += XF_DIR(m, 1) * w;
+            v->normal.z += XF_DIR(m, 2) * w;
+            LOAD(e->tangent);
+            v->tangent.x += XF_DIR(m, 0) * w;
+            v->tangent.y += XF_DIR(m, 1) * w;
+            v->tangent.z += XF_DIR(m, 2) * w;
+            n--;
+            e++;
+        }
+        p = (int *)e;
+    }
+}
+
+/* SkinTransformFast that also sets each vertex's glow from the bone's
+ * hit flash and counts the flash down. */
+// FUNCTION: ABH 0x472880
+void SkinTransformFlash(int *data, SKEL *skel, MESH_VERT *verts, int bones, BODY_PART *parts)
+{
+    float x;
+    float y;
+    float z;
+    float w;
+    int i;
+    float *m;
+    int n;
+    MESH_VERT *v;
+    SKIN_INF *e;
+    int *p;
+
+    p = data;
+    for (i = 0; i < bones; i++) {
+        m = skel->bones[i];
+        n = *p;
+        p++;
+        e = (SKIN_INF *)p;
+        while (n > 0) {
+            v = &verts[e->index];
+            LOAD(e->pos);
+            v->pos.x = XF_POINT(m, 0);
+            v->pos.y = XF_POINT(m, 1);
+            v->pos.z = XF_POINT(m, 2);
+            LOAD(e->normal);
+            v->normal.x = XF_DIR(m, 0);
+            v->normal.y = XF_DIR(m, 1);
+            v->normal.z = XF_DIR(m, 2);
+            LOAD(e->tangent);
+            v->tangent.x = XF_DIR(m, 0);
+            v->tangent.y = XF_DIR(m, 1);
+            v->tangent.z = XF_DIR(m, 2);
+            if (parts->flash) {
+                v->glow = 0.5f;
+            } else {
+                v->glow = 0;
+            }
+            n--;
+            e++;
+        }
+        p = (int *)e;
+        n = *p;
+        p++;
+        e = (SKIN_INF *)p;
+        while (n > 0) {
+            v = &verts[e->index];
+            w = e->weight;
+            LOAD(e->pos);
+            v->pos.x = XF_POINT(m, 0) * w;
+            v->pos.y = XF_POINT(m, 1) * w;
+            v->pos.z = XF_POINT(m, 2) * w;
+            LOAD(e->normal);
+            v->normal.x = XF_DIR(m, 0) * w;
+            v->normal.y = XF_DIR(m, 1) * w;
+            v->normal.z = XF_DIR(m, 2) * w;
+            LOAD(e->tangent);
+            v->tangent.x = XF_DIR(m, 0) * w;
+            v->tangent.y = XF_DIR(m, 1) * w;
+            v->tangent.z = XF_DIR(m, 2) * w;
+            if (parts->flash) {
+                v->glow = w * 0.5f;
+            } else {
+                v->glow = 0;
+            }
+            n--;
+            e++;
+        }
+        p = (int *)e;
+        n = *p;
+        p++;
+        e = (SKIN_INF *)p;
+        while (n > 0) {
+            v = &verts[e->index];
+            w = e->weight;
+            LOAD(e->pos);
+            v->pos.x += XF_POINT(m, 0) * w;
+            v->pos.y += XF_POINT(m, 1) * w;
+            v->pos.z += XF_POINT(m, 2) * w;
+            LOAD(e->normal);
+            v->normal.x += XF_DIR(m, 0) * w;
+            v->normal.y += XF_DIR(m, 1) * w;
+            v->normal.z += XF_DIR(m, 2) * w;
+            LOAD(e->tangent);
+            v->tangent.x += XF_DIR(m, 0) * w;
+            v->tangent.y += XF_DIR(m, 1) * w;
+            v->tangent.z += XF_DIR(m, 2) * w;
+            if (parts->flash) {
+                v->glow += w * 0.5f;
+            }
+            n--;
+            e++;
+        }
+        p = (int *)e;
+        if (parts->flash > 0) {
+            parts->flash--;
+        }
+        parts++;
+    }
+}
+
+/*
+ * For rigid pieces: transforms positions and normals only, and stores in
+ * the tangent slot the index and weight of the bone with the most
+ * influence on each vertex.
+ */
+// FUNCTION: ABH 0x4731a0
+void SkinTransformRigid(int *data, SKEL *skel, MESH_VERT *verts, int bones)
+{
+    int i;
+    float *m;
+    int n;
+    MESH_VERT *v;
+    SKIN_INF *e;
+    int *p;
+
+    p = data;
+    for (i = 0; i < bones; i++) {
+        m = skel->bones[i];
+        n = *p;
+        p++;
+        e = (SKIN_INF *)p;
+        while (n > 0) {
+            v = &verts[e->index];
+            Unk44BFE0(&e->pos, m, &v->pos);
+            Unk44C4D0(&e->normal, m, &v->normal);
+            v->tangent.x = i;
+            v->tangent.y = e->weight;
+            n--;
+            e++;
+        }
+        p = (int *)e;
+        n = *p;
+        p++;
+        e = (SKIN_INF *)p;
+        while (n > 0) {
+            v = &verts[e->index];
+            Unk44C0E0(&e->pos, m, &v->pos, e->weight);
+            Unk44C5B0(&e->normal, m, &v->normal, e->weight);
+            v->tangent.x = i;
+            v->tangent.y = e->weight;
+            n--;
+            e++;
+        }
+        p = (int *)e;
+        n = *p;
+        p++;
+        e = (SKIN_INF *)p;
+        while (n > 0) {
+            v = &verts[e->index];
+            Unk44C1E0(&e->pos, m, &v->pos, e->weight);
+            Unk44C6A0(&e->normal, m, &v->normal, e->weight);
+            if (e->weight > v->tangent.y && e->weight > v->tangent.y) {
+                v->tangent.x = i;
+                v->tangent.y = e->weight;
+            }
+            n--;
+            e++;
+        }
+        p = (int *)e;
+    }
 }

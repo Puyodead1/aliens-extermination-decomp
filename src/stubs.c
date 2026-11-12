@@ -601,21 +601,6 @@ void Unk45E950(int n, int flags)
 {
 }
 
-// STUB: ABH 0x472000
-void Unk472000(int *skin, SKEL *skel, MESH_VERT *verts, int bones)
-{
-}
-
-// STUB: ABH 0x472880
-void Unk472880(int *skin, SKEL *skel, MESH_VERT *verts, int bones, BODY_PART *parts)
-{
-}
-
-// STUB: ABH 0x4731a0
-void Unk4731A0(int *skin, SKEL *skel, MESH_VERT *verts, int bones)
-{
-}
-
 // STUB: ABH 0x473470
 int Unk473470(void)
 {
