@@ -269,6 +269,12 @@ int Unk40CE40(ACTOR *a, PLAYER *p, HIT *hit)
     return 0;
 }
 
+// STUB: ABH 0x40cfc0
+int Unk40CFC0(ACTOR *a, VEC3 *dir, int quiet)
+{
+    return 0;
+}
+
 // STUB: ABH 0x40d320
 int Unk40D320(ACTOR *a, PLAYER *p, char *hit)
 {
@@ -277,41 +283,6 @@ int Unk40D320(ACTOR *a, PLAYER *p, char *hit)
 
 // STUB: ABH 0x40d430
 void Unk40D430(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x40d780
-int Unk40D780(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x40d9c0
-int Unk40D9C0(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x40ddc0
-int Unk40DDC0(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x40e470
-int Unk40E470(ACTOR *a, VEC3 *p, float radius)
-{
-    return 0;
-}
-
-// STUB: ABH 0x40e630
-int Unk40E630(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x40fb40
-void Unk40FB40(ACTOR *a)
 {
 }
 

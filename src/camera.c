@@ -703,7 +703,7 @@ void BossCamSkip(PLAYER *p)
             LoaderShowBar(bc->actor);
             break;
         case 4:
-            Unk40D780(bc->actor);
+            DragonActivate(bc->actor);
             break;
         case 8:
             QueenActivate(bc->actor);

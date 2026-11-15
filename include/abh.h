@@ -1411,7 +1411,7 @@ void PickupUpdate(ACTOR *a);
 int  PickupTouch(ACTOR *a, PLAYER *p, char *hit);
 int  PickupSpawn(int type, float *pos, int unused);
 int  PickupToss(int type, int unused, VEC3 pos);
-int  PickupTossForward(int type, int unused, VEC3 pos);
+int  PickupTossForward(int type, VEC3 pos, int unused);
 DROP *DropPick(DROP *table);
 int  PickupDraw(ACTOR *a);
 int  PickupsRemove(void);
@@ -1648,11 +1648,6 @@ int   Unk40CD80(ACTOR *a);
 int   Unk40CE40(ACTOR *a, PLAYER *p, HIT *hit);
 int   Unk40D320(ACTOR *a, PLAYER *p, char *hit);
 void  Unk40D430(ACTOR *a);
-int   Unk40D9C0(ACTOR *a);
-int   Unk40DDC0(ACTOR *a);
-int   Unk40E470(ACTOR *a, VEC3 *p, float radius);
-int   Unk40E630(ACTOR *a, PLAYER *p, char *hit);
-void  Unk40FB40(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -1807,7 +1802,6 @@ void  CamWorldToScreen(VEC3 *world, VEC3 *screen);
 void  CamSetupFixed(void);
 AI_CTRL *Unk404C20(ACTOR *a);          /* the actor's AI controller */
 int   Unk409D50(ACTOR *a);             /* boss activation, level 1 */
-int   Unk40D780(ACTOR *a);             /* boss activation, level 3 */
 void  MatRotAxis(VEC3 *axis, float angle, float *m);  /* rotation about an axis */
 void  MatFromAngles(float *m, VEC3 *ang);  /* rotation from Euler angles */
 void  MatFromEulerXYZ(float *m, VEC3 *ang);  /* rotation from Euler angles */
@@ -3154,5 +3148,23 @@ int   EggHitTest(ACTOR *a, VEC3 *p, float radius);
 int   EggTouch(ACTOR *a, PLAYER *p, HIT *hit);
 int   EggScript(ACTOR *a);
 int   EggUpdate(ACTOR *a);
+
+
+/* dragon.c */
+QANIM *DragonAnimFind(int id);
+int   DragonActivate(ACTOR *a);
+int   DragonInit(ACTOR *a);
+void  DragonEscortSet(ACTOR *a, int dead);
+int   DragonDraw(ACTOR *a);
+int   DragonScannerUpdate(ACTOR *a);
+void  DragonDie(ACTOR *a);
+int   DragonHurt(ACTOR *a, float dmg, float armorDmg);
+int   DragonHitTest(ACTOR *a, VEC3 *p, float radius);
+int   DragonTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   DragonEscortIn(ACTOR *a);
+int   DragonUpdate(ACTOR *a);
+int   DragonDrawHud(ACTOR *a);
+int   DragonDrop(VEC3 pos);
+int   Unk40CFC0(ACTOR *a, VEC3 *dir, int quiet);
 
 #endif /* ABH_H */

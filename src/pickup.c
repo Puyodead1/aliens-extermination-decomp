@@ -199,7 +199,7 @@ int PickupToss(int type, int unused, VEC3 pos)
 }
 
 // FUNCTION: ABH 0x465990
-int PickupTossForward(int type, int unused, VEC3 pos)
+int PickupTossForward(int type, VEC3 pos, int unused)
 {
     VEC3 target;
     VEC3 dir;

@@ -446,11 +446,11 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SkinAttachShadow(body, 0x17);
         break;
     case 0x1000C:
-        a->onTouch = Unk40E630;
-        a->onUpdate = Unk40FB40;
-        a->onInit = Unk40D9C0;
-        a->onDraw = Unk40DDC0;
-        a->onHitTest = Unk40E470;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))DragonTouch;
+        a->onUpdate = (void (*)(ACTOR *))DragonUpdate;
+        a->onInit = DragonInit;
+        a->onDraw = DragonDraw;
+        a->onHitTest = DragonHitTest;
         SkinAttachShadow(body, 0x25);
         break;
     case 0x1000F:
