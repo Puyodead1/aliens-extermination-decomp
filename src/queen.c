@@ -205,11 +205,11 @@ int QueenBreath(ACTOR *a)
     v.x = 0;
     v.y = -sin(0.34906587f);
     v.z = cos(0.34906587f);
-    Unk44C4D0(&v, body->skel->matrix, &v);
+    MatRotate(&v, body->skel->matrix, &v);
     v2.x = 0;
     v2.y = -0.4f;
     v2.z = 0.6f;
-    Unk44BFE0(&v2, body->skel->matrix, &v2);
+    MatTransform(&v2, body->skel->matrix, &v2);
     size = 0.05f;
     for (i = 0.2f; 0.7f * t > i; i += 0.005f) {
         Unk4380F0(&v2, &v, i * t, g_unk520EF8, g_unk520F08, size);
@@ -1047,11 +1047,11 @@ int Queen2Breath(ACTOR *a)
     v.x = 0;
     v.y = -sin(0.34906587f);
     v.z = cos(0.34906587f);
-    Unk44C4D0(&v, body->skel->matrix, &v);
+    MatRotate(&v, body->skel->matrix, &v);
     v2.x = 0;
     v2.y = -0.4f;
     v2.z = 0.6f;
-    Unk44BFE0(&v2, body->skel->matrix, &v2);
+    MatTransform(&v2, body->skel->matrix, &v2);
     size = 0.05f;
     i = 0.2f;
     Unk4380F0(&v2, &v, i * t, g_unk520EF8, g_unk520F08, size);
@@ -1146,7 +1146,7 @@ int Queen2Hurt(ACTOR *a)
         if (g_activePlayers > 1)
             dmg = dmg * 0.5f;
         CamGetPos(&cam);
-        d = Unk44B560(&a->pos, &cam);
+        d = VecDist(&a->pos, &cam);
         if (d > 20.0f)
             dmg = 0;
         g_q2Health = g_q2Health - dmg;
@@ -1165,7 +1165,7 @@ int Queen2HitTest(ACTOR *a, VEC3 *p, float radius)
     body = a->body;
     if (a->state != 1)
         return 0;
-    d = Unk44B560(&body->skel->pos, p);
+    d = VecDist(&body->skel->pos, p);
     if (d < radius)
         Queen2Hurt(a);
     return 0;
@@ -1289,7 +1289,7 @@ int Queen2Update(ACTOR *a)
     Queen2Breath(a);
     Queen2Nop(a);
     CamGetPos(&cam);
-    d = Unk44B560(&g_q2->pos, &cam);
+    d = VecDist(&g_q2->pos, &cam);
     body = a->body;
     ai = &body->ai;
     if (!g_paused)

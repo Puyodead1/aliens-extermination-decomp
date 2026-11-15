@@ -1070,10 +1070,6 @@ void  MenuMessage(char *text);
 void  Unk4271E0(int i, int count);
 void  ConsolePrint(char *text);                 /* 0x42F3D0 */
 int   __cdecl main(int argc, char **argv);      /* 0x44AA60 */
-float FSqrt(float x);                           /* 0x44B200 */
-float VecNormalize(float *v);                   /* 0x44B360, returns length */
-float VecLength(float *v);                      /* 0x44B750 */
-float VecDot(float *a, float *b);               /* 0x44B8D0 */
 float FastSin(float x);                         /* 0x44F340, polynomial */
 float FastCos(float x);                         /* 0x44F460, polynomial */
 void *PoolAlloc(int pool, int size);            /* 0x496000 */
@@ -1093,9 +1089,6 @@ void  Unk43D8F0(PLAYER *p);
 void  Unk43D9B0(PLAYER *p);
 void  Unk43DE50(PLAYER *p);
 void  FxSpawn(FX_DESC *fx);                     /* 0x444A30 */
-void  GlLoadMatrix(float *m);                   /* 0x44AEF0 */
-float Unk44B260(float x);
-float VecSetLength(float *v, float len);        /* 0x44B460 */
 void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
 void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
 void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
@@ -1123,7 +1116,6 @@ void  Unk426380(void);
 ACTOR *Unk439470(void);                         /* boss actor of the current stage */
 char *Unk426DD0(int player);                     /* credit prompt text */
 char *Unk426ED0(int player);                     /* credits text */
-int   Unk44AE00(float *v, float target, float step);   /* move v toward target, 1 when there */
 void  MeshBindPowerup(MESH *mesh);                    /* MODEL.bind */
 
 /* Called from queen.c; names and return types provisional. */
@@ -1144,9 +1136,8 @@ void  *Unk435CD0(int n, VEC3 *pos, void *p, int type, int m);  /* spawns a model
 void  Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float size);
 void  Unk438640(VEC3 *pos, char *p);
 void  Unk44A9D0(ACTOR *a);
-float Unk44B560(VEC3 *a, VEC3 *b);                              /* distance */
-void  Unk44BFE0(VEC3 *v, float *m, VEC3 *out);
-void  Unk44C4D0(VEC3 *v, float *m, VEC3 *out);
+void  MatTransform(VEC3 *v, float *m, VEC3 *out);
+void  MatRotate(VEC3 *v, float *m, VEC3 *out);
 void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
 void  BossBarResetTrail(int bar, float health, float armor);
 void  BossBarHold(void);
@@ -1185,10 +1176,9 @@ void  HiscoreLoad(void);
 int   Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move);       /* hit test */
 BLAST *Unk4335D0(VEC3 *pos, float radius, float damage, PLAYER *owner);
 void  Unk437560(int kind, VEC3 *pos, VEC3 *ang);        /* smoke puff */
-void  Unk44B2B0(VEC3 *out, VEC3 *a, VEC3 *b);           /* cross product */
-void  Unk44C3F0(VEC3 *v, float *m, VEC3 *out);
-void  Unk44D840(float *m, VEC3 *ang, VEC3 *pos, float *scale);
-void  Unk44FEC0(VEC3 *ang, VEC3 *dir);
+void  MatRotateInv(VEC3 *v, float *m, VEC3 *out);
+void  MatFromAnglesPosScale(float *m, VEC3 *ang, VEC3 *pos, float *scale);
+void  DirToAngles(VEC3 *ang, VEC3 *dir);
 
 /* Called from scene.c; names and return types provisional. */
 void  Unk42F430(SCENE_REC *rec, float *color);
@@ -1238,11 +1228,11 @@ void  Unk42EB70(BODY *body);
 int   Unk444780(VEC3 *pos, struct LIGHT *light, float *m, float ground);
 void  Unk4440D0(VEC3 *pos, float s);
 
-/* Called from skin.c; weighted variants of Unk44BFE0/Unk44C4D0. */
-void  Unk44C0E0(VEC3 *v, float *m, VEC3 *out, float w);
-void  Unk44C1E0(VEC3 *v, float *m, VEC3 *out, float w);
-void  Unk44C5B0(VEC3 *v, float *m, VEC3 *out, float w);
-void  Unk44C6A0(VEC3 *v, float *m, VEC3 *out, float w);
+/* Called from skin.c; weighted variants of MatTransform/MatRotate. */
+void  MatTransformScale(VEC3 *v, float *m, VEC3 *out, float w);
+void  MatTransformAdd(VEC3 *v, float *m, VEC3 *out, float w);
+void  MatRotateScale(VEC3 *v, float *m, VEC3 *out, float w);
+void  MatRotateAdd(VEC3 *v, float *m, VEC3 *out, float w);
 
 /* Called from select.c; names and return types provisional. */
 void  Unk4243F0(unsigned int level);            /* start a level */
@@ -1276,8 +1266,8 @@ void  SpriteDrawColor379(int id, float x, float y, unsigned int color);
 void  SpriteDrawDir(int id, float x, float y, unsigned int color, float dir);
 void  SpriteDrawRot(int id, float x, float y, unsigned int color, float angle, float scale);
 void  SpriteDrawRot46(int id, float x, float y, unsigned int color, float angle, float scale);
-void  Unk44CEA0(float angle, float *m);            /* rotation about z */
-void  Unk44C8A0(float *m, float x, float y, float z);   /* scale */
+void  MatRotZ(float angle, float *m);            /* rotation about z */
+void  MatScale(float *m, float x, float y, float z);   /* scale */
 
 /* Called from pug.c PugHandle; names and return types provisional. */
 void  Unk43C0C0(int arg);
@@ -1624,7 +1614,7 @@ int   Unk448910(ACTOR *a, VEC3 *p, float radius);
 int   Unk4489C0(ACTOR *a, PLAYER *p, char *hit);
 int   Unk449850(ACTOR *a);
 int   Unk449DA0(ACTOR *a);
-void  Unk44D700(float *m, VEC3 *ang, VEC3 *pos);
+void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
 void  Unk452B90(ACTOR *a);
 void  Unk452C60(ACTOR *a);
 int   Unk452D20(ACTOR *a);
@@ -1699,9 +1689,9 @@ int   PathUpdateSpeed(ACTOR *a);
 int   PathAnimate(ACTOR *a);
 int   PathAnimateFixed(ACTOR *a);
 ACTOR *Unk43A110(int type, BODY *body);  /* ActorAlloc onto an existing body */
-void  Unk44EA30(float *q, VEC3 *ang);    /* quaternion from Euler angles */
-void  Unk44BAB0(float *q0, float *q1, float *out, float t);   /* slerp */
-void  Unk44FA90(VEC3 *ang, float *q);    /* Euler angles from quaternion */
+void  QuatFromEuler(float *q, VEC3 *ang);    /* quaternion from Euler angles */
+void  QuatSlerp(float *q0, float *q1, float *out, float t);   /* slerp */
+void  QuatToEuler(VEC3 *ang, float *q);    /* Euler angles from quaternion */
 ACTOR *Unk4395F0(int id);              /* finds the actor spawned from record id */
 int   Unk439A90(void);                  /* counts live creatures */
 void  Unk43BF50(ACTOR *a);              /* editor: pick */
@@ -1756,14 +1746,13 @@ void  Unk42B360(void);
 void  Unk439A20(void);
 void  Unk444870(float prev, float frame);
 void  Unk4458E0(void);
-float Unk44B7E0(VEC3 *v);
-void  Unk44C920(VEC3 *axis, float angle, float *m);  /* rotation about an axis */
-void  Unk44CF60(float *m, VEC3 *t);    /* translation matrix */
-void  Unk44D360(float *m, VEC3 *ang);  /* rotation from Euler angles */
-void  Unk44DCE0(float *m);             /* invert in place */
-void  Unk44EC50(float *m, float *q);   /* matrix from quaternion */
-void  Unk44F080(float *q, float *m);   /* quaternion from matrix */
-float Unk44FA10(float lo, float hi);   /* random number in [lo, hi] */
+void  MatRotAxis(VEC3 *axis, float angle, float *m);  /* rotation about an axis */
+void  MatFromAngles(float *m, VEC3 *ang);  /* rotation from Euler angles */
+void  MatFromEulerXYZ(float *m, VEC3 *ang);  /* rotation from Euler angles */
+void  MatInvert(float *m);             /* invert in place */
+void  MatFromQuat(float *m, float *q);   /* matrix from quaternion */
+void  QuatFromMat(float *q, float *m);   /* quaternion from matrix */
+float RandRange(float lo, float hi);   /* random number in [lo, hi] */
 
 /* shader.c */
 typedef struct LIGHT {
@@ -2097,8 +2086,8 @@ int   PropHitExplode(ACTOR *a, VEC3 *p, float radius);   /* 0x4571D0 */
 int   PropHitBreak(ACTOR *a, VEC3 *p, float radius);     /* 0x457310 */
 int   Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos);
 void  *Unk42BE50(int n);
-void  Unk44CD00(float ang, float *m);           /* rotation matrix */
-void  Unk44DC30(float *out, float *m);
+void  MatRotX(float ang, float *m);           /* rotation about x */
+void  MatGetRotation(float *out, float *m);
 int   Unk454EF0(ACTOR *a);
 int   Unk413960(ACTOR *a);
 int   Unk452810(ACTOR *a, PLAYER *p, char *hit);
@@ -2135,5 +2124,66 @@ void  ModelScaleColors(MODEL *m, float s);
 void  ModelAddColors(MODEL *m, float r, float g, float b);
 void  ModelBrightenColors(MODEL *m);
 int   ModelRecLoad(MODEL_REC *r);                           /* 0x446CF0 */
+
+
+/* math3d.c */
+extern float g_glMatrix[16];
+int   Approach(float *v, float target, float step);      /* move v toward target, 1 when there */
+void  GlLoadMatrix(float *m);
+void  GlProject(VEC3 *v, int unused);
+void  GlProjectTo(VEC3 *v, int unused, VEC3 *out);
+float FSqrt2(float x);
+float FSqrt(float x);
+float FAbs(float x);
+void  MatTransformInPlace(VEC3 *v, float *m);
+
+void  VecCross(VEC3 *out, VEC3 *a, VEC3 *b);
+float VecNormalize(float *v);                   /* returns length */
+float VecSetLength(float *v, float len);
+float VecDist(VEC3 *a, VEC3 *b);
+float VecDistXY(VEC3 *a, VEC3 *b);
+float VecDistSq(VEC3 *a, VEC3 *b);
+float VecLength(float *v);
+float VecLengthSq(VEC3 *v);
+float VecDistXZ(VEC3 *a, VEC3 *b);
+float VecDot(float *a, float *b);
+
+/* math3d.c chunk 3 */
+float VecLerp(VEC3 *a, VEC3 *b, float t);
+int   SolveQuadratic(float *r1, float *r2, float a, float b, float c);
+void  VecSub(VEC3 *a, VEC3 *b, VEC3 *out);
+void  VecAdd(VEC3 *a, VEC3 *b, VEC3 *out);
+void  FloatFixNaN(float *f);   /* 0x42E140 */
+
+void  MatIdentity(float *m);
+void  MatTranslate(float *m, float x, float y, float z);
+
+void  MatRotAxisPos(VEC3 *axis, float angle, VEC3 *pos, float *m);
+void  MatRotY(float ang, float *m);
+void  MatFromAngles2(float *m, VEC3 *ang);
+void  MatFromEulerDeg(float *m, VEC3 *ang);
+void  MatFromTranslation(float *m, VEC3 *pos);
+void  MatFromScale(float *m, float *scale);
+void  MatFromAnglesScale(float *m, VEC3 *ang, float *scale);
+void  MatFromEulerYZX(float *m, VEC3 *ang);
+
+
+
+void  QuatMul(float *a, float *b, float *out);
+void  QuatFromEulerDeg(float *q, float x, float y, float z);
+void  MatFromQuatPos(float *m, float *q, VEC3 *pos);
+float FastSin0(float x);
+float FastCos0(float x);
+float FastTan(float x);
+float FastTan0(float x);
+float FastInvSin(float x);
+float FastInvCos(float x);
+float FastInvTan(float x);
+float FastInvTan0(float x);
+float InvSqrt(float x);
+void  QuatToEuler2(VEC3 *ang, float *q);
+void  TriNormal(VEC3 *a, VEC3 *b, VEC3 *c, VEC3 *out);
+void  TriCentroid(VEC3 *a, VEC3 *b, VEC3 *c, VEC3 *out);
+void  MatToEuler(VEC3 *ang, float *m);
 
 #endif /* ABH_H */

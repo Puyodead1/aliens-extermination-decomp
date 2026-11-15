@@ -140,8 +140,8 @@ void SpriteDrawRot(int id, float x, float y, unsigned int color, float angle, fl
     IMAGE *e;
 
     e = &g_sprites[id];
-    Unk44CEA0(angle, mat);
-    Unk44C8A0(mat, scale, scale, 1.0f);
+    MatRotZ(angle, mat);
+    MatScale(mat, scale, scale, 1.0f);
     mat[12] = x;
     mat[13] = y;
     DrawImageXform(1, -e->ox, -e->oy, e->u0, e->v0,
@@ -155,8 +155,8 @@ void SpriteDrawRot46(int id, float x, float y, unsigned int color, float angle, 
     IMAGE *e;
 
     e = &g_sprites46[id];
-    Unk44CEA0(angle, mat);
-    Unk44C8A0(mat, scale, scale, 1.0f);
+    MatRotZ(angle, mat);
+    MatScale(mat, scale, scale, 1.0f);
     mat[12] = x;
     mat[13] = y;
     DrawImageXform(0x46, -e->ox, -e->oy, e->u0, e->v0,

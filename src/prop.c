@@ -77,12 +77,12 @@ int Unk452A90(ACTOR *a)
     FX_DESC fx;
     float m[16];
 
-    Unk44D700(m, &a->ang, &a->pos);
+    MatFromEulerPos(m, &a->ang, &a->pos);
     memset(&fx, 0, sizeof(fx));
     fx.pos.x = 0;
     fx.pos.y = -3.0f;
     fx.pos.z = 0;
-    Unk44BFE0(&fx.pos, m, &fx.pos);
+    MatTransform(&fx.pos, m, &fx.pos);
     fx.color.x = 0.9f;
     fx.color.y = 0.6f;
     fx.color.z = 0.5f;
@@ -137,7 +137,7 @@ int Unk452D20(ACTOR *a)
     fx.pos.x = inst->glowPos.x;
     fx.pos.y = inst->glowPos.y;
     fx.pos.z = inst->glowPos.z;
-    Unk44BFE0(&fx.pos, inst->matrix, &fx.pos);
+    MatTransform(&fx.pos, inst->matrix, &fx.pos);
     fx.color.x = inst->glowColor.x;
     fx.color.y = inst->glowColor.y;
     fx.color.z = inst->glowColor.z;
@@ -944,7 +944,7 @@ int PropHitKnock(ACTOR *a, VEC3 *p, float radius)
     ACTOR_INST *inst;
 
     inst = &a->inst;
-    dist = Unk44B560(&a->pos, p);
+    dist = VecDist(&a->pos, p);
     if (dist < radius && a->onTouch == PropTouchKnock) {
         a->state = 4;
         a->moving = 1;
@@ -1008,13 +1008,13 @@ int PropFollowBone(ACTOR *a)
     BODY *body;
 
     inst = &a->inst;
-    Unk44D840(inst->matrix, &a->ang, &inst->attachOfs, a->scale);
+    MatFromAnglesPosScale(inst->matrix, &a->ang, &inst->attachOfs, a->scale);
     body = inst->attach->body;
     MatMul(body->skel->bones[inst->bone], inst->matrix, inst->matrix);
     a->pos.x = inst->matrix[12];
     a->pos.y = inst->matrix[13];
     a->pos.z = inst->matrix[14];
-    Unk44DC30(inst->matrix2, inst->matrix);
+    MatGetRotation(inst->matrix2, inst->matrix);
     return 0;
 }
 
@@ -1027,18 +1027,18 @@ int PropMatrix(ACTOR *a)
     float ang;
 
     inst = &a->inst;
-    Unk44D840(inst->matrix, &a->ang, &a->pos, a->scale);
+    MatFromAnglesPosScale(inst->matrix, &a->ang, &a->pos, a->scale);
     if (a->wobble > 0) {
         ang = a->wobble * 0.5f;
         if (a->wobble & 1)
             ang = ang * 3.1415927f / 180.0f;
         else
             ang = -(ang * 3.1415927f / 180.0f);
-        Unk44CD00(ang, m);
+        MatRotX(ang, m);
         MatMul(inst->matrix, m, inst->matrix);
         a->wobble--;
     }
-    Unk44DC30(inst->matrix2, inst->matrix);
+    MatGetRotation(inst->matrix2, inst->matrix);
     return 0;
 }
 
@@ -1073,9 +1073,9 @@ int PropSpinX(ACTOR *a)
     ACTOR_INST *inst;
 
     inst = &a->inst;
-    Unk44D840(inst->matrix, &a->ang, &a->pos, a->scale);
+    MatFromAnglesPosScale(inst->matrix, &a->ang, &a->pos, a->scale);
     a->ang.x = a->ang.x + SPIN_STEP;
-    Unk44DC30(inst->matrix2, inst->matrix);
+    MatGetRotation(inst->matrix2, inst->matrix);
     return 0;
 }
 
@@ -1085,9 +1085,9 @@ int PropSpinY(ACTOR *a)
     ACTOR_INST *inst;
 
     inst = &a->inst;
-    Unk44D840(inst->matrix, &a->ang, &a->pos, a->scale);
+    MatFromAnglesPosScale(inst->matrix, &a->ang, &a->pos, a->scale);
     a->ang.y = a->ang.y + SPIN_STEP;
-    Unk44DC30(inst->matrix2, inst->matrix);
+    MatGetRotation(inst->matrix2, inst->matrix);
     return 0;
 }
 
@@ -1097,9 +1097,9 @@ int PropSpinZ(ACTOR *a)
     ACTOR_INST *inst;
 
     inst = &a->inst;
-    Unk44D840(inst->matrix, &a->ang, &a->pos, a->scale);
+    MatFromAnglesPosScale(inst->matrix, &a->ang, &a->pos, a->scale);
     a->ang.z = a->ang.z + SPIN_STEP;
-    Unk44DC30(inst->matrix2, inst->matrix);
+    MatGetRotation(inst->matrix2, inst->matrix);
     return 0;
 }
 
@@ -1171,7 +1171,7 @@ int PropHitExplode(ACTOR *a, VEC3 *p, float radius)
 
     if (a->state != 1)
         return 0;
-    dist = Unk44B560(&a->pos, p);
+    dist = VecDist(&a->pos, p);
     if (dist < radius) {
         inst = &a->inst;
         a->health = 0.0f;
@@ -1194,7 +1194,7 @@ int PropHitBreak(ACTOR *a, VEC3 *p, float radius)
 
     if (a->state != 1)
         return 0;
-    dist = Unk44B560(&a->pos, p);
+    dist = VecDist(&a->pos, p);
     if (dist < radius) {
         inst = &a->inst;
         a->health = 0.0f;
@@ -1245,43 +1245,43 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.0f;
         ofs.z = 0.0f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->parent = NULL;
         child = SpawnChild(a, 0x20139, def);
         ofs.x = -0.000895f;
         ofs.y = 0.239006f;
         ofs.z = 0.475754f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->parent = NULL;
         child = SpawnChild(a, 0x2013a, def);
         ofs.x = 0.001232f;
         ofs.y = 0.306483f;
         ofs.z = -0.381602f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->parent = NULL;
         child = SpawnChild(a, 0x2013b, def);
         ofs.x = 0.004101f;
         ofs.y = 0.034606f;
         ofs.z = -0.739457f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->parent = NULL;
         child = SpawnChild(a, 0x2013c, def);
         ofs.x = 0.001062f;
         ofs.y = -0.293041f;
         ofs.z = -0.302473f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->parent = NULL;
         child = SpawnChild(a, 0x2013d, def);
         ofs.x = 0.002951f;
         ofs.y = -0.375901f;
         ofs.z = 0.563179f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->parent = NULL;
         child = SpawnChild(a, 0x2013e, def);
         ofs.x = 0.002368f;
         ofs.y = -0.029264f;
         ofs.z = 0.731719f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->parent = NULL;
         ActorRemove(a);
         return 0;
@@ -1292,7 +1292,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.184824f;
         ofs.z = 1.607044f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1301,7 +1301,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.175583f;
         ofs.z = 1.647089f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1310,7 +1310,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.553772f;
         ofs.z = 1.764144f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1319,7 +1319,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.652344f;
         ofs.z = 0.844029f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1328,7 +1328,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.083171f;
         ofs.z = 1.071979f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1337,7 +1337,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.578415f;
         ofs.z = 1.407742f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1346,7 +1346,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.664666f;
         ofs.z = 0.890235f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1355,7 +1355,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.479842f;
         ofs.z = -0.095492f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1364,7 +1364,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.129377f;
         ofs.z = 0.634562f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1373,7 +1373,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.209467f;
         ofs.z = -0.203306f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1382,7 +1382,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.101653f;
         ofs.z = 0.375809f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1391,7 +1391,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.664666f;
         ofs.z = 0.070849f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1400,7 +1400,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.372028f;
         ofs.z = -0.203306f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1409,7 +1409,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.575334f;
         ofs.z = -1.025773f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1418,7 +1418,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.006161f;
         ofs.z = -0.791663f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1427,7 +1427,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.473681f;
         ofs.z = -1.050416f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1436,7 +1436,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.245732f;
         ofs.z = -1.333813f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1445,7 +1445,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = 0.335063f;
         ofs.z = -1.841154f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1454,7 +1454,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.245732f;
         ofs.z = -1.785707f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;
@@ -1463,7 +1463,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ofs.x = 0.0f;
         ofs.y = -0.473681f;
         ofs.z = -1.560838f;
-        Unk44BFE0(&ofs, m, &child->pos);
+        MatTransform(&ofs, m, &child->pos);
         child->ang.x += 0.0f;
         child->ang.y += 0.0f;
         child->ang.z += 0.0f;

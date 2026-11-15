@@ -231,7 +231,7 @@ ACTOR *SpawnChild(ACTOR *parent, int type, ACTOR_DEF *def)
     ofs.x = ox; \
     ofs.y = oy; \
     ofs.z = oz; \
-    Unk44BFE0(&ofs, m, &c->pos); \
+    MatTransform(&ofs, m, &c->pos); \
     c->ang.x += 0.0f; \
     c->ang.y += yaw; \
     c->ang.z += 0.0f
@@ -610,7 +610,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         ofs.y = 1.341843f;
         ofs.z = 0.243421f;
         MatrixFromEuler(mat, &a->def->ang);
-        Unk44BFE0(&ofs, mat, &ofs);
+        MatTransform(&ofs, mat, &ofs);
         c->pos.x += ofs.x;
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
@@ -621,7 +621,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         ofs.y = 1.341069f;
         ofs.z = 0.243871f;
         MatrixFromEuler(mat, &a->def->ang);
-        Unk44BFE0(&ofs, mat, &ofs);
+        MatTransform(&ofs, mat, &ofs);
         c->pos.x += ofs.x;
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
@@ -772,7 +772,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         ofs.y = 0.1f;
         ofs.z = -0.3f;
         MatrixFromEuler(mat, &a->def->ang);
-        Unk44BFE0(&ofs, mat, &ofs);
+        MatTransform(&ofs, mat, &ofs);
         c->pos.x += ofs.x;
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
@@ -782,7 +782,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         ofs.y = 0.0f;
         ofs.z = 0.0f;
         MatrixFromEuler(mat, &a->def->ang);
-        Unk44BFE0(&ofs, mat, &ofs);
+        MatTransform(&ofs, mat, &ofs);
         c->pos.x += ofs.x;
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
@@ -799,7 +799,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         ofs.y = 0.0f;
         ofs.z = 0.0f;
         MatrixFromEuler(mat, &a->def->ang);
-        Unk44BFE0(&ofs, mat, &ofs);
+        MatTransform(&ofs, mat, &ofs);
         c->pos.x += ofs.x;
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
@@ -809,7 +809,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         ofs.y = 2.1f;
         ofs.z = 0.0f;
         MatrixFromEuler(mat, &a->def->ang);
-        Unk44BFE0(&ofs, mat, &ofs);
+        MatTransform(&ofs, mat, &ofs);
         c->pos.x += ofs.x;
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
@@ -819,7 +819,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         ofs.y = 2.466f;
         ofs.z = 0.0f;
         MatrixFromEuler(mat, &a->def->ang);
-        Unk44BFE0(&ofs, mat, &ofs);
+        MatTransform(&ofs, mat, &ofs);
         c->pos.x += ofs.x;
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
@@ -863,7 +863,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         PathStart(a, a->def->path);
         break;
     case 0x20098:
-        Unk44D700(mat, &def->ang, &def->pos);
+        MatFromEulerPos(mat, &def->ang, &def->pos);
         m = mat;
         CHILD_AT(0x2009B, -0.584054f, 0.511294f, 0.0f, 0.0f);
         CHILD_AT(0x2009A, 0.0f, 0.509889f, 0.0f, 0.0f);
@@ -887,7 +887,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         break;
     case 0x201D2:
         a->onTouch = Unk456250;
-        Unk44D700(mat, &def->ang, &def->pos);
+        MatFromEulerPos(mat, &def->ang, &def->pos);
         m = mat;
         CHILD_AT(0x201D4, -1.119967f, 0.0f, 1.380533f, 0.0f);
         c->onTouch = Unk456250;
@@ -1217,7 +1217,7 @@ void SpawnDuplicate(void)
         ofs.x = 0.5f;
         ofs.y = 0.0f;
         ofs.z = 0.0f;
-        Unk44BFE0(&ofs, g_unk71636FC, &ofs);
+        MatTransform(&ofs, g_unk71636FC, &ofs);
         a->pos.x = ofs.x + g_unk716345C->pos.x;
         a->def->pos.x = a->pos.x;
         a->pos.y = ofs.y + g_unk716345C->pos.y;
@@ -1267,7 +1267,7 @@ ACTOR *SpawnAtCamera(int type)
     d->pos.x = 0.0f;
     d->pos.y = 0.0f;
     d->pos.z = 5.0f;
-    Unk44BFE0(&d->pos, g_unk71636FC, &d->pos);
+    MatTransform(&d->pos, g_unk71636FC, &d->pos);
     d->pos.x = cam.x + d->pos.x;
     d->pos.y = cam.y + d->pos.y;
     d->pos.z = cam.z + d->pos.z;
@@ -1662,13 +1662,13 @@ void PathSlerp(ACTOR *a)
     }
     lo = (int)floor(a->pathT);
     k0 = &a->pathKeys[lo];
-    Unk44EA30(q0, &k0->ang);
+    QuatFromEuler(q0, &k0->ang);
     hi = (int)ceil(a->pathT);
     k1 = &a->pathKeys[hi];
-    Unk44EA30(q1, &k1->ang);
+    QuatFromEuler(q1, &k1->ang);
     f = fmod(a->pathT, 1.0);
-    Unk44BAB0(q0, q1, q, f);
-    Unk44FA90(&ang, q);
+    QuatSlerp(q0, q1, q, f);
+    QuatToEuler(&ang, q);
     a->pos.x = (1.0f - f) * k0->pos.x + f * k1->pos.x;
     a->pos.y = (1.0f - f) * k0->pos.y + f * k1->pos.y;
     a->pos.z = (1.0f - f) * k0->pos.z + f * k1->pos.z;
@@ -1799,7 +1799,7 @@ int PathUpdateSpeed(ACTOR *a)
         i = (int)a->pathT;
         k0 = &a->pathKeys[i];
         k1 = &a->pathKeys[i + 1];
-        if ((d = Unk44B560(&k0->pos, &k1->pos)) != 0.0f) {
+        if ((d = VecDist(&k0->pos, &k1->pos)) != 0.0f) {
             a->pathStep = a->pathSpeed / d;
         } else {
             DebugPrintf("DIV0 gameobj_update_spline_speed");
@@ -1834,7 +1834,7 @@ int PathAnimate(ACTOR *a)
     a->ang.y = a->baseAng.y + k->ang.y;
     a->ang.z = a->baseAng.z + k->ang.z;
     MatrixFromEuler(mat, &a->baseAng);
-    Unk44BFE0(&p, mat, &p);
+    MatTransform(&p, mat, &p);
     a->pos.x = p.x + a->basePos.x;
     a->pos.y = p.y + a->basePos.y;
     a->pos.z = p.z + a->basePos.z;
@@ -1861,7 +1861,7 @@ int PathAnimateFixed(ACTOR *a)
     p.y = k->pos.y;
     p.z = k->pos.z;
     MatrixFromEuler(mat, &a->ang);
-    Unk44BFE0(&p, mat, &p);
+    MatTransform(&p, mat, &p);
     a->pos.x = p.x + a->basePos.x;
     a->pos.y = p.y + a->basePos.y;
     a->pos.z = p.z + a->basePos.z;

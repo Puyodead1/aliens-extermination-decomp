@@ -121,8 +121,8 @@ int RocketUpdate(ACTOR *a)
     old.z = a->pos.z;
     if (a->target) {
         t = a->target;
-        Unk44D840(m, &t->ang, &t->pos, t->scale);
-        Unk44BFE0(&a->targetOfs, m, &a->bez[3]);
+        MatFromAnglesPosScale(m, &t->ang, &t->pos, t->scale);
+        MatTransform(&a->targetOfs, m, &a->bez[3]);
     }
     Bezier3(&a->bez[0], &a->bez[1], &a->bez[2], &a->bez[3], a->bezT, &a->pos);
     a->bezT += a->bezStep;
@@ -211,7 +211,7 @@ int RocketFire(PLAYER *p)
     dir.x = p->aimDir.x;
     dir.y = p->aimDir.y;
     dir.z = p->aimDir.z;
-    Unk44FEC0(&a->ang, &dir);
+    DirToAngles(&a->ang, &dir);
     a->onTouch = RocketTouch;
     a->onUpdate = (void (*)(ACTOR *))RocketUpdate;
     a->onInit = RocketInit;
@@ -226,17 +226,17 @@ int RocketFire(PLAYER *p)
         a->bez[0].x = 120.00001f;
         a->bez[0].y = 630.0f;
         a->bez[0].z = 1.5f;
-        Unk44B2B0(&side, (VEC3 *)g_axisY, &p->aimDir);
+        VecCross(&side, (VEC3 *)g_axisY, &p->aimDir);
     } else {
         a->bez[0].x = 680.0f;
         a->bez[0].y = 630.0f;
         a->bez[0].z = 1.5f;
-        Unk44B2B0(&side, &p->aimDir, (VEC3 *)g_axisY);
+        VecCross(&side, &p->aimDir, (VEC3 *)g_axisY);
     }
-    if (Unk44B260(p->aimDir.x) > Unk44B260(p->aimDir.z))
-        Unk44B2B0(&up, (VEC3 *)g_axisZ, &p->aimDir);
+    if (FAbs(p->aimDir.x) > FAbs(p->aimDir.z))
+        VecCross(&up, (VEC3 *)g_axisZ, &p->aimDir);
     else
-        Unk44B2B0(&up, (VEC3 *)g_axisX, &p->aimDir);
+        VecCross(&up, (VEC3 *)g_axisX, &p->aimDir);
     if (up.y < 0.0f) {
         up.x = -up.x;
         up.y = -up.y;
@@ -252,7 +252,7 @@ int RocketFire(PLAYER *p)
     a->bez[2].x = 0.3333f * a->bez[0].x + 0.6666f * a->bez[3].x;
     a->bez[2].y = 0.3333f * a->bez[0].y + 0.6666f * a->bez[3].y;
     a->bez[2].z = 0.3333f * a->bez[0].z + 0.6666f * a->bez[3].z;
-    dist = Unk44B560(&a->bez[0], &a->bez[3]);
+    dist = VecDist(&a->bez[0], &a->bez[3]);
     if (dist > 0.0f) {
         VecSetLength(&up.x, dist * 0.1f);
         VecSetLength(&side.x, dist * 0.05f);
@@ -276,13 +276,13 @@ int RocketFire(PLAYER *p)
     if (p->lockState == 2) {
         t = p->lockTarget;
         a->target = t;
-        Unk44D840(m, &t->ang, &t->pos, t->scale);
-        Unk44C3F0(&p->unk35C, m, &v);
-        Unk44FEC0(&ang, &v);
+        MatFromAnglesPosScale(m, &t->ang, &t->pos, t->scale);
+        MatRotateInv(&p->unk35C, m, &v);
+        DirToAngles(&ang, &v);
         v.x = p->lockPos.x - t->pos.x;
         v.y = p->lockPos.y - t->pos.y;
         v.z = p->lockPos.z - t->pos.z;
-        Unk44C3F0(&v, m, &v);
+        MatRotateInv(&v, m, &v);
         a->targetOfs = v;
     } else {
         a->target = 0;

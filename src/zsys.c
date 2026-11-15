@@ -303,7 +303,7 @@ void ZsysFrameTick(void)
     g_unk71637D0 += g_unk7162420;
 
     t = (float)(g_unk71637D0 % 16);
-    t = Unk44B260(8.0f - t);
+    t = FAbs(8.0f - t);
     t = t * 0.125f;
     t = t * 255.0f;
     r = (int)t;
@@ -312,7 +312,7 @@ void ZsysFrameTick(void)
     g_unk7163818 = 0xFF000000 | r << 16 | g << 8 | b;
 
     t = (float)(g_unk71637D0 / 2 % 16);
-    t = Unk44B260(8.0f - t);
+    t = FAbs(8.0f - t);
     t = t * 0.0625f;
     t = t + 0.75f;
     if (t >= 1.0f)

@@ -1301,203 +1301,6 @@ int __cdecl main(int argc, char **argv)
     return 0;
 }
 
-// STUB: ABH 0x44ae00
-int Unk44AE00(float *v, float target, float step)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44aef0
-void GlLoadMatrix(float *m)
-{
-}
-
-// STUB: ABH 0x44b200
-float FSqrt(float x)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44b260
-float Unk44B260(float x)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44b2b0
-void Unk44B2B0(VEC3 *out, VEC3 *a, VEC3 *b)
-{
-}
-
-// STUB: ABH 0x44b360
-float VecNormalize(float *v)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44b460
-float VecSetLength(float *v, float len)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44b560
-float Unk44B560(VEC3 *a, VEC3 *b)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44b750
-float VecLength(float *v)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44b7e0
-float Unk44B7E0(VEC3 *v)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44b8d0
-float VecDot(float *a, float *b)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44b950
-void MatMul(float *a, float *b, float *out)
-{
-}
-
-// STUB: ABH 0x44bab0
-void Unk44BAB0(float *q0, float *q1, float *out, float t)
-{
-}
-
-// STUB: ABH 0x44bfe0
-void Unk44BFE0(VEC3 *v, float *m, VEC3 *out)
-{
-}
-
-// STUB: ABH 0x44c0e0
-void Unk44C0E0(VEC3 *v, float *m, VEC3 *out, float w)
-{
-}
-
-// STUB: ABH 0x44c1e0
-void Unk44C1E0(VEC3 *v, float *m, VEC3 *out, float w)
-{
-}
-
-// STUB: ABH 0x44c3f0
-void Unk44C3F0(VEC3 *v, float *m, VEC3 *out)
-{
-}
-
-// STUB: ABH 0x44c4d0
-void Unk44C4D0(VEC3 *v, float *m, VEC3 *out)
-{
-}
-
-// STUB: ABH 0x44c5b0
-void Unk44C5B0(VEC3 *v, float *m, VEC3 *out, float w)
-{
-}
-
-// STUB: ABH 0x44c6a0
-void Unk44C6A0(VEC3 *v, float *m, VEC3 *out, float w)
-{
-}
-
-// STUB: ABH 0x44c8a0
-void Unk44C8A0(float *m, float x, float y, float z)
-{
-}
-
-// STUB: ABH 0x44c920
-void Unk44C920(VEC3 *axis, float angle, float *m)
-{
-}
-
-// STUB: ABH 0x44cea0
-void Unk44CEA0(float angle, float *m)
-{
-}
-
-// STUB: ABH 0x44cf60
-void Unk44CF60(float *m, VEC3 *t)
-{
-}
-
-// STUB: ABH 0x44d360
-void Unk44D360(float *m, VEC3 *ang)
-{
-}
-
-// STUB: ABH 0x44d700
-void Unk44D700(float *m, VEC3 *ang, VEC3 *pos)
-{
-}
-
-// STUB: ABH 0x44d840
-void Unk44D840(float *m, VEC3 *ang, VEC3 *pos, float *scale)
-{
-}
-
-// STUB: ABH 0x44da10
-void MatrixFromEuler(float *m, VEC3 *ang)
-{
-}
-
-// STUB: ABH 0x44dce0
-void Unk44DCE0(float *m)
-{
-}
-
-// STUB: ABH 0x44ea30
-void Unk44EA30(float *q, VEC3 *ang)
-{
-}
-
-// STUB: ABH 0x44ec50
-void Unk44EC50(float *m, float *q)
-{
-}
-
-// STUB: ABH 0x44f080
-void Unk44F080(float *q, float *m)
-{
-}
-
-// STUB: ABH 0x44f340
-float FastSin(float x)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44f460
-float FastCos(float x)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44fa10
-float Unk44FA10(float lo, float hi)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44fa90
-void Unk44FA90(VEC3 *ang, float *q)
-{
-}
-
-// STUB: ABH 0x44fec0
-void Unk44FEC0(VEC3 *ang, VEC3 *dir)
-{
-}
-
 // STUB: ABH 0x437710
 int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
 {
@@ -1508,16 +1311,6 @@ int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
 void* Unk42BE50(int n)
 {
     return NULL;
-}
-
-// STUB: ABH 0x44cd00
-void Unk44CD00(float ang, float *m)
-{
-}
-
-// STUB: ABH 0x44dc30
-void Unk44DC30(float *out, float *m)
-{
 }
 
 // STUB: ABH 0x4363d0
@@ -1572,4 +1365,9 @@ int Unk413960(ACTOR *a)
 int ModelRecLoad(MODEL_REC *r)
 {
     return 0;
+}
+
+// STUB: ABH 0x42e140
+void FloatFixNaN(float *f)
+{
 }

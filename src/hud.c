@@ -236,8 +236,8 @@ void PopupDraw(PLAYER *p)
                     Unk430E80(7, g_tmpStr, x + 20.0f, e->from.y - 9.0f);
                 }
                 if (e->time > 60
-                    && Unk44AE00(&e->from.x, e->to.x, Unk44B260(e->delta.x / 30.0f))
-                    && Unk44AE00(&e->from.y, e->to.y, Unk44B260(e->delta.y / 30.0f)))
+                    && Approach(&e->from.x, e->to.x, FAbs(e->delta.x / 30.0f))
+                    && Approach(&e->from.y, e->to.y, FAbs(e->delta.y / 30.0f)))
                     e->active = 0;
             }
             e->time++;
@@ -490,7 +490,7 @@ void HudRadar(void)
     while (a) {
         if (a->unk014 == 0x10000 && a->type != 0x10008) {
             b = a->body;
-            Unk44BFE0(&a->pos, g_unk71636BC, &b->radarPos);
+            MatTransform(&a->pos, g_unk71636BC, &b->radarPos);
             b->radarPos.x *= 5.3333335f;
             b->radarPos.y *= 5.3333335f;
             dist = FSqrt(b->radarPos.x * b->radarPos.x + b->radarPos.y * b->radarPos.y);

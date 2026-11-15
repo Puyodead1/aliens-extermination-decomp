@@ -691,7 +691,7 @@ void DrawImageXform(int tex, float x0, float y0, float u0, float v0,
     v->pos.x = x0;
     v->pos.y = y0;
     v->pos.z = 0.5f;
-    Unk44BFE0(&v->pos, m, &v->pos);
+    MatTransform(&v->pos, m, &v->pos);
     v->u = u0;
     v->v = v0;
     v->color = color;
@@ -699,7 +699,7 @@ void DrawImageXform(int tex, float x0, float y0, float u0, float v0,
     v->pos.x = x0;
     v->pos.y = y1;
     v->pos.z = 0.5f;
-    Unk44BFE0(&v->pos, m, &v->pos);
+    MatTransform(&v->pos, m, &v->pos);
     v->u = u0;
     v->v = v1;
     v->color = color;
@@ -707,7 +707,7 @@ void DrawImageXform(int tex, float x0, float y0, float u0, float v0,
     v->pos.x = x1;
     v->pos.y = y0;
     v->pos.z = 0.5f;
-    Unk44BFE0(&v->pos, m, &v->pos);
+    MatTransform(&v->pos, m, &v->pos);
     v->u = u1;
     v->v = v0;
     v->color = color;
@@ -715,7 +715,7 @@ void DrawImageXform(int tex, float x0, float y0, float u0, float v0,
     v->pos.x = x1;
     v->pos.y = y1;
     v->pos.z = 0.5f;
-    Unk44BFE0(&v->pos, m, &v->pos);
+    MatTransform(&v->pos, m, &v->pos);
     v->u = u1;
     v->v = v1;
     v->color = color;
@@ -916,7 +916,7 @@ void DrawImageRot(IMAGE *img, float x, float y, float angle, float *clip,
     float eps;
 
     TexBindId(1);
-    Unk44CEA0(angle, m);
+    MatRotZ(angle, m);
     hw = img->w * 0.5f * scale;
     hh = img->h * 0.5f * scale;
     eps = 1.0f / 1024.0f;
@@ -928,7 +928,7 @@ void DrawImageRot(IMAGE *img, float x, float y, float angle, float *clip,
     v->pos.x = -hw;
     v->pos.y = -hh;
     v->pos.z = 0.0f;
-    Unk44BFE0(&v->pos, m, &v->pos);
+    MatTransform(&v->pos, m, &v->pos);
     v->pos.x = x + v->pos.x;
     v->pos.y = y + v->pos.y;
     v->u = tu0;
@@ -938,7 +938,7 @@ void DrawImageRot(IMAGE *img, float x, float y, float angle, float *clip,
     v->pos.x = -hw;
     v->pos.y = hh;
     v->pos.z = 0.0f;
-    Unk44BFE0(&v->pos, m, &v->pos);
+    MatTransform(&v->pos, m, &v->pos);
     v->pos.x = x + v->pos.x;
     v->pos.y = y + v->pos.y;
     v->u = tu0;
@@ -948,7 +948,7 @@ void DrawImageRot(IMAGE *img, float x, float y, float angle, float *clip,
     v->pos.x = hw;
     v->pos.y = -hh;
     v->pos.z = 0.0f;
-    Unk44BFE0(&v->pos, m, &v->pos);
+    MatTransform(&v->pos, m, &v->pos);
     v->pos.x = x + v->pos.x;
     v->pos.y = y + v->pos.y;
     v->u = tu1;
@@ -958,7 +958,7 @@ void DrawImageRot(IMAGE *img, float x, float y, float angle, float *clip,
     v->pos.x = hw;
     v->pos.y = hh;
     v->pos.z = 0.0f;
-    Unk44BFE0(&v->pos, m, &v->pos);
+    MatTransform(&v->pos, m, &v->pos);
     v->pos.x = x + v->pos.x;
     v->pos.y = y + v->pos.y;
     v->u = tu1;

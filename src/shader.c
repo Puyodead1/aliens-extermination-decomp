@@ -505,7 +505,7 @@ void ShaderSetLights(int mode)
     case 11:
     case 20:
         if (g_lights[0]) {
-            Unk44BFE0(&g_lights[0]->dir, g_viewMatrix, &eye);
+            MatTransform(&g_lights[0]->dir, g_viewMatrix, &eye);
             g_glUniform4fARB(s->light[0].pos, eye.x, eye.y, eye.z, g_lights[0]->range * g_lights[0]->range);
             g_glUniform4fARB(s->light[0].col, g_lights[0]->ambient.x, g_lights[0]->ambient.y, g_lights[0]->ambient.z, 0.0f);
         } else {
@@ -513,7 +513,7 @@ void ShaderSetLights(int mode)
             g_glUniform4fARB(s->light[0].col, 0.0f, 0.0f, 0.0f, 0.0f);
         }
         if (g_lights[1]) {
-            Unk44BFE0(&g_lights[1]->dir, g_viewMatrix, &eye);
+            MatTransform(&g_lights[1]->dir, g_viewMatrix, &eye);
             g_glUniform4fARB(s->light[1].pos, eye.x, eye.y, eye.z, g_lights[1]->range * g_lights[1]->range);
             g_glUniform4fARB(s->light[1].col, g_lights[1]->ambient.x, g_lights[1]->ambient.y, g_lights[1]->ambient.z, 0.0f);
         } else {
@@ -521,7 +521,7 @@ void ShaderSetLights(int mode)
             g_glUniform4fARB(s->light[1].col, 0.0f, 0.0f, 0.0f, 0.0f);
         }
         if (g_lights[2]) {
-            Unk44BFE0(&g_lights[2]->dir, g_viewMatrix, &eye);
+            MatTransform(&g_lights[2]->dir, g_viewMatrix, &eye);
             g_glUniform4fARB(s->light[2].pos, eye.x, eye.y, eye.z, g_lights[2]->range * g_lights[2]->range);
             g_glUniform4fARB(s->light[2].col, g_lights[2]->ambient.x, g_lights[2]->ambient.y, g_lights[2]->ambient.z, 0.0f);
         } else {

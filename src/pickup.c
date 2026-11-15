@@ -52,7 +52,7 @@ void PickupAnimate(ACTOR *a)
     switch (a->state) {
     case 1:
         s = a->age * 0.10471976f;
-        s = Unk44B260(cos(s)) * 0.1f;
+        s = FAbs(cos(s)) * 0.1f;
         a->ang.y = a->ang.y + 0.034906585f;
         a->scale[0] = 1.0f + s;
         a->scale[1] = 1.0f + s;

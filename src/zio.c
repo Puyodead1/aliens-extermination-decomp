@@ -483,18 +483,18 @@ void FreeCamInput(INPUT_STATE *in)
         FreeCamZoom(0.99f);
     if (bits & 0x40)
         FreeCamZoom(1.01f);
-    if (Unk44B260(in->joyX) > Unk44B260(in->joyY)) {
-        if (Unk44B260(in->joyX) > 0.05f)
+    if (FAbs(in->joyX) > FAbs(in->joyY)) {
+        if (FAbs(in->joyX) > 0.05f)
             FreeCamRotate(0.0f, -rot * in->joyX, 0.0f);
     } else {
-        if (Unk44B260(in->joyY) > 0.05f)
+        if (FAbs(in->joyY) > 0.05f)
             FreeCamMove(0.0f, 0.0f, -move * in->joyY);
     }
-    if (Unk44B260(in->joyZ) > Unk44B260(in->joyR)) {
-        if (Unk44B260(in->joyZ) > 0.05f)
+    if (FAbs(in->joyZ) > FAbs(in->joyR)) {
+        if (FAbs(in->joyZ) > 0.05f)
             FreeCamMove(move * in->joyZ, 0.0f, 0.0f);
     } else {
-        if (Unk44B260(in->joyR) > 0.5f)
+        if (FAbs(in->joyR) > 0.5f)
             FreeCamMove(0.0f, move * in->joyR, 0.0f);
     }
 }

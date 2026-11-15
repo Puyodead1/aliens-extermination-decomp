@@ -109,9 +109,9 @@ void CamLookMatrix(float *m, VEC3 *dir, VEC3 *up)
     fwd.y = dir->y;
     fwd.z = dir->z;
     VecNormalize(&fwd.x);
-    Unk44B2B0(&side, &fwd, (VEC3 *)g_axisY);
+    VecCross(&side, &fwd, (VEC3 *)g_axisY);
     VecNormalize(&side.x);
-    Unk44B2B0(&top, &fwd, &side);
+    VecCross(&top, &fwd, &side);
     VecNormalize(&top.x);
     m[0] = side.x;
     m[4] = top.x;
@@ -192,8 +192,8 @@ void BossCamStart(int id)
         SettingAdd(0xAB, 1);
         break;
     }
-    Unk44D840(m, &a->ang, &a->pos, a->scale);
-    Unk44BFE0(&aim, m, &aim);
+    MatFromAnglesPosScale(m, &a->ang, &a->pos, a->scale);
+    MatTransform(&aim, m, &aim);
     bc->target.x = aim.x - cam->pos.x;
     bc->target.y = aim.y - cam->pos.y;
     bc->target.z = aim.z - cam->pos.z;
@@ -203,8 +203,8 @@ void BossCamStart(int id)
     bc->dir.z = cam->dir.z;
     CamLookMatrix(bc->m0, &bc->dir, &cam->up);
     CamLookMatrix(bc->m1, &bc->target, &cam->up);
-    Unk44F080(bc->q0, bc->m0);
-    Unk44F080(bc->q1, bc->m1);
+    QuatFromMat(bc->q0, bc->m0);
+    QuatFromMat(bc->q1, bc->m1);
     bc->cosAngle = VecDot(&bc->dir.x, &bc->target.x);
     bc->angle = acos(bc->cosAngle);
     bc->t = 0;
@@ -329,9 +329,9 @@ void CamShake(float amount)
 {
     CAMERA *c = &g_camMain;
 
-    c->shake.x = Unk44FA10(-amount, amount);
-    c->shake.y = Unk44FA10(-amount, amount);
-    c->shake.z = Unk44FA10(-amount, amount);
+    c->shake.x = RandRange(-amount, amount);
+    c->shake.y = RandRange(-amount, amount);
+    c->shake.z = RandRange(-amount, amount);
 }
 
 /* Path speed in percent of normal. */
@@ -487,7 +487,7 @@ void CamApplyShake(float *m)
     float sm[16];
     CAMERA *c = &g_camMain;
 
-    Unk44CF60(sm, &c->shake);
+    MatFromAngles(sm, &c->shake);
     MatMul(sm, m, m);
     PhysSpring(&c->shake.x, &c->shakeVel.x, &c->shakeRest.x, 0.75f, 0.5f);
     PhysSpring(&c->shake.y, &c->shakeVel.y, &c->shakeRest.y, 0.75f, 0.5f);
@@ -507,9 +507,9 @@ void CamViewMatrix(CAMERA *c, float *m)
     fwd.y = -c->dir.y;
     fwd.z = -c->dir.z;
     CamNormalize(&fwd);
-    Unk44B2B0(&side, &fwd, &c->up);
+    VecCross(&side, &fwd, &c->up);
     CamNormalize(&side);
-    Unk44B2B0(&top, &fwd, &side);
+    VecCross(&top, &fwd, &side);
     CamNormalize(&top);
     m[0] = side.x;
     m[1] = top.x;
@@ -530,7 +530,7 @@ void CamViewMatrix(CAMERA *c, float *m)
     pos.x = -c->pos.x;
     pos.y = -c->pos.y;
     pos.z = -c->pos.z;
-    Unk44BFE0(&pos, m, &top);
+    MatTransform(&pos, m, &top);
     m[12] = top.x;
     m[13] = top.y;
     m[14] = top.z;
@@ -549,9 +549,9 @@ void CamCullMatrix(CAMERA *c, float *m)
     fwd.y = c->dir.y;
     fwd.z = c->dir.z;
     CamNormalize(&fwd);
-    Unk44B2B0(&side, &fwd, &c->up);
+    VecCross(&side, &fwd, &c->up);
     CamNormalize(&side);
-    Unk44B2B0(&top, &side, &fwd);
+    VecCross(&top, &side, &fwd);
     CamNormalize(&top);
     m[0] = side.x;
     m[1] = top.x;
@@ -572,7 +572,7 @@ void CamCullMatrix(CAMERA *c, float *m)
     pos.x = -c->pos.x;
     pos.y = -c->pos.y;
     pos.z = -c->pos.z;
-    Unk44BFE0(&pos, m, &top);
+    MatTransform(&pos, m, &top);
     m[12] = top.x;
     m[13] = top.y;
     m[14] = top.z;
@@ -594,7 +594,7 @@ void CamGroundMatrix(CAMERA *c, float *m)
     down.x = 0;
     down.y = -1.0f;
     down.z = 0;
-    Unk44B2B0(&side, &fwd, &down);
+    VecCross(&side, &fwd, &down);
     CamNormalize(&side);
     m[0] = side.x;
     m[1] = fwd.x;
@@ -615,7 +615,7 @@ void CamGroundMatrix(CAMERA *c, float *m)
     pos.x = -c->pos.x;
     pos.y = 0;
     pos.z = -c->pos.z;
-    Unk44BFE0(&pos, m, &down);
+    MatTransform(&pos, m, &down);
     m[12] = down.x;
     m[13] = down.y;
     m[14] = down.z;
@@ -633,9 +633,9 @@ void CamRotMatrix(CAMERA *c, float *m)
     fwd.y = c->dir.y;
     fwd.z = c->dir.z;
     CamNormalize(&fwd);
-    Unk44B2B0(&side, &fwd, &c->up);
+    VecCross(&side, &fwd, &c->up);
     CamNormalize(&side);
-    Unk44B2B0(&top, &fwd, &side);
+    VecCross(&top, &fwd, &side);
     CamNormalize(&top);
     m[0] = -side.x;
     m[1] = -top.x;
@@ -670,15 +670,15 @@ void CamLerp(CAMERA *out, CAMERA *a, CAMERA *b, float t)
     if (angle < -1.0f)
         angle = -1.0f;
     angle = acos(angle);
-    Unk44B2B0(&axis, &a->dir, &b->dir);
-    if (Unk44B7E0(&axis) < 0.001f) {
+    VecCross(&axis, &a->dir, &b->dir);
+    if (VecLengthSq(&axis) < 0.001f) {
         axis.x = g_camUp.x;
         axis.y = g_camUp.y;
         axis.z = g_camUp.z;
     }
     angle *= t;
-    Unk44C920(&axis, angle, m);
-    Unk44BFE0(&a->dir, m, &out->dir);
+    MatRotAxis(&axis, angle, m);
+    MatTransform(&a->dir, m, &out->dir);
     if (t < 0.5f)
         memcpy(&out->up, &a->up, sizeof(VEC3));
     else
@@ -796,8 +796,8 @@ void CamUpdate(void)
             bc->t += bc->dt;
             if (bc->t >= 1.0f)
                 bc->t = 1.0f;
-            Unk44BAB0(bc->q0, bc->q1, q, bc->t);
-            Unk44EC50(m, q);
+            QuatSlerp(bc->q0, bc->q1, q, bc->t);
+            MatFromQuat(m, q);
             cam->dir.x = m[8];
             cam->dir.y = m[9];
             cam->dir.z = m[10];
@@ -848,7 +848,7 @@ void CamUpdate(void)
                 bc->bounces++;
             }
             if (bc->bounces >= bc->maxBounces
-                && Unk44B260(bc->rect[1] - bc->rect1[1]) < 4.0f) {
+                && FAbs(bc->rect[1] - bc->rect1[1]) < 4.0f) {
                 bc->state = 4;
                 memcpy(bc->rect, bc->rect1, 0x10);
                 AiSetState(ai, 0x102);
@@ -919,8 +919,8 @@ void CamUpdate(void)
             bc->t -= bc->dt;
             if (bc->t <= 0)
                 bc->t = 0;
-            Unk44BAB0(bc->q0, bc->q1, q, bc->t);
-            Unk44EC50(m, q);
+            QuatSlerp(bc->q0, bc->q1, q, bc->t);
+            MatFromQuat(m, q);
             cam->dir.x = m[8];
             cam->dir.y = m[9];
             cam->dir.z = m[10];
@@ -986,11 +986,11 @@ void CamUpdate(void)
     }
     CamViewMatrix(render, g_viewMatrix);
     memcpy(g_viewMatrixInv, g_viewMatrix, sizeof(g_viewMatrix));
-    Unk44DCE0(g_viewMatrixInv);
+    MatInvert(g_viewMatrixInv);
     CamApplyShake(g_viewMatrix);
     CamCullMatrix(render, g_unk716363C);
     memcpy(g_unk716367C, g_unk716363C, sizeof(g_unk716363C));
-    Unk44DCE0(g_unk716367C);
+    MatInvert(g_unk716367C);
     CamRotMatrix(render, g_unk71636FC);
     CamGroundMatrix(render, g_unk71636BC);
     if (g_freeCam) {
@@ -1007,7 +1007,7 @@ void CamUpdate(void)
         if (!(g_debugFlags & 0x8000)) {
             CamCullMatrix(render, g_unk716363C);
             memcpy(g_unk716367C, g_unk716363C, sizeof(g_unk716363C));
-            Unk44DCE0(g_unk716367C);
+            MatInvert(g_unk716367C);
             CamGroundMatrix(render, g_unk71636BC);
         }
     }
@@ -1125,7 +1125,7 @@ void CamMoveView(CAMERA *c, float dx, float dy, float dz)
     d.x = dx;
     d.y = dy;
     d.z = dz;
-    Unk44BFE0(&d, g_unk71636FC, &o);
+    MatTransform(&d, g_unk71636FC, &o);
     c->pos.x += o.x;
     c->pos.y += o.y;
     c->pos.z += o.z;
@@ -1141,7 +1141,7 @@ void CamRotate(CAMERA *c, float rx, float ry, float rz)
     ang.y = ry;
     ang.z = rz;
     MatrixFromEuler(m, &ang);
-    Unk44BFE0(&c->dir, m, &c->dir);
+    MatTransform(&c->dir, m, &c->dir);
 }
 
 // FUNCTION: ABH 0x489340
@@ -1214,18 +1214,18 @@ void CamPathSample(CAMERA *c)
     ang.x = k0->ang.x * 3.1415927f / 180.0f;
     ang.y = k0->ang.y * 3.1415927f / 180.0f;
     ang.z = k0->ang.z * 3.1415927f / 180.0f;
-    Unk44D360(m0, &ang);
-    Unk44F080(q0, m0);
+    MatFromEulerXYZ(m0, &ang);
+    QuatFromMat(q0, m0);
     i = (int)ceil(c->time);
     k1 = &c->path[i];
     ang.x = k1->ang.x * 3.1415927f / 180.0f;
     ang.y = k1->ang.y * 3.1415927f / 180.0f;
     ang.z = k1->ang.z * 3.1415927f / 180.0f;
-    Unk44D360(m1, &ang);
-    Unk44F080(q1, m1);
+    MatFromEulerXYZ(m1, &ang);
+    QuatFromMat(q1, m1);
     t = fmod(c->time, 1.0);
-    Unk44BAB0(q0, q1, q, t);
-    Unk44EC50(m, q);
+    QuatSlerp(q0, q1, q, t);
+    MatFromQuat(m, q);
     c->pos.x = (1.0f - t) * k0->pos.x + t * k1->pos.x;
     c->pos.y = (1.0f - t) * k0->pos.y + t * k1->pos.y;
     c->pos.z = (1.0f - t) * k0->pos.z + t * k1->pos.z;
@@ -1261,14 +1261,14 @@ void CamScreenToWorld(VEC3 *in, VEC3 *out)
     out->x = -x;
     out->y = y;
     out->z = in->z;
-    Unk44BFE0(out, g_unk716367C, out);
+    MatTransform(out, g_unk716367C, out);
 }
 
 /* Projects a point; screen->z becomes 1/depth (x, y are 0 at depth 0). */
 // FUNCTION: ABH 0x489a10
 void CamWorldToScreen(VEC3 *world, VEC3 *screen)
 {
-    Unk44BFE0(world, g_unk716363C, screen);
+    MatTransform(world, g_unk716363C, screen);
     if (screen->z != 0) {
         screen->z = 1.0f / screen->z;
         screen->x = -screen->z * g_focalX * screen->x;
@@ -1308,7 +1308,7 @@ void CamSetupFixed(void)
     CamApplyShake(g_viewMatrix);
     CamCullMatrix(c, g_unk716363C);
     memcpy(g_unk716367C, g_unk716363C, sizeof(g_unk716363C));
-    Unk44DCE0(g_unk716367C);
+    MatInvert(g_unk716367C);
     CamRotMatrix(c, g_unk71636FC);
     CamGroundMatrix(c, g_unk71636BC);
     if (g_freeCam) {

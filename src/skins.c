@@ -592,7 +592,7 @@ int ActorCulled(ACTOR *a)
     } else {
         pos = &a->pos;
     }
-    Unk44BFE0(pos, g_unk716363C, &a->viewPos);
+    MatTransform(pos, g_unk716363C, &a->viewPos);
     if (a->type == 0x200D1) {
         return 0;
     }
@@ -852,8 +852,8 @@ void SkinTransformRigid(int *data, SKEL *skel, MESH_VERT *verts, int bones)
         e = (SKIN_INF *)p;
         while (n > 0) {
             v = &verts[e->index];
-            Unk44BFE0(&e->pos, m, &v->pos);
-            Unk44C4D0(&e->normal, m, &v->normal);
+            MatTransform(&e->pos, m, &v->pos);
+            MatRotate(&e->normal, m, &v->normal);
             v->tangent.x = i;
             v->tangent.y = e->weight;
             n--;
@@ -865,8 +865,8 @@ void SkinTransformRigid(int *data, SKEL *skel, MESH_VERT *verts, int bones)
         e = (SKIN_INF *)p;
         while (n > 0) {
             v = &verts[e->index];
-            Unk44C0E0(&e->pos, m, &v->pos, e->weight);
-            Unk44C5B0(&e->normal, m, &v->normal, e->weight);
+            MatTransformScale(&e->pos, m, &v->pos, e->weight);
+            MatRotateScale(&e->normal, m, &v->normal, e->weight);
             v->tangent.x = i;
             v->tangent.y = e->weight;
             n--;
@@ -878,8 +878,8 @@ void SkinTransformRigid(int *data, SKEL *skel, MESH_VERT *verts, int bones)
         e = (SKIN_INF *)p;
         while (n > 0) {
             v = &verts[e->index];
-            Unk44C1E0(&e->pos, m, &v->pos, e->weight);
-            Unk44C6A0(&e->normal, m, &v->normal, e->weight);
+            MatTransformAdd(&e->pos, m, &v->pos, e->weight);
+            MatRotateAdd(&e->normal, m, &v->normal, e->weight);
             if (e->weight > v->tangent.y && e->weight > v->tangent.y) {
                 v->tangent.x = i;
                 v->tangent.y = e->weight;
