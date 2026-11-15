@@ -60,6 +60,65 @@ IMAGE g_unk9F06C0[1];
 // GLOBAL: ABH 0x6090be0
 void (__stdcall *g_glActiveTextureARB)(unsigned int unit);
 
+/* Other ARB entry points loaded at 0x491E20. */
+// GLOBAL: ABH 0x60907b4
+void (__stdcall *g_glClientActiveTextureARB)(unsigned int unit);
+
+// GLOBAL: ABH 0x608fc00
+unsigned int (__stdcall *g_glCreateShaderObjectARB)(unsigned int type);
+
+// GLOBAL: ABH 0x608ab44
+void (__stdcall *g_glShaderSourceARB)(unsigned int sh, int count, char **src, int *len);
+
+// GLOBAL: ABH 0x608fb60
+void (__stdcall *g_glCompileShaderARB)(unsigned int sh);
+
+// GLOBAL: ABH 0x608fc7c
+unsigned int (__stdcall *g_glCreateProgramObjectARB)(void);
+
+// GLOBAL: ABH 0x6091478
+void (__stdcall *g_glAttachObjectARB)(unsigned int prog, unsigned int sh);
+
+// GLOBAL: ABH 0x608fc70
+void (__stdcall *g_glLinkProgramARB)(unsigned int prog);
+
+// GLOBAL: ABH 0x6090120
+void (__stdcall *g_glUseProgramObjectARB)(unsigned int prog);
+
+// GLOBAL: ABH 0x608fc88
+void (__stdcall *g_glUniform1fARB)(int loc, float x);
+
+// GLOBAL: ABH 0x6091464
+void (__stdcall *g_glUniform3fARB)(int loc, float x, float y, float z);
+
+// GLOBAL: ABH 0x6090128
+void (__stdcall *g_glUniform4fARB)(int loc, float x, float y, float z, float w);
+
+// GLOBAL: ABH 0x60907b8
+void (__stdcall *g_glUniform1iARB)(int loc, int x);
+
+// GLOBAL: ABH 0x6089644
+void (__stdcall *g_glGetInfoLogARB)(unsigned int obj, int max, int *len, char *log);
+
+// GLOBAL: ABH 0x6091480
+int (__stdcall *g_glGetUniformLocationARB)(unsigned int prog, char *name);
+
+// GLOBAL: ABH 0x608fc8c
+int (__stdcall *g_glGetAttribLocationARB)(unsigned int prog, char *name);
+
+// GLOBAL: ABH 0x60907c0
+void (__stdcall *g_glEnableVertexAttribArrayARB)(unsigned int index);
+
+// GLOBAL: ABH 0x60900a0
+void (__stdcall *g_glDisableVertexAttribArrayARB)(unsigned int index);
+
+// GLOBAL: ABH 0x6091474
+void (__stdcall *g_glVertexAttribPointerARB)(unsigned int index, int size, unsigned int type,
+                                            unsigned char norm, int stride, void *ptr);
+
+// GLOBAL: ABH 0x71637cc
+int g_unk71637CC;
+
 /* Shared scratch string, used all over the game. Size unknown. */
 // GLOBAL: ABH 0x6a2e1e0
 char g_tmpStr[256];
@@ -159,8 +218,9 @@ float g_seekFrame;
 // GLOBAL: ABH 0x7163580
 int g_paused;
 
+/* Scene lights (three slots); owner unknown. */
 // GLOBAL: ABH 0x71635a0
-int g_unk71635A0;
+LIGHT *g_lights[3];
 
 // GLOBAL: ABH 0x71635bc
 float g_viewMatrix[16];

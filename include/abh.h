@@ -764,7 +764,7 @@ typedef struct MESH {
     void *tex1;                     /* 0x00 */
     void *tex2;                     /* 0x04 */
     int mode;                       /* 0x08: 0xB00 */
-    int prims;                      /* 0x0C */
+    int fmt;                        /* 0x0C: vertex format (ShaderSetArrays) */
     int vertCount;                  /* 0x10 */
     MESH_VERT *verts;               /* 0x14 */
     int idxCount;                   /* 0x18 */
@@ -869,7 +869,7 @@ extern float g_unk520E68[4];            /* colour, owner unknown */
 extern float g_unk520E28[4];            /* colour, owner unknown */
 extern ACTOR *g_unk716345C;             /* actor picked in the debug view */
 extern float g_unk71636FC[16];          /* camera rotation (editor placement) */
-extern int g_unk71635A0;
+extern struct LIGHT *g_lights[3];         /* 0x71635A0: scene lights */
 extern int g_unk71637D0;                /* frame counter (blinking, text cycling) */
 extern float g_unk716363C[16];
 extern float g_unk71636BC[16];
@@ -893,6 +893,28 @@ extern float g_rotY90[4];               /* 0x520F48: Euler angles, quarter turn 
 extern int g_unkA058B8, g_unkA058BC;    /* SpawnActor counters, owner unknown */
 extern void *g_memPool;
 extern void (__stdcall *g_glActiveTextureARB)(unsigned int unit);
+extern int g_unk71637CC;
+
+/* ARB extension entry points, from wglGetProcAddress at 0x491E20. */
+extern void (__stdcall *g_glClientActiveTextureARB)(unsigned int unit);
+extern unsigned int (__stdcall *g_glCreateShaderObjectARB)(unsigned int type);
+extern void (__stdcall *g_glShaderSourceARB)(unsigned int sh, int count, char **src, int *len);
+extern void (__stdcall *g_glCompileShaderARB)(unsigned int sh);
+extern unsigned int (__stdcall *g_glCreateProgramObjectARB)(void);
+extern void (__stdcall *g_glAttachObjectARB)(unsigned int prog, unsigned int sh);
+extern void (__stdcall *g_glLinkProgramARB)(unsigned int prog);
+extern void (__stdcall *g_glUseProgramObjectARB)(unsigned int prog);
+extern void (__stdcall *g_glUniform1fARB)(int loc, float x);
+extern void (__stdcall *g_glUniform3fARB)(int loc, float x, float y, float z);
+extern void (__stdcall *g_glUniform4fARB)(int loc, float x, float y, float z, float w);
+extern void (__stdcall *g_glUniform1iARB)(int loc, int x);
+extern void (__stdcall *g_glGetInfoLogARB)(unsigned int obj, int max, int *len, char *log);
+extern int (__stdcall *g_glGetUniformLocationARB)(unsigned int prog, char *name);
+extern int (__stdcall *g_glGetAttribLocationARB)(unsigned int prog, char *name);
+extern void (__stdcall *g_glVertexAttribPointerARB)(unsigned int index, int size, unsigned int type,
+                                                    unsigned char norm, int stride, void *ptr);
+extern void (__stdcall *g_glEnableVertexAttribArrayARB)(unsigned int index);
+extern void (__stdcall *g_glDisableVertexAttribArrayARB)(unsigned int index);
 extern TEXTURE g_textures[];
 extern int g_clearBlack;
 extern float g_clearAlpha, g_clearRed, g_clearGreen, g_clearBlue;
@@ -1000,7 +1022,6 @@ float VecDot(float *a, float *b);               /* 0x44B8D0 */
 float FastSin(float x);                         /* 0x44F340, polynomial */
 float FastCos(float x);                         /* 0x44F460, polynomial */
 void  Unk45D4C0(void);
-void  Unk48D6F0(int arg);
 void  Unk493880(void);
 int   Unk493C30(void);                          /* button bits */
 void  __cdecl MouseButton(int button, int state, int x, int y);   /* 0x493F40 */
@@ -1068,7 +1089,7 @@ char *Unk426DD0(int player);                     /* credit prompt text */
 char *Unk426ED0(int player);                     /* credits text */
 void  Unk48FD20(float x0, float y0, float x1, float y1, unsigned int color);  /* 2D line */
 int   Unk44AE00(float *v, float target, float step);   /* move v toward target, 1 when there */
-void  Unk48A480(void);                          /* MODEL_STATE.onAnimEnd */
+void  MeshBindPowerup(MESH *mesh);                    /* MODEL_STATE.onAnimEnd */
 void  ModelDraw(int model);                     /* 0x48EC80 */
 
 /* Called from queen.c; names and return types provisional. */
@@ -1195,14 +1216,8 @@ void  Unk452020(int type, int tex1, int tex2);
 void  Unk42D1C0(void);                                          /* profiler frame start */
 void  Unk42D210(int n);                                         /* profiler mark */
 void  Unk42EB70(BODY *body);
-int   Unk444780(VEC3 *pos, int light, float *m, float ground);
+int   Unk444780(VEC3 *pos, struct LIGHT *light, float *m, float ground);
 void  Unk4440D0(VEC3 *pos, float s);
-void  Unk48A3F0(MESH *mesh);
-void  Unk48A6C0(MESH *mesh);
-void  Unk48A790(MESH *mesh);
-void  Unk48C400(float a, float *color);
-void  Unk48C4A0(VEC3 *v, float *rect, float a);
-void  Unk48D890(int mode, int prims, MESH_VERT *verts);
 void  Unk48F300(MESH *mesh);
 void  Unk48F3B0(MESH *mesh);
 
@@ -1764,5 +1779,42 @@ void  Unk44DCE0(float *m);             /* invert in place */
 void  Unk44EC50(float *m, float *q);   /* matrix from quaternion */
 void  Unk44F080(float *q, float *m);   /* quaternion from matrix */
 float Unk44FA10(float lo, float hi);   /* random number in [lo, hi] */
+
+/* shader.c */
+typedef struct LIGHT {
+    char unk00[0x34];
+    VEC3 dir;                       /* 0x34: eye-space lights (programs 11/20) */
+    VEC3 pos;                       /* 0x40 */
+    float unk4C;
+    VEC3 ambient;                   /* 0x50 */
+    VEC3 color;                     /* 0x5C */
+    VEC3 half;                      /* 0x68: half vector */
+    float range;                    /* 0x74 */
+} LIGHT;
+
+void  ShaderInitUniforms(void);
+void  MeshBindClear(MESH *mesh, int pass);
+void  MeshBind(MESH *mesh);
+void  MeshBindLevel(MESH *mesh);
+void  MeshBindTex(MESH *mesh);
+void  MeshBindCreature(MESH *mesh);
+void  MeshBindSimple(MESH *mesh);
+void  MeshBindDual(MESH *mesh);
+void  ShaderDrawStrip(int count);
+void  ShaderSetArrays(int fmt, void *verts);
+void  ShaderClientState(int mode);
+void  ShaderSetLights(int mode);
+void  ShaderSetKC(float a, float *color);
+void  ShaderSetXray(VEC3 *color, float *rect, float a);
+void  ShaderSetLmod(float r, float g, float b, float a);
+void  ShaderSetKColor(float a, VEC3 *color);
+void  ShaderDisableAttribs(int id);
+void  ShaderUse(int id);
+void  GlSetState(int state);
+void  ShaderSet(int mode, int fmt, void *verts);
+char *ShaderReadFile(char *name);
+unsigned int ShaderCompileVert(char *name);
+unsigned int ShaderCompileFrag(char *name);
+int   ShaderLoadAll(void);
 
 #endif /* ABH_H */

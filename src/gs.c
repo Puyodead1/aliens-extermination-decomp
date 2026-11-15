@@ -326,7 +326,7 @@ void GlSetup(void)
     else
         glClearColor(color[0], color[1], color[2], color[3]);
     SetFog(color);
-    Unk48D6F0(0xB01);
+    GlSetState(0xB01);
     glDepthFunc(GL_LEQUAL);
     glShadeModel(GL_SMOOTH);
     glDisable(GL_DITHER);

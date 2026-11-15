@@ -18,7 +18,7 @@ int PickupInit(ACTOR *a)
 
     inst = &a->inst;
     inst->model->anim = 0xB0E;
-    inst->model->onAnimEnd = Unk48A480;
+    inst->model->onAnimEnd = MeshBindPowerup;
     a->state = 1;
     inst->timer = 0;
     return 0;

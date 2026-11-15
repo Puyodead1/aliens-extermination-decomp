@@ -38,10 +38,11 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | settings.c (0x47FAB0..0x4818EF) | 42 | 100 % |
 | menu.c (0x481910..0x485EAB) | 46 | 100 % |
 | camera.c (0x485EF0..0x489C95) | 54 | 100 % |
+| shader.c (0x489D00..0x48E839) | 25 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 490 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 515 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

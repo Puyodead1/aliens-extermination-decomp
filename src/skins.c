@@ -545,7 +545,7 @@ int SkinLoadFile(MESH *mesh, char *file)
     char *p;
 
     mesh->mode = 0xB00;
-    mesh->prims = 1;
+    mesh->fmt = 1;
     if (fload_alloc(file, &buf) >= 0) {
         hdr = buf;
         p = buf;

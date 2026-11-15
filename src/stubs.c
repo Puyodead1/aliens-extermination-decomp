@@ -1509,46 +1509,6 @@ void Unk45F2D0(int n)
 {
 }
 
-// STUB: ABH 0x48a3f0
-void Unk48A3F0(MESH *mesh)
-{
-}
-
-// STUB: ABH 0x48a480
-void Unk48A480(void)
-{
-}
-
-// STUB: ABH 0x48a6c0
-void Unk48A6C0(MESH *mesh)
-{
-}
-
-// STUB: ABH 0x48a790
-void Unk48A790(MESH *mesh)
-{
-}
-
-// STUB: ABH 0x48c400
-void Unk48C400(float a, float *color)
-{
-}
-
-// STUB: ABH 0x48c4a0
-void Unk48C4A0(VEC3 *v, float *rect, float a)
-{
-}
-
-// STUB: ABH 0x48d6f0
-void Unk48D6F0(int arg)
-{
-}
-
-// STUB: ABH 0x48d890
-void Unk48D890(int mode, int prims, MESH_VERT *verts)
-{
-}
-
 // STUB: ABH 0x48ec80
 void ModelDraw(int model)
 {
