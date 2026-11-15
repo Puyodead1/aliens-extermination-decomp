@@ -116,67 +116,67 @@ void ScriptSpecial(int n)
 {
     switch (n) {
     case 0:
-        Unk440F40();
+        Special0();
         break;
     case 1:
-        Unk4410C0();
+        Special1();
         break;
     case 2:
-        Unk441110();
+        Special2();
         break;
     case 22:
-        Unk442150();
+        Special22();
         break;
     case 23:
-        Unk4421E0();
+        Special23();
         break;
     case 24:
-        Unk442270();
+        Special24();
         break;
     case 25:
-        Unk442300();
+        Special25();
         break;
     case 26:
-        Unk442390();
+        Special26();
         break;
     case 27:
-        Unk442420();
+        Special27();
         break;
     case 30:
-        Unk4424B0();
+        Special30();
         break;
     case 31:
-        Unk442500();
+        Special31();
         break;
     case 32:
         SpawnSkipFlagged();
         break;
     case 33:
-        Unk442650();
+        Special33();
         break;
     case 34:
-        Unk442550();
+        Special34();
         break;
     case 40:
-        Unk442B10();
+        Special40();
         break;
     case 41:
-        Unk4426F0();
+        Special41();
         break;
     case 42:
-        Unk4427A0();
+        Special42();
         break;
     case 43:
-        Unk442850();
+        Special43();
         break;
     case 44:
-        Unk442900();
+        Special44();
         break;
     case 45:
-        Unk4429B0();
+        Special45();
         break;
     case 46:
-        Unk442A60();
+        Special46();
         break;
     default:
         DebugPrintf("Unknown special function");

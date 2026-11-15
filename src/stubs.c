@@ -584,6 +584,12 @@ void Unk41FDA0(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x420050
+int Unk420050(ACTOR *a)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4206f0
 int Unk4206F0(ACTOR *a, VEC3 *p, float radius)
 {
@@ -970,6 +976,11 @@ void Unk4319A0(unsigned int color)
 {
 }
 
+// STUB: ABH 0x431ca0
+void Unk431CA0(int n)
+{
+}
+
 // STUB: ABH 0x432e00
 void Unk432E00(void)
 {
@@ -1227,105 +1238,5 @@ void HiscoreReset(void)
 
 // STUB: ABH 0x440d20
 void HiscoreLoad(void)
-{
-}
-
-// STUB: ABH 0x440f40
-void Unk440F40(void)
-{
-}
-
-// STUB: ABH 0x4410c0
-void Unk4410C0(void)
-{
-}
-
-// STUB: ABH 0x441110
-void Unk441110(void)
-{
-}
-
-// STUB: ABH 0x442150
-void Unk442150(void)
-{
-}
-
-// STUB: ABH 0x4421e0
-void Unk4421E0(void)
-{
-}
-
-// STUB: ABH 0x442270
-void Unk442270(void)
-{
-}
-
-// STUB: ABH 0x442300
-void Unk442300(void)
-{
-}
-
-// STUB: ABH 0x442390
-void Unk442390(void)
-{
-}
-
-// STUB: ABH 0x442420
-void Unk442420(void)
-{
-}
-
-// STUB: ABH 0x4424b0
-void Unk4424B0(void)
-{
-}
-
-// STUB: ABH 0x442500
-void Unk442500(void)
-{
-}
-
-// STUB: ABH 0x442550
-void Unk442550(void)
-{
-}
-
-// STUB: ABH 0x442650
-void Unk442650(void)
-{
-}
-
-// STUB: ABH 0x4426f0
-void Unk4426F0(void)
-{
-}
-
-// STUB: ABH 0x4427a0
-void Unk4427A0(void)
-{
-}
-
-// STUB: ABH 0x442850
-void Unk442850(void)
-{
-}
-
-// STUB: ABH 0x442900
-void Unk442900(void)
-{
-}
-
-// STUB: ABH 0x4429b0
-void Unk4429B0(void)
-{
-}
-
-// STUB: ABH 0x442a60
-void Unk442A60(void)
-{
-}
-
-// STUB: ABH 0x442b10
-void Unk442B10(void)
 {
 }

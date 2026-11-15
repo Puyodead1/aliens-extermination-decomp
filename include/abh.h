@@ -1220,26 +1220,6 @@ void  Unk42C0C0(int n);
 void  Unk42F2E0(char *title);                   /* debug panel title */
 void  Unk42F360(char *line);                    /* debug panel line */
 int   Unk439E30(int lock);
-void  Unk440F40(void);
-void  Unk4410C0(void);
-void  Unk441110(void);
-void  Unk442150(void);
-void  Unk4421E0(void);
-void  Unk442270(void);
-void  Unk442300(void);
-void  Unk442390(void);
-void  Unk442420(void);
-void  Unk4424B0(void);
-void  Unk442500(void);
-void  Unk442550(void);
-void  Unk442650(void);
-void  Unk4426F0(void);
-void  Unk4427A0(void);
-void  Unk442850(void);
-void  Unk442900(void);
-void  Unk4429B0(void);
-void  Unk442A60(void);
-void  Unk442B10(void);
 void  Unk452E60(int id);                   /* prop.c */
 void  Unk4533F0(int id);                   /* prop.c */
 int   Unk458500(int id);                   /* prop.c */
@@ -2273,5 +2253,34 @@ void  LightSort(VEC3 *pos);
 void  Unk42F1E0(VEC3 *pos, float size, VEC3 *color);   /* debug sphere */
 void  Unk432E00(void);
 void  Unk4352B0(void);
+
+
+/* ---- special.c (0x440F40..0x443DAF) ------------------------------------ */
+extern DROP g_specialDrops[4];
+extern VEC3 g_queenDrops[6][4];
+void  Special0(void);
+void  Special1(void);
+void  Special2(void);
+void  Special22(void);
+void  Special23(void);
+void  Special24(void);
+void  Special25(void);
+void  Special26(void);
+void  Special27(void);
+void  Special30(void);
+void  Special31(void);
+void  Special34(void);
+int   InfraredHold(ACTOR *a);
+int   TunnelHold(ACTOR *a);
+void  Special33(void);
+void  Special41(void);
+void  Special42(void);
+void  Special43(void);
+void  Special44(void);
+void  Special45(void);
+void  Special46(void);
+void  Special40(void);
+void  Unk431CA0(int n);                 /* stub */
+int   Unk420050(ACTOR *a);              /* stub */
 
 #endif /* ABH_H */
