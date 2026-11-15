@@ -347,11 +347,11 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onShot = NULL;
         break;
     case 0x10011:
-        a->onTouch = Unk41D0E0;
-        a->onUpdate = Unk41E2D0;
-        a->onInit = Unk41C700;
-        a->onHitTest = Unk41CF40;
-        a->onDraw = Unk41C810;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))SynthHit;
+        a->onUpdate = SynthUpdate;
+        a->onInit = SynthInit;
+        a->onHitTest = SynthHitTest;
+        a->onDraw = SynthDraw;
         SkinAttachShadow(body, 0x29);
         SpawnAttach2013F(a);
         SpawnAttach20043_477ED0(a);

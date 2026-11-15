@@ -343,6 +343,23 @@ typedef struct AI_ANIM {
     float blendSpeed;               /* 0x60: per frame */
 } AI_ANIM;
 
+/* Muzzle flash of a creature's gun, 0x54 bytes (Unk412010 sets it up). */
+typedef struct GUNFX {
+    char unk00[0x24];
+    float unk24;                    /* 0x24: 200 */
+    float unk28;                    /* 0x28: 200 */
+    int flicker;                    /* 0x2C: flash shown, toggles every 4 frames */
+    int flicker2;                   /* 0x30: toggles every 3 frames */
+    int unk34;
+    int life;                       /* 0x38: frames, 150 */
+    int active;                     /* 0x3C */
+    int unk40;
+    float wobble;                   /* 0x44 */
+    float unk48;                    /* 0x48: 0.6 */
+    float angle;                    /* 0x4C: billboard rotation */
+    float size;                     /* 0x50: billboard size */
+} GUNFX;
+
 /* AI state machine of a creature (BODY.ai). */
 typedef struct AI_CTRL {
     unsigned int timer;             /* 0x00: frames in the current state */
@@ -380,6 +397,8 @@ typedef struct AI_CTRL {
     int unk128;
     int unk12C;
     int unk130;                     /* 0x130: 1; lets a hit interrupt the animation */
+    int unk134;                     /* 0x134: synth: muzzle flash on alternate frames */
+    GUNFX gun;                      /* 0x138: synth */
 } AI_CTRL;
 
 /* Animated skeleton of a creature: one 4x4 matrix per bone (MESH.bones of
@@ -438,7 +457,6 @@ typedef struct BODY {
     int animStride;                 /* 0x0A8: bytes per frame */
     int animFlags;                  /* 0x0AC */
     AI_CTRL ai;                     /* 0x0B0 */
-    char unk1E4[0x23C - 0x1E4];
     BODY_COLL coll;                 /* 0x23C */
     int unk258;
     int texId;                      /* 0x25C: replacement texture */
@@ -1672,11 +1690,6 @@ int   Unk41AA30(ACTOR *a, PLAYER *p, HIT *hit);
 int   Unk41AB10(ACTOR *a, VEC3 *p, float radius);
 int   Unk41AC70(ACTOR *a, PLAYER *p, char *hit);
 void  Unk41BB70(ACTOR *a);
-int   Unk41C700(ACTOR *a);
-int   Unk41C810(ACTOR *a);
-int   Unk41CF40(ACTOR *a, VEC3 *p, float radius);
-int   Unk41D0E0(ACTOR *a, PLAYER *p, char *hit);
-void  Unk41E2D0(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -3022,5 +3035,32 @@ int   SynthLoadDeathDone(ACTOR *a);
 int   SynthLoadDraw(ACTOR *a);
 int   SynthLoadTouch(ACTOR *a, PLAYER *p, HIT *hit);
 int   SynthLoadUpdate(ACTOR *a);
+
+
+/* synth.c */
+extern QANIM g_synthAnims[78];
+extern QMOVE g_synDie[3], g_synShootStart[1], g_synShootEnd[1], g_synShootTail[1],
+             g_synShootStart2[1], g_synShootEnd2[1], g_synShootTail2[1];
+QANIM *SynthAnimFind(int id);
+int   SynthMuzzle(ACTOR *a);
+int   SynthInit(ACTOR *a);
+int   SynthDrawGun(ACTOR *a);
+int   SynthDraw(ACTOR *a);
+int   SynthDeathDone(ACTOR *a);
+int   SynthStaggerDone(ACTOR *a);
+int   SynthGib(ACTOR *a);
+int   SynthHitTest(ACTOR *a, VEC3 *p, float radius);
+void  SynthDropGun(ACTOR *a);
+int   SynthHit(ACTOR *a, PLAYER *p, HIT *hit);
+int   SynthFire(ACTOR *a);
+int   SynthSpread(ACTOR *a);
+int   SynthShootStart(ACTOR *a);
+int   SynthShoot(ACTOR *a);
+int   SynthShootTail(ACTOR *a);
+int   SynthShootAgain(ACTOR *a);
+int   SynthScript(ACTOR *a);
+int   SynthUpdate(ACTOR *a);
+void  SynthFlash(ACTOR *a, VEC3 *pos);
+GUNFX *Unk412010(GUNFX *g);                /* sets up a GUNFX */
 
 #endif /* ABH_H */

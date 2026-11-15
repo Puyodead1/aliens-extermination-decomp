@@ -539,35 +539,6 @@ void Unk41BB70(ACTOR *a)
 {
 }
 
-// STUB: ABH 0x41c700
-int Unk41C700(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41c810
-int Unk41C810(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41cf40
-int Unk41CF40(ACTOR *a, VEC3 *p, float radius)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41d0e0
-int Unk41D0E0(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41e2d0
-void Unk41E2D0(ACTOR *a)
-{
-}
-
 // STUB: ABH 0x4086e0
 void Unk4086E0(ACTOR *a, VEC3 *pos, VEC3 *dir)
 {
@@ -576,4 +547,10 @@ void Unk4086E0(ACTOR *a, VEC3 *pos, VEC3 *dir)
 // STUB: ABH 0x408820
 void Unk408820(ACTOR *a, VEC3 *pos, VEC3 *dir)
 {
+}
+
+// STUB: ABH 0x412010
+GUNFX *Unk412010(GUNFX *g)
+{
+    return 0;
 }
