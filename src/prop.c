@@ -1692,7 +1692,7 @@ int Unk459450(int id)
     a->state = 8;
     part = ActorChild(a, 0x10010);
     if (part != NULL) {
-        Unk41FDA0(part);
+        WarriorLeap(part);
         part->parent = NULL;
     }
     part = ActorChild(a, 0x20176);

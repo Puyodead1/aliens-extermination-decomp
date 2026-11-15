@@ -291,7 +291,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         body = a->body;
         body->ai.state = 1;
         body->ai.defParams = &def->ai;
-        body->ai.params = body->ai.defParams;
+        body->ai.script = (unsigned int *)body->ai.defParams;
         body->ai.unkA4 = 1;
         body->ai.unkA0 = 0;
         break;
@@ -303,18 +303,18 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
 
     switch (def->type) {
     case 0x10000:
-        a->onTouch = Unk420830;
-        a->onUpdate = Unk422AF0;
-        a->onInit = Unk41FB00;
-        a->onDraw = Unk41FC40;
-        a->onHitTest = Unk4206F0;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))WarriorHit;
+        a->onUpdate = WarriorUpdate;
+        a->onInit = WarriorInit;
+        a->onDraw = WarriorDraw;
+        a->onHitTest = WarriorHitTest;
         SkinAttachShadow(body, 7);
         break;
     case 0x10010:
-        a->onTouch = Unk420830;
-        a->onUpdate = Unk422AF0;
-        a->onInit = Unk41FB00;
-        a->onHitTest = Unk4206F0;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))WarriorHit;
+        a->onUpdate = WarriorUpdate;
+        a->onInit = WarriorInit;
+        a->onHitTest = WarriorHitTest;
         SkinAttachShadow(body, 0x33);
         break;
     case 0x10001:
@@ -776,7 +776,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         c->pos.x += ofs.x;
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
-        Unk41FD20(c);
+        WarriorWake(c);
         c = SpawnChild(a, 0x20176, a->def);
         ofs.x = 0.0f;
         ofs.y = 0.0f;
@@ -1594,7 +1594,7 @@ ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body)
         b = a->body;
         b->ai.state = 1;
         b->ai.defParams = &def->ai;
-        b->ai.params = b->ai.defParams;
+        b->ai.script = (unsigned int *)b->ai.defParams;
         b->ai.unkA4 = 1;
         b->ai.unkA0 = 0;
         break;

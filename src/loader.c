@@ -164,7 +164,6 @@ int LoaderCrateTouch(ACTOR *a, PLAYER *p, char *hit);
 int LoaderCrateUpdate(ACTOR *a);
 int LoaderCrateDraw(ACTOR *a);
 int LoaderDrawXray(ACTOR *a);
-int LoaderTurnToward(ACTOR *a, VEC3 *target, float step);
 
 // FUNCTION: ABH 0x447450
 int LoaderShowBar(ACTOR *a)

@@ -312,7 +312,10 @@ typedef struct ACTOR_DEF {
     VEC3 pos;                       /* 0x058 */
     VEC3 ang;                       /* 0x064 */
     AI_PARAMS ai;                   /* 0x070 */
-    char path[0x80];                /* 0x230: path name for the mover */
+    union {
+        char path[0x20];            /* 0x230: path name for the mover */
+        char paths[4][0x20];        /* 0x230: warrior script paths */
+    };
     void *pathData;                 /* 0x2B0: SceneGetDataB(path) */
     char unk2B4[0x2C0 - 0x2B4];
     char lockdown[0x20];            /* 0x2C0 */
@@ -324,7 +327,9 @@ typedef struct AI_ANIM {
     int unk00;
     float unk04;                    /* 0x04: 1.0 */
     float frame;                    /* 0x08: current animation frame */
-    char unk0C[0x30 - 0x0C];
+    float speed;                    /* 0x0C: frames per tick multiplier */
+    char unk10[0x2C - 0x10];
+    int loops;                      /* 0x2C: times the animation reached its end */
     int rootHeight;                 /* 0x30: scale pos.y by the root bone's height */
     VEC3 pos;                       /* 0x34: root motion of the frame */
     float (*quats)[4];              /* 0x40: rotation per bone */
@@ -348,27 +353,45 @@ typedef struct AI_CTRL {
     char unk14[0x18 - 0x14];
     float unk18;                    /* 0x18: 1.0 */
     AI_ANIM anim;                   /* 0x1C */
-    char unk80[0xA0 - 0x80];
+    int unk80;
+    int unk84;                      /* 0x84: nonzero = frozen */
+    char unk88[0xA0 - 0x88];
     int unkA0;
     int unkA4;
     AI_PARAMS *defParams;           /* 0xA8: the spawn record's */
-    AI_PARAMS *params;              /* 0xAC */
+    unsigned int *script;           /* 0xAC: next opcode word in defParams */
     unsigned int state;             /* 0xB0 */
-    char unkB4[0xC8 - 0xB4];
+    unsigned int prevState;         /* 0xB4 */
+    int unkB8;                      /* 0xB8 */
+    char unkBC[0xC8 - 0xBC];
     VEC3 target;                    /* 0xC8: point to walk to */
+    char unkD4[0xE0 - 0xD4];
+    VEC3 jumpFrom;                  /* 0xE0: leap start (warrior) */
+    VEC3 jumpTo;                    /* 0xEC */
+    float jumpStart;                /* 0xF8: animation frames of the leap */
+    float jumpEnd;                  /* 0xFC */
+    char unk100[0x108 - 0x100];
+    float camDist;                  /* 0x108 */
+    char unk10C[0x118 - 0x10C];
+    int waitLoops;                  /* 0x118: script waits until anim.loops reaches it */
+    int unk11C;
+    int onPath;                     /* 0x120: follows the camera path */
+    struct QANIM *attackAnim;       /* 0x124 */
+    int unk128;
+    int unk12C;
+    int unk130;                     /* 0x130: 1; lets a hit interrupt the animation */
 } AI_CTRL;
 
-/* Animated skeleton of a creature: one 4x4 matrix per bone. pos is the
- * translation row of the root bone. */
+/* Animated skeleton of a creature: one 4x4 matrix per bone (MESH.bones of
+ * them). pos is the translation row of the root bone. */
 typedef struct SKEL {
     union {
-        float bones[20][16];        /* 0x000 */
+        float bones[64][16];        /* 0x000 */
         struct {
             char unk000[0x30];
             VEC3 pos;               /* 0x030 */
         };
     };
-    float matrix[16];               /* 0x500 */
 } SKEL;
 
 /* Per-part hit state; flash counts down after a hit. */
@@ -415,14 +438,6 @@ typedef struct BODY {
     int animStride;                 /* 0x0A8: bytes per frame */
     int animFlags;                  /* 0x0AC */
     AI_CTRL ai;                     /* 0x0B0 */
-    char unk184[0x1C8 - 0x184];
-    int unk1C8;
-    int unk1CC;
-    int unk1D0;
-    int unk1D4;
-    int unk1D8;
-    int unk1DC;
-    int unk1E0;                     /* 0x1E0: 1 */
     char unk1E4[0x23C - 0x1E4];
     BODY_COLL coll;                 /* 0x23C */
     int unk258;
@@ -1247,6 +1262,8 @@ void  Unk406150(ACTOR *a, float start, float end);
 void  Unk4062B0(ACTOR *a, float start, float end);
 void  Unk406410(ACTOR *a, float start, float end);
 void  Unk4064E0(ACTOR *a, float start, float end, ACTOR_CB done);
+int   Unk404FB0(ACTOR *a);                 /* starts falling */
+AI_ANIM *Unk4066B0(ACTOR *a, float start, float end, ACTOR_CB done);
 void  Unk406590(ACTOR *a, float speed);
 void  Unk4067E0(ACTOR *a, float frame, ACTOR_CB fn);
 void  Unk406860(ACTOR *a, float frame, ACTOR_CB fn);
@@ -1667,12 +1684,6 @@ void  Unk41EE70(ACTOR *a);
 int   Unk41F210(ACTOR *a);
 int   Unk41F3A0(ACTOR *a, PLAYER *p, char *hit);
 void  Unk41F890(ACTOR *a);
-int   Unk41FB00(ACTOR *a);
-int   Unk41FC40(ACTOR *a);
-void  Unk41FD20(ACTOR *a);
-int   Unk4206F0(ACTOR *a, VEC3 *p, float radius);
-int   Unk420830(ACTOR *a, PLAYER *p, char *hit);
-void  Unk422AF0(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -2120,7 +2131,6 @@ void  Unk452A30(ACTOR *a);
 int   Unk452A90(ACTOR *a);
 void  Unk412F50(ACTOR *a);
 void  Unk407E70(ACTOR *a);
-void  Unk41FDA0(ACTOR *a);               /* creature leaps at the camera */
 
 
 /* model.c */
@@ -2301,7 +2311,6 @@ void  Special44(void);
 void  Special45(void);
 void  Special46(void);
 void  Special40(void);
-int   Unk420050(ACTOR *a);              /* stub */
 
 
 /* ---- hiscore.c (0x43EFD0..0x440F3F) ------------------------------------ */
@@ -2504,7 +2513,6 @@ void  ActorMouse(MOUSE *m);
 int   ActorFilter(ACTOR *a, unsigned int filter);
 void  ActorListIds(char **data, int *count, unsigned int filter);
 void  ActorRetype(int type);
-void  Unk422F60(ACTOR **list, int n);          /* resets their lod */
 
 /* tv.c */
 extern IMAGE g_tvImages[65];
@@ -2953,5 +2961,40 @@ char *CreditText(int player);
 int   PlayerStartButton(int i);
 void  CoinInsert(int i, int count);
 void  CabButtons(void);
+
+
+/* warrior.c */
+extern QANIM g_warriorAnims[114];
+extern QMOVE g_warHitBody[7], g_warHitHead[3], g_warDie[3], g_warDieHead[6],
+             g_warDieBody[5], g_warAttacks[9], g_warRun[1];
+QANIM *WarriorAnimFind(int id);
+QMOVE *MovePick(QMOVE *m);
+int   WarriorInit(ACTOR *a);
+int   WarriorDraw(ACTOR *a);
+int   WarriorDeathDone(ACTOR *a);
+int   WarriorWake(ACTOR *a);
+int   WarriorLeap(ACTOR *a);                /* leaps at the camera */
+int   WarriorSetJump(ACTOR *a, VEC3 *p);
+int   WarriorStaggerDone(ACTOR *a);
+int   WarriorGib(ACTOR *a);
+int   WarriorHitTest(ACTOR *a, VEC3 *p, float radius);
+int   WarriorHit(ACTOR *a, PLAYER *p, HIT *hit);
+int   WarriorScript(ACTOR *a);
+
+int   WarriorAttackHit(ACTOR *a);
+int   WarriorAttack(ACTOR *a);
+int   WarriorAttackLoop(ACTOR *a);
+int   WarriorAttackAnim(ACTOR *a);
+int   WarriorRun(ACTOR *a);
+int   WarriorChase(ACTOR *a);
+void  WarriorBoneAdjust(ACTOR *a);
+int   WarriorUpdate(ACTOR *a);
+void  CreatureLodPick(ACTOR **list, int n);   /* sets their lod */
+int   LoaderTurnToward(ACTOR *a, VEC3 *target, float step);
+float Unk417260(ACTOR *a, VEC3 *target, float speed);
+int   Unk404CB0(ACTOR *a, int n);             /* script goto: opcode n of defParams */
+int   Unk404DB0(ACTOR *a);                    /* moves along the leap */
+void  Unk406360(ACTOR *a, float start, float end);
+int   Unk406C70(ACTOR *a);                    /* advances the animation */
 
 #endif /* ABH_H */

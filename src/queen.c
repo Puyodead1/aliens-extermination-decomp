@@ -205,11 +205,11 @@ int QueenBreath(ACTOR *a)
     v.x = 0;
     v.y = -sin(0.34906587f);
     v.z = cos(0.34906587f);
-    MatRotate(&v, body->skel->matrix, &v);
+    MatRotate(&v, body->skel->bones[20], &v);
     v2.x = 0;
     v2.y = -0.4f;
     v2.z = 0.6f;
-    MatTransform(&v2, body->skel->matrix, &v2);
+    MatTransform(&v2, body->skel->bones[20], &v2);
     size = 0.05f;
     for (i = 0.2f; 0.7f * t > i; i += 0.005f) {
         SprayStream(&v2, &v, i * t, g_unk520EF8, g_unk520F08, size);
@@ -698,7 +698,7 @@ int QueenSpawnGuards(ACTOR *a)
         g->def->ai.unk20 = 0;
         g->def->flags |= 4;
         gai->unkA4 = 1;
-        gai->params = &g->def->ai;
+        gai->script = (unsigned int *)&g->def->ai;
     }
     return 0;
 }
@@ -1047,11 +1047,11 @@ int Queen2Breath(ACTOR *a)
     v.x = 0;
     v.y = -sin(0.34906587f);
     v.z = cos(0.34906587f);
-    MatRotate(&v, body->skel->matrix, &v);
+    MatRotate(&v, body->skel->bones[20], &v);
     v2.x = 0;
     v2.y = -0.4f;
     v2.z = 0.6f;
-    MatTransform(&v2, body->skel->matrix, &v2);
+    MatTransform(&v2, body->skel->bones[20], &v2);
     size = 0.05f;
     i = 0.2f;
     SprayStream(&v2, &v, i * t, g_unk520EF8, g_unk520F08, size);

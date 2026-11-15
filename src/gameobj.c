@@ -589,13 +589,13 @@ void ActorInit(ACTOR *a, int type)
         body->ai.unk04 = 200.0f;
         body->ai.unk18 = 1.0f;
         body->ai.unk08 = 0;
-        body->unk1C8 = 0;
-        body->unk1CC = 0;
-        body->unk1D0 = 0;
-        body->unk1D4 = 0;
-        body->unk1DC = 0;
-        body->unk1D8 = 0;
-        body->unk1E0 = 1;
+        body->ai.waitLoops = 0;
+        body->ai.unk11C = 0;
+        body->ai.onPath = 0;
+        body->ai.attackAnim = 0;
+        body->ai.unk12C = 0;
+        body->ai.unk128 = 0;
+        body->ai.unk130 = 1;
         body->unk270 = 0;
         for (i = 0; i < m->bones; i++) {
             part = &body->parts[i];
@@ -734,13 +734,13 @@ void ActorInitBody(ACTOR *a, int type, void *data)
         body->ai.unk04 = 200.0f;
         body->ai.unk18 = 1.0f;
         body->ai.unk08 = 0;
-        body->unk1C8 = 0;
-        body->unk1CC = 0;
-        body->unk1D0 = 0;
-        body->unk1D4 = 0;
-        body->unk1DC = 0;
-        body->unk1D8 = 0;
-        body->unk1E0 = 1;
+        body->ai.waitLoops = 0;
+        body->ai.unk11C = 0;
+        body->ai.onPath = 0;
+        body->ai.attackAnim = 0;
+        body->ai.unk12C = 0;
+        body->ai.unk128 = 0;
+        body->ai.unk130 = 1;
         body->unk270 = 0;
         for (i = 0; i < m->bones; i++) {
             part = &body->parts[i];
@@ -882,7 +882,7 @@ void ActorSortVisible(void)
         a = ActorNext(a);
     }
     if (n)
-        Unk422F60(g_nearCreatures, n);
+        CreatureLodPick(g_nearCreatures, n);
 }
 
 /* Draws the shadows, then the visible actors. */

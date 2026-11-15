@@ -482,7 +482,7 @@ void Special33(void)
     a = ActorFirst();
     while (a) {
         if (a->type == 0x10000)
-            Unk420050(a);
+            WarriorGib(a);
         a = ActorNext(a);
     }
 }

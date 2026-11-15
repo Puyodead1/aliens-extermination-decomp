@@ -13,6 +13,24 @@ AI_CTRL *Unk404C20(ACTOR *a)
     return 0;
 }
 
+// STUB: ABH 0x404cb0
+int Unk404CB0(ACTOR *a, int n)
+{
+    return 0;
+}
+
+// STUB: ABH 0x404db0
+int Unk404DB0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x404fb0
+int Unk404FB0(ACTOR *a)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4050c0
 void AiSetState(AI_CTRL *ai, unsigned int state)
 {
@@ -53,6 +71,11 @@ void Unk4062B0(ACTOR *a, float start, float end)
 {
 }
 
+// STUB: ABH 0x406360
+void Unk406360(ACTOR *a, float start, float end)
+{
+}
+
 // STUB: ABH 0x406410
 void Unk406410(ACTOR *a, float start, float end)
 {
@@ -73,6 +96,12 @@ void Unk4065F0(ACTOR *a, float start, float end, ACTOR_CB done)
 {
 }
 
+// STUB: ABH 0x4066b0
+AI_ANIM *Unk4066B0(ACTOR *a, float start, float end, ACTOR_CB done)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4067e0
 void Unk4067E0(ACTOR *a, float frame, ACTOR_CB fn)
 {
@@ -91,6 +120,12 @@ void Unk406990(ACTOR *a)
 // STUB: ABH 0x406ae0
 void Unk406AE0(BODY *body)
 {
+}
+
+// STUB: ABH 0x406c70
+int Unk406C70(ACTOR *a)
+{
+    return 0;
 }
 
 // STUB: ABH 0x4073e0
@@ -408,6 +443,12 @@ float Unk417190(ACTOR *a, VEC3 *p, float t)
     return 0.0f;
 }
 
+// STUB: ABH 0x417260
+float Unk417260(ACTOR *a, VEC3 *target, float speed)
+{
+    return 0.0f;
+}
+
 // STUB: ABH 0x4175c0
 float* Unk4175C0(ACTOR *a, VEC3 *out, float dist)
 {
@@ -566,54 +607,3 @@ int Unk41F3A0(ACTOR *a, PLAYER *p, char *hit)
 void Unk41F890(ACTOR *a)
 {
 }
-
-// STUB: ABH 0x41fb00
-int Unk41FB00(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41fc40
-int Unk41FC40(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41fd20
-void Unk41FD20(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x41fda0
-void Unk41FDA0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x420050
-int Unk420050(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4206f0
-int Unk4206F0(ACTOR *a, VEC3 *p, float radius)
-{
-    return 0;
-}
-
-// STUB: ABH 0x420830
-int Unk420830(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x422af0
-void Unk422AF0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x422f60
-void Unk422F60(ACTOR **list, int n)
-{
-}
-
