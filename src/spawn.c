@@ -482,11 +482,11 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onHitTest = Unk40AE90;
         break;
     case 0x40000:
-        a->onUpdate = Unk41A0D0;
-        a->onInit = Unk419A40;
-        a->onTouch = Unk419E90;
-        a->onDraw = Unk4198E0;
-        a->onHitTest = Unk419DD0;
+        a->onUpdate = RoverUpdate;
+        a->onInit = RoverInit;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))RoverTouch;
+        a->onDraw = RoverDraw;
+        a->onHitTest = RoverHitTest;
         break;
     case 0x40001:
         a->onUpdate = Unk4123D0;
@@ -1613,11 +1613,11 @@ ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body)
         SkinAttachShadow(b, 0x2A);
         break;
     case 0x40000:
-        a->onUpdate = Unk41A0D0;
-        a->onInit = Unk419A40;
-        a->onTouch = Unk419E90;
-        a->onDraw = Unk4198E0;
-        a->onHitTest = Unk419DD0;
+        a->onUpdate = RoverUpdate;
+        a->onInit = RoverInit;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))RoverTouch;
+        a->onDraw = RoverDraw;
+        a->onHitTest = RoverHitTest;
         break;
     case 0x40001:
         a->onUpdate = Unk4123D0;

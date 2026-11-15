@@ -1680,11 +1680,6 @@ void  Unk415230(ACTOR *a);
 int   Unk415F70(ACTOR *a);
 int   Unk416120(ACTOR *a, PLAYER *p, char *hit);
 void  Unk416B40(ACTOR *a);
-int   Unk4198E0(ACTOR *a);
-int   Unk419A40(ACTOR *a);
-int   Unk419DD0(ACTOR *a, VEC3 *p, float radius);
-int   Unk419E90(ACTOR *a, PLAYER *p, char *hit);
-void  Unk41A0D0(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -2368,7 +2363,8 @@ void  HiscoreSave(void);
 typedef struct HIER_NODE {
     int unk00;
     int parent;                     /* 0x04: index; node 0 hangs off the root */
-    char unk08[0x10 - 0x08];
+    float unk08;                    /* 0x08: 1.0 (rover) */
+    int unk0C;                      /* 0x0C: 1 (rover) */
     VEC3 pos;                       /* 0x10 */
     VEC3 ang;                       /* 0x1C */
     char unk28[0x34 - 0x28];
@@ -2391,7 +2387,7 @@ typedef struct HIER {
     HIER_HIT *hits;                 /* 0x058 */
     int unk05C;
     struct ACTOR *actor;            /* 0x060 */
-    char unk064[0x1F0 - 0x64];
+    AI_CTRL ai;                     /* 0x064: AI state of a hierarchy actor (rover) */
     HIT_WORK hitWork;               /* 0x1F0: a hit mesh moved into place */
 } HIER;
 
@@ -3076,5 +3072,27 @@ int   SlugScript(ACTOR *a);
 int   SlugUpdate(ACTOR *a);
 int   Unk405520(ACTOR *a, VEC3 *target, float step);       /* turn towards target by up to step; 1 when facing it */
 float *Unk417760(ACTOR *a, VEC3 *out, float dist);
+
+/* rover.c */
+int   RoverCharge(ACTOR *a);
+int   RoverDrive(ACTOR *a);
+int   RoverTrack(ACTOR *a);
+void  RoverShoot(ACTOR *a, VEC3 *ofs, float *m);
+int   RoverLaser(ACTOR *a);
+int   RoverDraw(ACTOR *a);
+int   RoverInit(ACTOR *a);
+void  RoverBreak(ACTOR *a, VEC3 *pos);
+int   RoverHitTest(ACTOR *a, VEC3 *p, float radius);
+int   RoverTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   RoverInRange(ACTOR *a);
+int   RoverUpdate(ACTOR *a);
+float Unk409D90(void);
+void  Unk409DC0(ACTOR *a);
+void  Unk409E20(ACTOR *a);
+int   Unk409FE0(ACTOR *a);
+void  Unk40A0B0(ACTOR *a);
+int   Unk40C3A0(ACTOR *a);
+void  Unk4120D0(ACTOR *a, VEC3 *pos);
+void  Unk412360(ACTOR *a, VEC3 *pos, GUNFX *g);
 
 #endif /* ABH_H */

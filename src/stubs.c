@@ -195,6 +195,33 @@ int Unk409D50(ACTOR *a)
     return 0;
 }
 
+// STUB: ABH 0x409d90
+float Unk409D90(void)
+{
+    return 0.0f;
+}
+
+// STUB: ABH 0x409dc0
+void Unk409DC0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x409e20
+void Unk409E20(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x409fe0
+int Unk409FE0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40a0b0
+void Unk40A0B0(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x40a970
 int Unk40A970(ACTOR *a)
 {
@@ -215,6 +242,12 @@ int Unk40AE90(ACTOR *a, VEC3 *p, float radius)
 
 // STUB: ABH 0x40b320
 int Unk40B320(ACTOR *a, PLAYER *p, char *hit)
+{
+    return 0;
+}
+
+// STUB: ABH 0x40c3a0
+int Unk40C3A0(ACTOR *a)
 {
     return 0;
 }
@@ -338,6 +371,16 @@ int Unk411EA0(ACTOR *a, PLAYER *p, char *hit)
 GUNFX *Unk412010(GUNFX *g)
 {
     return 0;
+}
+
+// STUB: ABH 0x4120d0
+void Unk4120D0(ACTOR *a, VEC3 *pos)
+{
+}
+
+// STUB: ABH 0x412360
+void Unk412360(ACTOR *a, VEC3 *pos, GUNFX *g)
+{
 }
 
 // STUB: ABH 0x4123d0
@@ -507,35 +550,6 @@ void Unk418550(PLAYER *p)
 
 // STUB: ABH 0x419020
 void Unk419020(PLAYER *p, int n)
-{
-}
-
-// STUB: ABH 0x4198e0
-int Unk4198E0(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x419a40
-int Unk419A40(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x419dd0
-int Unk419DD0(ACTOR *a, VEC3 *p, float radius)
-{
-    return 0;
-}
-
-// STUB: ABH 0x419e90
-int Unk419E90(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41a0d0
-void Unk41A0D0(ACTOR *a)
 {
 }
 
