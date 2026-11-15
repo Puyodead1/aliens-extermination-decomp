@@ -631,6 +631,12 @@ float Unk4306D0(int font, char c, float x, float y)
     return 0;
 }
 
+// STUB: ABH 0x430c50
+float TextWidth(int font, char *text)
+{
+    return 0;
+}
+
 // STUB: ABH 0x430d80
 float Unk430D80(int font, char c)
 {
@@ -639,6 +645,11 @@ float Unk430D80(int font, char c)
 
 // STUB: ABH 0x430e80
 void Unk430E80(int font, char *text, float x, float y)
+{
+}
+
+// STUB: ABH 0x430f90
+void TextDrawScaled(int font, char *text, float x, float y, float scale)
 {
 }
 
@@ -1391,10 +1402,20 @@ void Unk45E950(int n, int flags)
 {
 }
 
+// STUB: ABH 0x45e9b0
+void SetListenerGain(float gain)
+{
+}
+
 // STUB: ABH 0x45eb60
 float Unk45EB60(void)
 {
     return 0;
+}
+
+// STUB: ABH 0x45ec20
+void SetMasterGain(float gain)
+{
 }
 
 // STUB: ABH 0x45f2d0
@@ -1474,6 +1495,11 @@ VEC3 *Unk489A10(VEC3 *world, VEC3 *screen)
     return screen;
 }
 
+// STUB: ABH 0x489b20
+void Unk489B20(void)
+{
+}
+
 // STUB: ABH 0x48a3f0
 void Unk48A3F0(MESH *mesh)
 {
@@ -1534,6 +1560,11 @@ void Unk48F5D0(float x0, float y0, float x1, float y1, unsigned int color)
 {
 }
 
+// STUB: ABH 0x48f7c0
+void Unk48F7C0(float x0, float y0, float x1, float y1, float x2, float y2, unsigned int color)
+{
+}
+
 // STUB: ABH 0x48fd20
 void Unk48FD20(float x0, float y0, float x1, float y1, unsigned int color)
 {
@@ -1541,6 +1572,11 @@ void Unk48FD20(float x0, float y0, float x1, float y1, unsigned int color)
 
 // STUB: ABH 0x490380
 void Unk490380(float x0, float y0, float x1, float y1, unsigned int c1, unsigned int c2, float alpha)
+{
+}
+
+// STUB: ABH 0x4904c0
+void Unk4904C0(float x0, float y0, float x1, float y1, unsigned int color, float width)
 {
 }
 
@@ -1640,6 +1676,11 @@ void Unk4957E0(void)
 {
 }
 
+// STUB: ABH 0x495810
+void GunAxesNormalize(GUNAXIS *ax)
+{
+}
+
 // STUB: ABH 0x496000
 void *PoolAlloc(void *pool, int size)
 {
@@ -1650,6 +1691,11 @@ void *PoolAlloc(void *pool, int size)
 int PoolRelease(void *pool, void *top)
 {
     return 0;
+}
+
+// STUB: ABH 0x496800
+void SetFrameFn(int (*fn)(int n))
+{
 }
 
 // STUB: ABH 0x496840

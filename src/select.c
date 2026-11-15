@@ -297,7 +297,7 @@ void SelectDraw(void)
 // FUNCTION: ABH 0x46eb10
 void SelectCheck(PLAYER *p)
 {
-    CONTROL *in;
+    INPUT_STATE *in;
     int i;
     int hit;
     SELECT *s;
@@ -331,7 +331,7 @@ void SelectCheck(PLAYER *p)
                 }
                 s->hover = 1;
                 hit = 1;
-                if (p->control->buttons & 0x10) {
+                if (p->control->pressed & 0x10) {
                     SoundPlay3D(Unk4977F0(5) + 0x1b, -1, 0, 1.0f, 1.0f, g_listenerPos);
                     g_selectIndex = i;
                     s->pulseDir = 0;

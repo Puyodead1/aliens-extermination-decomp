@@ -57,23 +57,17 @@ typedef struct SEQ {
 
 int  GunCount(void);
 int  IoCount(void);
-int  GunVersion(int n);
-int  IoVersion(void);
 JOYINFOEX *GunRead(UINT id);
-void GunInitRecoil(void);
 int  GunUpdate(UINT id, INPUT_STATE *in);
 void SetLamps(int bits);
 void SetDigits(int idx, int value);
-void SetDigitsRaw(int idx, unsigned char hi, unsigned char lo);
 void GunReadReport(int idx, int unused);
 int  HidWrite(HIDDEV *dev, char a, char b, char c);
-int  GunSend(int idx, char a, char b, char c);
 void GunRecoil(int idx);
 int  HidOpen(HIDDEV *dev, char *path, unsigned short vid, unsigned short pid);
 void GunInit(void);
 DWORD WINAPI GunThread(LPVOID param);
 int  KeyboardUpdate(int a, unsigned int *buttons);
-int  KeyboardScan(void);
 void ScrollLockOn(SEQ *s);
 void ScrollLockOff(SEQ *s);
 void SequenceReset(void);

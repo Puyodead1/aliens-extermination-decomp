@@ -125,6 +125,14 @@ unsigned int g_unk7162424;
 // GLOBAL: ABH 0x7162430
 unsigned int g_gameFlags;
 
+/* One per player; PLAYER.control points here (set up at 0x423DD0). */
+// GLOBAL: ABH 0x716243c
+INPUT_STATE g_input[4];
+
+/* "VERSION 1.0.2", written at 0x423DD0. */
+// GLOBAL: ABH 0x71633c0
+char g_version[32];
+
 /* Debug switches; bit 0x4000000 forces a fixed fog. */
 // GLOBAL: ABH 0x71633e0
 unsigned int g_debugFlags;
@@ -273,6 +281,13 @@ int g_unk7163A3C;
 
 // GLOBAL: ABH 0x7163a40
 int g_unk7163A40;
+
+/* Operator menu message (menu.c) and the frames left to show it. */
+// GLOBAL: ABH 0x7163e44
+char g_menuMsg[256];
+
+// GLOBAL: ABH 0x7163f44
+int g_menuMsgTime;
 
 // GLOBAL: ABH 0x7163f48
 int g_optLog;

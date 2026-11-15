@@ -87,9 +87,16 @@ prototypes in `abh.h` carry an explicit `__cdecl`.
 
 ## reccmp
 
-Pinned to isledecomp/reccmp `a0f494c` with
-`tools/patches/reccmp-empty-string.patch`. Without the patch reccmp never
-matches the literal `""`, because the match routine skips empty text.
+Pinned to isledecomp/reccmp `a0f494c` with two patches:
+
+- `tools/patches/reccmp-empty-string.patch`. Without it reccmp never
+  matches the literal `""`, because the match routine skips empty text.
+- `tools/patches/reccmp-ilt-thunks.patch`. VC6 puts int3 padding before the
+  incremental-link table at the start of .text, and reccmp's thunk scan stopped
+  at the first byte, so it found no thunks in either image. Calls and pushes
+  still compared (both become placeholders), but a function pointer compared
+  with `cmp` is only replaced when it has a name, so `if (fn == MenuGamma)`
+  showed as a mismatch.
 
 reccmp already handles VC6 PDBs. The MSVC 6 limitations met so far are all
 in library code, which `--nolib` excludes from the score:

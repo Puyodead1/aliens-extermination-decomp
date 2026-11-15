@@ -36,10 +36,11 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | hud.c (0x47BB80..0x47F0EA) | 22 | 100 % |
 | bossbar.c (0x47F2C0..0x47FAA1) | 5 | 100 % |
 | settings.c (0x47FAB0..0x4818EF) | 42 | 100 % |
+| menu.c (0x481910..0x485EAB) | 46 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 390 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 436 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 
@@ -57,7 +58,7 @@ mingw32-make compare
 ```
 
 `tools/setup.ps1` fetches the VC6 SP6 compiler, the VC98 headers/libraries,
-reccmp (pinned + one patch) and a Python venv. Third-party SDK files the
+reccmp (pinned + two patches) and a Python venv. Third-party SDK files the
 game links against are checked in under `3rdparty/`.
 
 `mingw32-make compare` builds `build/abh.exe` and runs reccmp with
@@ -77,7 +78,7 @@ cd build
 | `src/lib/libcd.h` | generated CRT annotations, never compiled |
 | `include/abh.h` | shared prototypes and structures |
 | `3rdparty/` | GLUT, freealut, OpenAL, HID headers/libs |
-| `tools/` | setup script, helper scripts (`disasm.py`, `dumpdata.py`, `layout.py`, `sort_stubs.py`), reccmp patch |
+| `tools/` | setup script, helper scripts (`disasm.py`, `dumpdata.py`, `layout.py`, `sort_stubs.py`), reccmp patches |
 | `docs/` | findings and conventions |
 
 ## Documentation

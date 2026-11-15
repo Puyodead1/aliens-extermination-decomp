@@ -17,18 +17,37 @@
 
 /* ---- provisional structures ------------------------------------------- */
 
-/* Per-player control state. Only the fields used so far are named. */
+/* Calibration of one gun axis (INPUT_STATE.cal), normalised by 0x495810. */
+typedef struct GUNAXIS {
+    float lo, hi;                   /* raw readings at the screen edges */
+    float range;                    /* 0x08: hi - lo */
+    float dir;                      /* 0x0C: -1 when lo and hi were swapped */
+} GUNAXIS;
+
+/* Per-player control state, 0x318 bytes, array g_input at 0x716243C
+   (PLAYER.control points here). Only the fields used so far are named. */
 typedef struct INPUT_STATE {
-    unsigned int buttons;           /* 0x000 */
-    char unk004[0x1EC - 0x004];
+    unsigned int buttons;           /* 0x000: raw bits read this frame */
+    unsigned int held;              /* 0x004: debounced ("switch register") */
+    char unk008[0xC4 - 0x008];
+    unsigned int pressed;           /* 0x0C4: went down this frame */
+    char unk0C8[0x124 - 0x0C8];
+    int holdFrames[32];             /* 0x124: per bit, probably frames held */
+    char unk1A4[0x1EC - 0x1A4];
     int joyRawX;                    /* 0x1EC: (pos - 0x7FFF) / 256 */
     int joyRawY;                    /* 0x1F0 */
     float joyX;                     /* 0x1F4: -1..1 */
     float joyY;                     /* 0x1F8 */
     float joyZ;                     /* 0x1FC */
     float joyR;                     /* 0x200 */
-    char unk204[0x310 - 0x204];
+    float aimHistX[24];             /* 0x204: newest first, -1..1 */
+    float aimHistY[24];             /* 0x264 */
+    float aimX;                     /* 0x2C4: -1..1 */
+    float aimY;                     /* 0x2C8 */
+    GUNAXIS cal[2];                 /* 0x2CC: x, y */
+    char unk2EC[0x310 - 0x2EC];
     int joyEnabled;                 /* 0x310 */
+    int unk314;
 } INPUT_STATE;
 
 typedef struct VEC3 {
@@ -56,15 +75,6 @@ typedef struct GUN {
     int unk24;
 } GUN;
 
-/* What PLAYER.control points to (gun input). Only the fields used so far. */
-typedef struct CONTROL {
-    char unk000[0xC4];
-    unsigned int buttons;           /* 0x0C4 */
-    char unk0C8[0x2C4 - 0xC8];
-    float aimX;                     /* 0x2C4: -1..1 */
-    float aimY;                     /* 0x2C8 */
-} CONTROL;
-
 /* Player record, 0x394 bytes, array at 0x7164840 (player.c). */
 /* A path or keyframe sample (scene paths, model animation), 0x18 bytes. */
 typedef struct PATH_KEY {
@@ -87,7 +97,7 @@ typedef struct WEAPON {
 typedef struct PLAYER {
     int id;                        /* 0x000: index in g_players */
     int state;                      /* 0x004: PLAYER_* */
-    struct CONTROL *control;        /* 0x008 */
+    struct INPUT_STATE *control;    /* 0x008 */
     unsigned int color;            /* 0x00C: 0xAA00 player 1, 0xAA0000 player 2 */
     int unk010;
     char name[4];                   /* 0x014: high-score initials */
@@ -905,10 +915,15 @@ extern unsigned int g_auditFrames;
 extern unsigned int g_upSeconds;
 extern unsigned int g_lastSave;
 extern unsigned int g_diskSerial;
+extern SETTING g_settings[NUM_SETTINGS];
 extern int g_unk7163A34, g_unk7163A38, g_unk7163A3C, g_unk7163A40;
 extern IMAGE g_sprites[];                /* HUD atlas, texture 1 */
 extern IMAGE g_sprites46[];
 extern IMAGE g_unk9F06C0[];             /* image table, owner unknown */
+extern INPUT_STATE g_input[4];          /* 0x716243C */
+extern char g_version[];                /* 0x71633C0: "VERSION 1.0.2" */
+extern char g_menuMsg[];                /* 0x7163E44: operator menu message */
+extern int g_menuMsgTime;               /* 0x7163F44: frames left to show it */
 void ParseCommandLine(char *cmdline);
 int  LogEnabled(void);
 
@@ -949,6 +964,19 @@ int   GsShutdown(void);
 void  GlSetup(void);
 void  GsSwapBuffers(void);
 void  SetFog(float *color);
+
+/* ---- hid.c (0x4608C0..0x462521) --------------------------------------- */
+int   GunVersion(int n);
+int   IoVersion(void);
+void  GunInitRecoil(void);
+void  SetDigitsRaw(int idx, unsigned char hi, unsigned char lo);
+int   GunSend(int idx, char a, char b, char c);
+int   KeyboardScan(void);
+
+/* ---- menu.c (0x481910..0x485EAB) -------------------------------------- */
+void  MenuStart(void);
+void  MenuEnter(void);
+void  MenuMessage(char *text);
 
 /* ---- not decompiled yet (src/stubs.c) ---------------------------------- */
 void  Unk4271E0(int i, int count);
@@ -1239,6 +1267,19 @@ float Unk486CE0(void);
 void  Unk492EC0(int arg);
 void  Unk492F90(float x);
 void  Unk492FD0(float x);
+
+/* Called from menu.c; names and return types provisional. */
+float TextWidth(int font, char *text);          /* 0x430C50 */
+void  TextDrawScaled(int font, char *text, float x, float y, float scale);  /* 0x430F90 */
+void  SetListenerGain(float gain);              /* 0x45E9B0 */
+void  SetMasterGain(float gain);                /* 0x45EC20 */
+void  Unk489B20(void);                          /* camera setup */
+void  Unk48F7C0(float x0, float y0, float x1, float y1, float x2, float y2,
+                unsigned int color);            /* filled triangle */
+void  Unk4904C0(float x0, float y0, float x1, float y1, unsigned int color,
+                float width);                   /* rectangle outline */
+void  GunAxesNormalize(GUNAXIS *ax);            /* 0x495810 */
+void  SetFrameFn(int (*fn)(int n));             /* 0x496800 */
 
 /* ---- player.c (0x464230..0x464E3D) ----------------------------------- */
 int  PlayersStartContinue(void);

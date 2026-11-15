@@ -27,13 +27,15 @@ if (-not (Test-Path (Join-Path $vc98 'VC98\Lib\LIBCD.LIB'))) {
     git clone --depth 1 https://github.com/itsmattkc/MSVC600.git $vc98
 }
 
-# reccmp, pinned, plus the local patch (empty string literal matching).
+# reccmp, pinned, plus the local patches (empty string literal matching,
+# VC6 incremental-link thunk table).
 $reccmp = Join-Path $tools 'reccmp'
 $reccmpRev = 'a0f494c0fe4d7fb06e0ae4a7f65f74a628540aec'
 if (-not (Test-Path (Join-Path $reccmp '.git'))) {
     git clone https://github.com/isledecomp/reccmp.git $reccmp
     git -C $reccmp checkout $reccmpRev
     git -C $reccmp apply (Join-Path $tools 'patches\reccmp-empty-string.patch')
+    git -C $reccmp apply (Join-Path $tools 'patches\reccmp-ilt-thunks.patch')
 }
 
 # Python environment: reccmp (editable) + capstone for the helper scripts.

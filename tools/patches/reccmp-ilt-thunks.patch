@@ -1,0 +1,14 @@
+diff --git a/reccmp/formats/pe.py b/reccmp/formats/pe.py
+index 491a1cb..03945f0 100644
+--- a/reccmp/formats/pe.py
++++ b/reccmp/formats/pe.py
+@@ -751,6 +751,9 @@ def thunks(self) -> list[tuple[int, int]]:
+         # real function in the section.
+         for sect in self.get_code_regions():
+             ofs = 0
++            # ABH patch: VC6 puts int3 padding in front of the table.
++            while sect.data[ofs] == 0xCC:
++                ofs += 1
+             while True:
+                 opcode, operand = struct.unpack("<Bi", sect.data[ofs : ofs + 5])
+                 if opcode != 0xE9:
