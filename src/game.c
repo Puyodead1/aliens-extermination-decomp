@@ -1,8 +1,10 @@
 /*
- * game.c - provisional home for functions of the large game object that
- * uses the globals around 0x7162000..0x7165000. Its real extent is not
- * known yet (roughly 0x41D000..0x427000); functions move out when object
- * boundaries become clear.
+ * game.c - the "global" object (StartLog "global_powerup"): load progress,
+ * the game mode callbacks and state machine, game and level start and end,
+ * body animation from packed quaternions, the attract loop, credits, coins
+ * and the cabinet buttons. It owns the game globals at 0x7162000..0x7165000.
+ *
+ * Original object boundaries: functions 0x423110..0x42746F.
  */
 #include "abh.h"
 #include <malloc.h>
@@ -1528,4 +1530,509 @@ void BodyAnimateRaw(BODY *body)
         anim->pos.z = 0;
         BodyAnimPoseRaw(body, anim->quats, anim->bonePos, anim->frame);
     }
+}
+
+/* ---- attract mode ---------------------------------------------------- */
+
+/* One step of the attract loop: what to draw each frame, what to do on
+ * entering it and when it is over. */
+typedef struct ATTRACT {
+    int type;                       /* -1 ends the table */
+    void (*draw)(void);
+    void (*start)(void);
+    int (*done)(void);
+} ATTRACT;
+
+// GLOBAL: ABH 0xa0573c
+int g_logoNext;
+
+// GLOBAL: ABH 0x71638f8
+unsigned int g_attractTime;
+
+// GLOBAL: ABH 0x71638fc
+int g_attractStep;
+
+// GLOBAL: ABH 0x7163900
+void (*g_attractDraw)(void);
+
+// GLOBAL: ABH 0x71622e0
+char g_creditPrompt[64];
+
+// GLOBAL: ABH 0x71623a0
+char g_creditText[64];
+
+/* Loads the next of the three publisher logos, in turn. */
+// FUNCTION: ABH 0x425db0
+void AttractLogoStart(void)
+{
+    switch (g_logoNext % 3) {
+    case 1:
+        TexReload("playmechanix.tga", 0x381);
+        break;
+    case 2:
+        TexReload("fox.tga", 0x381);
+        break;
+    default:
+        TexReload("globalvr.tga", 0x381);
+        break;
+    }
+    g_logoNext++;
+}
+
+/* Draws the logo loaded by AttractLogoStart full screen. */
+// FUNCTION: ABH 0x425e60
+void AttractLogoDraw(void)
+{
+    IMAGE *img;
+
+    img = &g_statsBack;
+    DrawImage(0x381, -img->ox, -img->oy, img->u0, img->v0,
+              -img->ox + img->w, -img->oy + img->h, img->u1, img->v1);
+}
+
+// FUNCTION: ABH 0x425f20
+void AttractNoStart(void)
+{
+}
+
+// FUNCTION: ABH 0x425f50
+void AttractBlankDraw(void)
+{
+    SpriteDraw(0, 0, 0);
+}
+
+// FUNCTION: ABH 0x425fa0
+void AttractMovie0Start(void)
+{
+    SoundStopAll();
+    AviSelect(0);
+    SoundPlay3D(0x4F, 11, 0, 1.0f, 1.0f, g_listenerPos);
+}
+
+// FUNCTION: ABH 0x426030
+void AttractMovie1Start(void)
+{
+    SoundStopAll();
+    AviSelect(1);
+    SoundPlay3D(0x56, 11, 0, 1.0f, 1.0f, g_listenerPos);
+}
+
+/* The movie, letterboxed. */
+// FUNCTION: ABH 0x4260d0
+void AttractMovieDraw(void)
+{
+    AviAdvance();
+    DrawRect(0, 0, 800.0f, 75.0f, 0xFF000000);
+    AviDraw(0);
+    DrawRect(0, 525.0f, 800.0f, 600.0f, 0xFF000000);
+}
+
+// FUNCTION: ABH 0x426160
+int AttractTimeout(void)
+{
+    if (g_attractTime > 300)
+        return 1;
+    return 0;
+}
+
+/* Not used. */
+// FUNCTION: ABH 0x4261b0
+int AttractShortTimeout(void)
+{
+    if (g_attractTime > 20)
+        return 1;
+    return 0;
+}
+
+/* One of the 25 high score backdrops, at random. */
+// FUNCTION: ABH 0x4261f0
+void AttractScoresStart(void)
+{
+    sprintf(g_tmpStr, "HSTD%02d.TGA", Unk4977F0(25));
+    TexReload(g_tmpStr, 0x381);
+}
+
+// FUNCTION: ABH 0x426260
+int AttractScoresDone(void)
+{
+    if (g_attractTime > 600) {
+        HsNextPage();
+        return 1;
+    }
+    return 0;
+}
+
+// FUNCTION: ABH 0x4262c0
+int AttractMovieDone(void)
+{
+    if (AviLoops()) {
+        SoundStopAll();
+        return 1;
+    }
+    return 0;
+}
+
+/* End of the loop: play the demo. */
+// FUNCTION: ABH 0x426320
+void AttractDemo(void)
+{
+    Unk496840(0x40);
+    g_unk7163904 = 1;
+    GameStart(1);
+}
+
+/* End of the demo: every player back to idle. */
+// FUNCTION: ABH 0x426380
+void DemoStop(void)
+{
+    int i;
+
+    SoundStopAll();
+    for (i = 0; i < g_numPlayers; i++)
+        PlayerSetIdle(&g_players[i]);
+}
+
+// GLOBAL: ABH 0x521968
+ATTRACT g_attract[] = {
+    { 0, AttractBlankDraw, AttractNoStart, AttractTimeout },
+    { 3, HsDrawPage, AttractScoresStart, AttractScoresDone },
+    { 4, AttractLogoDraw, AttractLogoStart, AttractTimeout },
+    { 1, AttractMovieDraw, AttractMovie1Start, AttractMovieDone },
+    { 2, AttractBlankDraw, AttractNoStart, AttractTimeout },
+    { 1, AttractMovieDraw, AttractMovie0Start, AttractMovieDone },
+    { -1 },
+};
+
+/* Entering attract mode (MODE_02). Attract sounds are on, off or on every
+ * other loop. */
+// FUNCTION: ABH 0x426400
+void AttractStart(void)
+{
+    int mode;
+    ATTRACT *a;
+
+    ActorReset();
+    g_unk71638F4++;
+    g_attractStep = 0;
+    g_attractTime = 0;
+    g_attractDraw = g_attract[g_attractStep].draw;
+    a = &g_attract[g_attractStep];
+    if (a->start)
+        a->start();
+    SetMasterGain(g_attractPercent);
+    mode = SettingGet(SET_PLAY_ATTRACT_SOUNDS);
+    if (mode == 0) {
+        g_unk7163814 = 0;
+    } else if (mode == 1) {
+        g_unk7163814 = 1;
+    } else if (mode == 2) {
+        if (g_unk71638F4 % 2)
+            g_unk7163814 = 1;
+        else
+            g_unk7163814 = 0;
+    }
+}
+
+/* A player has joined: leave attract mode. */
+// FUNCTION: ABH 0x426540
+void AttractCheckStart(void)
+{
+    if (g_playerMask)
+        Unk496840(4);
+}
+
+// FUNCTION: ABH 0x426590
+int AttractDraw(int dt)
+{
+    g_attractDraw();
+    return 0;
+}
+
+// FUNCTION: ABH 0x4265e0
+int AttractUpdate(int dt)
+{
+    ATTRACT *a;
+
+    a = &g_attract[g_attractStep];
+    g_attractTime++;
+    if (a->done()) {
+        g_attractTime = 0;
+        g_attractStep++;
+        a = &g_attract[g_attractStep];
+        if (a->type < 0)
+            AttractDemo();
+        else
+            g_attractDraw = a->draw;
+        if (a->start)
+            a->start();
+    }
+    AttractCheckStart();
+    return 0;
+}
+
+/* ---- props ----------------------------------------------------------- */
+
+/* Shot: three hits blow it up. */
+// FUNCTION: ABH 0x4266e0
+int PropTouchExplode(ACTOR *a, PLAYER *p, char *hit)
+{
+    ACTOR_INST *inst;
+
+    inst = &a->inst;
+    a->wobble = 3;
+    SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
+    if (a->health <= 0.0f)
+        return 0;
+    a->health = a->health - 0.34f;
+    if (a->health > 0.0f)
+        return 0;
+    a->state = 4;
+    switch (a->type) {
+    case 0x20001:
+        BlastAdd(&((HIT *)hit)->pos, 3.0f, 1.0f, p);
+        SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
+        break;
+    case 0x20002:
+        BlastAdd(&((HIT *)hit)->pos, 3.0f, 1.0f, p);
+        SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
+        break;
+    case 0x20006:
+        BlastAdd(&((HIT *)hit)->pos, 3.0f, 1.0f, p);
+        SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
+        break;
+    }
+    ActorRemove(a);
+    return 0;
+}
+
+/* Blast test: dead if inside the radius. Not used. */
+// FUNCTION: ABH 0x426990
+int PropHitKill(ACTOR *a, VEC3 *p, float radius)
+{
+    ACTOR_INST *inst;
+    float dist;
+
+    if (a->health <= 0.0f)
+        return 0;
+    inst = &a->inst;
+    if ((dist = VecDist(&a->pos, p)) < radius)
+        a->health = 0;
+    return 0;
+}
+
+/* ---- credits --------------------------------------------------------- */
+
+/* Power-up: credits left in the per-slot counters move to the unspent
+ * total. */
+// FUNCTION: ABH 0x426a30
+void CabPowerup(void)
+{
+    int i;
+    int n;
+
+    for (i = 0; i < 4; i++) {
+        n = SettingGet(i + SET_EEPROM_CREDITS_1);
+        if (n) {
+            SettingSet(i + SET_EEPROM_CREDITS_1, 0);
+            SettingAdd(SET_UNSPENT_CREDITS, n);
+        }
+    }
+}
+
+// FUNCTION: ABH 0x426ad0
+int CreditsTotal(void)
+{
+    int n;
+
+    n = SettingGet(SET_EEPROM_CREDITS_1);
+    n += SettingGet(SET_EEPROM_CREDITS_2);
+    n += SettingGet(SET_EEPROM_CREDITS_3);
+    n += SettingGet(SET_EEPROM_CREDITS_4);
+    return n;
+}
+
+/* Enough credits to start, or continue, player i. */
+// FUNCTION: ABH 0x426b60
+int PlayerCanStart(int i)
+{
+    int n;
+    PLAYER *p;
+
+    p = &g_players[i];
+    if (g_gameFlags & 0x10C00)
+        return 0;
+    if (SettingGet(SET_FREE_PLAY))
+        return 1;
+    n = CreditsTotal();
+    if (p->state == PLAYER_CONTINUE && n >= SettingGet(SET_CREDITS_TO_CONTINUE))
+        return 1;
+    if (n >= SettingGet(SET_CREDITS_TO_START))
+        return 1;
+    return 0;
+}
+
+/* Takes the price of count starts from player i's slot first, then from the
+ * others. */
+// FUNCTION: ABH 0x426c30
+void CreditsSpend(int i, int count)
+{
+    int need;
+    int have;
+    int n;
+    int j;
+    PLAYER *p;
+
+    p = &g_players[i];
+    if (SettingGet(SET_FREE_PLAY))
+        return;
+    if (p->state == PLAYER_CONTINUE)
+        need = SettingGet(SET_CREDITS_TO_CONTINUE);
+    else
+        need = SettingGet(SET_CREDITS_TO_START);
+    need = need * count;
+    have = SettingGet(i + SET_EEPROM_CREDITS_1);
+    if (have >= need) {
+        SettingAdd(i + SET_EEPROM_CREDITS_1, -need);
+        return;
+    }
+    SettingAdd(i + SET_EEPROM_CREDITS_1, -have);
+    need = need - have;
+    j = 0;
+    while (need > 0 && j < 4) {
+        n = SettingGet(j + SET_EEPROM_CREDITS_1);
+        if (n > 0) {
+            if (n >= need) {
+                SettingAdd(j + SET_EEPROM_CREDITS_1, -need);
+                need = 0;
+            } else {
+                SettingAdd(j + SET_EEPROM_CREDITS_1, -n);
+                need = need - n;
+            }
+        }
+        j++;
+    }
+}
+
+// FUNCTION: ABH 0x426dd0
+char *CreditPrompt(int player)
+{
+    if (PlayerCanStart(player)) {
+        sprintf(g_creditPrompt, "PRESS START");
+    } else {
+        switch (SettingGet(SET_INSERT_COIN_MESSAGE)) {
+        case 3:
+            sprintf(g_creditPrompt, "INSERT CARD");
+            break;
+        case 2:
+            sprintf(g_creditPrompt, "INSERT KEY");
+            break;
+        case 1:
+            sprintf(g_creditPrompt, "SWIPE CARD");
+            break;
+        default:
+            sprintf(g_creditPrompt, "INSERT COINS");
+            break;
+        }
+    }
+    return g_creditPrompt;
+}
+
+// FUNCTION: ABH 0x426ed0
+char *CreditText(int player)
+{
+    int credits;
+    int cost;
+    PLAYER *p;
+
+    p = &g_players[player];
+    if (p->state == PLAYER_CONTINUE)
+        cost = SettingGet(SET_CREDITS_TO_CONTINUE);
+    else
+        cost = SettingGet(SET_CREDITS_TO_START);
+    if (SettingGet(SET_FREE_PLAY)) {
+        sprintf(g_creditText, "FREE PLAY");
+    } else {
+        credits = CreditsTotal();
+        if (cost > 1)
+            sprintf(g_creditText, "CREDITS: %d / %d", credits, cost);
+        else
+            sprintf(g_creditText, "CREDITS: %d", credits);
+    }
+    return g_creditText;
+}
+
+/* Start button of player i: skips the boss introduction or the stats page,
+ * then joins if paid for. */
+// FUNCTION: ABH 0x426fd0
+int PlayerStartButton(int i)
+{
+    PLAYER *p;
+
+    p = &g_players[i];
+    if (!p->demo && p->state == PLAYER_PLAYING) {
+        if (g_gameFlags == 0x20000)
+            BossCamSkip(p);
+        if (g_gameFlags == 0x80000)
+            HudStatsSkip(p);
+    }
+    if (!PlayerCanStart(p->id)) {
+        if (PlayersStartContinue()) {
+            SoundPlay3D(0xB, 0, 0, 1.0f, 1.0f, g_listenerPos);
+        } else if (g_unk71633B4 < 5) {
+            g_unk71633B4++;
+            SoundPlay3D(0x15, 0, 0, 1.0f, 1.0f, g_listenerPos);
+        }
+        return 0;
+    }
+    if (PlayerCanAct(i) && g_gameFlags != 4) {
+        g_unk71633B4 = 0;
+        SoundPlay3D(0xC, 0, 0, 1.0f, 1.0f, g_listenerPos);
+        g_playerMask |= 1 << i;
+        AudPlayerStart(i);
+        CreditsSpend(i, 1);
+    }
+    return 0;
+}
+
+/* count coins in slot i. */
+// FUNCTION: ABH 0x4271e0
+void CoinInsert(int i, int count)
+{
+    int n;
+
+    if (g_gameFlags & 0x10800) {
+        g_input[0].buttons |= 0x1000000 << i;
+        return;
+    }
+    SettingAdd(SET_EEPROM_COINMETER_1, count);
+    SoundPlay3D((int)RandRange(104.0f, 107.0f), 0, 0, 1.0f, 1.0f, g_listenerPos);
+    n = SettingGet(i + SET_COIN_SLOT_1_UNITS);
+    n = n * count;
+    SettingAdd(i + SET_EEPROM_CREDITS_1, n);
+    SettingAdd(i + SET_COIN_1, count);
+    SettingAdd(SET_LIFETIME_COIN_COUNT, count);
+    SettingAdd(SET_PAID_CREDITS, n);
+    PlayersStartContinue();
+}
+
+/* Cabinet buttons: volume up/down, the two start buttons and the service
+ * menu. */
+// FUNCTION: ABH 0x427330
+void CabButtons(void)
+{
+    INPUT_STATE *in;
+
+    in = g_input;
+    if (g_gameFlags != 0x800) {
+        if ((in->pressed[0] & 0x400000) || (in->held[0] & 0x400000))
+            VolumeAdjust(0.005f);
+        if ((in->pressed[0] & 0x800000) || (in->held[0] & 0x800000))
+            VolumeAdjust(-0.005f);
+        if (in->pressed[0] & 0x10000)
+            PlayerStartButton(0);
+        if (in->pressed[0] & 0x20000)
+            PlayerStartButton(1);
+    }
+    if ((in->pressed[0] & 0x100000) && !(g_gameFlags & 0x10800))
+        Unk496840(0x20);
 }

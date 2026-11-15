@@ -199,9 +199,9 @@ void Unk496840(unsigned int mode)
         break;
     case MODE_02:
         GameSetState(0x200000);
-        g_nextMode.update = Unk426590;
+        g_nextMode.update = AttractDraw;
         g_nextMode.draw = NULL;
-        g_nextMode.sound = Unk4265E0;
+        g_nextMode.sound = AttractUpdate;
         break;
     case MODE_SELECT:
         Unk42CD70();
@@ -228,7 +228,7 @@ void ZsysModeUpdate(void)
         g_mode.pending = 0;
         switch (g_mode.mode) {
         case MODE_02:
-            Unk426400();
+            AttractStart();
             break;
         case MODE_04:
             GameStart(0);
@@ -278,7 +278,7 @@ int ZsysPowerup(void)
     StartLog("audio_powerup");
     AviPowerup();
     StartLog("zgavi_powerup");
-    Unk426A30();
+    CabPowerup();
     StartLog("cab_powerup");
     Unk496840(MODE_LOAD);
     return 0;

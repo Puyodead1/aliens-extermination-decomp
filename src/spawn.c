@@ -511,19 +511,19 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         Unk452B90(a);
         break;
     case 0x20001:
-        a->onTouch = Unk4266E0;
+        a->onTouch = PropTouchExplode;
         a->onHitTest = PropHitExplode;
         inst = &a->inst;
         inst->unk3D0 = 0x2003B;
         break;
     case 0x20002:
-        a->onTouch = Unk4266E0;
+        a->onTouch = PropTouchExplode;
         a->onHitTest = PropHitExplode;
         inst = &a->inst;
         inst->unk3D0 = 0x2003F;
         break;
     case 0x20006:
-        a->onTouch = Unk4266E0;
+        a->onTouch = PropTouchExplode;
         a->onHitTest = PropHitExplode;
         inst = &a->inst;
         inst->unk3D0 = 0x2005C;

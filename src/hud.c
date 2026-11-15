@@ -262,9 +262,9 @@ void HudMarineLabel(PLAYER *p)
     } else {
         t = g_unk71637D0 % 256 - 128;
         if (t >= 0)
-            strcpy(g_tmpStr, Unk426DD0(p->id));
+            strcpy(g_tmpStr, CreditPrompt(p->id));
         else
-            strcpy(g_tmpStr, Unk426ED0(p->id));
+            strcpy(g_tmpStr, CreditText(p->id));
     }
     TextDraw(TEXT_CENTER | 3, g_tmpStr, x, y);
 }
@@ -276,9 +276,9 @@ void HudCreditPrompt(void)
 
     t = g_unk71637D0 % 128 - 64;
     if (t > 0)
-        strcpy(g_tmpStr, Unk426DD0(0));
+        strcpy(g_tmpStr, CreditPrompt(0));
     else
-        strcpy(g_tmpStr, Unk426ED0(0));
+        strcpy(g_tmpStr, CreditText(0));
     TextDraw(TEXT_CENTER | 3, g_tmpStr, 400.0f, 558.0f);
 }
 
@@ -613,7 +613,7 @@ int HudDraw(void)
             sprintf(g_tmpStr, "%d", p->timer / 60 + 1);
             TextDraw(TEXT_CENTER | 8, g_tmpStr, p->x, y + 55.0f);
             if (g_blinkFlags & 0xC)
-                TextDraw(TEXT_CENTER | 3, Unk426DD0(p->id), p->x, y + 100.0f);
+                TextDraw(TEXT_CENTER | 3, CreditPrompt(p->id), p->x, y + 100.0f);
         }
     }
     if (shown && !(g_debugFlags & 0x1000)) {
@@ -897,7 +897,7 @@ void HudFadeOut(void)
         color = 0xFF000000;
         if (g_unk7163904) {
             GameStop();
-            Unk426380();
+            DemoStop();
             Unk496840(2);
         } else {
             GameSetState(0x80000);

@@ -615,7 +615,7 @@ int KeyboardUpdate(int a, unsigned int *buttons)
     for (i = 0; i < 4; i++) {
         k = &g_keys[i];
         if (k->count) {
-            Unk4271E0(i, k->count);
+            CoinInsert(i, k->count);
             k->count = 0;
         }
     }

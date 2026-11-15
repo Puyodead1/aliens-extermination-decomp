@@ -549,7 +549,7 @@ void ZioUpdate(void)
         InputUpdate(in, i);
     }
     MouseUpdate();
-    Unk427330();
+    CabButtons();
     if (g_numPlayers != 4)
         InputUpdate(&g_input[2], 2);
     if (g_input[2].pressed[0] & 0x2000) {

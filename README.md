@@ -15,6 +15,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | Object | Functions | Match |
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
+| game.c (0x423110..0x42746F) | 55 | 100 % |
 | collide.c (0x427470..0x42AC5F) | 31 | 100 % |
 | chunk.c (0x42AC60..0x42CF7F) | 24 | 100 % |
 | debug.c (0x42CF80..0x4303CF) | 34 | 100 % |
@@ -74,10 +75,9 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | zio.c (0x493C30..0x495E3F) | 24 | 100 % |
 | pool.c (0x495E40..0x49625F) | 7 | 100 % |
 | zsys.c (0x496260..0x4979A8) | 14 | 100 % |
-| game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,183 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,237 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

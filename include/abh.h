@@ -1210,7 +1210,6 @@ void  MenuEnter(void);
 void  MenuMessage(char *text);
 
 /* ---- not decompiled yet (src/stubs.c) ---------------------------------- */
-void  Unk4271E0(int i, int count);
 int   __cdecl main(int argc, char **argv);      /* 0x44AA60 */
 float FastSin(float x);                         /* 0x44F340, polynomial */
 float FastCos(float x);                         /* 0x44F460, polynomial */
@@ -1240,9 +1239,6 @@ void  HudGameOver(void);
 void  HudFadeOut(void);
 void  HudStatsSkip(PLAYER *p);
 void  HudStats(void);
-void  Unk426380(void);
-char *Unk426DD0(int player);                     /* credit prompt text */
-char *Unk426ED0(int player);                     /* credits text */
 void  MeshBindPowerup(MESH *mesh);                    /* MODEL.bind */
 
 /* Called from queen.c; names and return types provisional. */
@@ -1677,7 +1673,6 @@ void  Unk41FD20(ACTOR *a);
 int   Unk4206F0(ACTOR *a, VEC3 *p, float radius);
 int   Unk420830(ACTOR *a, PLAYER *p, char *hit);
 void  Unk422AF0(ACTOR *a);
-int   Unk4266E0(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -1817,7 +1812,7 @@ void  CamAlongDir(VEC3 *out, VEC3 *in);
 void  CamSetSpeedRamp(int pct, int frames);
 void  CamApplyShake(float *m);
 void  BossCamEnd(void);
-void  BossCamSkip(int unused);
+void  BossCamSkip(PLAYER *p);
 void  CamUpdate(void);
 void  CamReset(void);
 void  CamGameStart(int level);
@@ -2004,7 +1999,6 @@ void  SetLamps(int bits);                       /* hid.c */
 void  SetDigits(int idx, int value);            /* hid.c */
 void  FreeCamGrab(void);                        /* camera.c */
 void  Unk405DE0(void);
-void  Unk427330(void);
 
 /* avi.c */
 extern int g_unk71633BC;
@@ -2056,10 +2050,6 @@ void  GunInit(void);                            /* hid.c */
 void  Unk405A10(void);
 void  Unk405C10(void);
 void  Unk418550(PLAYER *p);
-void  Unk426400(void);
-int   Unk426590(int n);
-int   Unk4265E0(int n);
-void  Unk426A30(void);
 void  Unk42CD70(void);
 int   Unk42CE20(int n);
 int   Unk42CF50(int n);
@@ -2925,5 +2915,43 @@ void  BodyAnimate(BODY *body);
 void  BodyPose(BODY *body);
 void  BodyAnimPoseRaw(BODY *body, float quats[][4], VEC3 *pos, float frame);
 void  BodyAnimateRaw(BODY *body);
+
+
+/* game.c: attract mode, credits and coins */
+extern int g_logoNext;
+extern unsigned int g_attractTime;
+extern int g_attractStep;
+extern void (*g_attractDraw)(void);
+extern char g_creditPrompt[64];
+extern char g_creditText[64];
+void  AttractLogoStart(void);
+void  AttractLogoDraw(void);
+void  AttractNoStart(void);
+void  AttractBlankDraw(void);
+void  AttractMovie0Start(void);
+void  AttractMovie1Start(void);
+void  AttractMovieDraw(void);
+int   AttractTimeout(void);
+int   AttractShortTimeout(void);
+void  AttractScoresStart(void);
+int   AttractScoresDone(void);
+int   AttractMovieDone(void);
+void  AttractDemo(void);
+void  DemoStop(void);
+void  AttractStart(void);
+void  AttractCheckStart(void);
+int   AttractDraw(int dt);
+int   AttractUpdate(int dt);
+int   PropTouchExplode(ACTOR *a, PLAYER *p, char *hit);
+int   PropHitKill(ACTOR *a, VEC3 *p, float radius);
+void  CabPowerup(void);
+int   CreditsTotal(void);
+int   PlayerCanStart(int i);
+void  CreditsSpend(int i, int count);
+char *CreditPrompt(int player);
+char *CreditText(int player);
+int   PlayerStartButton(int i);
+void  CoinInsert(int i, int count);
+void  CabButtons(void);
 
 #endif /* ABH_H */

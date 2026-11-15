@@ -684,7 +684,7 @@ void BossCamEnd(void)
 
 /* Trigger pressed during the introduction: jump ahead. */
 // FUNCTION: ABH 0x487b90
-void BossCamSkip(int unused)
+void BossCamSkip(PLAYER *p)
 {
     BOSSCAM *bc = &g_bossCam;
     AI_CTRL *ai = Unk404C20(bc->actor);
