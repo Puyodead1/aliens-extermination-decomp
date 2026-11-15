@@ -142,7 +142,7 @@ typedef struct PLAYER {
     unsigned int color2;            /* 0x038 */
     unsigned int color3;            /* 0x03C */
     int score;                      /* 0x040 */
-    float unk044;
+    float health;                   /* 0x044: 1.0 full, 0 dead (PlayerDie) */
     float unk048;
     int timer;                      /* 0x04C: frames (60 per second) */
     int unk050;
@@ -492,7 +492,7 @@ struct ACTOR {
     float pathSpeed;                /* 0x034: units per frame (PathUpdateSpeed) */
     float pathFrame;                /* 0x038: camera frame at PathStart */
     PATH_KEY *pathKeys;             /* 0x03C */
-    int unk040;
+    PLAYER *prey;                   /* 0x040: the player it goes after (PlayerNextAlive) */
     ACTOR *parent;                  /* 0x044: SpawnChild */
     int unk048;
     int unk04C;                     /* 0x04C: was on screen (SpawnUpdate pop-out check) */
@@ -539,7 +539,9 @@ struct ACTOR {
     int unk194;
     float unk198;                   /* 0x198: 0.3 */
     float unk19C;                   /* 0x19C: unk198 squared */
-    char unk1A0[0x1AC - 0x1A0];
+    float unk1A0;                   /* 0x1A0: distance moved this frame (ActorFall) */
+    int unk1A4;
+    int unk1A8;
     int unk1AC;
     char unk1B0[0x1B4 - 0x1B0];
     int channel;                    /* 0x1B4: sound channel (SoundNextChannel) */
@@ -1251,8 +1253,6 @@ int   PoolRelease(int pool, void *top);         /* 0x496100: free back to top */
 int   ZsysPowerup(void);                        /* 0x496AC0 */
 void  __cdecl Display(void);                    /* 0x496E10 */
 
-void  Unk417A30(PLAYER *p, float x);
-void  Unk419020(PLAYER *p, int n);
 void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
 void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
 void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
@@ -1286,8 +1286,6 @@ void  Unk406590(ACTOR *a, float speed);
 void  Unk4067E0(ACTOR *a, float frame, ACTOR_CB fn);
 void  Unk406860(ACTOR *a, float frame, ACTOR_CB fn);
 void  Unk406990(ACTOR *a);
-int   Unk417AA0(ACTOR *a, float x, int n);
-int   Unk4181C0(ACTOR *a);
 void  MatTransform(VEC3 *v, float *m, VEC3 *out);
 void  MatRotate(VEC3 *v, float *m, VEC3 *out);
 void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
@@ -2056,7 +2054,6 @@ int   IoCount(void);                            /* hid.c */
 void  GunInit(void);                            /* hid.c */
 void  Unk405A10(void);
 void  Unk405C10(void);
-void  Unk418550(PLAYER *p);
 void  Unk42CD70(void);
 int   Unk42CE20(int n);
 int   Unk42CF50(int n);
@@ -2231,9 +2228,6 @@ void ActorFaceCamera(ACTOR *a);
 int   Unk4073E0(BODY *body);
 void  Unk4065F0(ACTOR *a, float start, float end, ACTOR_CB done);
 void  Unk411530(ACTOR *a, VEC3 *ofs, float *m);        /* fire a shot from m */
-int   Unk417120(ACTOR *a, VEC3 *p, float dist);        /* a within dist of p */
-float Unk417190(ACTOR *a, VEC3 *p, float t);           /* move a towards p */
-float *Unk4175C0(ACTOR *a, VEC3 *out, float dist);
 
 
 /* light.c */
@@ -2988,7 +2982,6 @@ void  WarriorBoneAdjust(ACTOR *a);
 int   WarriorUpdate(ACTOR *a);
 void  CreatureLodPick(ACTOR **list, int n);   /* sets their lod */
 int   LoaderTurnToward(ACTOR *a, VEC3 *target, float step);
-float Unk417260(ACTOR *a, VEC3 *target, float speed);
 int   Unk404CB0(ACTOR *a, int n);             /* script goto: opcode n of defParams */
 int   Unk404DB0(ACTOR *a);                    /* moves along the leap */
 void  Unk406360(ACTOR *a, float start, float end);
@@ -3071,7 +3064,6 @@ int   SlugLand(ACTOR *a);
 int   SlugScript(ACTOR *a);
 int   SlugUpdate(ACTOR *a);
 int   Unk405520(ACTOR *a, VEC3 *target, float step);       /* turn towards target by up to step; 1 when facing it */
-float *Unk417760(ACTOR *a, VEC3 *out, float dist);
 
 /* rover.c */
 int   RoverCharge(ACTOR *a);
@@ -3094,5 +3086,29 @@ void  Unk40A0B0(ACTOR *a);
 int   Unk40C3A0(ACTOR *a);
 void  Unk4120D0(ACTOR *a, VEC3 *pos);
 void  Unk412360(ACTOR *a, VEC3 *pos, GUNFX *g);
+
+
+/* playerctl.c */
+extern int g_nextPrey;                  /* 0xA05700 */
+void  ActorFall(ACTOR *a);
+int   ActorInRange(ACTOR *a, VEC3 *p, float dist);
+float ActorMoveTo(ACTOR *a, VEC3 *p, float step);
+float ActorWalkTo(ACTOR *a, VEC3 *target, float step);   /* 1.0 if it moved */
+void  ActorFaceVel(ACTOR *a);
+void  ActorTurnToVel(ACTOR *a, float step);
+void  AttackPointLevel(ACTOR *a, VEC3 *out, float dist);
+void  AttackPoint(ACTOR *a, VEC3 *out, float dist);
+void  PlayerSkipMessage(PLAYER *p);
+int   ActorNextPrey(ACTOR *a);
+int   ActorCheckPrey(ACTOR *a);
+int   PlayerHeal(PLAYER *p, float amount);
+int   ActorHitPlayer(ACTOR *a, float range, int kind);
+PLAYER *PlayerNextAlive(ACTOR *a);
+int   PlayerHeld(PLAYER *p);
+void  PlayerDie(PLAYER *p);
+void  QueenAnimKeys(INPUT_STATE *in);
+int   PlayerInput(PLAYER *p);
+void  PlayerAddKill(PLAYER *p);
+void  PlayerScore(PLAYER *p, int what);
 
 #endif /* ABH_H */

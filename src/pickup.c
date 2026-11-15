@@ -127,7 +127,7 @@ int PickupTouch(ACTOR *a, PLAYER *p, char *hit)
         break;
     case 0x200AB:
         p->stats[17]++;
-        Unk417A30(p, 0.25f);
+        PlayerHeal(p, 0.25f);
         SoundPlay3D(sounds[g_pickupSound], -1, 0, 1.0f, 1.0f, g_listenerPos);
         break;
     case 0x20141:
@@ -136,7 +136,7 @@ int PickupTouch(ACTOR *a, PLAYER *p, char *hit)
         SoundPlay3D(0xAB, -1, 0, 1.0f, 1.0f, g_listenerPos);
         break;
     }
-    Unk419020(p, 18);
+    PlayerScore(p, 18);
     PopupAdd(p, a->type, (VEC3 *)(hit + 0x2C));
     return 0;
 }

@@ -15,6 +15,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | Object | Functions | Match |
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
+| playerctl.c (0x416C70..0x4192EF) | 20 | 100 % |
 | rover.c (0x4192F0..0x41A69F) | 12 | 100 % |
 | slug.c (0x41A6A0..0x41C4BF) | 15 | 100 % |
 | synth.c (0x41C4C0..0x41E88F) | 20 | 100 % |
@@ -84,7 +85,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | zsys.c (0x496260..0x4979A8) | 14 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,326 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,346 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

@@ -330,19 +330,19 @@ void HudHealth(PLAYER *p)
 
     x = p->unk018;
     y = p->unk020;
-    if (p->unk044 >= 0.2f)
+    if (p->health >= 0.2f)
         color = p->color2;
     else
         color = 0xFF0000FF;
-    DrawBar(p->unk044, 2.0f * p->unk01C + x, y + 30.0f, p->unk048, color, p->unk01C);
+    DrawBar(p->health, 2.0f * p->unk01C + x, y + 30.0f, p->unk048, color, p->unk01C);
     SpriteDrawDir(0x30, 92.0f * p->unk01C + x, y + 40.0f, color, 1.0f);
     if (p->id == 0)
         SpriteDrawDir(0x20, 84.0f * p->unk01C + x, y + 30.0f, p->color2, p->unk01C);
     else
         SpriteDrawDir(0x21, 84.0f * p->unk01C + x, y + 30.0f, p->color2, 1.0f);
-    rate = 1.0f - p->unk044;
+    rate = 1.0f - p->health;
     rate = rate + 1.0f;
-    if (p->unk044 <= 0.0f)
+    if (p->health <= 0.0f)
         rate = 1.0f;
     p->unk048 += g_unk7162420 * 0.02f * rate;
     if (p->unk048 >= 1.0f)

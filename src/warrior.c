@@ -237,7 +237,7 @@ int WarriorInit(ACTOR *a)
     CamAlongDir(&ai->target, &v);
     ai->target.y = 0;
     ai->unkB8 = -1;
-    a->unk040 = Unk4181C0(a);
+    a->prey = PlayerNextAlive(a);
     a->unk198 = 0.75f;
     a->unk19C = a->unk198 * a->unk198;
     ai->anim.unk04 = 1.0f;
@@ -301,7 +301,7 @@ int WarriorLeap(ACTOR *a)
     d.y = 0;
     d.z = cam.z - a->pos.z;
     VecSetLength(&d.x, 0.02f);
-    Unk4175C0(a, &ai->target, 2.8f);
+    AttackPointLevel(a, &ai->target, 2.8f);
     a->vel.x = d.x;
     a->vel.y = 0;
     a->vel.z = d.z * 1.5;
@@ -417,7 +417,7 @@ int WarriorHitTest(ACTOR *a, VEC3 *p, float radius)
         pos.y = (double)body->skel->pos.y;
         pos.z = (double)body->skel->pos.z;
         HitFxAdd(&pos, &dir);
-        Unk419020(a->owner, 0);
+        PlayerScore(a->owner, 0);
         WarriorGib(a);
     }
     return 0;
@@ -515,7 +515,7 @@ int WarriorHit(ACTOR *a, PLAYER *p, HIT *hit)
     }
     a->health = a->health - damage;
     if (a->health <= 0.0f) {
-        Unk419020(p, 0);
+        PlayerScore(p, 0);
         if (a->def->flags & 4)
             return WarriorGib(a);
         if (Unk4977F0(100) < 50)
@@ -621,7 +621,7 @@ int WarriorHit(ACTOR *a, PLAYER *p, HIT *hit)
 // FUNCTION: ABH 0x4216c0
 int WarriorAttackHit(ACTOR *a)
 {
-    Unk417AA0(a, 5.5f, a->unk1BC);
+    ActorHitPlayer(a, 5.5f, a->unk1BC);
     return 0;
 }
 
@@ -635,7 +635,7 @@ int WarriorAttack(ACTOR *a)
     int snd;
 
     body = a->body;
-    Unk4175C0(a, &body->ai.target, 2.8f);
+    AttackPointLevel(a, &body->ai.target, 2.8f);
     AiSetState(&body->ai, 0x300);
     snd = rand() % 4;
     SoundPlay3D(snd + 0x68, -1, 0, 1.0f, 1.0f, a->pos);
@@ -730,8 +730,8 @@ int WarriorChase(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    a->unk040 = Unk4181C0(a);
-    Unk4175C0(a, &ai->target, 2.8f);
+    a->prey = PlayerNextAlive(a);
+    AttackPointLevel(a, &ai->target, 2.8f);
     if ((d = VecDist(&a->pos, &ai->target)) > 3.5f || d < 2.0f)
         WarriorRun(a);
     else
@@ -823,7 +823,7 @@ int WarriorScript(ACTOR *a)
             WarriorAttackAnim(a);
             break;
         case 7:
-            Unk4175C0(a, &ai->target, 2.8f);
+            AttackPointLevel(a, &ai->target, 2.8f);
             WarriorSetJump(a, &ai->target);
             Unk406150(a, 9369.0f, 9417.0f);
             AiSetState(ai, 0x1700);
@@ -1035,9 +1035,9 @@ int WarriorUpdate(ACTOR *a)
         break;
     case 0x502:
         LoaderTurnToward(a, &ai->target, 0.06981317f);
-        if (Unk417120(a, &ai->target, 0.3f)) {
+        if (ActorInRange(a, &ai->target, 0.3f)) {
             WarriorAttack(a);
-        } else if (Unk417260(a, &ai->target, ai->unk10) == 0.0f) {
+        } else if (ActorWalkTo(a, &ai->target, ai->unk10) == 0.0f) {
             AiSetState(ai, 0x200);
             if (ai->unkA0 == 1)
                 Unk4064E0(a, 520.0f, 580.0f, WarriorChase);

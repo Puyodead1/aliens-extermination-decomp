@@ -255,7 +255,7 @@ int Unk453480(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 6);
+        PlayerScore(p, 6);
         a->state = 4;
         a->onEffect = NULL;
         PfxPlay(8, &a->pos, &a->ang);
@@ -356,7 +356,7 @@ int Unk453C10(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 6);
+        PlayerScore(p, 6);
         a->state = 4;
         a->onEffect = NULL;
         InstSetModel(inst, inst->unk3D0);
@@ -470,7 +470,7 @@ int Unk4541B0(ACTOR *a, PLAYER *p, char *hit)
     PieceSpawn(1, &pos, &ang, 0x20132, 0);
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 4);
+        PlayerScore(p, 4);
         a->state = 4;
         a->onEffect = NULL;
     }
@@ -492,7 +492,7 @@ int Unk4545A0(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 5);
+        PlayerScore(p, 5);
         a->state = 4;
         a->onEffect = NULL;
         BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
@@ -525,7 +525,7 @@ int Unk454800(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 5);
+        PlayerScore(p, 5);
         a->state = 4;
         a->onEffect = NULL;
         BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
@@ -548,7 +548,7 @@ int Unk454970(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 5);
+        PlayerScore(p, 5);
         a->state = 4;
         a->onEffect = NULL;
         BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
@@ -574,7 +574,7 @@ int Unk454B00(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 5);
+        PlayerScore(p, 5);
         a->state = 4;
         a->onEffect = NULL;
         SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
@@ -604,7 +604,7 @@ int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
         InstSetModel(inst, inst->unk3D0);
     }
     if (a->health <= 0.0f) {
-        Unk419020(p, 5);
+        PlayerScore(p, 5);
         a->state = 4;
         a->onEffect = NULL;
         BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
@@ -867,7 +867,7 @@ int Unk456170(ACTOR *a, PLAYER *p, char *hit)
     a->wobble = 1;
     PfxPlayHitOn(0, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
-    Unk419020(p, 4);
+    PlayerScore(p, 4);
     return 0;
 }
 
@@ -880,7 +880,7 @@ int Unk456250(ACTOR *a, PLAYER *p, char *hit)
     a->wobble = 0;
     PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
-    Unk419020(p, 4);
+    PlayerScore(p, 4);
     return 0;
 }
 
@@ -893,7 +893,7 @@ int Unk456340(ACTOR *a, PLAYER *p, char *hit)
     a->wobble = 5;
     PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
-    Unk419020(p, 4);
+    PlayerScore(p, 4);
     return 0;
 }
 
@@ -907,7 +907,7 @@ int Unk456430(ACTOR *a, PLAYER *p, char *hit)
     PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     PropTouchKnock(a, p, hit);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
-    Unk419020(p, 4);
+    PlayerScore(p, 4);
     return 0;
 }
 
@@ -926,7 +926,7 @@ int PropTouchDamage(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 5);
+        PlayerScore(p, 5);
         a->state = 4;
         a->onEffect = NULL;
         BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
@@ -967,7 +967,7 @@ int Unk456840(ACTOR *a, PLAYER *p, char *hit)
     a->wobble = 10;
     if (a->state != 1)
         return 0;
-    Unk419020(p, 5);
+    PlayerScore(p, 5);
     a->state = 4;
     return 0;
 }
@@ -982,7 +982,7 @@ int PropTouchKnock(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->state = 4;
-    Unk419020(p, 4);
+    PlayerScore(p, 4);
     a->moving = 1;
     a->unk194 = 0;
     dir.x = p->aimDir.x;
@@ -1223,7 +1223,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
     SoundPlay3D(Unk4977F0(2) + 0x20, -1, 0, 1.0f, 1.0f, a->pos);
     switch (a->type) {
     case 0x20031:
-        Unk419020(p, 5);
+        PlayerScore(p, 5);
         child = SpawnChild(a, 0x20152, a->def);
         child->pos.x = a->pos.x;
         child->pos.y = a->pos.y;
@@ -1238,7 +1238,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
     case 0x20138:
         return 0;
     case 0x20137:
-        Unk419020(p, 6);
+        PlayerScore(p, 6);
         def = a->def;
         m = inst->matrix;
         child = SpawnChild(a, 0x20138, def);
@@ -1842,7 +1842,7 @@ int Unk459450(int id)
 // FUNCTION: ABH 0x45a110
 int Unk45A110(ACTOR *a, PLAYER *p, char *hit)
 {
-    a->parent->unk040 = (int)p;
+    a->parent->prey = p;
     Unk454EF0(a->parent);
     return 0;
 }
@@ -1863,7 +1863,7 @@ int Unk45A170(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 5);
+        PlayerScore(p, 5);
         a->state = 4;
         a->onEffect = NULL;
         InstSetModel(inst, inst->unk3D0);
@@ -1980,7 +1980,7 @@ int Unk45AA80(ACTOR *a, PLAYER *p, char *hit)
     inst = &a->inst;
     if (a->state != 1)
         return 0;
-    Unk419020(p, 4);
+    PlayerScore(p, 4);
     a->state = 4;
     a->onEffect = NULL;
     pos.x = a->pos.x + 0.0f;
@@ -2262,7 +2262,7 @@ int Unk45B640(ACTOR *a, PLAYER *p, char *hit)
     piece = PieceSpawn(1, &pos, &ang, 0x20150, 0);
     PieceFling(piece, *(MATRIX *)inst->matrix);
     if (a->health <= 0.0f) {
-        Unk419020(p, 4);
+        PlayerScore(p, 4);
         a->state = 4;
         a->onEffect = NULL;
     }
@@ -2284,7 +2284,7 @@ int Unk45C140(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 4);
+        PlayerScore(p, 4);
         a->state = 4;
         a->onEffect = NULL;
         InstSetModel(inst, inst->unk3D0);
@@ -2448,7 +2448,7 @@ int Unk45CD80(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     a->health = a->health - 0.2f;
     if (a->health <= 0.0f) {
-        Unk419020(p, 4);
+        PlayerScore(p, 4);
         a->state = 4;
         a->onEffect = NULL;
         InstSetModel(inst, inst->unk3D0);

@@ -328,7 +328,7 @@ int SynthHitTest(ACTOR *a, VEC3 *p, float radius)
         pos.y = (double)body->skel->pos.y;
         pos.z = (double)body->skel->pos.z;
         HitFxAdd(&pos, &dir);
-        Unk419020(a->owner, 7);
+        PlayerScore(a->owner, 7);
         SynthGib(a);
     }
     return 0;
@@ -416,7 +416,7 @@ int SynthHit(ACTOR *a, PLAYER *p, HIT *hit)
     }
     a->health = a->health - damage;
     if (a->health <= 0.0f) {
-        Unk419020(p, 7);
+        PlayerScore(p, 7);
         if (hit->unk1C == 2)
             SynthGib(a);
         if (a->def->flags & 4)
@@ -474,8 +474,8 @@ int SynthHit(ACTOR *a, PLAYER *p, HIT *hit)
 int SynthFire(ACTOR *a)
 {
     a->unk1BC = 6;
-    a->unk040 = Unk4181C0(a);
-    Unk417AA0(a, 999.9f, a->unk1BC);
+    a->prey = PlayerNextAlive(a);
+    ActorHitPlayer(a, 999.9f, a->unk1BC);
     return 0;
 }
 

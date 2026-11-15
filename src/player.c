@@ -126,7 +126,7 @@ void PlayerJoin(PLAYER *p)
     GrenadeGive(p);
     p->unk020 = 24.960001f;
     p->unk024 = 574.98f;
-    p->unk044 = 1.0f;
+    p->health = 1.0f;
     p->unk048 = 0;
     p->unk1A4 = 9;
     p->unk1AC = 2.3f;

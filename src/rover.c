@@ -111,8 +111,8 @@ void RoverShoot(ACTOR *a, VEC3 *ofs, float *m)
     CamGetDir(&cam);
     MatRotate((VEC3 *)g_axisZ, node->matrix, &pos);
     if ((dot = VecDot(&cam.x, &pos.x)) < -0.75f) {
-        a->unk040 = Unk4181C0(a);
-        Unk417AA0(a, 50.0f, 6);
+        a->prey = PlayerNextAlive(a);
+        ActorHitPlayer(a, 50.0f, 6);
     }
 }
 
@@ -392,7 +392,7 @@ int RoverUpdate(ACTOR *a)
     case 0x300:
         gun->active = 0;
         RoverTrack(a);
-        a->unk040 = Unk4181C0(a);
+        a->prey = PlayerNextAlive(a);
         ofs.x = 0;
         ofs.y = -0.113f;
         ofs.z = 1.25f;

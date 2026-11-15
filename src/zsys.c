@@ -420,9 +420,9 @@ void __cdecl Display(void)
                 ZioPlay(&g_input[0], &g_input[1]);
         }
         ProfMark(3);
-        Unk418550(&g_players[0]);
+        PlayerInput(&g_players[0]);
         ProfMark(4);
-        Unk418550(&g_players[1]);
+        PlayerInput(&g_players[1]);
         ProfMark(5);
         LampsUpdate();
         ProfMark(6);

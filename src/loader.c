@@ -193,8 +193,8 @@ int LoaderIntroDone(ACTOR *a)
 // FUNCTION: ABH 0x447560
 int LoaderStrike(ACTOR *a)
 {
-    a->unk040 = Unk4181C0(a);
-    Unk417AA0(a, 4.0f, a->unk1BC);
+    a->prey = PlayerNextAlive(a);
+    ActorHitPlayer(a, 4.0f, a->unk1BC);
     LoaderRecover(a);
     return 0;
 }
@@ -269,7 +269,7 @@ int LoaderCharge(ACTOR *a)
     AiSetState(&body->ai, 0x20A);
     m = &g_ldCharge[g_ldMove];
     if (g_ldMove == 1)
-        Unk4175C0(a, &body->ai.target, 3.5f);
+        AttackPointLevel(a, &body->ai.target, 3.5f);
     Unk4064E0(a, m->start, m->end, LoaderAttack);
     Unk406590(a, g_ldSpeed);
     return 0;
@@ -380,7 +380,7 @@ int LoaderChooseMove(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    a->unk040 = Unk4181C0(a);
+    a->prey = PlayerNextAlive(a);
     g_ldMove = 0;
     while (g_ldMove == 0) {
         r = Unk4977F0(100);
@@ -442,10 +442,10 @@ int LoaderUpdate(ACTOR *a)
         if (!g_freeCam)
             LoaderTurnToward(a, &cam, 0.08726646f);
         if (g_ldMove == 1) {
-            if (Unk417120(a, &ai->target, 0.3f))
+            if (ActorInRange(a, &ai->target, 0.3f))
                 LoaderAttack(a);
             else
-                Unk417190(a, &ai->target, 0.13333334f);
+                ActorMoveTo(a, &ai->target, 0.13333334f);
         }
         g_ldGlowSize += g_ldGlowSpeed;
         g_ldGlowAngle += g_ldGlowSpeed;
@@ -707,7 +707,7 @@ int LoaderCannonUpdate(ACTOR *a)
     muzzle.z = 0;
     if (g_ldFire) {
         g_ldFlash = 50.0f / g_ldSpeed;
-        a->unk040 = Unk4181C0(a);
+        a->prey = PlayerNextAlive(a);
         Unk411530(a, &muzzle, inst->matrix);
         SoundPlay3D(0xD5, -1, 0, 1.0f, 1.0f, a->pos);
     }
@@ -809,8 +809,8 @@ int LoaderCrateUpdate(ACTOR *a)
         if (VecDist(&a->pos, &cam) < 1.0f) {
             BlastAdd(&a->pos, 1.0f, 1.0f, NULL);
             SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
-            a->unk040 = Unk4181C0(a);
-            Unk417AA0(a, 2.0f, 6);
+            a->prey = PlayerNextAlive(a);
+            ActorHitPlayer(a, 2.0f, 6);
             ActorRemove(a);
         }
     } else {

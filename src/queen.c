@@ -611,8 +611,8 @@ int QueenAttack(ACTOR *a)
 // FUNCTION: ABH 0x468260
 int QueenStrike(ACTOR *a)
 {
-    a->unk040 = Unk4181C0(a);
-    Unk417AA0(a, 20.0f, a->unk1BC);
+    a->prey = PlayerNextAlive(a);
+    ActorHitPlayer(a, 20.0f, a->unk1BC);
     return 0;
 }
 
@@ -1189,8 +1189,8 @@ int Queen2Hit(ACTOR *a, char *src, HIT *hit)
 // FUNCTION: ABH 0x469ee0
 int Queen2Strike(ACTOR *a)
 {
-    a->unk040 = Unk4181C0(a);
-    Unk417AA0(a, 20.0f, a->unk1BC);
+    a->prey = PlayerNextAlive(a);
+    ActorHitPlayer(a, 20.0f, a->unk1BC);
     return 0;
 }
 

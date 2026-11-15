@@ -74,7 +74,7 @@ int SlugInit(ACTOR *a)
     fwd.z = 1.0f;
     CamAlongDir(&ai->target, &fwd);
     ai->target.y = 0;
-    a->unk040 = Unk4181C0(a);
+    a->prey = PlayerNextAlive(a);
     Unk4062B0(a, 101.0f, 181.0f);
     BodyPose(body);
     ai->unk10 = 0.06666667f;
@@ -178,7 +178,7 @@ int SlugHitTest(ACTOR *a, VEC3 *p, float radius)
         pos.x = (double)body->skel->pos.x;
         pos.y = (double)body->skel->pos.y;
         pos.z = (double)body->skel->pos.z;
-        Unk419020(a->owner, 9);
+        PlayerScore(a->owner, 9);
         HitFxAdd(&pos, &dir);
         ActorRemove(a);
     }
@@ -200,7 +200,7 @@ int SlugTouch(ACTOR *a, PLAYER *p, HIT *hit)
     if (ai->state == 0x503)
         return 0;
     SoundPlay3D(0x82, -1, 0, 1.0f, 1.0f, a->pos);
-    Unk419020(p, 9);
+    PlayerScore(p, 9);
     dir.x = p->aimDir.x;
     dir.y = p->aimDir.y;
     dir.z = p->aimDir.z;
@@ -238,7 +238,7 @@ int SlugLeap(ACTOR *a)
     SoundPlay3D(Unk4977F0(2) + 0x7A, -1, 0, 1.0f, 1.0f, a->pos);
     AiSetState(ai, 0x301);
     body->ai.anim.unk04 = 2.0f;
-    Unk417760(a, &ai->target, 1.5f);
+    AttackPoint(a, &ai->target, 1.5f);
     Unk4065F0(a, 1073.0f, 1123.0f, SlugLand);
     body->ai.jumpFrom.x = a->pos.x;
     body->ai.jumpFrom.y = a->pos.y;
@@ -257,7 +257,7 @@ int SlugBite(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     SoundPlay3D(Unk4977F0(2) + 0x80, -1, 0, 1.0f, 1.0f, a->pos);
-    Unk417AA0(a, 10.0f, 4);
+    ActorHitPlayer(a, 10.0f, 4);
     CamWorldToScreen(&body->skel->pos, &scr);
     if (scr.x < 0 || scr.x > 800.0f || scr.y < 0 || scr.y > 600.0f) {
         SLUG_LOST(a, ai);
@@ -283,7 +283,7 @@ int SlugLand(ACTOR *a)
     if (!a->unk04C) {
         SLUG_LOST(a, ai);
     }
-    if (Unk417AA0(a, 2.0f, 4)) {
+    if (ActorHitPlayer(a, 2.0f, 4)) {
         SoundPlay3D(Unk4977F0(2) + 0x7E, -1, 0, 1.0f, 1.0f, a->pos);
         AiSetState(ai, 0x302);
         a->moving = 0;
@@ -442,13 +442,13 @@ int SlugUpdate(ACTOR *a)
         SlugLeap(a);
         break;
     case 0x502:
-        Unk4175C0(a, &ai->target, 1.1f);
+        AttackPointLevel(a, &ai->target, 1.1f);
         d = VecDist(&a->pos, &ai->target);
         Unk405520(a, &ai->target, 0.08726646f);
         if (d > 4.0f) {
-            if (Unk417260(a, &ai->target, ai->unk10) == 0.0f) {
+            if (ActorWalkTo(a, &ai->target, ai->unk10) == 0.0f) {
                 if (a->unk12C > 60)
-                    Unk417190(a, &ai->target, ai->unk10);
+                    ActorMoveTo(a, &ai->target, ai->unk10);
                 Unk406410(a, 671.0f, 821.0f);
             } else {
                 Unk406410(a, 101.0f, 181.0f);
@@ -479,7 +479,7 @@ int SlugUpdate(ACTOR *a)
     case 0x405:
         Unk406410(a, 101.0f, 181.0f);
         PathStep(a);
-        Unk417760(a, &ai->target, 1.5f);
+        AttackPoint(a, &ai->target, 1.5f);
         if ((d = VecDistXZ(&a->pos, &ai->target)) < 5.0f)
             SlugLeap(a);
         break;
