@@ -28,6 +28,16 @@ void Unk405910(void)
 {
 }
 
+// STUB: ABH 0x405a10
+void Unk405A10(void)
+{
+}
+
+// STUB: ABH 0x405c10
+void Unk405C10(void)
+{
+}
+
 // STUB: ABH 0x405de0
 void Unk405DE0(void)
 {
@@ -365,6 +375,11 @@ int Unk4181C0(ACTOR *a)
     return 0;
 }
 
+// STUB: ABH 0x418550
+void Unk418550(PLAYER *p)
+{
+}
+
 // STUB: ABH 0x419020
 void Unk419020(PLAYER *p, int n)
 {
@@ -531,8 +546,47 @@ void Unk422AF0(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x423110
+float Unk423110(void)
+{
+    return 0.0f;
+}
+
+// STUB: ABH 0x423250
+void Unk423250(void)
+{
+}
+
+// STUB: ABH 0x423450
+int Unk423450(int n)
+{
+    return 0;
+}
+
+// STUB: ABH 0x423550
+int Unk423550(int n)
+{
+    return 0;
+}
+
+// STUB: ABH 0x423640
+int Unk423640(int n)
+{
+    return 0;
+}
+
 // STUB: ABH 0x423a00
 void Unk423A00(int flags)
+{
+}
+
+// STUB: ABH 0x423dd0
+void Unk423DD0(void)
+{
+}
+
+// STUB: ABH 0x4241f0
+void Unk4241F0(int n)
 {
 }
 
@@ -546,6 +600,11 @@ void Unk424920(void)
 {
 }
 
+// STUB: ABH 0x4249d0
+void Unk4249D0(void)
+{
+}
+
 // STUB: ABH 0x424b90
 void Unk424B90(void)
 {
@@ -556,10 +615,32 @@ void Unk426380(void)
 {
 }
 
+// STUB: ABH 0x426400
+void Unk426400(void)
+{
+}
+
+// STUB: ABH 0x426590
+int Unk426590(int n)
+{
+    return 0;
+}
+
+// STUB: ABH 0x4265e0
+int Unk4265E0(int n)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4266e0
 int Unk4266E0(ACTOR *a, PLAYER *p, char *hit)
 {
     return 0;
+}
+
+// STUB: ABH 0x426a30
+void Unk426A30(void)
+{
 }
 
 // STUB: ABH 0x426dd0
@@ -584,10 +665,20 @@ void Unk427330(void)
 {
 }
 
+// STUB: ABH 0x4283d0
+void Unk4283D0(void)
+{
+}
+
 // STUB: ABH 0x42a580
 int Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move)
 {
     return 0;
+}
+
+// STUB: ABH 0x42ac60
+void Unk42AC60(void)
+{
 }
 
 // STUB: ABH 0x42b150
@@ -603,6 +694,11 @@ void Unk42B200(int n)
 
 // STUB: ABH 0x42b360
 void Unk42B360(void)
+{
+}
+
+// STUB: ABH 0x42bc90
+void Unk42BC90(void)
 {
 }
 
@@ -633,6 +729,38 @@ int Unk42CBA0(ACTOR *a, PLAYER *p, char *hit)
     return 0;
 }
 
+// STUB: ABH 0x42cd70
+void Unk42CD70(void)
+{
+}
+
+// STUB: ABH 0x42ce20
+int Unk42CE20(int n)
+{
+    return 0;
+}
+
+// STUB: ABH 0x42cf50
+int Unk42CF50(int n)
+{
+    return 0;
+}
+
+// STUB: ABH 0x42cf80
+void Unk42CF80(void)
+{
+}
+
+// STUB: ABH 0x42d0a0
+void Unk42D0A0(void)
+{
+}
+
+// STUB: ABH 0x42d140
+void Unk42D140(void)
+{
+}
+
 // STUB: ABH 0x42d1c0
 void Unk42D1C0(void)
 {
@@ -643,6 +771,16 @@ void Unk42D210(int n)
 {
 }
 
+// STUB: ABH 0x42e1c0
+void Unk42E1C0(struct CAMERA *cam, unsigned int color)
+{
+}
+
+// STUB: ABH 0x42e350
+void Unk42E350(struct CAMERA *cam, unsigned int color)
+{
+}
+
 // STUB: ABH 0x42eb70
 void Unk42EB70(BODY *body)
 {
@@ -650,6 +788,11 @@ void Unk42EB70(BODY *body)
 
 // STUB: ABH 0x42ec90
 void DebugFlagToggle(int bit)
+{
+}
+
+// STUB: ABH 0x42ed20
+void Unk42ED20(ACTOR *a)
 {
 }
 
@@ -670,6 +813,16 @@ void ConsolePrint(char *text)
 
 // STUB: ABH 0x42f430
 void Unk42F430(SCENE_REC *rec, float *color)
+{
+}
+
+// STUB: ABH 0x42f710
+void Unk42F710(void)
+{
+}
+
+// STUB: ABH 0x4304d0
+void Unk4304D0(void)
 {
 }
 
@@ -706,8 +859,28 @@ void TextDrawScaled(int font, char *text, float x, float y, float scale)
 {
 }
 
+// STUB: ABH 0x4312b0
+void Unk4312B0(void)
+{
+}
+
 // STUB: ABH 0x4312f0
 void Unk4312F0(void)
+{
+}
+
+// STUB: ABH 0x4313d0
+void Unk4313D0(void)
+{
+}
+
+// STUB: ABH 0x4314a0
+void Unk4314A0(int frames)
+{
+}
+
+// STUB: ABH 0x431850
+void Unk431850(void)
 {
 }
 
@@ -752,6 +925,11 @@ void Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h,
 {
 }
 
+// STUB: ABH 0x439440
+void Unk439440(void)
+{
+}
+
 // STUB: ABH 0x439470
 ACTOR *Unk439470(void)
 {
@@ -778,6 +956,11 @@ void Unk439A20(void)
 int Unk439A90(void)
 {
     return 0;
+}
+
+// STUB: ABH 0x439cf0
+void Unk439CF0(void)
+{
 }
 
 // STUB: ABH 0x439e30
@@ -812,6 +995,21 @@ ACTOR *ActorNext(ACTOR *a)
 
 // STUB: ABH 0x43a540
 void Unk43A540(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x43ba30
+void Unk43BA30(void)
+{
+}
+
+// STUB: ABH 0x43bc60
+void Unk43BC60(void)
+{
+}
+
+// STUB: ABH 0x43bdd0
+void Unk43BDD0(void)
 {
 }
 
@@ -1000,6 +1198,11 @@ void Unk442B10(void)
 {
 }
 
+// STUB: ABH 0x443fb0
+void Unk443FB0(void)
+{
+}
+
 // STUB: ABH 0x4440d0
 void Unk4440D0(VEC3 *pos, float s)
 {
@@ -1021,8 +1224,23 @@ void FxSpawn(FX_DESC *fx)
 {
 }
 
+// STUB: ABH 0x444d40
+void Unk444D40(void)
+{
+}
+
 // STUB: ABH 0x4458e0
 void Unk4458E0(void)
+{
+}
+
+// STUB: ABH 0x445f20
+void Unk445F20(void)
+{
+}
+
+// STUB: ABH 0x446010
+void Unk446010(void)
 {
 }
 
@@ -1518,6 +1736,16 @@ void Unk45D530(int n)
 {
 }
 
+// STUB: ABH 0x45d720
+void Unk45D720(void)
+{
+}
+
+// STUB: ABH 0x45d7c0
+void Unk45D7C0(void)
+{
+}
+
 // STUB: ABH 0x45d860
 void Unk45D860(int n)
 {
@@ -1548,6 +1776,11 @@ void SoundPlay3D(int id, int channel, int flags, float volume, float pitch, VEC3
 {
 }
 
+// STUB: ABH 0x45e1f0
+void Unk45E1F0(void)
+{
+}
+
 // STUB: ABH 0x45e8b0
 void Unk45E8B0(int a, int b)
 {
@@ -1574,33 +1807,18 @@ void SetMasterGain(float gain)
 {
 }
 
+// STUB: ABH 0x45ec90
+void Unk45EC90(void)
+{
+}
+
 // STUB: ABH 0x45f2d0
 void Unk45F2D0(int n)
 {
 }
 
-// STUB: ABH 0x496800
-void SetFrameFn(int (*fn)(int n))
+// STUB: ABH 0x45f3f0
+float Unk45F3F0(void)
 {
-}
-
-// STUB: ABH 0x496840
-void Unk496840(int flags)
-{
-}
-
-// STUB: ABH 0x496ac0
-void ZsysPowerup(void)
-{
-}
-
-// STUB: ABH 0x496e10
-void __cdecl Display(void)
-{
-}
-
-// STUB: ABH 0x4977f0
-int Unk4977F0(int n)
-{
-    return 0;
+    return 0.0f;
 }

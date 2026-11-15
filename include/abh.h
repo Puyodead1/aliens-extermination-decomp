@@ -1050,7 +1050,7 @@ float FastCos(float x);                         /* 0x44F460, polynomial */
 void  Unk45D4C0(void);
 void *PoolAlloc(int pool, int size);            /* 0x496000 */
 int   PoolRelease(int pool, void *top);         /* 0x496100: free back to top */
-void  ZsysPowerup(void);                        /* 0x496AC0 */
+int   ZsysPowerup(void);                        /* 0x496AC0 */
 void  __cdecl Display(void);                    /* 0x496E10 */
 
 void  Unk417A30(PLAYER *p, float x);
@@ -1162,7 +1162,6 @@ void  Unk481840(void);
 unsigned int Crc32(unsigned char *p, int len);
 void  HiscoreReset(void);
 void  HiscoreLoad(void);
-int   Unk4977F0(int n);
 
 /* Called from rocket.c; names and return types provisional. */
 int   Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move);       /* hit test */
@@ -1268,7 +1267,6 @@ void  SpriteDrawRot(int id, float x, float y, unsigned int color, float angle, f
 void  SpriteDrawRot46(int id, float x, float y, unsigned int color, float angle, float scale);
 void  Unk44CEA0(float angle, float *m);            /* rotation about z */
 void  Unk44C8A0(float *m, float x, float y, float z);   /* scale */
-void  Unk496840(int flags);
 
 /* Called from pug.c PugHandle; names and return types provisional. */
 void  Unk43C0C0(int arg);
@@ -1282,7 +1280,6 @@ float TextWidth(int font, char *text);          /* 0x430C50 */
 void  TextDrawScaled(int font, char *text, float x, float y, float scale);  /* 0x430F90 */
 void  SetListenerGain(float gain);              /* 0x45E9B0 */
 void  SetMasterGain(float gain);                /* 0x45EC20 */
-void  SetFrameFn(int (*fn)(int n));             /* 0x496800 */
 
 /* ---- player.c (0x464230..0x464E3D) ----------------------------------- */
 int  PlayersStartContinue(void);
@@ -1958,7 +1955,8 @@ void  Unk43C660(MOUSE *m);
 void  Unk4467A0(void);
 void  Unk446570(MOUSE *m);
 
-/* avi.c */extern int g_unk71633BC;
+/* avi.c */
+extern int g_unk71633BC;
 
 int   AviPowerup(void);
 void  AviCloseAll(void);
@@ -1966,5 +1964,90 @@ void  AviSelect(int n);
 int   AviLoops(void);
 int   AviAdvance(void);
 void  AviDraw(int full);
+
+/* pool.c */
+int   PoolAlign(int n);
+int   PoolResetWave(void);
+int   PoolResetHeap(void);
+int   PoolResetAll(void);
+int   PoolUsed(int pool);
+
+/* zsys.c */
+extern int g_unk7162438;
+extern int g_unk71633E4;
+extern int g_unk716346C;
+extern char g_unk7163470[256];
+extern int g_unk7163570;
+extern int g_unk7163584;
+extern float g_unk716381C;
+extern int g_unk7163824;
+extern int g_unk7163828;
+extern int g_unk716393C;
+extern float g_unk7163940;
+
+int   ZsysLoadUpdate(int n);
+int   ZsysLoadDraw(int n);
+int   ZsysLoadSound(int n);
+void  SetFrameFn(int (*fn)(int n));
+void  Unk496840(unsigned int mode);
+void  ZsysModeUpdate(void);
+void  Unk496C50(void);
+void  ZsysFrameTick(void);
+int   Unk4977F0(int n);
+float RandF(float max);
+void  RandDir(float *v);
+void  RandDirSigned(float *v);
+struct CAMERA *CamMain(void);                   /* camera.c */
+void  RegionDetect(void);                       /* menu.c */
+int   GunCount(void);                           /* hid.c */
+int   IoCount(void);                            /* hid.c */
+void  GunInit(void);                            /* hid.c */
+void  Unk405A10(void);
+void  Unk405C10(void);
+void  Unk418550(PLAYER *p);
+float Unk423110(void);                          /* permanent load progress, 0..1 */
+void  Unk423250(void);                          /* loads the next permanent resource */
+int   Unk423450(int n);
+int   Unk423550(int n);
+int   Unk423640(int n);
+void  Unk423DD0(void);
+void  Unk4241F0(int n);
+void  Unk4249D0(void);
+void  Unk426400(void);
+int   Unk426590(int n);
+int   Unk4265E0(int n);
+void  Unk426A30(void);
+void  Unk4283D0(void);
+void  Unk42AC60(void);
+void  Unk42BC90(void);
+void  Unk42CD70(void);
+int   Unk42CE20(int n);
+int   Unk42CF50(int n);
+void  Unk42CF80(void);
+void  Unk42D0A0(void);
+void  Unk42D140(void);
+void  Unk42E1C0(struct CAMERA *cam, unsigned int color);
+void  Unk42E350(struct CAMERA *cam, unsigned int color);
+void  Unk42ED20(ACTOR *a);
+void  Unk42F710(void);
+void  Unk4304D0(void);
+void  Unk4312B0(void);
+void  Unk4313D0(void);
+void  Unk4314A0(int frames);
+void  Unk431850(void);
+void  Unk439440(void);
+void  Unk439CF0(void);
+void  Unk43BA30(void);
+void  Unk43BC60(void);
+void  Unk43BDD0(void);
+void  Unk443FB0(void);
+void  Unk444D40(void);
+void  Unk445F20(void);
+void  Unk446010(void);
+void  Unk45D720(void);
+void  Unk45D7C0(void);
+void  Unk45E1F0(void);
+void  Unk45EC90(void);
+float Unk45F3F0(void);                          /* loads the next startup sound */
 
 #endif /* ABH_H */

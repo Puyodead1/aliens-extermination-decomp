@@ -70,6 +70,14 @@ int g_unk7162420;
 // GLOBAL: ABH 0x7163820
 int g_unk7163820;
 
+/* Set in game mode 4 while the camera time is between 300 and 2900. */
+// GLOBAL: ABH 0x7163824
+int g_unk7163824;
+
+/* Set while the missing-dongle screen is up. */
+// GLOBAL: ABH 0x7163828
+int g_unk7163828;
+
 // GLOBAL: ABH 0x71636bc
 float g_unk71636BC[16];
 
@@ -118,6 +126,10 @@ int g_missionTime;
 // GLOBAL: ABH 0x7163818
 unsigned int g_unk7163818;
 
+/* Pulse scale, 1.0 and up. */
+// GLOBAL: ABH 0x716381c
+float g_unk716381C;
+
 // GLOBAL: ABH 0x7162424
 unsigned int g_unk7162424;
 
@@ -143,6 +155,10 @@ char g_version[32];
 /* Debug switches; bit 0x4000000 forces a fixed fog. */
 // GLOBAL: ABH 0x71633e0
 unsigned int g_debugFlags;
+
+/* Nonzero: record input to levelN.zio, else play it back. */
+// GLOBAL: ABH 0x71633e4
+int g_unk71633E4;
 /* Nonzero while the debug (free) camera drives the view (camera.c). */
 // GLOBAL: ABH 0x71633e8
 int g_freeCam;
@@ -167,6 +183,16 @@ int g_unk7163450;
 // GLOBAL: ABH 0x716345c
 ACTOR *g_unk716345C;
 
+// GLOBAL: ABH 0x716346c
+int g_unk716346C;
+
+/* Centre-screen message and the frames left to show it. */
+// GLOBAL: ABH 0x7163470
+char g_unk7163470[256];
+
+// GLOBAL: ABH 0x7163570
+int g_unk7163570;
+
 // GLOBAL: ABH 0x7163574
 int g_unk7163574;
 /* Frame the camera last seeked to (CamSeek). */
@@ -181,6 +207,10 @@ int g_unk716357C;
 /* Nonzero while the game is paused; AI timers stop. */
 // GLOBAL: ABH 0x7163580
 int g_paused;
+
+/* Frame step while paused: 1 runs one frame, 2 pauses again. */
+// GLOBAL: ABH 0x7163584
+int g_unk7163584;
 
 /* Scene lights (three slots); owner unknown. */
 // GLOBAL: ABH 0x71635a0
@@ -315,6 +345,14 @@ int g_skinCount;
 // GLOBAL: ABH 0x7163934
 int g_unk7163934;
 
+/* Set when every startup sound is loaded. */
+// GLOBAL: ABH 0x716393c
+int g_unk716393C;
+
+/* Startup sound load progress, 0..1. */
+// GLOBAL: ABH 0x7163940
+float g_unk7163940;
+
 /* Cycles 0..2 to vary the pickup sound. */
 // GLOBAL: ABH 0x7163a10
 int g_pickupSound;
@@ -331,6 +369,10 @@ int g_selectIndex;
 /* Set when the settings were restored to defaults. */
 // GLOBAL: ABH 0x7162434
 int g_settingsReset;
+
+/* Set when the high scores were restored to defaults. */
+// GLOBAL: ABH 0x7162438
+int g_unk7162438;
 
 /* Frames not yet counted as a second (settings.c). */
 // GLOBAL: ABH 0x7163a20

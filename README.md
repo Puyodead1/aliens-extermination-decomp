@@ -43,10 +43,11 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | avi.c (0x4930E0..0x493BFF) | 9 | 100 % |
 | zio.c (0x493C30..0x495E3F) | 24 | 100 % |
 | pool.c (0x495E40..0x49625F) | 7 | 100 % |
+| zsys.c (0x496260..0x4979A8) | 14 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 594 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 608 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 
