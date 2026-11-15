@@ -267,7 +267,7 @@ int HierBreak(ACTOR *a, int mesh, int hit)
     if (mesh >= 0) {
         if (h->meshes[mesh].visible) {
             src = &g_hiers[h->id & 0xFF].hier;
-            Unk435D50(h->meshes[mesh].matrix, &src->meshes[mesh], 0);
+            PieceFromMatrix(h->meshes[mesh].matrix, &src->meshes[mesh], 0);
         }
         h->meshes[mesh].visible = 0;
     }

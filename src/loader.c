@@ -681,7 +681,7 @@ int LoaderCannonTouch(ACTOR *a, PLAYER *p, char *hit)
         armorDamage *= 3.0f;
     LoaderDamage(g_loader, &p->shot.pos, damage, armorDamage);
     if ((g_ldCannonHealth -= 0.025f) < 0.0f) {
-        Unk435D50(inst->matrix, inst->model, 0);
+        PieceFromMatrix(inst->matrix, inst->model, 0);
         ActorRemove(a);
         g_ldCannon = NULL;
     }

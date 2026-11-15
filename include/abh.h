@@ -1200,7 +1200,6 @@ void  Unk417AA0(ACTOR *a, float x, int n);
 int   Unk4181C0(ACTOR *a);
 void  Unk430580(unsigned int color);
 void  Unk430E80(int font, char *text, float x, float y);
-void  *Unk435CD0(int n, VEC3 *pos, void *p, int type, int m);  /* spawns a model piece */
 void  MatTransform(VEC3 *v, float *m, VEC3 *out);
 void  MatRotate(VEC3 *v, float *m, VEC3 *out);
 void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
@@ -2099,7 +2098,6 @@ void  Unk412F50(ACTOR *a);
 void  Unk407E70(ACTOR *a);
 void  Unk431370(ACTOR *a);
 void  Unk41FDA0(ACTOR *a);               /* creature leaps at the camera */
-void  Unk435DE0(void *piece, MATRIX m);  /* random fling in m's frame */
 
 
 /* model.c */
@@ -2209,7 +2207,6 @@ int   Unk417120(ACTOR *a, VEC3 *p, float dist);        /* a within dist of p */
 float Unk417190(ACTOR *a, VEC3 *p, float t);           /* move a towards p */
 float *Unk4175C0(ACTOR *a, VEC3 *out, float dist);
 void  Unk4256D0(BODY *body);                          /* pose the skeleton */
-int   Unk435D50(float *m, MODEL *model, int flags);    /* debris from a model */
 
 
 /* light.c */
@@ -2574,5 +2571,20 @@ void  ShardInit(void);
 void  ShardReset(void);
 void  ShardDraw(void);
 void  ShardBurst(ACTOR *a);
+
+/* piece.c */
+typedef struct PIECE PIECE;
+void  PieceInit(void);
+void  PieceReset(void);
+void  PieceClear(void);
+void  PieceUpdate(void);
+void  PieceDraw(void);
+PIECE *PieceAlloc(void);
+PIECE *PieceAdd(int n, VEC3 *pos, VEC3 *ang, MODEL *model, int flags);
+PIECE *PieceSpawn(int n, VEC3 *pos, VEC3 *ang, int type, int flags);
+PIECE *PieceFromMatrix(float *m, MODEL *model, int flags);
+void  PieceFling(PIECE *p, MATRIX m);   /* random fling in m's frame */
+void  Unk432320(VEC3 *pos, VEC3 *vel, float *rgb, float *range);   /* smoke puff */
+extern float g_unk520E88[4], g_unk520E98[4], g_unk520EC8[4], g_unk520ED8[4];   /* smoke colours, owner unknown */
 
 #endif /* ABH_H */

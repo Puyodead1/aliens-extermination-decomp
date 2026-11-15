@@ -475,12 +475,12 @@ int QueenShot(ACTOR *a, VEC3 *pos, int unused)
     armorDmg = 0.06f;
     dmg = dmg / g_qToughness;
     armorDmg = armorDmg / g_qToughness;
-    Unk435CD0(3, pos, &g_unkA05728, 0x200AE, 1);
-    Unk435CD0(3, pos, &g_unkA05728, 0x200AF, 1);
-    Unk435CD0(3, pos, &g_unkA05728, 0x200AE, 1);
-    Unk435CD0(3, pos, &g_unkA05728, 0x200AF, 1);
-    Unk435CD0(3, pos, &g_unkA05728, 0x200AE, 1);
-    Unk435CD0(3, pos, &g_unkA05728, 0x200AF, 1);
+    PieceSpawn(3, pos, &g_unkA05728, 0x200AE, 1);
+    PieceSpawn(3, pos, &g_unkA05728, 0x200AF, 1);
+    PieceSpawn(3, pos, &g_unkA05728, 0x200AE, 1);
+    PieceSpawn(3, pos, &g_unkA05728, 0x200AF, 1);
+    PieceSpawn(3, pos, &g_unkA05728, 0x200AE, 1);
+    PieceSpawn(3, pos, &g_unkA05728, 0x200AF, 1);
     QueenHurt(a, dmg, armorDmg);
     return 0;
 }
@@ -504,8 +504,8 @@ int QueenHit(ACTOR *a, char *src, HIT *hit)
     armorDmg = 0.02f;
     dmg = dmg / g_qToughness;
     armorDmg = armorDmg / g_qToughness;
-    Unk435CD0(3, &hit->pos, &g_unkA05728, 0x200AE, 1);
-    Unk435CD0(3, &hit->pos, &g_unkA05728, 0x200AF, 1);
+    PieceSpawn(3, &hit->pos, &g_unkA05728, 0x200AE, 1);
+    PieceSpawn(3, &hit->pos, &g_unkA05728, 0x200AF, 1);
     switch (hit->part) {
     case 0: case 1: case 2: case 3: case 4:
         body->parts[0].flash = 5;
@@ -1180,8 +1180,8 @@ int Queen2Hit(ACTOR *a, char *src, HIT *hit)
     if (a->state != 1)
         return 0;
     body->parts[hit->part].flash = 3;
-    Unk435CD0(3, &hit->pos, &g_unkA05728, 0x200AE, 1);
-    Unk435CD0(3, &hit->pos, &g_unkA05728, 0x200AF, 1);
+    PieceSpawn(3, &hit->pos, &g_unkA05728, 0x200AE, 1);
+    PieceSpawn(3, &hit->pos, &g_unkA05728, 0x200AF, 1);
     Queen2Hurt(a);
     return 0;
 }

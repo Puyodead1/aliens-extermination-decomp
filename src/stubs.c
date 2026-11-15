@@ -1050,6 +1050,11 @@ void Unk431CA0(int n)
 {
 }
 
+// STUB: ABH 0x432320
+void Unk432320(VEC3 *pos, VEC3 *vel, float *rgb, float *range)
+{
+}
+
 // STUB: ABH 0x432e00
 void Unk432E00(void)
 {
@@ -1068,22 +1073,5 @@ void Unk4352B0(void)
 
 // STUB: ABH 0x435390
 void Unk435390(PLAYER *p)
-{
-}
-
-// STUB: ABH 0x435cd0
-void *Unk435CD0(int n, VEC3 *pos, void *p, int type, int m)
-{
-    return NULL;
-}
-
-// STUB: ABH 0x435d50
-int Unk435D50(float *m, MODEL *model, int flags)
-{
-    return 0;
-}
-
-// STUB: ABH 0x435de0
-void Unk435DE0(void *piece, MATRIX m)
 {
 }

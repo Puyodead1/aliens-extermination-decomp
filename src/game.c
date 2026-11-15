@@ -15,6 +15,20 @@ float g_unk520E28[4] = { 0, 1.0f, 0, 0 };
 // GLOBAL: ABH 0x520e68
 float g_unk520E68[4] = { 0, 1.0f, 1.0f, 0 };
 
+/* Smoke colours and their random ranges for model pieces (piece.c) and
+ * others; owner unknown. */
+// GLOBAL: ABH 0x520e88
+float g_unk520E88[4] = { 0.45f, 0.7f, 0, 0 };
+
+// GLOBAL: ABH 0x520e98
+float g_unk520E98[4] = { 0.1f, 0.1f, 0.1f, 0 };
+
+// GLOBAL: ABH 0x520ec8
+float g_unk520EC8[4] = { 0.9f, 0.9f, 0.9f, 0 };
+
+// GLOBAL: ABH 0x520ed8
+float g_unk520ED8[4] = { 0.05f, 0.05f, 0.05f, 0 };
+
 /* Colours passed to the queen's breath effect; owner unknown. */
 // GLOBAL: ABH 0x520ef8
 float g_unk520EF8[4] = { 0.5f, 0.7f, 0, 0 };
