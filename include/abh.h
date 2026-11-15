@@ -2603,4 +2603,14 @@ void  FireRingUpdate(int frames);
 void  FireRingDraw(void);
 void  FireRingAdd(VEC3 *pos, float scale);
 
+/* trail.c */
+extern float g_unk520E18[4];
+void  TrailInit(void);
+void  TrailReset(void);
+void  TrailClear(void);
+void  TrailUpdate(void);
+void  TrailDraw(void);
+void  TrailRemoveActor(ACTOR *a);
+void  TrailStart(ACTOR *a, float *m, VEC3 *offset);
+
 #endif /* ABH_H */

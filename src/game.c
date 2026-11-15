@@ -7,6 +7,10 @@
 #include "abh.h"
 #include <string.h>
 
+/* Red, for the debug trail's spheres (trail.c); owner unknown. */
+// GLOBAL: ABH 0x520e18
+float g_unk520E18[4] = { 1.0f, 0, 0, 0 };
+
 /* Shadow colour (green) for the debug shadow-mesh draw; owner unknown. */
 // GLOBAL: ABH 0x520e28
 float g_unk520E28[4] = { 0, 1.0f, 0, 0 };

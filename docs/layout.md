@@ -33,6 +33,7 @@ The original object files are not known. Signals, from best to worst:
 |---|---|---|---|
 | win32.c | 0x4625B0..0x463670 | 0x68F95E4..0x68FAA30, g_pugBuf 0x68FDD80 | done |
 | game.c (provisional) | 0x423C30, 0x423DA0 | options 0x7163F48..0x7163F58 | part of a large object using 0x7162000..0x7165000 |
+| trail.c | 0x432850..0x432DFF | bss 0x69FFE00..0x69FFEA3 (one trail of 0xA4 bytes) | done: debug trail of five lagging links drawn as red debug spheres; never started in this build |
 | firering.c | 0x4337A0..0x433FAF | bss 0x69FF060..0x69FF97F (count; 0x69FF064..0x69FF1FF unreferenced; 4 sprite vertices at 0x69FF200; ring index; 32 rings of 0x38 bytes at 0x69FF280) | done: rising, growing, fading flame sprites left where the flame stream reaches |
 | flame.c | 0x433FB0..0x43540F | .data 0x528EF8..0x5296D7 (42 flame sprite frames); bss 0x69FE460..0x69FF05F (two player flames of 0x4CC bytes, 4 sprite vertices); data 0xA05744 (sprite roll) | done: the flame unit's fire stream, a 30-link particle chain per player drawn as flame sprites along a curve, lighting both ends and setting alight what it reaches |
 | piece.c | 0x435410..0x435EDF | bss 0x69FB320..0x69FE45F (ring index; 64 pieces of 0xA4 bytes at 0x69FBB60) | done: whole-model chunks of broken props, hierarchy meshes and the queen, tumbling and bouncing, optionally trailing smoke (0x432320) |
