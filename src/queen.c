@@ -212,7 +212,7 @@ int QueenBreath(ACTOR *a)
     MatTransform(&v2, body->skel->matrix, &v2);
     size = 0.05f;
     for (i = 0.2f; 0.7f * t > i; i += 0.005f) {
-        Unk4380F0(&v2, &v, i * t, g_unk520EF8, g_unk520F08, size);
+        SprayStream(&v2, &v, i * t, g_unk520EF8, g_unk520F08, size);
         size = size - 0.001f;
     }
     return 0;
@@ -1054,7 +1054,7 @@ int Queen2Breath(ACTOR *a)
     MatTransform(&v2, body->skel->matrix, &v2);
     size = 0.05f;
     i = 0.2f;
-    Unk4380F0(&v2, &v, i * t, g_unk520EF8, g_unk520F08, size);
+    SprayStream(&v2, &v, i * t, g_unk520EF8, g_unk520F08, size);
     return 0;
 }
 

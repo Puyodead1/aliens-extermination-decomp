@@ -1114,8 +1114,3 @@ int Unk4377E0(int kind, char *hit)
 {
     return 0;
 }
-
-// STUB: ABH 0x4380f0
-void Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float size)
-{
-}

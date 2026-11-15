@@ -1201,7 +1201,6 @@ int   Unk4181C0(ACTOR *a);
 void  Unk430580(unsigned int color);
 void  Unk430E80(int font, char *text, float x, float y);
 void  *Unk435CD0(int n, VEC3 *pos, void *p, int type, int m);  /* spawns a model piece */
-void  Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float size);
 void  MatTransform(VEC3 *v, float *m, VEC3 *out);
 void  MatRotate(VEC3 *v, float *m, VEC3 *out);
 void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
@@ -2541,5 +2540,16 @@ void  HitFxInit(void);
 void  HitFxReset(void);
 void  HitFxDraw(void);
 void  HitFxAdd(VEC3 *pos, VEC3 *dir);
+
+/* spray.c */
+struct SPRAY;
+void  SprayInit(void);
+void  SprayReset(void);
+void  SprayUpdate(void);
+void  SprayDraw(void);
+struct SPRAY *SprayAlloc(int *index);
+void  SprayAdd(VEC3 *pos, VEC3 *vel, float *rgb, float *range);
+void  SprayBurst(VEC3 *pos, VEC3 *vel, float speed, float *rgb, float *range);
+void  SprayStream(VEC3 *pos, VEC3 *vel, float speed, float *rgb, float *range, float spread);
 
 #endif /* ABH_H */
