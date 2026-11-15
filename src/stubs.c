@@ -1592,94 +1592,6 @@ int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
     return 0;
 }
 
-// STUB: ABH 0x455f80
-int Unk455F80(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x456060
-void Unk456060(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x456170
-int Unk456170(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x456250
-int Unk456250(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x456340
-int Unk456340(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x456430
-int Unk456430(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x456530
-int Unk456530(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4568d0
-int Unk4568D0(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x456a30
-void Unk456A30(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x456b30
-void Unk456B30(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x456d30
-void Unk456D30(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x456d80
-void Unk456D80(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x456e20
-void Unk456E20(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x456ec0
-void Unk456EC0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x456ff0
-void Unk456FF0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x4571d0
-int Unk4571D0(ACTOR *a, VEC3 *p, float radius)
-{
-    return 0;
-}
-
 // STUB: ABH 0x457460
 int Unk457460(ACTOR *a, PLAYER *p, char *hit)
 {
@@ -1726,3 +1638,34 @@ int Unk45CD80(ACTOR *a, PLAYER *p, char *hit)
     return 0;
 }
 
+// STUB: ABH 0x437710
+int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
+{
+    return 0;
+}
+
+// STUB: ABH 0x42be50
+void* Unk42BE50(int n)
+{
+    return NULL;
+}
+
+// STUB: ABH 0x44cd00
+void Unk44CD00(float ang, float *m)
+{
+}
+
+// STUB: ABH 0x44dc30
+void Unk44DC30(float *out, float *m)
+{
+}
+
+// STUB: ABH 0x450480
+void Unk450480(ACTOR_INST *inst, int id)
+{
+}
+
+// STUB: ABH 0x454ef0
+void Unk454EF0(ACTOR *a)
+{
+}

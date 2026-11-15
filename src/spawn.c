@@ -296,7 +296,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         body->ai.unkA0 = 0;
         break;
     case 0x20000:
-        a->onTouch = Unk4568D0;
+        a->onTouch = PropTouchKnock;
         a->health = 0.1f;
         break;
     }
@@ -512,19 +512,19 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         break;
     case 0x20001:
         a->onTouch = Unk4266E0;
-        a->onHitTest = Unk4571D0;
+        a->onHitTest = PropHitExplode;
         inst = &a->inst;
         inst->unk3D0 = 0x2003B;
         break;
     case 0x20002:
         a->onTouch = Unk4266E0;
-        a->onHitTest = Unk4571D0;
+        a->onHitTest = PropHitExplode;
         inst = &a->inst;
         inst->unk3D0 = 0x2003F;
         break;
     case 0x20006:
         a->onTouch = Unk4266E0;
-        a->onHitTest = Unk4571D0;
+        a->onHitTest = PropHitExplode;
         inst = &a->inst;
         inst->unk3D0 = 0x2005C;
         break;
@@ -532,11 +532,11 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onTouch = Unk42CBA0;
         break;
     case 0x2001D:
-        a->onUpdate = Unk456D80;
+        a->onUpdate = PropSpinX;
         break;
     case 0x20073:
         a->onTouch = Unk456250;
-        a->onUpdate = Unk456EC0;
+        a->onUpdate = PropSpinZ;
         break;
     case 0x20022:
         a->onEffect = Unk452D20;
@@ -573,19 +573,19 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         inst = &a->inst;
         inst->unk3D0 = 0x20054;
         a->onTouch = Unk4545A0;
-        a->onHitTest = Unk4571D0;
+        a->onHitTest = PropHitExplode;
         break;
     case 0x20020:
         inst = &a->inst;
         inst->unk3D0 = 0x20055;
         a->onTouch = Unk4545A0;
-        a->onHitTest = Unk4571D0;
+        a->onHitTest = PropHitExplode;
         break;
     case 0x20021:
         inst = &a->inst;
         inst->unk3D0 = 0x20056;
         a->onTouch = Unk4545A0;
-        a->onHitTest = Unk4571D0;
+        a->onHitTest = PropHitExplode;
         break;
     case 0x2002C:
         inst = &a->inst;
@@ -599,7 +599,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         c = SpawnChild(a, 0x2000E, def);
         inst = &c->inst;
         c->pos.y -= 1.0f;
-        c->onUpdate = Unk456E20;
+        c->onUpdate = PropSpinY;
         break;
     case 0x20009:
         a->health = 1.0f;
@@ -711,7 +711,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onTouch = Unk456250;
         break;
     case 0x20140:
-        a->onUpdate = Unk456D30;
+        a->onUpdate = PropPathSync;
         a->onTouch = Unk456250;
         PathStart(a, a->def->path);
         break;
@@ -737,22 +737,22 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onTouch = Unk456340;
         break;
     case 0x200C4:
-        a->onTouch = Unk456530;
+        a->onTouch = PropTouchDamage;
         inst = &a->inst;
         inst->unk3D0 = 0x200CD;
         break;
     case 0x200C5:
-        a->onTouch = Unk456530;
+        a->onTouch = PropTouchDamage;
         inst = &a->inst;
         inst->unk3D0 = 0x200CE;
         break;
     case 0x200C6:
-        a->onTouch = Unk456530;
+        a->onTouch = PropTouchDamage;
         inst = &a->inst;
         inst->unk3D0 = 0x200CF;
         break;
     case 0x200C7:
-        a->onTouch = Unk456530;
+        a->onTouch = PropTouchDamage;
         inst = &a->inst;
         inst->unk3D0 = 0x200D0;
         break;
@@ -851,7 +851,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         break;
     case 0x200FE:
         a->onTouch = Unk456250;
-        a->onUpdate = Unk456D30;
+        a->onUpdate = PropPathSync;
         PathStart(a, a->def->path);
         break;
     case 0x201E6:
@@ -859,7 +859,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         break;
     case 0x201E5:
         a->onTouch = Unk456250;
-        a->onUpdate = Unk456D30;
+        a->onUpdate = PropPathSync;
         PathStart(a, a->def->path);
         break;
     case 0x20098:
@@ -1304,7 +1304,7 @@ void SpawnDelete(int id)
         ActorRemove(a);
 }
 
-/* Parts pinned to a bone of a creature (weapons, gear); Unk456A30 keeps
+/* Parts pinned to a bone of a creature (weapons, gear); PropFollowBone keeps
  * them there. */
 // FUNCTION: ABH 0x477cf0
 void SpawnAttach20070(ACTOR *a)
@@ -1322,7 +1322,7 @@ void SpawnAttach20070(ACTOR *a)
     c->ang.x = 1.0531666f;
     c->ang.y = 1.5707964f;
     c->ang.z = 0.0f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x477de0
@@ -1341,7 +1341,7 @@ void SpawnAttach20071(ACTOR *a)
     c->ang.x = 1.0531666f;
     c->ang.y = 1.5707964f;
     c->ang.z = 0.0f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x477ed0
@@ -1360,7 +1360,7 @@ void SpawnAttach20043_477ED0(ACTOR *a)
     c->ang.x = -1.6010778f;
     c->ang.y = -0.010855948f;
     c->ang.z = 2.05f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
     c->state = 8;
 }
 
@@ -1380,7 +1380,7 @@ void SpawnAttach20043_477FD0(ACTOR *a)
     c->ang.x = -1.6010778f;
     c->ang.y = -0.010855948f;
     c->ang.z = 1.85f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x4780c0
@@ -1399,7 +1399,7 @@ void SpawnAttach20044(ACTOR *a)
     c->ang.x = 0.3567802f;
     c->ang.y = 1.220055f;
     c->ang.z = -1.4336833f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x4781b0
@@ -1418,7 +1418,7 @@ void SpawnAttach20045(ACTOR *a)
     c->ang.x = -3.1415927f;
     c->ang.y = -0.021659538f;
     c->ang.z = 2.005907f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x4782a0
@@ -1437,7 +1437,7 @@ void SpawnAttach20046(ACTOR *a)
     c->ang.x = 2.26364f;
     c->ang.y = 1.2754344f;
     c->ang.z = 0.7041706f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x478390
@@ -1456,7 +1456,7 @@ void SpawnAttach20041(ACTOR *a)
     c->ang.x = 1.0531666f;
     c->ang.y = 1.5707964f;
     c->ang.z = 0.0f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x478480
@@ -1475,7 +1475,7 @@ void SpawnAttach20072(ACTOR *a)
     c->ang.x = 2.65496f;
     c->ang.y = -0.11922344f;
     c->ang.z = -0.2822721f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x478570
@@ -1494,7 +1494,7 @@ void SpawnAttach20092(ACTOR *a)
     c->ang.x = 0.0f;
     c->ang.y = 1.181553f;
     c->ang.z = 0.72703433f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x478660
@@ -1513,7 +1513,7 @@ void SpawnAttach20040(ACTOR *a)
     c->ang.x = -0.09669124f;
     c->ang.y = 1.5707964f;
     c->ang.z = 0.0f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x478750
@@ -1532,7 +1532,7 @@ void SpawnAttach2001D(ACTOR *a)
     c->ang.x = -0.09669124f;
     c->ang.y = 1.5707964f;
     c->ang.z = 0.0f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
 }
 
 // FUNCTION: ABH 0x478840
@@ -1551,7 +1551,7 @@ void SpawnAttach2013F(ACTOR *a)
     c->ang.x = 1.0531666f;
     c->ang.y = 1.5707964f;
     c->ang.z = 0.0f;
-    c->onUpdate = Unk456A30;
+    c->onUpdate = PropFollowBone;
     c->state = 8;
 }
 
@@ -1599,7 +1599,7 @@ ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body)
         b->ai.unkA0 = 0;
         break;
     case 0x20000:
-        a->onTouch = Unk4568D0;
+        a->onTouch = PropTouchKnock;
         a->health = 0.1f;
         break;
     }

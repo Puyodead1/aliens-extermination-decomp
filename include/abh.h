@@ -198,13 +198,16 @@ typedef struct MODEL {
 /* Per-type part of an actor (0x3E0 bytes at ACTOR+0x1E0). */
 typedef struct ACTOR_INST {
     float matrix[16];               /* 0x000 */
-    char unk040[0x80 - 0x40];
+    float matrix2[16];              /* 0x040 */
     MODEL *model;                   /* 0x080 */
     char unk084[0x394 - 0x84];
     struct ACTOR *attach;           /* 0x394: actor this part rides on */
     int bone;                       /* 0x398: bone of attach */
     VEC3 attachOfs;                 /* 0x39C: offset in bone space */
-    char unk3A8[0x3B8 - 0x3A8];
+    int unk3A8;
+    unsigned int texFlags;          /* 0x3AC */
+    int tex;                        /* 0x3B0 */
+    int unk3B4;
     int unk3B8;
     float unk3BC;
     float unk3C0;
@@ -365,9 +368,12 @@ struct ACTOR {
     float unk140;
     float gravity;                  /* 0x144 */
     float unk148;
-    char unk14C[0x180 - 0x14C];
+    char unk14C[0x15C - 0x14C];
+    float unk15C;
+    char unk160[0x180 - 0x160];
     float unk180;                   /* 0x180: ground height below the spawn point */
-    char unk184[0x194 - 0x184];
+    char unk184[0x190 - 0x184];
+    int wobble;                     /* 0x190 */
     int unk194;
     char unk198[0x1B8 - 0x198];
     int lod;                        /* 0x1B8: BODY.meshes index */
@@ -1070,8 +1076,6 @@ float VecSetLength(float *v, float len);        /* 0x44B460 */
 void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
 void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
 MODEL *ModelGet(int id);                       /* 0x4503D0 */
-void  Unk456B30(ACTOR *a);
-void  Unk456FF0(ACTOR *a);
 void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
 void  HintShow(PLAYER *p, int hint);
 void  HintUpdate(PLAYER *p);
@@ -1612,19 +1616,6 @@ int   Unk454800(ACTOR *a, PLAYER *p, char *hit);
 int   Unk454970(ACTOR *a, PLAYER *p, char *hit);
 int   Unk454B00(ACTOR *a, PLAYER *p, char *hit);
 int   Unk454CB0(ACTOR *a, PLAYER *p, char *hit);
-int   Unk455F80(ACTOR *a, PLAYER *p, char *hit);
-void  Unk456060(ACTOR *a);
-int   Unk456170(ACTOR *a, PLAYER *p, char *hit);
-int   Unk456250(ACTOR *a, PLAYER *p, char *hit);
-int   Unk456340(ACTOR *a, PLAYER *p, char *hit);
-int   Unk456430(ACTOR *a, PLAYER *p, char *hit);
-int   Unk456530(ACTOR *a, PLAYER *p, char *hit);
-int   Unk4568D0(ACTOR *a, PLAYER *p, char *hit);
-void  Unk456D30(ACTOR *a);
-void  Unk456D80(ACTOR *a);
-void  Unk456E20(ACTOR *a);
-void  Unk456EC0(ACTOR *a);
-int   Unk4571D0(ACTOR *a, VEC3 *p, float radius);
 int   Unk457460(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45A110(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45A170(ACTOR *a, PLAYER *p, char *hit);
@@ -1691,7 +1682,6 @@ void  Unk44EA30(float *q, VEC3 *ang);    /* quaternion from Euler angles */
 void  Unk44BAB0(float *q0, float *q1, float *out, float t);   /* slerp */
 void  Unk44FA90(VEC3 *ang, float *q);    /* Euler angles from quaternion */
 ACTOR *Unk4395F0(int id);              /* finds the actor spawned from record id */
-void  Unk456A30(ACTOR *a);              /* onUpdate: follow ACTOR_INST.attach */
 int   Unk439A90(void);                  /* counts live creatures */
 void  Unk43BF50(ACTOR *a);              /* editor: pick */
 void  Unk43CBD0(int type);              /* editor: retype the picked actor */
@@ -2059,5 +2049,37 @@ void  Unk45F240(void);                          /* 0x45F240: empty */
 void  SoundFlushAll(void);                      /* 0x45F270 */
 void  SoundDebugState(int n);                   /* 0x45F2D0 */
 float SoundLoadNext(void);                      /* 0x45F3F0: fraction loaded */
+
+/* ---- prop.c (0x455F80..) ---------------------------------------------- */
+int   Unk455F80(ACTOR *a, PLAYER *p, char *hit);
+void  Unk456060(ACTOR *a);
+int   Unk456170(ACTOR *a, PLAYER *p, char *hit);
+int   Unk456250(ACTOR *a, PLAYER *p, char *hit);
+int   Unk456340(ACTOR *a, PLAYER *p, char *hit);
+int   Unk456430(ACTOR *a, PLAYER *p, char *hit);
+int   PropTouchDamage(ACTOR *a, PLAYER *p, char *hit);  /* 0x456530 */
+int   PropHitKnock(ACTOR *a, VEC3 *p, float radius);     /* 0x456700 */
+int   Unk456840(ACTOR *a, PLAYER *p, char *hit);
+int   PropTouchKnock(ACTOR *a, PLAYER *p, char *hit);   /* 0x4568D0 */
+int   PropFollowBone(ACTOR *a);                 /* 0x456A30 */
+int   PropMatrix(ACTOR *a);                     /* 0x456B30 */
+int   PropPathAnimate(ACTOR *a);                /* 0x456C70 */
+int   PropPathLoop(ACTOR *a);                   /* 0x456CC0 */
+int   PropPathSync(ACTOR *a);                   /* 0x456D30 */
+int   PropSpinX(ACTOR *a);                      /* 0x456D80 */
+int   PropSpinY(ACTOR *a);                      /* 0x456E20 */
+int   PropSpinZ(ACTOR *a);                      /* 0x456EC0 */
+void  PropPathStep(ACTOR *a);                   /* 0x456F60 */
+int   PropInitPathStep(ACTOR *a);               /* 0x456FB0 */
+int   PropDraw(ACTOR *a);                       /* 0x456FF0 */
+int   PropDrawXray(ACTOR *a, float *rect, unsigned int color);  /* 0x457110 */
+int   PropHitExplode(ACTOR *a, VEC3 *p, float radius);   /* 0x4571D0 */
+int   PropHitBreak(ACTOR *a, VEC3 *p, float radius);     /* 0x457310 */
+int   Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos);
+void  *Unk42BE50(int n);
+void  Unk44CD00(float ang, float *m);           /* rotation matrix */
+void  Unk44DC30(float *out, float *m);
+void  Unk450480(ACTOR_INST *inst, int id);
+void  Unk454EF0(ACTOR *a);
 
 #endif /* ABH_H */

@@ -136,7 +136,7 @@ int RocketUpdate(ACTOR *a)
     a->vel.x = a->pos.x - old.x;
     a->vel.y = a->pos.y - old.y;
     a->vel.z = a->pos.z - old.z;
-    Unk456B30(a);
+    PropMatrix(a);
     r = Unk4977F0(100);
     if (r < 45)
         Unk437560(4, &a->pos, &a->ang);

@@ -66,7 +66,7 @@ void PickupAnimate(ACTOR *a)
             ActorRemove(a);
         break;
     }
-    Unk456B30(a);
+    PropMatrix(a);
 }
 
 // FUNCTION: ABH 0x465120
@@ -94,7 +94,7 @@ void PickupUpdate(ACTOR *a)
         break;
     }
     PickupAnimate(a);
-    Unk456B30(a);
+    PropMatrix(a);
 }
 
 // FUNCTION: ABH 0x465280
@@ -253,7 +253,7 @@ int PickupDraw(ACTOR *a)
     float *base;
     MODEL *model;
 
-    Unk456FF0(a);
+    PropDraw(a);
     base = a->inst.matrix;
     a->spin[0] = a->spin[0] - 0.17453294f;
     a->spin[1] = a->spin[1] - 0.17453294f;
