@@ -8,7 +8,8 @@ original.
 
 `abhRelease.exe` and `abhBrutal.exe` are HASP dongle-protected and out of
 scope. abh.exe links and calls the dongle library too, but the library is
-not decompiled; it is replaced by stand-ins (see docs/libraries.md).
+not decompiled; it is replaced by a stand-in that answers as an Aliens key
+would (see docs/libraries.md).
 
 ## Status
 
@@ -123,6 +124,18 @@ cd build
 ..\tools\venv\Scripts\reccmp-reccmp.exe --target ABH --verbose 0x462d50
 ```
 
+## Running
+
+The game reads everything from the fixed path `C:\PC\ALIENS` (`DATA`,
+`AUDIO`, `shaders`); link it to the game files, e.g.
+`mklink /J C:\PC\ALIENS <game dir>`. Put `glut32.dll`, `OpenAL32.dll`,
+`alut.dll` and `wrap_oal.dll` (from the game's `DATA`) next to the exe. The
+movies are DivX 5; without a DivX decoder pass `-noavi`. The game writes
+`DATA\ABH.ADJ` (adjustments) on first run.
+
+`build/abh.exe` runs without a key. To compare with the original, write a
+key-less copy of it with `tools/patch_dongle.py` (docs/libraries.md).
+
 ## Layout
 
 | Path | Contents |
@@ -131,7 +144,7 @@ cd build
 | `src/lib/libcd.h` | generated CRT annotations, never compiled |
 | `include/abh.h` | shared prototypes and structures |
 | `3rdparty/` | GLUT, freealut, OpenAL, HID headers/libs |
-| `tools/` | setup script, helper scripts (`disasm.py`, `dumpdata.py`, `layout.py`), reccmp patches |
+| `tools/` | setup script, helper scripts (`disasm.py`, `dumpdata.py`, `layout.py`, `patch_dongle.py`), reccmp patches |
 | `docs/` | findings and conventions |
 
 ## Documentation
