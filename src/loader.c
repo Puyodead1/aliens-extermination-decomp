@@ -618,7 +618,7 @@ int LoaderTouch(ACTOR *a, PLAYER *p, char *hit)
         damage = 0.008f;
         armorDamage = 0.08f;
     }
-    LoaderDamage(a, &p->lockPos, damage, armorDamage);
+    LoaderDamage(a, &p->shot.pos, damage, armorDamage);
     return 0;
 }
 
@@ -637,7 +637,7 @@ int LoaderGunTouch(ACTOR *a, PLAYER *p, char *hit)
     armorDamage = 0.04f;
     if (g_ldMove == 1)
         armorDamage *= 3.0f;
-    LoaderDamage(g_loader, &p->lockPos, damage, armorDamage);
+    LoaderDamage(g_loader, &p->shot.pos, damage, armorDamage);
     return 0;
 }
 
@@ -679,7 +679,7 @@ int LoaderCannonTouch(ACTOR *a, PLAYER *p, char *hit)
     armorDamage = 0.04f;
     if (g_ldMove == 2)
         armorDamage *= 3.0f;
-    LoaderDamage(g_loader, &p->lockPos, damage, armorDamage);
+    LoaderDamage(g_loader, &p->shot.pos, damage, armorDamage);
     if ((g_ldCannonHealth -= 0.025f) < 0.0f) {
         Unk435D50(inst->matrix, inst->model, 0);
         ActorRemove(a);

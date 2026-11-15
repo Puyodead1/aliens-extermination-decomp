@@ -358,8 +358,8 @@ void HudCursor(PLAYER *p)
 
     if (!g_unk7163820)
         return;
-    if (p->lockState == 2) {
-        target = p->lockTarget;
+    if (p->shot.kind == 2) {
+        target = p->shot.actor;
         SpriteDrawColor(1, p->cursor.x, p->cursor.y, p->color3);
     } else {
         SpriteDrawColor(1, p->cursor.x, p->cursor.y, p->color3);
@@ -417,8 +417,8 @@ void HudAmmo(PLAYER *p)
         break;
     }
 
-    n = p->weapon.rockets;
-    switch (p->weapon.type) {
+    n = p->guns[2].ammo;
+    switch (p->guns[2].type) {
     case 2:
         for (i = 0; i < n; i++)
             SpriteDrawDir(0x1C, x - 20.0f * p->unk01C + (i << 5) * p->unk01C, y,

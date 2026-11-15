@@ -203,7 +203,7 @@ void __cdecl KeyDown(unsigned char key, int x, int y)
     if (key == 'R')
         SpawnPlace(0x40000);
     if (key == 'r')
-        Unk43D8F0(&g_players[0]);
+        GunAddAmmo(&g_players[0]);
     if (key == 'S')
         SpawnPlace(0x1000D);
     if (key == 's')

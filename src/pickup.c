@@ -112,12 +112,12 @@ int PickupTouch(ACTOR *a, PLAYER *p, char *hit)
     switch (a->type) {
     case 0x200A9:
         p->stats[13]++;
-        Unk43D8F0(p);
+        GunAddAmmo(p);
         SoundPlay3D(0xA2, -1, 0, 1.0f, 1.0f, g_listenerPos);
         break;
     case 0x200AA:
         p->stats[14]++;
-        Unk43D390(p);
+        GrenadeGive(p);
         SoundPlay3D(0xA4, -1, 0, 1.0f, 1.0f, g_listenerPos);
         break;
     case 0x200AC:

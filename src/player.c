@@ -48,14 +48,14 @@ void PlayerResetStats(PLAYER *p)
     for (i = 0; i < 20; i++)
         p->tally[i] = 0;
     memset(p->statsTotal, 0, sizeof(p->statsTotal));
-    Unk43D9B0(p);
+    GunRifleCounted(p);
     p->guns[0].ammo = 99.0f;
-    Unk43DE50(p);
+    GunFlamerReset(p);
     if (g_gameMode != 16)
         p->guns[1].ammo = 100.0f;
     else
         p->guns[1].ammo = 0;
-    Unk43D390(p);
+    GrenadeGive(p);
 }
 
 // FUNCTION: ABH 0x464420
@@ -119,11 +119,11 @@ void PlayerJoin(PLAYER *p)
     p->state = PLAYER_JOINED;
     p->unk0B8 = 0;
     g_playerMask &= ~(1 << p->id);
-    Unk43D9B0(p);
+    GunRifleCounted(p);
     p->guns[0].ammo = 99.0f;
-    Unk43DE50(p);
+    GunFlamerReset(p);
     p->guns[1].ammo = 100.0f;
-    Unk43D390(p);
+    GrenadeGive(p);
     p->unk020 = 24.960001f;
     p->unk024 = 574.98f;
     p->unk044 = 1.0f;

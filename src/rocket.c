@@ -163,14 +163,14 @@ int RocketHitTest(ACTOR *a, VEC3 *p, float radius)
 // FUNCTION: ABH 0x46ae20
 int RocketGive(PLAYER *p)
 {
-    WEAPON *w;
+    GUN *w;
 
-    w = &p->weapon;
+    w = &p->guns[2];
     w->type = 6;
-    w->ammo = 9999999;
+    w->unk0C = 9999999;
     w->unk14 = 0;
     w->unk10 = 1;
-    w->rockets = 5.0f;
+    w->ammo = 5.0f;
     w->unk08 = 0;
     return 0;
 }
@@ -179,7 +179,7 @@ int RocketGive(PLAYER *p)
 int RocketFire(PLAYER *p)
 {
     ACTOR *a;
-    WEAPON *w;
+    GUN *w;
     VEC3 unk;
     VEC3 dir;
     float dist;
@@ -190,10 +190,10 @@ int RocketFire(PLAYER *p)
     VEC3 ang;
     VEC3 v;
 
-    w = &p->weapon;
-    if (w->rockets <= 0.0f)
+    w = &p->guns[2];
+    if (w->ammo <= 0.0f)
         return 0;
-    w->rockets -= 1.0f;
+    w->ammo -= 1.0f;
     a = ActorAlloc(ACTOR_ROCKET);
     if (!a)
         return 0;
@@ -243,9 +243,9 @@ int RocketFire(PLAYER *p)
         up.z = -up.z;
     }
     CamScreenToWorld(&a->bez[0], &a->bez[0]);
-    a->bez[3].x = p->lockPos.x;
-    a->bez[3].y = p->lockPos.y;
-    a->bez[3].z = p->lockPos.z;
+    a->bez[3].x = p->shot.pos.x;
+    a->bez[3].y = p->shot.pos.y;
+    a->bez[3].z = p->shot.pos.z;
     a->bez[1].x = 0.6666f * a->bez[0].x + 0.3333f * a->bez[3].x;
     a->bez[1].y = 0.6666f * a->bez[0].y + 0.3333f * a->bez[3].y;
     a->bez[1].z = 0.6666f * a->bez[0].z + 0.3333f * a->bez[3].z;
@@ -273,15 +273,15 @@ int RocketFire(PLAYER *p)
     if (a->bezStep > 0.05f)
         a->bezStep = 0.05f;
 
-    if (p->lockState == 2) {
-        t = p->lockTarget;
+    if (p->shot.kind == 2) {
+        t = p->shot.actor;
         a->target = t;
         MatFromAnglesPosScale(m, &t->ang, &t->pos, t->scale);
-        MatRotateInv(&p->unk35C, m, &v);
+        MatRotateInv(&p->shot.normal, m, &v);
         DirToAngles(&ang, &v);
-        v.x = p->lockPos.x - t->pos.x;
-        v.y = p->lockPos.y - t->pos.y;
-        v.z = p->lockPos.z - t->pos.z;
+        v.x = p->shot.pos.x - t->pos.x;
+        v.y = p->shot.pos.y - t->pos.y;
+        v.z = p->shot.pos.z - t->pos.z;
         MatRotateInv(&v, m, &v);
         a->targetOfs = v;
     } else {

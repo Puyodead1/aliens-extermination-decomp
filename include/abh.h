@@ -87,15 +87,33 @@ typedef struct POPUP {
     int active;                     /* 0x2C */
 } POPUP;
 
-/* Gun of a player (PLAYER+0x2AC), 0x28 bytes. */
+/* Gun of a player, 0x28 bytes: PLAYER.guns[0] the rifle, [1] the flame
+ * unit, [2] the special weapon. */
 typedef struct GUN {
-    int type;                       /* 0x00: rifle 0 normal, 1 counted ammo */
-    int unk04;
-    char unk08[0x1C - 0x08];
-    float ammo;                     /* 0x1C: rifle 99, flame unit 100 */
+    int type;                       /* 0x00: rifle 0 unlimited, 1 counted ammo; 2 grenades, 4 flame unit, 6 rockets */
+    int unk04;                      /* 0x04: set when fired */
+    int unk08;
+    int unk0C;                      /* 0x0C: 9999999 (unlimited), counted rifle 6 */
+    int unk10;                      /* 0x10: 1, counted rifle 600 */
+    int unk14;
+    int unk18;
+    float ammo;                     /* 0x1C: rifle 99, flame unit 100, grenades and rockets 5 */
     int unk20;
     int unk24;
 } GUN;
+
+/* What a shot hit, 0x6C bytes (PLAYER.shot, the onTouch hit record). */
+typedef struct HIT {
+    char unk00[0x1C];
+    int unk1C;                      /* 0x1C: set when fired at */
+    int kind;                       /* 0x20: 1 scenery, 2 an actor (onTouch), 3 Unk4387C0 */
+    struct ACTOR *actor;            /* 0x24 */
+    int part;                       /* 0x28: BODY.parts index, hier.c hit mesh */
+    VEC3 pos;                       /* 0x2C */
+    VEC3 normal;                    /* 0x38 */
+    float dist;                     /* 0x44: along the shot ray */
+    char unk48[0x6C - 0x48];
+} HIT;
 
 /* Player record, 0x394 bytes, array at 0x7164840 (player.c). */
 /* A path or keyframe sample (scene paths, model animation), 0x18 bytes. */
@@ -103,18 +121,6 @@ typedef struct PATH_KEY {
     VEC3 pos;
     VEC3 ang;
 } PATH_KEY;
-
-/* Special weapon of a player (PLAYER+0x2FC). */
-typedef struct WEAPON {
-    int type;                       /* 0x00: 6 = rocket launcher */
-    int unk04;
-    int unk08;
-    int ammo;                       /* 0x0C: 9999999 = unlimited */
-    int unk10;
-    int unk14;
-    int unk18;
-    float rockets;                  /* 0x1C */
-} WEAPON;
 
 typedef struct PLAYER {
     int id;                        /* 0x000: index in g_players */
@@ -163,15 +169,9 @@ typedef struct PLAYER {
     VEC3 gunPos;                    /* 0x288 */
     VEC3 aimEnd;                    /* 0x294: far end of the shot ray */
     VEC3 aimDir;                    /* 0x2A0 */
-    GUN guns[2];                    /* 0x2AC: [0] rifle, [1] flame unit */
-    WEAPON weapon;                  /* 0x2FC */
-    char unk31C[0x344 - 0x31C];
-    int lockState;                  /* 0x344: 2 = rocket target locked */
-    struct ACTOR *lockTarget;       /* 0x348 */
-    int unk34C;
-    VEC3 lockPos;                   /* 0x350: world point aimed at */
-    VEC3 unk35C;                    /* 0x35C */
-    char unk368[0x394 - 0x368];
+    GUN guns[3];                    /* 0x2AC: [0] rifle, [1] flame unit, [2] special weapon */
+    HIT shot;                       /* 0x324: what the gun points at (GunShoot) */
+    char unk390[0x394 - 0x390];
 } PLAYER;
 
 #define PLAYER_IDLE     1
@@ -352,16 +352,6 @@ typedef struct BODY {
     int radarInside;                /* 0x284: inside the sweep last frame */
 } BODY;
 
-/* Result of a shot hitting a creature. */
-typedef struct HIT {
-    char unk00[0x24];
-    struct ACTOR *actor;            /* 0x24: actor hit (hier.c) */
-    int part;                       /* 0x28: BODY.parts index */
-    VEC3 pos;                       /* 0x2C */
-    VEC3 normal;                    /* 0x38 */
-    char unk44[0x6C - 0x44];
-} HIT;
-
 /* Game object (enemies, pickups, ...). Only the fields used so far are
  * named; the size is at least 0x5E8. */
 typedef struct ACTOR ACTOR;
@@ -414,7 +404,8 @@ struct ACTOR {
     char unk14C[0x158 - 0x14C];
     float unk158;
     float unk15C;
-    char unk160[0x180 - 0x160];
+    float unk160;
+    char unk164[0x180 - 0x164];
     float unk180;                   /* 0x180: ground height below the spawn point */
     char unk184[0x190 - 0x184];
     int wobble;                     /* 0x190 */
@@ -1119,10 +1110,6 @@ void  ActorRemove(ACTOR *a);                    /* 0x439910 */
 ACTOR *ActorAlloc(int type);                    /* 0x43A080 */
 ACTOR *ActorFirst(void);                        /* 0x43A260 */
 ACTOR *ActorNext(ACTOR *a);                     /* 0x43A290 */
-void  Unk43D390(PLAYER *p);
-void  Unk43D8F0(PLAYER *p);
-void  Unk43D9B0(PLAYER *p);
-void  Unk43DE50(PLAYER *p);
 void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
 void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
 void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
@@ -2408,5 +2395,23 @@ void  HierDrawHits(HIER *h);
 void  Unk427960(HIER_HIT *hh, float *m, char *work);    /* moves a hit mesh */
 int   Unk427A00(PLAYER *p, char *work, HIER_HIT *hh, VEC3 *dir, HIT *hit);  /* shot against a hit mesh */
 void  Unk42D330(HIER_HIT *hh, float *m);                /* debug lines of a hit mesh */
+
+
+/* ---- gun.c (0x43CC50..0x43DEDF) ---------------------------------------- */
+int   GrenadeTouch(ACTOR *a, PLAYER *p, char *hit);
+int   GrenadeHit(ACTOR *a);
+int   GrenadeUpdate(ACTOR *a);
+int   GrenadeInit(ACTOR *a);
+int   GrenadeHitTest(ACTOR *a, VEC3 *p, float radius);
+int   GrenadeGive(PLAYER *p);
+int   GrenadeFire(PLAYER *p);
+int   GunAddAmmo(PLAYER *p);
+int   GunRifleCounted(PLAYER *p);
+int   GunRifleUnlimited(PLAYER *p);
+int   GunShoot(PLAYER *p);
+void  GunAim(PLAYER *p);
+int   GunFlamerReset(PLAYER *p);
+void  Unk436CB0(VEC3 *from, VEC3 *dir, float len);     /* shot tracer */
+void  Unk4387C0(char *hit);
 
 #endif /* ABH_H */

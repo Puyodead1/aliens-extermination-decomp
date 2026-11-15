@@ -1050,6 +1050,11 @@ void Unk4363D0(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x436cb0
+void Unk436CB0(VEC3 *from, VEC3 *dir, float len)
+{
+}
+
 // STUB: ABH 0x437560
 void Unk437560(int kind, VEC3 *pos, VEC3 *ang)
 {
@@ -1074,6 +1079,11 @@ void Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float si
 
 // STUB: ABH 0x438640
 void Unk438640(VEC3 *pos, char *p)
+{
+}
+
+// STUB: ABH 0x4387c0
+void Unk4387C0(char *hit)
 {
 }
 
@@ -1229,25 +1239,5 @@ void Unk43CB10(char **data, int *count, int arg)
 
 // STUB: ABH 0x43cbd0
 void Unk43CBD0(int type)
-{
-}
-
-// STUB: ABH 0x43d390
-void Unk43D390(PLAYER *p)
-{
-}
-
-// STUB: ABH 0x43d8f0
-void Unk43D8F0(PLAYER *p)
-{
-}
-
-// STUB: ABH 0x43d9b0
-void Unk43D9B0(PLAYER *p)
-{
-}
-
-// STUB: ABH 0x43de50
-void Unk43DE50(PLAYER *p)
 {
 }
