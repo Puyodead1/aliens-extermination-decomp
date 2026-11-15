@@ -15,6 +15,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | Object | Functions | Match |
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
+| mdlload.c (0x446CF0..0x44744F) | 3 | 100 % |
 | loader.c (0x447450..0x44AA5F) | 41 | 100 % |
 | main.c (0x44AA60..0x44ADFF) | 5 | 100 % |
 | math3d.c (0x44AE00..0x45037F) | 76 | 100 % |
@@ -53,7 +54,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 824 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 827 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

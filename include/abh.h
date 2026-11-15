@@ -180,6 +180,19 @@ typedef struct PLAYER {
 #define PLAYER_CONTINUE 8
 #define PLAYER_GAMEOVER 16
 
+/* Streamed file load (gs.c fload_*). */
+typedef struct FLOAD {
+    int state;                      /* 0x00: FLOAD_* */
+    FILE *fp;                       /* 0x04 */
+    int pos;                        /* 0x08 */
+    int size;                       /* 0x0C */
+    char *buf;                      /* 0x10 */
+} FLOAD;
+
+#define FLOAD_READING 2
+#define FLOAD_READ    3
+#define FLOAD_DONE    4
+
 /* A zg model: triangle strips over one vertex buffer, optionally compiled
  * to a display list. Skinned meshes (MESH) share the first 0x2C bytes. */
 typedef struct MODEL {
@@ -202,7 +215,8 @@ typedef struct MODEL {
     void *unk40;
     char unk44[0x54 - 0x44];
     unsigned int color;             /* 0x54: RGBA, kC/xraycolor */
-    char unk58[0x70 - 0x58];
+    char unk58[0x5C - 0x58];
+    FLOAD load;                     /* 0x5C: stepwise loading (ModelRecStep) */
 } MODEL;
 
 /* Model table entry (model.c), 0x14C bytes; the same layout as SKIN with
@@ -888,19 +902,6 @@ typedef struct DROP {
     int chance;
     int type;
 } DROP;
-
-/* Streamed file load (gs.c fload_*). */
-typedef struct FLOAD {
-    int state;                      /* 0x00: FLOAD_* */
-    FILE *fp;                       /* 0x04 */
-    int pos;                        /* 0x08 */
-    int size;                       /* 0x0C */
-    char *buf;                      /* 0x10 */
-} FLOAD;
-
-#define FLOAD_READING 2
-#define FLOAD_READ    3
-#define FLOAD_DONE    4
 
 /* ---- game.c (provisional, 0x423C30..) ---------------------------------- */
 extern int g_optLog, g_optFullscreen, g_optMessages, g_optNoAvi, g_optNoOverload;
@@ -2120,7 +2121,9 @@ void  ModelSetTextures(int type, int tex1, int tex2);
 void  ModelScaleColors(MODEL *m, float s);
 void  ModelAddColors(MODEL *m, float r, float g, float b);
 void  ModelBrightenColors(MODEL *m);
-int   ModelRecLoad(MODEL_REC *r);                           /* 0x446CF0 */
+void  ModelRecLoad(MODEL_REC *r);                           /* mdlload.c */
+void  ModelRecStep(MODEL_REC *r);
+void  ModelRecStream(MODEL_REC *r);
 
 
 /* math3d.c */

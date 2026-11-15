@@ -1371,8 +1371,3 @@ void Unk4467A0(void)
 {
 }
 
-// STUB: ABH 0x446cf0
-int ModelRecLoad(MODEL_REC *r)
-{
-    return 0;
-}
