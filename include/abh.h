@@ -3013,4 +3013,14 @@ void  Unk4086E0(ACTOR *a, VEC3 *pos, VEC3 *dir);  /* launch a chestburster */
 void  Unk408820(ACTOR *a, VEC3 *pos, VEC3 *dir);
 extern float g_unk520EA8[4], g_unk520EB8[4];      /* blood colour and spread (game.c) */
 
+
+/* synthload.c */
+extern QANIM g_synthLoadAnims[18];
+QANIM *SynthLoadAnimFind(int id);
+int   SynthLoadInit(ACTOR *a);
+int   SynthLoadDeathDone(ACTOR *a);
+int   SynthLoadDraw(ACTOR *a);
+int   SynthLoadTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   SynthLoadUpdate(ACTOR *a);
+
 #endif /* ABH_H */

@@ -48,7 +48,7 @@ float g_unk520E88[4] = { 0.45f, 0.7f, 0, 0 };
 // GLOBAL: ABH 0x520e98
 float g_unk520E98[4] = { 0.1f, 0.1f, 0.1f, 0 };
 
-/* Used by the AI object at 0x41EF30. */
+/* Blood colours of the victim's chestburster (victim.c). */
 // GLOBAL: ABH 0x520ea8
 float g_unk520EA8[4] = { 0.7f, 0, 0.1f, 0 };
 

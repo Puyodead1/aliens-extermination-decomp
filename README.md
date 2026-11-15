@@ -15,6 +15,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | Object | Functions | Match |
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
+| synthload.c (0x41E890..0x41EBFF) | 6 | 100 % |
 | utility_light.c (0x41EC00..0x41EF2F) | 5 | 100 % |
 | victim.c (0x41EF30..0x41F9EF) | 9 | 100 % |
 | warrior.c (0x41F9F0..0x42310F) | 22 | 100 % |
@@ -80,7 +81,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | zsys.c (0x496260..0x4979A8) | 14 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,273 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,279 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 
