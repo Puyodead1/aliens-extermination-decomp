@@ -116,8 +116,7 @@ The original object files are not known. Signals, from best to worst:
 
 ## Open questions
 
-- Exact boundaries for most objects; they are settled one object at a time
-  as its code gets decompiled.
+- Every object's boundaries are now set (Known objects, above).
 - IDA misses some functions that are reached only through ILT thunks
   (e.g. FpuSetup at 0x462C50 had to be created by hand). Walk the ILT
   (`layout.py --ilt`) to get the full function list.

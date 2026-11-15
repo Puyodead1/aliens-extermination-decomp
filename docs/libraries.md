@@ -41,9 +41,13 @@ those hints differ between library versions.
   record that `hasp()` (0x4AF9D0, services 1/5/50) reads from a HASP4 key.
   The game's `dongle.c` checks game "ALIENS", version "1.0" and region
   US/JP, and repeats the check from a thread every 15 s. The result is used:
-  the GLUT display callback (0x496E10) calls `DongleIsValid()` at 0x496E4B
-  and takes a different path when it fails. That path is not analysed yet, so it is still open why this
-  build runs without a key. `DongleRegionName()` is used around 0x482E2F.
+  the GLUT display callback (`Display`, zsys.c, 0x496E10) calls`
+  `DongleIsValid()` every frame; while it fails, the frame is only a
+  full-screen "no dongle" image (texture 0x37D, `g_dongleImages`) with the
+  sound paused, and nothing is updated. Whether this build really runs
+  without a key, and if so why, depends on the library's `hasp()`, which is
+  out of scope. `DongleRegionName()` picks the region (`RegionDetect`) and
+  is shown in the menus (menu.c).
   The library cannot be obtained and is out of scope. `src/lib/dongle.c`
   provides empty stand-ins for the nine entry points the game calls, built
   into `build/dongle.lib` without /ZI so calls stay direct. LIBRARY
