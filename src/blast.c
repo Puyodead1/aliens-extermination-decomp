@@ -9,7 +9,7 @@
  * Original object boundaries: functions 0x432E00..0x43379F, .data
  * 0x527790..0x527F0F (sprite frames and the light curve), bss
  * 0x69FF980..0x69FFDFF. Lights are added from light.c, the rest is driven
- * from the effects code at 0x4312B0..0x4316EB.
+ * from effects.c.
  */
 #include "abh.h"
 #include <string.h>

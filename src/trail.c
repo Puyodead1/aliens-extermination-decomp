@@ -6,8 +6,7 @@
  * (TrailStart has no callers), and removing an actor does nothing.
  *
  * Original object boundaries: functions 0x432850..0x432DFF, bss
- * 0x69FFE00..0x69FFEA3. Driven from the effects code at
- * 0x4312B0..0x4316EB.
+ * 0x69FFE00..0x69FFEA3. Driven from effects.c.
  */
 #include "abh.h"
 

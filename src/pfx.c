@@ -8,8 +8,8 @@
  * Original object boundaries: functions 0x436E10..0x4378EF, bss
  * 0x69E68A0..0x69FAF17. The definitions are .data 0x8EC990..0x8ED5AB; their
  * frame lists and vertices fill .data 0x529870..0x8EC98F (89,388 vertices,
- * each effect's vertices followed by its frame list). Driven from the
- * effects code at 0x4312B0..0x4316EB.
+ * each effect's vertices followed by its frame list). Driven from
+ * effects.c.
  */
 #include "abh.h"
 #include <GL/gl.h>

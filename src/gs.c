@@ -321,7 +321,7 @@ void GlSetup(void)
     color[1] = g_clearGreen;
     color[2] = g_clearBlue;
     color[3] = g_clearAlpha;
-    if (g_clearBlack)
+    if (g_visionTex)
         glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
     else
         glClearColor(color[0], color[1], color[2], color[3]);

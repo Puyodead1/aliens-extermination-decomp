@@ -865,7 +865,7 @@ void HudGameOver(void)
     } else {
         color = 0xFF000000;
     }
-    Unk4319A0(color);
+    FillScreen(color);
     if (g_unk7163F7C == 1) {
         TextMeasureMarkup(g_gameOver, &w, &h);
         x = 400.0f - w / 2.0f;
@@ -903,7 +903,7 @@ void HudFadeOut(void)
             Unk423A00(0x80000);
         }
     }
-    Unk4319A0(color);
+    FillScreen(color);
 }
 
 /* Start pressed on the statistics: show them all at once. */

@@ -433,7 +433,7 @@ void Special27(void)
 // FUNCTION: ABH 0x4424b0
 void Special30(void)
 {
-    Unk431CA0(0x4F);
+    VisionSet(0x4F);
     MessageStart(7);
 }
 
@@ -441,7 +441,7 @@ void Special30(void)
 // FUNCTION: ABH 0x442500
 void Special31(void)
 {
-    Unk431CA0(0);
+    VisionSet(0);
     MessageStart(8);
 }
 
@@ -449,7 +449,7 @@ void Special31(void)
 // FUNCTION: ABH 0x442550
 void Special34(void)
 {
-    Unk431CA0(0x4E);
+    VisionSet(0x4E);
 }
 
 /* "Infrared" lockdown: holds for 240 ticks, then ends the message. */

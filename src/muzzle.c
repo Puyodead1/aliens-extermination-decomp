@@ -6,8 +6,7 @@
  *
  * Original object boundaries: functions 0x4368E0..0x436E0F, bss
  * 0x69FAF18..0x69FB2FF, data 0xA05748 (the spin angle, shared by all
- * flashes). Driven from the effects code at 0x4312B0..0x4316EB; the shots
- * come from GunShoot.
+ * flashes). Driven from effects.c; the shots come from GunShoot.
  */
 #include "abh.h"
 

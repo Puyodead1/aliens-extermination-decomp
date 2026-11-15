@@ -6,7 +6,7 @@
  * smoke. Up to 64 pieces in a ring.
  *
  * Original object boundaries: functions 0x435410..0x435EDF, bss
- * 0x69FB320..0x69FE45F. Driven from the effects code at 0x4312B0..0x4316EB.
+ * 0x69FB320..0x69FE45F. Driven from effects.c.
  */
 #include "abh.h"
 

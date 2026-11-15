@@ -248,7 +248,7 @@ int ZsysPowerup(void)
     Unk42AC60();
     Unk439440();
     LightInit();
-    Unk4312B0();
+    EffectsEarlyInit();
     StartLog("zmem_powerup");
     Unk423DD0();
     StartLog("global_powerup");
@@ -431,8 +431,8 @@ void __cdecl Display(void)
         Unk42D210(8);
         if (!(g_debugFlags & 0x800)) {
             if (!g_paused)
-                Unk4314A0(g_unk7162420);
-            Unk4313D0();
+                EffectsUpdate(g_unk7162420);
+            EffectsDraw();
         }
         Unk42D210(9);
 
@@ -452,7 +452,7 @@ void __cdecl Display(void)
         if (!(g_debugFlags & 0x400))
             HudDraw();
         Unk42D210(10);
-        Unk431850();
+        EffectsDrawOverlay();
         if (g_mode.draw)
             g_mode.draw(0);
         VolumeBarDraw();

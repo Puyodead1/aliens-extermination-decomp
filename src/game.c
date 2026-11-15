@@ -333,8 +333,18 @@ int g_unk71637D0;
 // GLOBAL: ABH 0x71637d4
 unsigned int g_blinkFlags;
 
+/* Second texture of the scene in a vision mode (effects.c), 0 normally. */
 // GLOBAL: ABH 0x71637bc
-int g_clearBlack;
+int g_visionTex;
+
+// GLOBAL: ABH 0x71637c0
+int g_visionPrev;
+
+// GLOBAL: ABH 0x71637c4
+int g_vision;
+
+// GLOBAL: ABH 0x71637c8
+int g_visionFlicker;
 
 /* Bit per player, cleared when the player joins. */
 // GLOBAL: ABH 0x7163814

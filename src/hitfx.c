@@ -5,7 +5,7 @@
  * mode 4 (g_unk7163824).
  *
  * Original object boundaries: functions 0x438230..0x43875F, bss
- * 0x69B8C40..0x69B8EBF. Driven from the effects code at 0x4312B0..0x4316EB.
+ * 0x69B8C40..0x69B8EBF. Driven from effects.c.
  */
 #include "abh.h"
 
@@ -107,7 +107,7 @@ void HitFxDraw(void)
             v->color = color;
             v++;
             ShaderSet(0x403, 2, g_hitFxVerts);
-            if (!g_clearBlack)
+            if (!g_visionTex)
                 ShaderDrawStrip(4);
             if (f->alpha > 20)
                 f->alpha -= 20;

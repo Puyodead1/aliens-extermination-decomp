@@ -5,8 +5,7 @@
  * shards are the contiguous run from g_shardFirst, g_shardCount long.
  *
  * Original object boundaries: functions 0x435EE0..0x4368DF, bss
- * 0x69FB300..0x69FB31F. Driven from the effects code at
- * 0x4312B0..0x4316EB; bursts come from prop.c.
+ * 0x69FB300..0x69FB31F. Driven from effects.c; bursts come from prop.c.
  */
 #include "abh.h"
 #include <string.h>

@@ -1016,43 +1016,23 @@ void TextDrawScaled(int font, char *text, float x, float y, float scale)
 {
 }
 
-// STUB: ABH 0x4312b0
-void Unk4312B0(void)
+// STUB: ABH 0x431d00
+void Unk431D00(void)
 {
 }
 
-// STUB: ABH 0x4312f0
-void Unk4312F0(void)
+// STUB: ABH 0x431dc0
+void Unk431DC0(void)
 {
 }
 
-// STUB: ABH 0x431370
-void Unk431370(ACTOR *a)
+// STUB: ABH 0x431e50
+void Unk431E50(void)
 {
 }
 
-// STUB: ABH 0x4313d0
-void Unk4313D0(void)
-{
-}
-
-// STUB: ABH 0x4314a0
-void Unk4314A0(int frames)
-{
-}
-
-// STUB: ABH 0x431850
-void Unk431850(void)
-{
-}
-
-// STUB: ABH 0x4319a0
-void Unk4319A0(unsigned int color)
-{
-}
-
-// STUB: ABH 0x431ca0
-void Unk431CA0(int n)
+// STUB: ABH 0x4320d0
+void Unk4320D0(void)
 {
 }
 

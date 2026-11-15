@@ -307,15 +307,15 @@ void ModelCompile(MODEL *m)
 {
     int saved;
 
-    saved = g_clearBlack;
-    g_clearBlack = 0;
+    saved = g_visionTex;
+    g_visionTex = 0;
     m->bind(m);
     m->list = GlGenList();
     glNewList(m->list, GL_COMPILE);
     MeshDrawStrips((MESH *)m);
     glEndList();
     m->hasList = 1;
-    g_clearBlack = saved;
+    g_visionTex = saved;
     g_unk609079C += ModelListBytes(m);
 }
 
@@ -385,7 +385,7 @@ void ZgLoadTextures(void)
     SkinInit();
     Unk424B90();
     Unk405910();
-    Unk4312F0();
+    EffectsInit();
     HierLoadAll();
     g_unk7163934 = 1;
     g_unk7163920 = 1;

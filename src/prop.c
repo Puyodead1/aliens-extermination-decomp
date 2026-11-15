@@ -512,7 +512,7 @@ int Unk4545A0(ACTOR *a, PLAYER *p, char *hit)
     return 0;
 }
 /* Loses a fifth of its health per shot, then explodes and is taken away
-   by Unk431370. */
+   by EffectsRemoveActor. */
 // FUNCTION: ABH 0x454800
 int Unk454800(ACTOR *a, PLAYER *p, char *hit)
 {
@@ -530,7 +530,7 @@ int Unk454800(ACTOR *a, PLAYER *p, char *hit)
         a->onEffect = NULL;
         BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(4) + 0x28, -1, 0, 1.0f, 1.0f, a->pos);
-        Unk431370(a);
+        EffectsRemoveActor(a);
     }
     return 0;
 }
@@ -554,7 +554,7 @@ int Unk454970(ACTOR *a, PLAYER *p, char *hit)
         BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(4) + 0x28, -1, 0, 1.0f, 1.0f, a->pos);
         InstSetModel(inst, inst->unk3D0);
-        Unk431370(a);
+        EffectsRemoveActor(a);
     }
     return 0;
 }

@@ -147,7 +147,7 @@ void MeshBindClear(MESH *mesh, int pass)
 
     if (pass == 2) {
         ShaderSet(0xB0C, mesh->fmt, mesh->verts);
-        TexBind2(TexGet(g_clearBlack), mesh->tex2);
+        TexBind2(TexGet(g_visionTex), mesh->tex2);
     } else {
         c.x = 0.2f;
         c.y = 0.2f;
@@ -161,7 +161,7 @@ void MeshBindClear(MESH *mesh, int pass)
 // FUNCTION: ABH 0x48a3f0
 void MeshBind(MESH *mesh)
 {
-    if (g_clearBlack) {
+    if (g_visionTex) {
         MeshBindClear(mesh, 1);
     } else {
         ShaderSet(mesh->mode, mesh->fmt, mesh->verts);
@@ -177,7 +177,7 @@ void MeshBindPowerup(MESH *mesh)
     ShaderSet(mesh->mode, mesh->fmt, mesh->verts);
     TexBind(mesh->tex1);
     loc = g_glGetUniformLocationARB(g_shaders[14].prog, "gel");
-    if (g_clearBlack) {
+    if (g_visionTex) {
         g_glUniform4fARB(loc, 0.0f, 0.0f, 1.0f, 1.0f);
     } else {
         g_glUniform4fARB(loc, 1.0f, 1.0f, 1.0f, 1.0f);
@@ -187,7 +187,7 @@ void MeshBindPowerup(MESH *mesh)
 // FUNCTION: ABH 0x48a580
 void MeshBindLevel(MESH *mesh)
 {
-    if (g_clearBlack) {
+    if (g_visionTex) {
         MeshBindClear(mesh, 1);
     } else {
         ShaderSet(mesh->mode, mesh->fmt, mesh->verts);
@@ -202,7 +202,7 @@ void MeshBindLevel(MESH *mesh)
 // FUNCTION: ABH 0x48a630
 void MeshBindTex(MESH *mesh)
 {
-    if (g_clearBlack) {
+    if (g_visionTex) {
         MeshBindClear(mesh, 1);
     } else {
         ShaderSet(mesh->mode, mesh->fmt, mesh->verts);
@@ -213,7 +213,7 @@ void MeshBindTex(MESH *mesh)
 // FUNCTION: ABH 0x48a6c0
 void MeshBindCreature(MESH *mesh)
 {
-    if (g_clearBlack) {
+    if (g_visionTex) {
         MeshBindClear(mesh, 2);
     } else if (g_debugFlags & 0x80000000) {
         ShaderSet(0xB13, 7, mesh->verts);
@@ -227,7 +227,7 @@ void MeshBindCreature(MESH *mesh)
 // FUNCTION: ABH 0x48a790
 void MeshBindSimple(MESH *mesh)
 {
-    if (g_clearBlack) {
+    if (g_visionTex) {
         MeshBindClear(mesh, 2);
     } else {
         ShaderSet(0xB13, 7, mesh->verts);
@@ -238,7 +238,7 @@ void MeshBindSimple(MESH *mesh)
 // FUNCTION: ABH 0x48a820
 void MeshBindDual(MESH *mesh)
 {
-    if (g_clearBlack) {
+    if (g_visionTex) {
         MeshBindClear(mesh, 2);
     } else {
         ShaderSet(mesh->mode, mesh->fmt, mesh->verts);
@@ -615,7 +615,7 @@ void ShaderUse(int id)
 {
     int loc;
 
-    if (g_unk71637CC && g_clearBlack) {
+    if (g_unk71637CC && g_visionTex) {
         id = 20;
     }
     if (id == g_curShader) {

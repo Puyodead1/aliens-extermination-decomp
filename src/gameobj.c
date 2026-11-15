@@ -187,7 +187,7 @@ void ActorRemove(ACTOR *a)
         g_unk71638DC = 0;
         g_unk71638E0 = 0;
     }
-    Unk431370(a);
+    EffectsRemoveActor(a);
     RocketsForget(a);
     ActorRemoveChildren(a);
     a->list = 8;
@@ -896,7 +896,7 @@ void ActorDrawVisible(void)
     color.x = 0;
     color.y = 1.0f;
     color.z = 0;
-    if (!g_clearBlack) {
+    if (!g_visionTex) {
         for (i = 0; i < g_visCount; i++) {
             a = g_visActors[i];
             if (a->onDrawShadow && !a->unk1C8)

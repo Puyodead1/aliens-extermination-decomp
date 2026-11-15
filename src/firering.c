@@ -8,7 +8,7 @@
  * but draw from the flame texture (0x37E) with the flame sprite frames.
  *
  * Original object boundaries: functions 0x4337A0..0x433FAF, .data
- * 0x528090..0x528C8F (the unused frames), bss 0x69FF060..0x69FF97F. Driven from the effects code at 0x4312B0..0x4316EB.
+ * 0x528090..0x528C8F (the unused frames), bss 0x69FF060..0x69FF97F. Driven from effects.c.
  */
 #include "abh.h"
 

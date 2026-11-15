@@ -5,7 +5,7 @@
  * g_sprayFirst, g_sprayCount long, wrapping at the end of the ring.
  *
  * Original object boundaries: functions 0x4378F0..0x43822F, bss
- * 0x69B8EC0..0x69E689F. Driven from the effects code at 0x4312B0..0x4316EB.
+ * 0x69B8EC0..0x69E689F. Driven from effects.c.
  */
 #include "abh.h"
 #include <GL/gl.h>

@@ -6,7 +6,7 @@
  *
  * Original object boundaries: functions 0x438760..0x43943F, .rdata "tv.tga"
  * 0x511D88, .data 0x9AE278..0x9AF8A7 (65 frames, 10 animations), bss
- * 0x69B48E0..0x69B8C3F. Driven from the effects code at 0x4312B0..0x4316EB.
+ * 0x69B48E0..0x69B8C3F. Driven from effects.c.
  */
 #include "abh.h"
 #include <string.h>

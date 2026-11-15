@@ -1056,7 +1056,7 @@ extern void (__stdcall *g_glVertexAttribPointerARB)(unsigned int index, int size
 extern void (__stdcall *g_glEnableVertexAttribArrayARB)(unsigned int index);
 extern void (__stdcall *g_glDisableVertexAttribArrayARB)(unsigned int index);
 extern TEXTURE g_textures[];
-extern int g_clearBlack;
+extern int g_visionTex;
 extern float g_clearAlpha, g_clearRed, g_clearGreen, g_clearBlue;
 extern float g_fogStart, g_fogEnd, g_fogScale;
 extern float g_frustLeft, g_frustRight, g_frustBottom, g_frustTop,
@@ -1185,7 +1185,6 @@ void  HudGameOver(void);
 void  HudFadeOut(void);
 void  HudStatsSkip(PLAYER *p);
 void  HudStats(void);
-void  Unk4319A0(unsigned int color);              /* full screen overlay */
 void  Unk424920(void);
 void  Unk426380(void);
 char *Unk426DD0(int player);                     /* credit prompt text */
@@ -1913,7 +1912,6 @@ void  DrawAtlasImage(int n, int x, int y);
 void  Unk4052C0(VEC3 *pos, VEC3 *eye, float angle, float *out);  /* billboard matrix */
 void  Unk405910(void);
 void  Unk424B90(void);
-void  Unk4312F0(void);
 
 /* zio.c */
 extern unsigned int g_zioFrame;         /* 0x716242C */
@@ -2029,10 +2027,6 @@ void  Unk42E350(struct CAMERA *cam, unsigned int color);
 void  Unk42ED20(ACTOR *a);
 void  Unk42F710(void);
 void  Unk4304D0(void);
-void  Unk4312B0(void);
-void  Unk4313D0(void);
-void  Unk4314A0(int frames);
-void  Unk431850(void);
 
 /* ---- audio.c (0x45D3C0..0x45F48F) ------------------------------------ */
 void  AudioCheck(void);                         /* 0x45D3C0 */
@@ -2101,7 +2095,6 @@ void  Unk452A30(ACTOR *a);
 int   Unk452A90(ACTOR *a);
 void  Unk412F50(ACTOR *a);
 void  Unk407E70(ACTOR *a);
-void  Unk431370(ACTOR *a);
 void  Unk41FDA0(ACTOR *a);               /* creature leaps at the camera */
 
 
@@ -2286,7 +2279,6 @@ void  Special44(void);
 void  Special45(void);
 void  Special46(void);
 void  Special40(void);
-void  Unk431CA0(int n);                 /* stub */
 int   Unk420050(ACTOR *a);              /* stub */
 
 
@@ -2624,5 +2616,31 @@ void  BlastInit(void);
 void  BlastReset(void);
 void  BlastDraw(void);
 BLAST *BlastAdd(VEC3 *pos, float radius, float damage, PLAYER *owner);
+
+/* effects.c */
+extern int g_visionPrev;               /* 0x71637C0 */
+extern int g_vision;                   /* 0x71637C4: VISION_* asked for */
+extern int g_visionFlicker;            /* 0x71637C8: frames of switching left */
+void  EffectsEarlyInit(void);
+void  EffectsInit(void);
+void  EffectsRemoveActor(ACTOR *a);
+void  EffectsDraw(void);
+void  EffectsUpdate(int frames);
+int   EffectsReset(void);
+int   EffectsClear(void);
+void  EffectsHitTest(int unused, HIT *hit);
+void  FlashWhite(void);
+void  Flash(unsigned int color, int speed);
+void  FlashDim(void);
+void  FlashOff(void);
+void  EffectsDrawOverlay(void);
+void  FillScreen(unsigned int color);
+void  VisionUpdate(void);
+void  VisionDraw(void);
+void  VisionSet(int tex);
+void  Unk431D00(void);   /* blood */
+void  Unk431DC0(void);
+void  Unk431E50(void);
+void  Unk4320D0(void);
 
 #endif /* ABH_H */

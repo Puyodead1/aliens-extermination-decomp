@@ -9,8 +9,7 @@
  *
  * Original object boundaries: functions 0x433FB0..0x43540F, .data
  * 0x528EF8..0x5296D7 (the sprite frames), bss 0x69FE460..0x69FF05F, data
- * 0xA05744 (sprite roll). Driven from the effects code at
- * 0x4312B0..0x4316EB.
+ * 0xA05744 (sprite roll). Driven from effects.c.
  */
 #include "abh.h"
 #include <GL/gl.h>
