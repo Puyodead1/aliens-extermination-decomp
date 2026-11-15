@@ -322,7 +322,7 @@ int LockDefault(int lock)
         return 0;
     if (g_lockTimer < 60)
         return 1;
-    if (Unk439E30(lock))
+    if (ActorLockdownAlive(lock))
         return 1;
     if (SpawnLockdownDue(CamGetTime(), lock))
         return 1;

@@ -135,7 +135,7 @@ void BossCamStart(int id)
     float m[16];
     float w;
 
-    a = Unk4395F0(id);
+    a = ActorById(id);
     if (a == NULL)
         return;
     ai = Unk404C20(a);
@@ -247,7 +247,7 @@ void CamSeek(float frame)
     ScriptRun(0, frame);
     ScriptStop();
     SoundStopAll();
-    Unk439A20();
+    ActorRemoveAll();
     SpawnRewind();
     SpawnUpdate(0, frame);
     LightReset();

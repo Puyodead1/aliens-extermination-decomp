@@ -466,7 +466,7 @@ int InfraredHold(ACTOR *a)
 // FUNCTION: ABH 0x442600
 int TunnelHold(ACTOR *a)
 {
-    if (Unk439A90())
+    if (ActorCountAlive())
         return 1;
     return 0;
 }

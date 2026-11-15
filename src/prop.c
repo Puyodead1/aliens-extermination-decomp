@@ -161,7 +161,7 @@ void Unk452E60(int id)
     ACTOR_INST *inst;
     ACTOR *child;
 
-    a = Unk439760(id);
+    a = ActorById2(id);
     if (a == NULL)
         return;
     if (a->type == 0x40003) {
@@ -179,14 +179,14 @@ void Unk452E60(int id)
         SoundPlay3D(0x31, -1, 0, 1.0f, 1.0f, a->pos);
         break;
     case 0x201d2:
-        child = Unk439880(a, 0x201d4);
+        child = ActorChild(a, 0x201d4);
         if (child != NULL) {
             child->basePos = child->pos;
             child->baseAng = child->ang;
             child->pathStep = 1.0f;
             child->onUpdate = (void (*)(ACTOR *))PropPathAnimate;
         }
-        child = Unk439880(a, 0x201d3);
+        child = ActorChild(a, 0x201d3);
         if (child != NULL) {
             child->basePos = child->pos;
             child->baseAng = child->ang;
@@ -229,7 +229,7 @@ void Unk4533F0(int id)
     ACTOR *a;
     ACTOR_INST *inst;
 
-    a = Unk439760(id);
+    a = ActorById2(id);
     if (a == NULL)
         return;
     if (a->unk014 != 0x20000)
@@ -498,7 +498,7 @@ int Unk4545A0(ACTOR *a, PLAYER *p, char *hit)
         Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
         InstSetModel(inst, inst->unk3D0);
-        a = Unk439880(a, 0x2000e);
+        a = ActorChild(a, 0x2000e);
         if (a != NULL) {
             a->moving = 1;
             a->unk194 = 0;
@@ -632,17 +632,17 @@ int Unk454EF0(ACTOR *a)
     inst = &a->inst;
     SoundPlay3D(Unk4977F0(2) + 0x20, -1, 0, 1.0f, 1.0f, a->pos);
     a->state = 8;
-    part = Unk439880(a, 0x10001);
+    part = ActorChild(a, 0x10001);
     if (part) {
         Unk413960(part);
         part->parent = NULL;
     }
-    part = Unk439880(a, 0x20189);
+    part = ActorChild(a, 0x20189);
     if (part) {
         Unk435CD0(1, &part->pos, &part->ang, 0x20189, 0);
         ActorRemove(part);
     }
-    part = Unk439880(a, 0x2018a);
+    part = ActorChild(a, 0x2018a);
     if (part) {
     pos.x = part->pos.x + 0.075f;
     pos.y = part->pos.y + 2.197701f;
@@ -1490,7 +1490,7 @@ int Unk458500(int id)
     void *piece;
     ACTOR *a;
 
-    a = Unk4395F0(id);
+    a = ActorById(id);
     if (a == NULL)
         return 0;
     inst = &a->inst;
@@ -1684,18 +1684,18 @@ int Unk459450(int id)
     ACTOR *part;
     ACTOR *a;
 
-    a = Unk4395F0(id);
+    a = ActorById(id);
     if (a == NULL)
         return 0;
     inst = &a->inst;
     SoundPlay3D(Unk4977F0(2) + 0x20, -1, 0, 1.0f, 1.0f, a->pos);
     a->state = 8;
-    part = Unk439880(a, 0x10010);
+    part = ActorChild(a, 0x10010);
     if (part != NULL) {
         Unk41FDA0(part);
         part->parent = NULL;
     }
-    part = Unk439880(a, 0x20176);
+    part = ActorChild(a, 0x20176);
     if (part != NULL) {
         pos.x = part->pos.x + 0.0f;
         pos.y = part->pos.y + 0.0f;

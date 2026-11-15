@@ -357,7 +357,9 @@ typedef struct BODY {
 typedef struct ACTOR ACTOR;
 typedef int (*ACTOR_CB)(ACTOR *a);
 struct ACTOR {
-    char unk000[0x0C];
+    int list;                       /* 0x000: 1 free, 2 allocated, 4 linked, 8 removed */
+    int next;                       /* 0x004: g_actors index, -1 = end */
+    int index;                      /* 0x008: own g_actors index */
     int unk00C;
     ACTOR_DEF *def;                 /* 0x010 */
     int unk014;                     /* 0x014: 0x10000 = has a skeleton */
@@ -422,7 +424,7 @@ struct ACTOR {
     struct HIER *hier;              /* 0x1DC: hier.c objects */
     ACTOR_INST inst;                /* 0x1E0 */
     int  (*onInit)(ACTOR *a);       /* 0x5C0 */
-    int unk5C4;
+    int  (*unk5C4)(ACTOR *a);       /* 0x5C4: ActorCallType */
     int  (*unk5C8)(ACTOR *a);       /* 0x5C8 */
     int  (*onTouch)(ACTOR *a, PLAYER *p, char *hit);   /* 0x5CC */
     void (*onUpdate)(ACTOR *a);     /* 0x5D0 */
@@ -949,6 +951,10 @@ extern float g_axisX[4], g_axisY[4], g_axisZ[4];   /* 0x520F18.., owner unknown 
 extern float g_unk520E68[4];            /* colour, owner unknown */
 extern float g_unk520E28[4];            /* colour, owner unknown */
 extern ACTOR *g_unk716345C;             /* actor picked in the debug view */
+extern ACTOR *g_actorList;              /* 0x71638CC: head of the live actors */
+extern int g_actorCount;                /* 0x71638D0 */
+extern ACTOR *g_unk71638DC;
+extern int g_unk71638E0;
 extern float g_unk71636FC[16];          /* camera rotation (editor placement) */
 extern struct LIGHT *g_lights[3];         /* 0x71635A0: scene lights */
 extern int g_unk71637D0;                /* frame counter (blinking, text cycling) */
@@ -1106,10 +1112,6 @@ void  __cdecl Display(void);                    /* 0x496E10 */
 void  Unk417A30(PLAYER *p, float x);
 void  Unk419020(PLAYER *p, int n);
 void  Unk435390(PLAYER *p);
-void  ActorRemove(ACTOR *a);                    /* 0x439910 */
-ACTOR *ActorAlloc(int type);                    /* 0x43A080 */
-ACTOR *ActorFirst(void);                        /* 0x43A260 */
-ACTOR *ActorNext(ACTOR *a);                     /* 0x43A290 */
 void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
 void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
 void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
@@ -1134,7 +1136,6 @@ void  HudStats(void);
 void  Unk4319A0(unsigned int color);              /* full screen overlay */
 void  Unk424920(void);
 void  Unk426380(void);
-ACTOR *Unk439470(void);                         /* boss actor of the current stage */
 char *Unk426DD0(int player);                     /* credit prompt text */
 char *Unk426ED0(int player);                     /* credits text */
 void  MeshBindPowerup(MESH *mesh);                    /* MODEL.bind */
@@ -1209,7 +1210,6 @@ void  Unk42C040(int n);
 void  Unk42C0C0(int n);
 void  Unk42F2E0(char *title);                   /* debug panel title */
 void  Unk42F360(char *line);                    /* debug panel line */
-int   Unk439E30(int lock);
 void  Unk452E60(int id);                   /* prop.c */
 void  Unk4533F0(int id);                   /* prop.c */
 int   Unk458500(int id);                   /* prop.c */
@@ -1604,7 +1604,6 @@ int   Unk42B150(VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h, int n);
-void  Unk43A540(ACTOR *a);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
 void  Unk452B90(ACTOR *a);
 void  Unk452C60(ACTOR *a);
@@ -1679,12 +1678,9 @@ int   PathSyncLerp(ACTOR *a);
 int   PathUpdateSpeed(ACTOR *a);
 int   PathAnimate(ACTOR *a);
 int   PathAnimateFixed(ACTOR *a);
-ACTOR *Unk43A110(int type, BODY *body);  /* ActorAlloc onto an existing body */
 void  QuatFromEuler(float *q, VEC3 *ang);    /* quaternion from Euler angles */
 void  QuatSlerp(float *q0, float *q1, float *out, float t);   /* slerp */
 void  QuatToEuler(VEC3 *ang, float *q);    /* Euler angles from quaternion */
-ACTOR *Unk4395F0(int id);              /* finds the actor spawned from record id */
-int   Unk439A90(void);                  /* counts live creatures */
 void  Unk43BF50(ACTOR *a);              /* editor: pick */
 void  Unk43CBD0(int type);              /* editor: retype the picked actor */
 
@@ -1742,7 +1738,6 @@ AI_CTRL *Unk404C20(ACTOR *a);          /* the actor's AI controller */
 int   Unk409D50(ACTOR *a);             /* boss activation, level 1 */
 int   Unk40D780(ACTOR *a);             /* boss activation, level 3 */
 void  Unk42B360(void);
-void  Unk439A20(void);
 void  MatRotAxis(VEC3 *axis, float angle, float *m);  /* rotation about an axis */
 void  MatFromAngles(float *m, VEC3 *ang);  /* rotation from Euler angles */
 void  MatFromEulerXYZ(float *m, VEC3 *ang);  /* rotation from Euler angles */
@@ -2002,8 +1997,6 @@ void  Unk4312B0(void);
 void  Unk4313D0(void);
 void  Unk4314A0(int frames);
 void  Unk431850(void);
-void  Unk439440(void);
-void  Unk439CF0(void);
 void  Unk43BA30(void);
 void  Unk43BC60(void);
 void  Unk43BDD0(void);
@@ -2074,12 +2067,10 @@ int   Unk452900(ACTOR *a);
 int   Unk4529A0(ACTOR *a);
 void  Unk452A30(ACTOR *a);
 int   Unk452A90(ACTOR *a);
-ACTOR *Unk439760(int id);              /* actor of record id, any kind */
 void  Unk412F50(ACTOR *a);
 void  Unk407E70(ACTOR *a);
 void  Unk431370(ACTOR *a);
 void  Unk4363D0(ACTOR *a);               /* burst into generic debris */
-ACTOR *Unk439880(ACTOR *a, int type);   /* child of a with that type */
 void  Unk41FDA0(ACTOR *a);               /* creature leaps at the camera */
 void  Unk435DE0(void *piece, MATRIX m);  /* random fling in m's frame */
 
@@ -2413,5 +2404,39 @@ void  GunAim(PLAYER *p);
 int   GunFlamerReset(PLAYER *p);
 void  Unk436CB0(VEC3 *from, VEC3 *dir, float len);     /* shot tracer */
 void  Unk4387C0(char *hit);
+
+
+/* ---- gameobj.c (0x439440..0x43CC4F) ------------------------------------ */
+
+extern ACTOR g_actors[256];
+
+void  Unk439440(void);
+ACTOR *ActorBoss(void);                         /* boss of the current stage */
+void  ActorCheck(ACTOR *a);
+ACTOR *ActorById(int id);                       /* actor spawned from record id */
+void  ActorHitTestAll(VEC3 *pos, PLAYER *owner, float radius);
+void  Unk439720(int a, int b);
+ACTOR *ActorById2(int id);
+void  ActorCallType(unsigned int type);
+ACTOR *ActorChild(ACTOR *parent, unsigned int type);
+void  ActorRemove(ACTOR *a);
+void  ActorRemoveChildren(ACTOR *parent);
+void  ActorRemoveAll(void);
+int   ActorCountAlive(void);                    /* live creatures */
+int   ActorTypeAlive(unsigned int type);
+void  ActorPurge(void);
+int   ActorLockdownAlive(int lock);
+int   ActorIdAlive(int id);
+ACTOR *ActorFreeSlot(void);
+int   ActorLink(ACTOR *a);
+ACTOR *ActorAlloc(int type);
+ACTOR *ActorAllocBody(int type, BODY *body);
+int   ActorReset(void);
+ACTOR *ActorFirst(void);
+ACTOR *ActorNext(ACTOR *a);
+int   ActorSetCull(ACTOR *a);
+void  ActorSaveBase(ACTOR *a);
+void  ActorInit(ACTOR *a, int type);
+void  ActorInitBody(ACTOR *a, int type, BODY *body);
 
 #endif /* ABH_H */

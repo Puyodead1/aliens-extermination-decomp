@@ -622,7 +622,7 @@ int HudDraw(void)
             TextDrawMarkup(g_hintPedal, g_unk71638C8, 200.0f, 180.0f);
             g_unk71638C8 += g_unk7162420;
         }
-        stage = Unk439470();
+        stage = ActorBoss();
         if (stage && (stage->state & 6)) {
             TextMeasureMarkup(g_missionComplete, &w, &h);
             w = 400.0f - w / 2.0f;

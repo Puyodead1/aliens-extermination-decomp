@@ -917,7 +917,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
     if (a->unk014 == 0x20000) {
         inst = &a->inst;
         if (inst->model->frames) {
-            Unk43A540(a);
+            ActorSaveBase(a);
             a->pathKeys = inst->model->keys;
             a->pathStart = 0.0f;
             a->pathT = 0.0f;
@@ -1042,7 +1042,7 @@ void SpawnUpdate(float prev, float frame)
     int ok;
     ACTOR_DEF *d;
 
-    n = Unk439A90();
+    n = ActorCountAlive();
     if (g_spawnNext < g_spawns + g_spawnCount) {
         if (g_spawnNext->flags & 0x10)
             goto due;
@@ -1077,7 +1077,7 @@ due:
             if (ok)
                 SpawnActor(g_spawnNext);
             g_spawnNext++;
-            n = Unk439A90();
+            n = ActorCountAlive();
         }
     }
     a = ActorFirst();
@@ -1299,7 +1299,7 @@ void SpawnDelete(int id)
     g_spawnCount--;
     if (g_spawnNext == d && g_spawnNext < g_spawns + g_spawnCount)
         d++;
-    a = Unk4395F0(id);
+    a = ActorById(id);
     if (a)
         ActorRemove(a);
 }
@@ -1566,7 +1566,7 @@ ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body)
     VEC3 hit;
     VEC3 normal;
 
-    a = Unk43A110(def->type, body);
+    a = ActorAllocBody(def->type, body);
     if (a == NULL)
         return NULL;
     def->actor = a;

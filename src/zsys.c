@@ -522,7 +522,7 @@ void __cdecl Display(void)
         AudUpdate(g_unk7162420);
         if (g_mode.sound)
             g_mode.sound(1000);
-        Unk439CF0();
+        ActorPurge();
 
         /* With a movie playing, hold the frame to 33.1 ms. */
         elapsed = TimerMicroseconds() - start;

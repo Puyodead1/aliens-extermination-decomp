@@ -1092,88 +1092,13 @@ void Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h,
 {
 }
 
-// STUB: ABH 0x439440
-void Unk439440(void)
+// STUB: ABH 0x43a5a0
+void ActorInit(ACTOR *a, int type)
 {
 }
 
-// STUB: ABH 0x439470
-ACTOR *Unk439470(void)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4395f0
-ACTOR *Unk4395F0(int id)
-{
-    return 0;
-}
-
-// STUB: ABH 0x439760
-ACTOR *Unk439760(int id)
-{
-    return 0;
-}
-
-// STUB: ABH 0x439880
-ACTOR *Unk439880(ACTOR *a, int type)
-{
-    return 0;
-}
-
-// STUB: ABH 0x439910
-void ActorRemove(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x439a20
-void Unk439A20(void)
-{
-}
-
-// STUB: ABH 0x439a90
-int Unk439A90(void)
-{
-    return 0;
-}
-
-// STUB: ABH 0x439cf0
-void Unk439CF0(void)
-{
-}
-
-// STUB: ABH 0x439e30
-int Unk439E30(int lock)
-{
-    return 0;
-}
-
-// STUB: ABH 0x43a080
-ACTOR *ActorAlloc(int type)
-{
-    return 0;
-}
-
-// STUB: ABH 0x43a110
-ACTOR *Unk43A110(int type, BODY *body)
-{
-    return 0;
-}
-
-// STUB: ABH 0x43a260
-ACTOR *ActorFirst(void)
-{
-    return 0;
-}
-
-// STUB: ABH 0x43a290
-ACTOR *ActorNext(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x43a540
-void Unk43A540(ACTOR *a)
+// STUB: ABH 0x43afc0
+void ActorInitBody(ACTOR *a, int type, BODY *body)
 {
 }
 

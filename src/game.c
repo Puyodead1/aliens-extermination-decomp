@@ -339,6 +339,19 @@ unsigned int g_levelsDone;
 // GLOBAL: ABH 0x71638c0
 int g_bossCamTime;
 
+/* Head of the live actor list and its count (gameobj.c). */
+// GLOBAL: ABH 0x71638cc
+ACTOR *g_actorList;
+
+// GLOBAL: ABH 0x71638d0
+int g_actorCount;
+
+// GLOBAL: ABH 0x71638dc
+ACTOR *g_unk71638DC;
+
+// GLOBAL: ABH 0x71638e0
+int g_unk71638E0;
+
 
 // GLOBAL: ABH 0x71638d4
 int g_memPool;
