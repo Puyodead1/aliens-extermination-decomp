@@ -411,10 +411,10 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SpawnAttach20043_477FD0(a);
         break;
     case 0x10006:
-        a->onTouch = Unk408E10;
-        a->onUpdate = Unk409680;
-        a->onInit = Unk4089D0;
-        a->onHitTest = Unk408B00;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))BurstyTouch;
+        a->onUpdate = (void (*)(ACTOR *))BurstyUpdate;
+        a->onInit = BurstyInit;
+        a->onHitTest = BurstyHitTest;
         SkinAttachShadow(body, 0x10);
         break;
     case 0x10007:

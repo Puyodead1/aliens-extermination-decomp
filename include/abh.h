@@ -1636,10 +1636,6 @@ int   InterceptTime(float *from, float *to, float *vel, float *t1, float *t2, fl
 /* Called from spawn.c (SpawnActor): actor callbacks and setup helpers. */
 int   Unk407930(ACTOR *a);
 void  Unk407A40(ACTOR *a);
-int   Unk4089D0(ACTOR *a);
-int   Unk408B00(ACTOR *a, VEC3 *p, float radius);
-int   Unk408E10(ACTOR *a, PLAYER *p, char *hit);
-void  Unk409680(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -2965,8 +2961,6 @@ int   VictimDraw(ACTOR *a);
 int   VictimTouch(ACTOR *a, PLAYER *p, HIT *hit);
 int   VictimScript(ACTOR *a);
 int   VictimUpdate(ACTOR *a);
-void  Unk4086E0(ACTOR *a, VEC3 *pos, VEC3 *dir);  /* launch a chestburster */
-void  Unk408820(ACTOR *a, VEC3 *pos, VEC3 *dir);
 extern float g_unk520EA8[4], g_unk520EB8[4];      /* blood colour and spread (game.c) */
 
 
@@ -3190,5 +3184,24 @@ int   CtowerChildGone(ACTOR *a);
 void  CtowerDrawSpark(int frame, VEC3 *pos);
 int   CtowerUpdate(ACTOR *a);
 int   CtowerDrop(VEC3 pos);
+
+
+/* bursty.c */
+extern QANIM g_burstyAnims[9];
+QANIM *BurstyAnimFind(int id);
+int   BurstyAim(ACTOR *a);
+int   BurstyBite(ACTOR *a);
+int   BurstyLand(ACTOR *a);
+int   BurstyLeap(ACTOR *a);
+int   BurstyCrawl(ACTOR *a);
+int   BurstyEmerge(ACTOR *a, VEC3 *pos, VEC3 *dir);      /* out of the chest, then a leap */
+int   BurstyEmergeBite(ACTOR *a, VEC3 *pos, VEC3 *dir);  /* stays in the chest, biting */
+int   BurstyDrop(ACTOR *a);
+int   BurstyInit(ACTOR *a);
+int   BurstyDie(ACTOR *a);
+int   BurstyHitTest(ACTOR *a, VEC3 *p, float radius);
+int   BurstyTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   BurstyScript(ACTOR *a);
+int   BurstyUpdate(ACTOR *a);
 
 #endif /* ABH_H */

@@ -43,9 +43,9 @@ int VictimBurst(ACTOR *a)
     child = SpawnChild(a, 0x10006, a->def);
     SoundPlay3D(Unk4977F0(2) + 0x73, -1, 0, 1.0f, 1.0f, a->pos);
     if (body->ai.state == 0x506)
-        Unk408820(child, bone, &dir);
+        BurstyEmergeBite(child, bone, &dir);
     else
-        Unk4086E0(child, bone, &dir);
+        BurstyEmerge(child, bone, &dir);
     Unk406990(a);
     a->state = 8;
     return 0;
