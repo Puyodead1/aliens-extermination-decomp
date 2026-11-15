@@ -1473,7 +1473,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         ActorRemove(a);
         return 0;
     default:
-        Unk4363D0(a);
+        ShardBurst(a);
         ActorRemove(a);
     }
     return 0;

@@ -2098,7 +2098,6 @@ int   Unk452A90(ACTOR *a);
 void  Unk412F50(ACTOR *a);
 void  Unk407E70(ACTOR *a);
 void  Unk431370(ACTOR *a);
-void  Unk4363D0(ACTOR *a);               /* burst into generic debris */
 void  Unk41FDA0(ACTOR *a);               /* creature leaps at the camera */
 void  Unk435DE0(void *piece, MATRIX m);  /* random fling in m's frame */
 
@@ -2569,5 +2568,11 @@ void  MuzzleUpdate(void);
 void  MuzzleReset(void);
 void  MuzzleDraw(void);
 void  MuzzleAdd(VEC3 *pos, VEC3 *dir, float dist);
+
+/* shard.c */
+void  ShardInit(void);
+void  ShardReset(void);
+void  ShardDraw(void);
+void  ShardBurst(ACTOR *a);
 
 #endif /* ABH_H */

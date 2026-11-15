@@ -1087,8 +1087,3 @@ int Unk435D50(float *m, MODEL *model, int flags)
 void Unk435DE0(void *piece, MATRIX m)
 {
 }
-
-// STUB: ABH 0x4363d0
-void Unk4363D0(ACTOR *a)
-{
-}
