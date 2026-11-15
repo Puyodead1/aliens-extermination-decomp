@@ -450,6 +450,25 @@ typedef struct IMAGE {
     float u0, v0, u1, v1;           /* 0x20 */
 } IMAGE;
 
+/* Boss health bar (bossbar.c), 0x94 bytes. The geometry fields are
+   scratch, recomputed on every draw. */
+typedef struct BOSSBAR {
+    char name[0x40];
+    int armored;                    /* 0x40: has the second (armour) bar */
+    int icon;                       /* 0x44: sprite over the health bar */
+    float x0, x1, y0, y1;           /* 0x48 */
+    float border;                   /* 0x58 */
+    float drop;                     /* 0x5C: armour bar below the health bar */
+    float fillX0, fillX1;           /* 0x60 */
+    float fillY0, fillY1;           /* 0x68 */
+    float fillW;                    /* 0x70 */
+    float unk74[4];
+    float trailW;                   /* 0x84 */
+    float unk88;
+    float hold;                     /* 0x8C: frames before the trail shrinks */
+    float trail;                    /* 0x90: lagging armour value */
+} BOSSBAR;
+
 /* Mesh vertex (skin.c), 0x40 bytes. */
 typedef struct MESH_VERT {
     VEC3 pos;                       /* 0x00 */
@@ -579,6 +598,7 @@ extern float g_unk71636BC[16];
 extern float g_radarHeading[10];
 extern int g_radarAhead;
 extern int g_missionTime;
+extern int g_volumeShow;
 extern int g_unkA0A594;
 extern unsigned int g_unk7163818;
 extern float g_unk7163808;
@@ -765,7 +785,11 @@ void  Unk44BFE0(VEC3 *v, float *m, VEC3 *out);
 void  Unk44C4D0(VEC3 *v, float *m, VEC3 *out);
 void  Unk45D530(int n);
 void  Unk45DA10(int n);
-void  Unk47F370(int n, float health, float armor, int flag, int m);
+void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
+void  BossBarResetTrail(int bar, float health, float armor);
+void  BossBarHold(void);
+void  VolumeBarDraw(void);
+void  Unk47FA80(void);
 float SettingGetF(int id);                                      /* 0x480740 */
 void  Unk4865A0(float *rect);
 void  Unk490380(float x0, float y0, float x1, float y1,

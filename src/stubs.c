@@ -1392,11 +1392,6 @@ void Unk45F2D0(int n)
 {
 }
 
-// STUB: ABH 0x47f370
-void Unk47F370(int n, float health, float armor, int flag, int m)
-{
-}
-
 // STUB: ABH 0x480690
 void Unk480690(int id, int value)
 {

@@ -23,6 +23,7 @@ OBJECTS := \
 	sprite \
 	tex \
 	hud \
+	bossbar \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).

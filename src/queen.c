@@ -897,7 +897,7 @@ int QueenUpdate(ACTOR *a)
     if (ai->state == 0x20A || ai->state == 0x300)
         closed = 0;
     if (g_qActive)
-        Unk47F370(3, a->health, g_qArmor, closed, 0);
+        BossBarDraw(3, a->health, g_qArmor, closed, 0);
     switch (ai->state) {
     case 1:
         QueenRoar(a);

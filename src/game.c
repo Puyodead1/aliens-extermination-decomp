@@ -75,6 +75,10 @@ int g_unk7163820;
 float g_unk71636BC[16];
 
 /* Sound volumes shown by the debug overlay. */
+/* Frames left to show the volume bar. */
+// GLOBAL: ABH 0x7163804
+int g_volumeShow;
+
 // GLOBAL: ABH 0x7163808
 float g_unk7163808;
 
