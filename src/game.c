@@ -336,6 +336,12 @@ int g_playerPresent[2];
 // GLOBAL: ABH 0x7163920
 int g_unk7163920;
 
+// GLOBAL: ABH 0x7163924
+MODEL_REC *g_modelTable;
+
+// GLOBAL: ABH 0x7163928
+int g_modelCount;
+
 // GLOBAL: ABH 0x716392c
 SKIN *g_skinTab;
 

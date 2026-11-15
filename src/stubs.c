@@ -1210,7 +1210,7 @@ void Unk4440D0(VEC3 *pos, float s)
 }
 
 // STUB: ABH 0x444780
-int Unk444780(VEC3 *pos, int light, float *m, float ground)
+int Unk444780(VEC3 *pos, struct LIGHT *light, float *m, float ground)
 {
     return 0;
 }
@@ -1498,27 +1498,6 @@ void Unk44FEC0(VEC3 *ang, VEC3 *dir)
 {
 }
 
-// STUB: ABH 0x4503d0
-MODEL *ModelGet(int id)
-{
-    return 0;
-}
-
-// STUB: ABH 0x450590
-void Unk450590(void)
-{
-}
-
-// STUB: ABH 0x450980
-void Unk450980(int type)
-{
-}
-
-// STUB: ABH 0x452020
-void Unk452020(int type, int tex1, int tex2)
-{
-}
-
 // STUB: ABH 0x437710
 int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
 {
@@ -1538,11 +1517,6 @@ void Unk44CD00(float ang, float *m)
 
 // STUB: ABH 0x44dc30
 void Unk44DC30(float *out, float *m)
-{
-}
-
-// STUB: ABH 0x450480
-void Unk450480(ACTOR_INST *inst, int id)
 {
 }
 
@@ -1590,6 +1564,12 @@ void Unk431370(ACTOR *a)
 
 // STUB: ABH 0x413960
 int Unk413960(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x446cf0
+int ModelRecLoad(MODEL_REC *r)
 {
     return 0;
 }

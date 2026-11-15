@@ -381,7 +381,7 @@ void ZgLoadTextures(void)
     TexLoad("uv.tga", 0x4F, 0);
     TexLoad("venom.tga", 0x45, 0);
     TexLoad("tower_arc.tga", 0x48, 0);
-    Unk450590();
+    ModelsInit();
     SkinInit();
     Unk424B90();
     Unk405910();

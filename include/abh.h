@@ -196,9 +196,30 @@ typedef struct MODEL {
     void (*bind)();                 /* 0x28: binds program and textures */
     PATH_KEY *keys;                 /* 0x2C: keyframes (PathAnimate) */
     int frames;                     /* 0x30 */
-    char unk34[0x54 - 0x34];
+    int unk34;                      /* 0x34: count of 12-byte records */
+    void *unk38;
+    int unk3C;                      /* 0x3C: count of 12-byte records */
+    void *unk40;
+    char unk44[0x54 - 0x44];
     unsigned int color;             /* 0x54: RGBA, kC/xraycolor */
+    char unk58[0x70 - 0x58];
 } MODEL;
+
+/* Model table entry (model.c), 0x14C bytes; the same layout as SKIN with
+ * a MODEL in place of the MESH. */
+typedef struct MODEL_REC {
+    char file[0x40];                /* 0x00: .mxm */
+    char tex1[0x40];                /* 0x40 */
+    int tex1Id;                     /* 0x80 */
+    char tex2[0x40];                /* 0x84 */
+    int tex2Id;                     /* 0xC4 */
+    unsigned int flags;             /* 0xC8: vertex format and bind (ModelParse) */
+    int needed;                     /* 0xCC: wanted by the current level */
+    int loaded;                     /* 0xD0 */
+    int keep;                       /* 0xD4: survives a level change */
+    int stage;                      /* 0xD8 */
+    MODEL model;                    /* 0xDC */
+} MODEL_REC;
 
 /* Per-type part of an actor (0x3E0 bytes at ACTOR+0x1E0). */
 typedef struct ACTOR_INST {
@@ -1077,7 +1098,6 @@ float Unk44B260(float x);
 float VecSetLength(float *v, float len);        /* 0x44B460 */
 void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
 void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
-MODEL *ModelGet(int id);                       /* 0x4503D0 */
 void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
 void  HintShow(PLAYER *p, int hint);
 void  HintUpdate(PLAYER *p);
@@ -1210,8 +1230,6 @@ int   TextDrawMarkup(char *text, int n, float x, float y);
 void  TextMeasureMarkup(char *text, float *w, float *h);   /* text size */
 
 /* Called from skins.c; names and return types provisional. */
-void  Unk450980(int type);                                      /* preload actor type */
-void  Unk452020(int type, int tex1, int tex2);
 
 /* Called from draw.c; names and return types provisional. */
 void  Unk42D1C0(void);                                          /* profiler frame start */
@@ -1888,7 +1906,6 @@ void  Unk405910(void);
 void  Unk424B90(void);
 void  Unk4312F0(void);
 void  Unk43DEE0(void);
-void  Unk450590(void);
 
 /* zio.c */
 extern unsigned int g_zioFrame;         /* 0x716242C */
@@ -2082,7 +2099,6 @@ int   Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos);
 void  *Unk42BE50(int n);
 void  Unk44CD00(float ang, float *m);           /* rotation matrix */
 void  Unk44DC30(float *out, float *m);
-void  Unk450480(ACTOR_INST *inst, int id);
 int   Unk454EF0(ACTOR *a);
 int   Unk413960(ACTOR *a);
 int   Unk452810(ACTOR *a, PLAYER *p, char *hit);
@@ -2098,5 +2114,26 @@ void  Unk4363D0(ACTOR *a);               /* burst into generic debris */
 ACTOR *Unk439880(ACTOR *a, int type);   /* child of a with that type */
 void  Unk41FDA0(ACTOR *a);               /* creature leaps at the camera */
 void  Unk435DE0(void *piece, MATRIX m);  /* random fling in m's frame */
+
+
+/* model.c */
+extern MODEL_REC g_models[495];
+extern MODEL_REC g_debugModels[1];
+extern MODEL_REC *g_modelTable;
+extern int g_modelCount;
+MODEL *ModelGetDebug(int i);
+MODEL *ModelGet(int id);
+void  InstSetModel(ACTOR_INST *inst, int id);
+void  ModelsInit(void);
+void  ModelRequest(unsigned int type);                      /* preload actor type */
+void  ModelsReload(int unused);
+void  ModelsFree(void);
+char *ModelParse(void *data, MODEL *m, int tex1, int tex2, unsigned int flags);
+int   ModelLoadFile(MODEL *m, MODEL_REC *r);
+void  ModelSetTextures(int type, int tex1, int tex2);
+void  ModelScaleColors(MODEL *m, float s);
+void  ModelAddColors(MODEL *m, float r, float g, float b);
+void  ModelBrightenColors(MODEL *m);
+int   ModelRecLoad(MODEL_REC *r);                           /* 0x446CF0 */
 
 #endif /* ABH_H */

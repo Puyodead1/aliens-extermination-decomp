@@ -259,7 +259,7 @@ int Unk453480(ACTOR *a, PLAYER *p, char *hit)
         a->state = 4;
         a->onEffect = NULL;
         Unk437560(8, &a->pos, &a->ang);
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
         pos.x = a->pos.x + 0.180022f;
         pos.y = a->pos.y + -0.894896f;
         pos.z = a->pos.z + 0.004187f;
@@ -359,7 +359,7 @@ int Unk453C10(ACTOR *a, PLAYER *p, char *hit)
         Unk419020(p, 6);
         a->state = 4;
         a->onEffect = NULL;
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
         pos.x = a->pos.x + 0.081368f;
         pos.y = a->pos.y + 1.061737f;
         pos.z = a->pos.z + 0.062297f;
@@ -497,7 +497,7 @@ int Unk4545A0(ACTOR *a, PLAYER *p, char *hit)
         a->onEffect = NULL;
         Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
         a = Unk439880(a, 0x2000e);
         if (a != NULL) {
             a->moving = 1;
@@ -553,7 +553,7 @@ int Unk454970(ACTOR *a, PLAYER *p, char *hit)
         a->onEffect = NULL;
         Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(4) + 0x28, -1, 0, 1.0f, 1.0f, a->pos);
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
         Unk431370(a);
     }
     return 0;
@@ -578,7 +578,7 @@ int Unk454B00(ACTOR *a, PLAYER *p, char *hit)
         a->state = 4;
         a->onEffect = NULL;
         SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
     }
     return 0;
 }
@@ -601,7 +601,7 @@ int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
     a->health = a->health - 0.2f;
     if (old > 0.5f && a->health <= 0.5f) {
         Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
     }
     if (a->health <= 0.0f) {
         Unk419020(p, 5);
@@ -609,7 +609,7 @@ int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
         a->onEffect = NULL;
         Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
-        Unk450480(inst, inst->unk3D4);
+        InstSetModel(inst, inst->unk3D4);
     }
     return 0;
 }
@@ -820,7 +820,7 @@ int Unk454EF0(ACTOR *a)
     a->onEffect = NULL;
     Unk4335D0(&at, 3.0f, 1.0f, a->owner);
     SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
-    Unk450480(inst, inst->unk3D0);
+    InstSetModel(inst, inst->unk3D0);
     return 0;
 }
 // FUNCTION: ABH 0x455f80
@@ -931,7 +931,7 @@ int PropTouchDamage(ACTOR *a, PLAYER *p, char *hit)
         a->onEffect = NULL;
         Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
     }
     return 0;
 }
@@ -1202,7 +1202,7 @@ int PropHitBreak(ACTOR *a, VEC3 *p, float radius)
         a->onEffect = NULL;
         Unk4335D0(&a->pos, 3.0f, 1.0f, a->owner);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
         return 1;
     }
     return 0;
@@ -1866,7 +1866,7 @@ int Unk45A170(ACTOR *a, PLAYER *p, char *hit)
         Unk419020(p, 5);
         a->state = 4;
         a->onEffect = NULL;
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
         pos.x = a->pos.x + -0.305714f;
         pos.y = a->pos.y + 0.234124f;
         pos.z = a->pos.z + -0.302561f;
@@ -2287,7 +2287,7 @@ int Unk45C140(ACTOR *a, PLAYER *p, char *hit)
         Unk419020(p, 4);
         a->state = 4;
         a->onEffect = NULL;
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
         switch (a->type) {
         case 0x201d5:
             SoundPlay3D(Unk4977F0(2) + 0x22, -1, 0, 1.0f, 1.0f, a->pos);
@@ -2451,7 +2451,7 @@ int Unk45CD80(ACTOR *a, PLAYER *p, char *hit)
         Unk419020(p, 4);
         a->state = 4;
         a->onEffect = NULL;
-        Unk450480(inst, inst->unk3D0);
+        InstSetModel(inst, inst->unk3D0);
         pos.x = a->pos.x + -0.161982998f;
         pos.y = a->pos.y + 0.180630997f;
         pos.z = a->pos.z + 0.280647993f;
