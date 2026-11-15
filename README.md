@@ -163,3 +163,9 @@ key-less copy of it with `tools/patch_dongle.py` (docs/libraries.md).
 - [docs/libraries.md](docs/libraries.md): every linked library, its version and how it was identified
 - [docs/conventions.md](docs/conventions.md): how to write matching code, annotations and naming
 - [docs/layout.md](docs/layout.md): image layout, object boundaries, open questions
+
+## License
+
+The project's own work is under the MIT license ([LICENSE](LICENSE)). The
+game itself is not included and is not covered. Files under `3rdparty/` keep
+their own licenses.
