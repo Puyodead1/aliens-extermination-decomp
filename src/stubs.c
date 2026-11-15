@@ -1092,8 +1092,3 @@ void Unk435DE0(void *piece, MATRIX m)
 void Unk4363D0(ACTOR *a)
 {
 }
-
-// STUB: ABH 0x436cb0
-void Unk436CB0(VEC3 *from, VEC3 *dir, float len)
-{
-}

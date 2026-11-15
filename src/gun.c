@@ -318,9 +318,9 @@ int GunShoot(PLAYER *p)
             TvShot(&p->shot);
             break;
         }
-        Unk436CB0(&p->gunPos, &p->aimDir, p->shot.dist);
+        MuzzleAdd(&p->gunPos, &p->aimDir, p->shot.dist);
     } else {
-        Unk436CB0(&p->gunPos, &p->aimDir, 60.0f);
+        MuzzleAdd(&p->gunPos, &p->aimDir, 60.0f);
     }
     return 0;
 }

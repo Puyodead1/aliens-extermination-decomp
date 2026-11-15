@@ -2431,7 +2431,6 @@ int   GunRifleUnlimited(PLAYER *p);
 int   GunShoot(PLAYER *p);
 void  GunAim(PLAYER *p);
 int   GunFlamerReset(PLAYER *p);
-void  Unk436CB0(VEC3 *from, VEC3 *dir, float len);     /* shot tracer */
 
 
 /* ---- gameobj.c (0x439440..0x43CC4F) ------------------------------------ */
@@ -2563,5 +2562,12 @@ void  PfxPlayOn(int id, ACTOR *owner, float *parent, VEC3 *pos, VEC3 *ang);
 void  PfxPlayHitOn(int id, ACTOR *owner, HIT *hit, ACTOR_INST *inst, VEC3 *origin);
 void  PfxPlayHit(int id, HIT *hit);
 void  PfxRemoveActor(ACTOR *a);
+
+/* muzzle.c */
+void  MuzzleInit(void);
+void  MuzzleUpdate(void);
+void  MuzzleReset(void);
+void  MuzzleDraw(void);
+void  MuzzleAdd(VEC3 *pos, VEC3 *dir, float dist);
 
 #endif /* ABH_H */
