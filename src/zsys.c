@@ -247,7 +247,7 @@ int ZsysPowerup(void)
     PoolResetAll();
     Unk42AC60();
     Unk439440();
-    Unk443FB0();
+    LightInit();
     Unk4312B0();
     StartLog("zmem_powerup");
     Unk423DD0();
@@ -383,7 +383,7 @@ void __cdecl Display(void)
         SetPerspective();
         Unk4283D0();
         Unk42D210(0);
-        Unk444D40();
+        LightFrame();
         Unk42D210(1);
         if (!(g_debugFlags & 0x200))
             Unk42BC90();
@@ -437,7 +437,7 @@ void __cdecl Display(void)
         Unk42D210(9);
 
         SetPerspective();
-        Unk445F20();
+        LightDrawDebug();
         if (g_debugFlags & 0x8000)
             Unk42E350(CamMain(), 0x80FF0000);
         if (g_debugFlags & 0x4000)
@@ -470,7 +470,7 @@ void __cdecl Display(void)
         if (g_debugFlags & 0x80000)
             Unk43BDD0();
         if (g_debugFlags & 0x2000)
-            Unk446010();
+            LightDrawInfo();
         if (g_freeCam) {
             Unk42F2E0("CAMERA");
             CamGetPos(&pos);

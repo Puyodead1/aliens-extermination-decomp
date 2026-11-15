@@ -14,7 +14,7 @@ int ActorDrawSimple(ACTOR *a)
     body = a->body;
     mesh = body->meshes[a->lod];
     GlLoadMatrix(g_viewMatrix);
-    Unk4440D0(&body->skel->pos, 1.0f);
+    LightSelect(&body->skel->pos, 1.0f);
     MeshBindSimple(mesh);
     SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
     SkinCopySeams2(mesh);
@@ -37,7 +37,7 @@ int ActorDrawCreature(ACTOR *a)
     Unk42D1C0();
     GlLoadMatrix(g_viewMatrix);
     Unk42D210(0x10);
-    Unk4440D0(&body->skel->pos, 1.0f);
+    LightSelect(&body->skel->pos, 1.0f);
     if (a->state != 4) {
         MeshBindCreature(mesh);
         Unk42D210(0xE);
@@ -101,7 +101,7 @@ int ActorDrawHighlight(ACTOR *a, float *rect)
     body = a->body;
     mesh = body->meshes[a->lod];
     GlLoadMatrix(g_viewMatrix);
-    Unk4440D0(&body->skel->pos, 1.0f);
+    LightSelect(&body->skel->pos, 1.0f);
     MeshBindCreature(mesh);
     SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
     SkinCopySeams(mesh);
@@ -124,7 +124,7 @@ int ActorDrawParts(ACTOR *a)
     body = a->body;
     mesh = body->meshes[a->lod];
     GlLoadMatrix(g_viewMatrix);
-    Unk4440D0(&body->skel->pos, 1.0f);
+    LightSelect(&body->skel->pos, 1.0f);
     MeshBindCreature(mesh);
     SkinTransformFlash(mesh->skin, body->skel, mesh->verts, mesh->bones, body->parts);
     SkinCopySeamsAll(mesh);
@@ -151,7 +151,7 @@ int ActorDrawAnimParts(ACTOR *a)
     body = a->body;
     mesh = body->meshes[a->lod];
     GlLoadMatrix(g_viewMatrix);
-    Unk4440D0(&body->skel->pos, 1.0f);
+    LightSelect(&body->skel->pos, 1.0f);
     MeshBindCreature(mesh);
     TexBind2(TexGet(body->texId), mesh->tex2);
     SkinTransformFlash(mesh->skin, body->skel, mesh->verts, mesh->bones, body->parts);
@@ -171,7 +171,7 @@ int ActorDrawAnim(ACTOR *a)
     body = a->body;
     mesh = body->meshes[a->lod];
     GlLoadMatrix(g_viewMatrix);
-    Unk4440D0(&body->skel->pos, 1.0f);
+    LightSelect(&body->skel->pos, 1.0f);
     MeshBindCreature(mesh);
     TexBind2(TexGet(body->texId), mesh->tex2);
     SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
@@ -191,9 +191,9 @@ int ActorDrawShadow(ACTOR *a)
 
     Unk42D1C0();
     body = a->body;
-    Unk4440D0(&body->skel->pos, 1.0f);
+    LightSelect(&body->skel->pos, 1.0f);
     Unk42D210(0xE);
-    if (body->shadow && Unk444780(&a->pos, g_lights[0], m, a->unk180)) {
+    if (body->shadow && LightShadowMatrix(&a->pos, g_lights[0], m, a->unk180)) {
         mesh = body->shadow;
         MatMul(g_viewMatrix, m, view);
         GlLoadMatrix(view);

@@ -197,7 +197,7 @@ void __cdecl KeyDown(unsigned char key, int x, int y)
     if (key == 'L')
         SpawnPlace(0x10003);
     if (key == 'l')
-        Unk4467A0();
+        LightEditNew();
     if (key == 'q')
         SpawnPlace(0x20125);
     if (key == 'R')
@@ -573,7 +573,7 @@ void ZioUpdate(void)
     if (g_debugFlags & 0x80000)
         Unk43C660(&g_mouse);
     if (g_debugFlags & 0x2000)
-        Unk446570(&g_mouse);
+        LightEditMouse(&g_mouse);
 }
 
 // FUNCTION: ABH 0x4955f0

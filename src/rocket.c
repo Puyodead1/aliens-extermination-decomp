@@ -64,7 +64,7 @@ void RocketsForget(ACTOR *gone)
 // FUNCTION: ABH 0x46a930
 int RocketEffect(ACTOR *a)
 {
-    FX_DESC fx;
+    LIGHT fx;
 
     memset(&fx, 0, sizeof(fx));
     fx.pos.x = a->pos.x;
@@ -73,10 +73,10 @@ int RocketEffect(ACTOR *a)
     fx.color.x = 0.9f;
     fx.color.y = 0.9f;
     fx.color.z = 0.5f;
-    fx.kind = 0x20;
-    fx.size = 3.0f;
-    fx.unk0C = 0;
-    FxSpawn(&fx);
+    fx.flags = LIGHT_POINT;
+    fx.range = 3.0f;
+    fx.end = 0;
+    LightAdd(&fx);
     return 0;
 }
 

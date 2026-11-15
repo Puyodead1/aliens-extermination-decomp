@@ -449,22 +449,22 @@ void ShaderSetLights(int mode)
     case 18:
     case 19:
         if (g_lights[0]) {
-            g_glUniform3fARB(s->light[0].pos, g_lights[0]->pos.x, g_lights[0]->pos.y, g_lights[0]->pos.z);
-            g_glUniform4fARB(s->light[0].col, g_lights[0]->color.x, g_lights[0]->color.y, g_lights[0]->color.z, 0.0f);
+            g_glUniform3fARB(s->light[0].pos, g_lights[0]->dir.x, g_lights[0]->dir.y, g_lights[0]->dir.z);
+            g_glUniform4fARB(s->light[0].col, g_lights[0]->lit.x, g_lights[0]->lit.y, g_lights[0]->lit.z, 0.0f);
         } else {
             g_glUniform3fARB(s->light[0].pos, 0.0f, 0.0f, -1.0f);
             g_glUniform4fARB(s->light[0].col, 0.0f, 0.0f, 0.0f, 0.0f);
         }
         if (g_lights[1]) {
-            g_glUniform3fARB(s->light[1].pos, g_lights[1]->pos.x, g_lights[1]->pos.y, g_lights[1]->pos.z);
-            g_glUniform4fARB(s->light[1].col, g_lights[1]->color.x, g_lights[1]->color.y, g_lights[1]->color.z, 0.0f);
+            g_glUniform3fARB(s->light[1].pos, g_lights[1]->dir.x, g_lights[1]->dir.y, g_lights[1]->dir.z);
+            g_glUniform4fARB(s->light[1].col, g_lights[1]->lit.x, g_lights[1]->lit.y, g_lights[1]->lit.z, 0.0f);
         } else {
             g_glUniform3fARB(s->light[1].pos, 0.0f, 0.0f, -1.0f);
             g_glUniform4fARB(s->light[1].col, 0.0f, 0.0f, 0.0f, 0.0f);
         }
         if (g_lights[2]) {
-            g_glUniform3fARB(s->light[2].pos, g_lights[2]->pos.x, g_lights[2]->pos.y, g_lights[2]->pos.z);
-            g_glUniform4fARB(s->light[2].col, g_lights[2]->color.x, g_lights[2]->color.y, g_lights[2]->color.z, 0.0f);
+            g_glUniform3fARB(s->light[2].pos, g_lights[2]->dir.x, g_lights[2]->dir.y, g_lights[2]->dir.z);
+            g_glUniform4fARB(s->light[2].col, g_lights[2]->lit.x, g_lights[2]->lit.y, g_lights[2]->lit.z, 0.0f);
         } else {
             g_glUniform3fARB(s->light[2].pos, 0.0f, 0.0f, -1.0f);
             g_glUniform4fARB(s->light[2].col, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -475,27 +475,27 @@ void ShaderSetLights(int mode)
     case 14:
     case 15:
         if (g_lights[0]) {
-            g_glUniform3fARB(s->light[0].pos, g_lights[0]->pos.x, g_lights[0]->pos.y, g_lights[0]->pos.z);
+            g_glUniform3fARB(s->light[0].pos, g_lights[0]->dir.x, g_lights[0]->dir.y, g_lights[0]->dir.z);
             g_glUniform3fARB(s->light[0].hv, g_lights[0]->half.x, g_lights[0]->half.y, g_lights[0]->half.z);
-            g_glUniform4fARB(s->light[0].col, g_lights[0]->color.x, g_lights[0]->color.y, g_lights[0]->color.z, 0.0f);
+            g_glUniform4fARB(s->light[0].col, g_lights[0]->lit.x, g_lights[0]->lit.y, g_lights[0]->lit.z, 0.0f);
         } else {
             g_glUniform3fARB(s->light[0].pos, 0.0f, 0.0f, -1.0f);
             g_glUniform3fARB(s->light[0].hv, 0.0f, 1.0f, 0.0f);
             g_glUniform4fARB(s->light[0].col, 0.0f, 0.0f, 0.0f, 0.0f);
         }
         if (g_lights[1]) {
-            g_glUniform3fARB(s->light[1].pos, g_lights[1]->pos.x, g_lights[1]->pos.y, g_lights[1]->pos.z);
+            g_glUniform3fARB(s->light[1].pos, g_lights[1]->dir.x, g_lights[1]->dir.y, g_lights[1]->dir.z);
             g_glUniform3fARB(s->light[1].hv, g_lights[1]->half.x, g_lights[1]->half.y, g_lights[1]->half.z);
-            g_glUniform4fARB(s->light[1].col, g_lights[1]->color.x, g_lights[1]->color.y, g_lights[1]->color.z, 0.0f);
+            g_glUniform4fARB(s->light[1].col, g_lights[1]->lit.x, g_lights[1]->lit.y, g_lights[1]->lit.z, 0.0f);
         } else {
             g_glUniform3fARB(s->light[1].pos, 0.0f, 0.0f, -1.0f);
             g_glUniform3fARB(s->light[1].hv, 0.0f, 1.0f, 0.0f);
             g_glUniform4fARB(s->light[1].col, 0.0f, 0.0f, 0.0f, 0.0f);
         }
         if (g_lights[2]) {
-            g_glUniform3fARB(s->light[2].pos, g_lights[2]->pos.x, g_lights[2]->pos.y, g_lights[2]->pos.z);
+            g_glUniform3fARB(s->light[2].pos, g_lights[2]->dir.x, g_lights[2]->dir.y, g_lights[2]->dir.z);
             g_glUniform3fARB(s->light[2].hv, g_lights[2]->half.x, g_lights[2]->half.y, g_lights[2]->half.z);
-            g_glUniform4fARB(s->light[2].col, g_lights[2]->color.x, g_lights[2]->color.y, g_lights[2]->color.z, 0.0f);
+            g_glUniform4fARB(s->light[2].col, g_lights[2]->lit.x, g_lights[2]->lit.y, g_lights[2]->lit.z, 0.0f);
         } else {
             g_glUniform3fARB(s->light[2].pos, 0.0f, 0.0f, -1.0f);
             g_glUniform3fARB(s->light[2].hv, 0.0f, 1.0f, 0.0f);
@@ -505,25 +505,25 @@ void ShaderSetLights(int mode)
     case 11:
     case 20:
         if (g_lights[0]) {
-            MatTransform(&g_lights[0]->dir, g_viewMatrix, &eye);
+            MatTransform(&g_lights[0]->pos, g_viewMatrix, &eye);
             g_glUniform4fARB(s->light[0].pos, eye.x, eye.y, eye.z, g_lights[0]->range * g_lights[0]->range);
-            g_glUniform4fARB(s->light[0].col, g_lights[0]->ambient.x, g_lights[0]->ambient.y, g_lights[0]->ambient.z, 0.0f);
+            g_glUniform4fARB(s->light[0].col, g_lights[0]->color.x, g_lights[0]->color.y, g_lights[0]->color.z, 0.0f);
         } else {
             g_glUniform4fARB(s->light[0].pos, 0.0f, 0.0f, 0.0f, 0.0f);
             g_glUniform4fARB(s->light[0].col, 0.0f, 0.0f, 0.0f, 0.0f);
         }
         if (g_lights[1]) {
-            MatTransform(&g_lights[1]->dir, g_viewMatrix, &eye);
+            MatTransform(&g_lights[1]->pos, g_viewMatrix, &eye);
             g_glUniform4fARB(s->light[1].pos, eye.x, eye.y, eye.z, g_lights[1]->range * g_lights[1]->range);
-            g_glUniform4fARB(s->light[1].col, g_lights[1]->ambient.x, g_lights[1]->ambient.y, g_lights[1]->ambient.z, 0.0f);
+            g_glUniform4fARB(s->light[1].col, g_lights[1]->color.x, g_lights[1]->color.y, g_lights[1]->color.z, 0.0f);
         } else {
             g_glUniform4fARB(s->light[1].pos, 0.0f, 0.0f, 0.0f, 0.0f);
             g_glUniform4fARB(s->light[1].col, 0.0f, 0.0f, 0.0f, 0.0f);
         }
         if (g_lights[2]) {
-            MatTransform(&g_lights[2]->dir, g_viewMatrix, &eye);
+            MatTransform(&g_lights[2]->pos, g_viewMatrix, &eye);
             g_glUniform4fARB(s->light[2].pos, eye.x, eye.y, eye.z, g_lights[2]->range * g_lights[2]->range);
-            g_glUniform4fARB(s->light[2].col, g_lights[2]->ambient.x, g_lights[2]->ambient.y, g_lights[2]->ambient.z, 0.0f);
+            g_glUniform4fARB(s->light[2].col, g_lights[2]->color.x, g_lights[2]->color.y, g_lights[2]->color.z, 0.0f);
         } else {
             g_glUniform4fARB(s->light[2].pos, 0.0f, 0.0f, 0.0f, 0.0f);
             g_glUniform4fARB(s->light[2].col, 0.0f, 0.0f, 0.0f, 0.0f);

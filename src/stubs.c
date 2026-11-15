@@ -867,6 +867,11 @@ void Unk42ED20(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x42f1e0
+void Unk42F1E0(VEC3 *pos, float size, VEC3 *color)
+{
+}
+
 // STUB: ABH 0x42f2e0
 void Unk42F2E0(char *title)
 {
@@ -965,10 +970,20 @@ void Unk4319A0(unsigned int color)
 {
 }
 
+// STUB: ABH 0x432e00
+void Unk432E00(void)
+{
+}
+
 // STUB: ABH 0x4335d0
 BLAST *Unk4335D0(VEC3 *pos, float radius, float damage, PLAYER *owner)
 {
     return 0;
+}
+
+// STUB: ABH 0x4352b0
+void Unk4352B0(void)
+{
 }
 
 // STUB: ABH 0x435390
@@ -1314,60 +1329,3 @@ void Unk442A60(void)
 void Unk442B10(void)
 {
 }
-
-// STUB: ABH 0x443fb0
-void Unk443FB0(void)
-{
-}
-
-// STUB: ABH 0x4440d0
-void Unk4440D0(VEC3 *pos, float s)
-{
-}
-
-// STUB: ABH 0x444780
-int Unk444780(VEC3 *pos, struct LIGHT *light, float *m, float ground)
-{
-    return 0;
-}
-
-// STUB: ABH 0x444870
-void Unk444870(float prev, float frame)
-{
-}
-
-// STUB: ABH 0x444a30
-void FxSpawn(FX_DESC *fx)
-{
-}
-
-// STUB: ABH 0x444d40
-void Unk444D40(void)
-{
-}
-
-// STUB: ABH 0x4458e0
-void Unk4458E0(void)
-{
-}
-
-// STUB: ABH 0x445f20
-void Unk445F20(void)
-{
-}
-
-// STUB: ABH 0x446010
-void Unk446010(void)
-{
-}
-
-// STUB: ABH 0x446570
-void Unk446570(MOUSE *m)
-{
-}
-
-// STUB: ABH 0x4467a0
-void Unk4467A0(void)
-{
-}
-

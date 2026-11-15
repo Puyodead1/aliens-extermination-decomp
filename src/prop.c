@@ -74,7 +74,7 @@ void Unk452A30(ACTOR *a)
 // FUNCTION: ABH 0x452a90
 int Unk452A90(ACTOR *a)
 {
-    FX_DESC fx;
+    LIGHT fx;
     float m[16];
 
     MatFromEulerPos(m, &a->ang, &a->pos);
@@ -86,10 +86,10 @@ int Unk452A90(ACTOR *a)
     fx.color.x = 0.9f;
     fx.color.y = 0.6f;
     fx.color.z = 0.5f;
-    fx.kind = 0x20;
-    fx.size = 20.0f;
-    fx.unk0C = 0;
-    FxSpawn(&fx);
+    fx.flags = LIGHT_POINT;
+    fx.range = 20.0f;
+    fx.end = 0;
+    LightAdd(&fx);
     return 0;
 }
 
@@ -129,7 +129,7 @@ void Unk452C60(ACTOR *a)
 // FUNCTION: ABH 0x452d20
 int Unk452D20(ACTOR *a)
 {
-    FX_DESC fx;
+    LIGHT fx;
     ACTOR_INST *inst;
 
     inst = &a->inst;
@@ -141,13 +141,13 @@ int Unk452D20(ACTOR *a)
     fx.color.x = inst->glowColor.x;
     fx.color.y = inst->glowColor.y;
     fx.color.z = inst->glowColor.z;
-    fx.kind = 0x20;
+    fx.flags = LIGHT_POINT;
     if (g_gameMode == 4)
-        fx.size = 10.0f;
+        fx.range = 10.0f;
     else
-        fx.size = 3.0f;
-    fx.unk0C = 0;
-    FxSpawn(&fx);
+        fx.range = 3.0f;
+    fx.end = 0;
+    LightAdd(&fx);
     return 0;
 }
 
@@ -1136,7 +1136,7 @@ int PropDraw(ACTOR *a)
             model->tex1 = Unk42BE50(inst->tex);
         }
     }
-    Unk4440D0(&a->pos, 1.0f);
+    LightSelect(&a->pos, 1.0f);
     GlLoadMatrix(m);
     if (a == g_unk716345C)
         ModelDrawBlink(model);
@@ -1156,7 +1156,7 @@ int PropDrawXray(ACTOR *a, float *rect, unsigned int color)
     MatMul(g_viewMatrix, inst->matrix, m);
     model = inst->model;
     model->color = color;
-    Unk4440D0(&a->pos, 1.0f);
+    LightSelect(&a->pos, 1.0f);
     GlLoadMatrix(m);
     ModelDrawXray(model, rect);
     return 0;

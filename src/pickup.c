@@ -27,7 +27,7 @@ int PickupInit(ACTOR *a)
 // FUNCTION: ABH 0x464ee0
 int PickupSparkle(ACTOR *a)
 {
-    FX_DESC fx;
+    LIGHT fx;
 
     memset(&fx, 0, sizeof(fx));
     fx.pos.x = a->pos.x;
@@ -36,10 +36,10 @@ int PickupSparkle(ACTOR *a)
     fx.color.x = 0;
     fx.color.y = 255.0f;
     fx.color.z = 0;
-    fx.kind = 0x20;
-    fx.size = 10.0f;
-    fx.unk0C = 0;
-    FxSpawn(&fx);
+    fx.flags = LIGHT_POINT;
+    fx.range = 10.0f;
+    fx.end = 0;
+    LightAdd(&fx);
     return 0;
 }
 

@@ -437,19 +437,44 @@ struct ACTOR {
     int  (*onHitTest)(ACTOR *a, VEC3 *p, float radius);   /* 0x5E4 */
 };
 
-/* Particle effect description, 0xA4 bytes (FxSpawn). */
-typedef struct FX_DESC {
-    char unk00[0x0C];
-    int unk0C;
-    char unk10[0x30 - 0x10];
-    int kind;                       /* 0x30 */
-    VEC3 pos;                       /* 0x34 */
-    char unk40[0x50 - 0x40];
-    VEC3 color;                     /* 0x50: 0..255 */
-    char unk5C[0x74 - 0x5C];
-    float size;                     /* 0x74 */
-    char unk78[0xA4 - 0x78];
-} FX_DESC;
+/* A light, 0xA4 bytes (light.c). Level lights come from .lgt files and
+ * switch on and off at camera frames; LightAdd copies one into the active
+ * list, where it stays until the camera passes its end frame (an end of 0
+ * makes a light for one frame). */
+typedef struct LIGHT {
+    int id;                         /* 0x00 */
+    float start;                    /* 0x04: camera frame it comes on */
+    float lockTime;                 /* 0x08: and not before this LockdownTimer */
+    float end;                      /* 0x0C: camera frame it goes off */
+    char name[0x20];                /* 0x10 */
+    unsigned int flags;             /* 0x30: LIGHT_* */
+    VEC3 pos;                       /* 0x34: direction for LIGHT_SUN */
+    VEC3 dir;                       /* 0x40: from the viewer, view space */
+    float unk4C;
+    VEC3 color;                     /* 0x50 */
+    VEC3 lit;                       /* 0x5C: color scaled by weight */
+    VEC3 half;                      /* 0x68: half vector */
+    float range;                    /* 0x74 */
+    int unk78;
+    int blink;                      /* 0x7C: LIGHT_BLINK half period */
+    unsigned int life;              /* 0x80: LIGHT_TIMED */
+    int unk84;
+    int key;                        /* 0x88: LIGHT_PATH: camera key */
+    int keyStart;                   /* 0x8C */
+    int keyEnd;                     /* 0x90 */
+    int keyStep;                    /* 0x94 */
+    float weight;                   /* 0x98: strength at the viewer (sorting) */
+    int age;                        /* 0x9C */
+    struct LIGHT *src;              /* 0xA0: light it was copied from */
+} LIGHT;
+
+#define LIGHT_STATIC 0x0002         /* level light: not in the dynamic list */
+#define LIGHT_SUN    0x0010         /* directional */
+#define LIGHT_POINT  0x0020
+#define LIGHT_CAMERA 0x0100         /* the light on the camera */
+#define LIGHT_BLINK  0x0400
+#define LIGHT_TIMED  0x0800         /* goes off after life */
+#define LIGHT_PATH   0x1000         /* runs along the camera path */
 
 /* Explosion returned by Unk4335D0. */
 typedef struct BLAST {
@@ -1093,7 +1118,6 @@ void  Unk43D390(PLAYER *p);
 void  Unk43D8F0(PLAYER *p);
 void  Unk43D9B0(PLAYER *p);
 void  Unk43DE50(PLAYER *p);
-void  FxSpawn(FX_DESC *fx);                     /* 0x444A30 */
 void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
 void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
 void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
@@ -1229,8 +1253,6 @@ void  TextMeasureMarkup(char *text, float *w, float *h);   /* text size */
 void  Unk42D1C0(void);                                          /* profiler frame start */
 void  Unk42D210(int n);                                         /* profiler mark */
 void  Unk42EB70(BODY *body);
-int   Unk444780(VEC3 *pos, struct LIGHT *light, float *m, float ground);
-void  Unk4440D0(VEC3 *pos, float s);
 
 /* Called from skin.c; weighted variants of MatTransform/MatRotate. */
 void  MatTransformScale(VEC3 *v, float *m, VEC3 *out, float w);
@@ -1712,6 +1734,15 @@ void  CamStop(void);
 void  CamGo(void);
 void  CamAddTime(float dt);
 void  CamSetTime(float frame);
+/* Camera path key, 0x20 bytes. */
+typedef struct CAMKEY {
+    VEC3 pos;
+    VEC3 ang;                       /* 0x0C: degrees */
+    float fov;                      /* 0x18 */
+    int unk1C;
+} CAMKEY;
+
+CAMKEY *CamKey(int i);
 float CamGetTime(void);
 float CamGetEnd(void);
 void  CamGetPos(VEC3 *out);
@@ -1742,8 +1773,6 @@ int   Unk409D50(ACTOR *a);             /* boss activation, level 1 */
 int   Unk40D780(ACTOR *a);             /* boss activation, level 3 */
 void  Unk42B360(void);
 void  Unk439A20(void);
-void  Unk444870(float prev, float frame);
-void  Unk4458E0(void);
 void  MatRotAxis(VEC3 *axis, float angle, float *m);  /* rotation about an axis */
 void  MatFromAngles(float *m, VEC3 *ang);  /* rotation from Euler angles */
 void  MatFromEulerXYZ(float *m, VEC3 *ang);  /* rotation from Euler angles */
@@ -1753,17 +1782,6 @@ void  QuatFromMat(float *q, float *m);   /* quaternion from matrix */
 float RandRange(float lo, float hi);   /* random number in [lo, hi] */
 
 /* shader.c */
-typedef struct LIGHT {
-    char unk00[0x34];
-    VEC3 dir;                       /* 0x34: eye-space lights (programs 11/20) */
-    VEC3 pos;                       /* 0x40 */
-    float unk4C;
-    VEC3 ambient;                   /* 0x50 */
-    VEC3 color;                     /* 0x5C */
-    VEC3 half;                      /* 0x68: half vector */
-    float range;                    /* 0x74 */
-} LIGHT;
-
 extern int g_curVertFmt;
 extern int g_curGlState;
 extern int g_unk609079C;                /* bytes held in display lists */
@@ -1934,8 +1952,6 @@ void  Unk427330(void);
 void  Unk43BFC0(void);
 void  Unk43C3A0(void);
 void  Unk43C660(MOUSE *m);
-void  Unk4467A0(void);
-void  Unk446570(MOUSE *m);
 
 /* avi.c */
 extern int g_unk71633BC;
@@ -2022,10 +2038,6 @@ void  Unk439CF0(void);
 void  Unk43BA30(void);
 void  Unk43BC60(void);
 void  Unk43BDD0(void);
-void  Unk443FB0(void);
-void  Unk444D40(void);
-void  Unk445F20(void);
-void  Unk446010(void);
 
 /* ---- audio.c (0x45D3C0..0x45F48F) ------------------------------------ */
 void  AudioCheck(void);                         /* 0x45D3C0 */
@@ -2212,5 +2224,54 @@ float *Unk4175C0(ACTOR *a, VEC3 *out, float dist);
 void  Unk4256D0(BODY *body);                          /* pose the skeleton */
 int   Unk435D50(float *m, MODEL *model, int flags);    /* debris from a model */
 int   Unk4377E0(int kind, char *hit);
+
+
+/* light.c */
+extern LIGHT *g_lightSel;
+extern int g_lightCount, g_dynLightCount, g_visLightCount;
+extern LIGHT *g_lightList, *g_dynLights, *g_visLights;
+extern LIGHT *g_lightNext;
+extern int g_lightNextId, g_levelLightCount;
+extern char *g_lightFile;
+extern LIGHT g_levelLights[0x400];
+void  LightAddChase(void);
+void  LightInit(void);
+int   LightCmpRef(const void *a, const void *b);
+void  LightSelect(VEC3 *pos, float s);
+void  ShadowMatrix(float *m, float *plane, float *light);
+void  PlaneFromPoint(float *plane, float *p, float *n);
+int   LightShadowMatrix(VEC3 *pos, LIGHT *light, float *m, float ground);
+void  LightUpdate(float prev, float frame);
+void  LightAdd(LIGHT *l);
+int   LightCulled(LIGHT *l);
+void  LightFrame(void);
+int   __cdecl LightCmpStart(const void *a, const void *b);
+void  LightSortLevel(void);
+void  LightLoad(char *name);
+void  LightSave(char *name);
+void  LightPlaceLevel(void);
+void  LightReset(void);
+void  LightAddKarl(void);
+void  LightLevelStart(int level);
+LIGHT *LightNew(void);
+void  LightDrawDebug(void);
+void  LightDrawInfo(void);
+void  LightEditToggle(void);
+LIGHT *LightFind(int id);
+void  LightEditSync(void);
+void  LightEditMove(float x, float y, float z);
+void  LightEditColor(float r, float g, float b);
+void  LightEditMouse(MOUSE *m);
+int   LightNextId(void);
+LIGHT *LightEditNew(void);
+void  LightNull(void *p);
+void  LightAddXmas(void);
+int   __cdecl LightCmpWeight(const void *a, const void *b);
+void  LightSort(VEC3 *pos);
+
+/* Not yet matched: used by light.c. */
+void  Unk42F1E0(VEC3 *pos, float size, VEC3 *color);   /* debug sphere */
+void  Unk432E00(void);
+void  Unk4352B0(void);
 
 #endif /* ABH_H */

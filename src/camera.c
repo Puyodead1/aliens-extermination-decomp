@@ -17,14 +17,6 @@
 #include <string.h>
 #include "abh.h"
 
-/* Camera path key, 0x20 bytes. */
-typedef struct CAMKEY {
-    VEC3 pos;
-    VEC3 ang;                       /* 0x0C: degrees */
-    float fov;                      /* 0x18 */
-    int unk1C;
-} CAMKEY;
-
 /* Camera, 0x80 bytes. */
 typedef struct CAMERA {
     VEC3 pos;
@@ -258,8 +250,8 @@ void CamSeek(float frame)
     Unk439A20();
     SpawnRewind();
     SpawnUpdate(0, frame);
-    Unk4458E0();
-    Unk444870(0, frame);
+    LightReset();
+    LightUpdate(0, frame);
     CamSetTime(frame);
 }
 
@@ -932,7 +924,7 @@ void CamUpdate(void)
             break;
         }
         memcpy(render, &g_camMain, sizeof(CAMERA));
-        Unk444870(cam->time, cam->time);
+        LightUpdate(cam->time, cam->time);
         break;
     case 1:
     case 4:
@@ -973,10 +965,10 @@ void CamUpdate(void)
                 cam->time = cam->minTime;
             cur = cam->time;
             SpawnUpdate(prev, cur);
-            Unk444870(prev, cur);
+            LightUpdate(prev, cur);
             g_camStart.time = g_camMain.time;
         } else {
-            Unk444870(cam->time, cam->time);
+            LightUpdate(cam->time, cam->time);
         }
         CamPathSample(&g_camMain);
         CamSetFov(cam->fov);

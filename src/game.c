@@ -183,6 +183,10 @@ int g_unk7163450;
 // GLOBAL: ABH 0x716345c
 ACTOR *g_unk716345C;
 
+/* Light being edited in the light editor (light.c). */
+// GLOBAL: ABH 0x7163460
+LIGHT *g_lightSel;
+
 // GLOBAL: ABH 0x716346c
 int g_unk716346C;
 
@@ -211,6 +215,27 @@ int g_paused;
 /* Frame step while paused: 1 runs one frame, 2 pauses again. */
 // GLOBAL: ABH 0x7163584
 int g_unk7163584;
+
+/* Active lights (light.c): 128 records each, allocated by LightInit. */
+// GLOBAL: ABH 0x7163588
+int g_lightCount;
+
+// GLOBAL: ABH 0x716358c
+LIGHT *g_lightList;
+
+/* Visible lights that are not LIGHT_STATIC (LightSort). */
+// GLOBAL: ABH 0x7163590
+int g_dynLightCount;
+
+// GLOBAL: ABH 0x7163594
+LIGHT *g_dynLights;
+
+/* Visible lights (LightSelect). */
+// GLOBAL: ABH 0x7163598
+int g_visLightCount;
+
+// GLOBAL: ABH 0x716359c
+LIGHT *g_visLights;
 
 /* Scene lights (three slots); owner unknown. */
 // GLOBAL: ABH 0x71635a0
