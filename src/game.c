@@ -121,6 +121,10 @@ unsigned int g_unk7163818;
 // GLOBAL: ABH 0x7162424
 unsigned int g_unk7162424;
 
+/* Frame of the zio recording being played or recorded. */
+// GLOBAL: ABH 0x716242c
+unsigned int g_zioFrame;
+
 // GLOBAL: ABH 0x7162430
 unsigned int g_gameFlags;
 
@@ -147,6 +151,18 @@ int g_freeCam;
 // GLOBAL: ABH 0x71633ec
 int g_unk71633EC;
 
+/* Written only by the unused Unk495350 (zio.c). */
+// GLOBAL: ABH 0x71633f4
+int g_unk71633F4[2];
+
+/* Written by the unused Unk495260 (zio.c) and at 0x424043. */
+// GLOBAL: ABH 0x7163420
+float g_unk7163420[3];
+
+/* Page up/down in the debug keyboard. */
+// GLOBAL: ABH 0x7163450
+int g_unk7163450;
+
 /* Actor picked in the debug view. */
 // GLOBAL: ABH 0x716345c
 ACTOR *g_unk716345C;
@@ -156,6 +172,10 @@ int g_unk7163574;
 /* Frame the camera last seeked to (CamSeek). */
 // GLOBAL: ABH 0x7163578
 float g_seekFrame;
+
+/* Space bar; consumed by Display. */
+// GLOBAL: ABH 0x716357c
+int g_unk716357C;
 
 
 /* Nonzero while the game is paused; AI timers stop. */

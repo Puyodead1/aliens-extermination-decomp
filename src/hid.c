@@ -672,7 +672,7 @@ void SequenceUpdate(void)
     int buttons;
 
     s = &g_seq;
-    buttons = Unk493C30();
+    buttons = InputSwitches();
     switch (s->state) {
     case 0:
         if (SettingGet(s->setting)) {

@@ -48,7 +48,7 @@ typedef struct MENU {
 
 /* Switch input test line, 0x48 bytes. */
 typedef struct SWITCHTEST {
-    unsigned int mask;              /* bit in INPUT_STATE.held */
+    unsigned int mask;              /* bit in INPUT_STATE.held[0] */
     int player;                     /* 0x04 */
     char name[0x40];                /* 0x08 */
 } SWITCHTEST;
@@ -988,14 +988,14 @@ int MenuUpdate(int n)
     m = g_menu;
     it = &m->items[m->cur];
     m->frames++;
-    if (g_input[0].pressed & 0x200000) {
+    if (g_input[0].pressed[0] & 0x200000) {
         it->fn(MENU_SELECT, it);
-    } else if (g_input[0].pressed & 0x100000) {
+    } else if (g_input[0].pressed[0] & 0x100000) {
         it->fn(MENU_BACK, it);
-    } else if ((g_input[0].pressed & 0x400000)
+    } else if ((g_input[0].pressed[0] & 0x400000)
                || (g_input[0].holdFrames[22] > 36 && g_input[0].holdFrames[22] % 6 == 0)) {
         it->fn(MENU_PREV, it);
-    } else if ((g_input[0].pressed & 0x800000)
+    } else if ((g_input[0].pressed[0] & 0x800000)
                || (g_input[0].holdFrames[23] > 36 && g_input[0].holdFrames[23] % 6 == 0)) {
         it->fn(MENU_NEXT, it);
     }
@@ -1190,7 +1190,7 @@ void Unk483880(void)
 // FUNCTION: ABH 0x4838b0
 int SwitchTestUpdate(int n)
 {
-    if ((g_input[0].held & 0x400000) && (g_input[0].held & 0x800000)) {
+    if ((g_input[0].held[0] & 0x400000) && (g_input[0].held[0] & 0x800000)) {
         MenuStart();
         MenuOpen(&g_systemTestsMenu);
     }
@@ -1214,7 +1214,7 @@ int SwitchTestDraw(int n)
     step = 34;
     for (i = 0; i < SWITCH_COUNT; i++) {
         t = &g_switchTests[i];
-        if (g_input[t->player].held & t->mask)
+        if (g_input[t->player].held[0] & t->mask)
             color = 0xFF00;
         else
             color = 0xAAAAAA;
@@ -1227,10 +1227,10 @@ int SwitchTestDraw(int n)
         }
     }
     y += step;
-    sprintf(g_tmpStr, "SWITCH REGISTER 1 0x%08X", g_input[0].held);
+    sprintf(g_tmpStr, "SWITCH REGISTER 1 0x%08X", g_input[0].held[0]);
     MenuText(400, y, 0xAAAAAA, g_tmpStr, 0x100);
     y += step;
-    sprintf(g_tmpStr, "SWITCH REGISTER 2 0x%08X", g_input[1].held);
+    sprintf(g_tmpStr, "SWITCH REGISTER 2 0x%08X", g_input[1].held[0]);
     MenuText(400, y, 0xAAAAAA, g_tmpStr, 0x100);
     MenuText(400, 560, 0xAAAAAA, "PRESS VOL UP & VOL DN TO EXIT", 0x100);
     return 0;
@@ -1283,7 +1283,7 @@ int GunCalUpdate(int n)
         cal = g_gunCal[0];
     else
         cal = g_gunCal[1];
-    if ((g_input[0].pressed & 0x10) || (g_input[1].pressed & 0x10)) {
+    if ((g_input[0].pressed[0] & 0x10) || (g_input[1].pressed[0] & 0x10)) {
         c = &cal[g_calStep];
         c->value = *c->raw;
         g_calStep++;
@@ -1354,11 +1354,11 @@ void GunTestDraw(float x, float y, int gun)
     float step;
     char *p;
 
-    if (g_input[gun].held & 0x10)
+    if (g_input[gun].held[0] & 0x10)
         color = 0xFF00FF00;
-    else if (g_input[gun].held & 0x20)
+    else if (g_input[gun].held[0] & 0x20)
         color = 0xFF0000FF;
-    else if (g_input[gun].held & 0x40)
+    else if (g_input[gun].held[0] & 0x40)
         color = 0xFF00FFFF;
     else
         color = 0xFFFFFFFF;
@@ -1385,19 +1385,19 @@ void GunTestDraw(float x, float y, int gun)
         sprintf(g_tmpStr, "Y: %d", g_input[gun].joyRawY);
         Unk430E80(0, g_tmpStr, x, y);
         y += step;
-        if (g_input[gun].held & 0x10)
+        if (g_input[gun].held[0] & 0x10)
             Unk430580(0xFF00FF00);
         else
             Unk430580(0xFF888888);
         Unk430E80(0, "TRIGGER", x, y);
         y += step;
-        if (g_input[gun].held & 0x20)
+        if (g_input[gun].held[0] & 0x20)
             Unk430580(0xFF00FF00);
         else
             Unk430580(0xFF888888);
         Unk430E80(0, "GRENADES", x, y);
         y += step;
-        if (g_input[gun].held & 0x40)
+        if (g_input[gun].held[0] & 0x40)
             Unk430580(0xFF00FF00);
         else
             Unk430580(0xFF888888);
@@ -1423,19 +1423,19 @@ void GunTestDraw(float x, float y, int gun)
         sprintf(g_tmpStr, "Y: %d", g_input[gun].joyRawY);
         Unk430E80(0x200, g_tmpStr, x, y);
         y += step;
-        if (g_input[gun].held & 0x10)
+        if (g_input[gun].held[0] & 0x10)
             Unk430580(0xFF00FF00);
         else
             Unk430580(0xFF888888);
         Unk430E80(0x200, "TRIGGER", x, y);
         y += step;
-        if (g_input[gun].held & 0x20)
+        if (g_input[gun].held[0] & 0x20)
             Unk430580(0xFF00FF00);
         else
             Unk430580(0xFF888888);
         Unk430E80(0x200, "GRENADES", x, y);
         y += step;
-        if (g_input[gun].held & 0x40)
+        if (g_input[gun].held[0] & 0x40)
             Unk430580(0xFF00FF00);
         else
             Unk430580(0xFF888888);
@@ -1521,46 +1521,46 @@ int GunTestUpdate(int n)
         ty += step;
     }
     Unk430E80(0x100, "PRESS SELECT TO EXIT", 400.0f, 580.0f);
-    if (g_input[0].pressed & 0x400000)
+    if (g_input[0].pressed[0] & 0x400000)
         SettingSet(SET_GUN_INPUT_CONTROL, 1 - SettingGet(SET_GUN_INPUT_CONTROL));
-    if (g_input[0].pressed & 0x800000) {
+    if (g_input[0].pressed[0] & 0x800000) {
         SettingSet(SET_GUN_OUTPUT_CONTROL, 1 - SettingGet(SET_GUN_OUTPUT_CONTROL));
         SetDigitsRaw(0, 0xB, 0xB);
         SetDigitsRaw(1, 0xB, 0xB);
     }
-    if (g_input[0].pressed & 0x10)
+    if (g_input[0].pressed[0] & 0x10)
         GunSend(out0, 2, 1, 0);
-    if (g_input[0].pressed & 0x20) {
+    if (g_input[0].pressed[0] & 0x20) {
         g_ledOnes[0]++;
         if (g_ledOnes[0] > 10)
             g_ledOnes[0] = 0;
     }
-    if (g_input[0].pressed & 0x40) {
+    if (g_input[0].pressed[0] & 0x40) {
         g_ledTens[0]++;
         if (g_ledTens[0] > 10)
             g_ledTens[0] = 0;
     }
-    if (g_input[1].pressed & 0x10)
+    if (g_input[1].pressed[0] & 0x10)
         GunSend(out1, 2, 1, 0);
-    if (g_input[1].pressed & 0x20) {
+    if (g_input[1].pressed[0] & 0x20) {
         g_ledOnes[1]++;
         if (g_ledOnes[1] > 10)
             g_ledOnes[1] = 0;
     }
-    if (g_input[1].pressed & 0x40) {
+    if (g_input[1].pressed[0] & 0x40) {
         g_ledTens[1]++;
         if (g_ledTens[1] > 10)
             g_ledTens[1] = 0;
     }
-    if (g_input[0].pressed & 0x10000) {
+    if (g_input[0].pressed[0] & 0x10000) {
         g_calibrating = 1;
         g_calStep = 0;
         g_calGun = 0;
-    } else if (g_input[0].pressed & 0x20000) {
+    } else if (g_input[0].pressed[0] & 0x20000) {
         g_calibrating = 1;
         g_calStep = 0;
         g_calGun = 1;
-    } else if (g_input[0].pressed & 0x200000) {
+    } else if (g_input[0].pressed[0] & 0x200000) {
         MenuStart();
         MenuOpen(&g_systemTestsMenu);
     }
@@ -1593,7 +1593,7 @@ void MenuGunTest(int op, MENUITEM *item)
 // FUNCTION: ABH 0x484ea0
 int VideoTestUpdate(int n)
 {
-    if (g_input[0].pressed & 0x200000) {
+    if (g_input[0].pressed[0] & 0x200000) {
         MenuStart();
         MenuOpen(&g_videoScreenTestsMenu);
     }
@@ -1811,7 +1811,7 @@ void HistogramDraw(void)
 // FUNCTION: ABH 0x4859f0
 int HistogramUpdate(int n)
 {
-    if (g_input[0].pressed & 0x200000) {
+    if (g_input[0].pressed[0] & 0x200000) {
         MenuStart();
         MenuOpen(&g_gameAuditsMenu);
     }
@@ -1899,7 +1899,7 @@ int KeyTestDraw(int n)
 // FUNCTION: ABH 0x485db0
 int KeyTestUpdate(int n)
 {
-    if ((g_input[0].held & 0x400000) && (g_input[0].held & 0x800000)) {
+    if ((g_input[0].held[0] & 0x400000) && (g_input[0].held[0] & 0x800000)) {
         MenuStart();
         MenuOpen(&g_systemTestsMenu);
     }

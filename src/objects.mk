@@ -30,6 +30,7 @@ OBJECTS := \
 	shader \
 	zg \
 	avi \
+	zio \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).

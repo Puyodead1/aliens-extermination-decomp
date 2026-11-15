@@ -28,6 +28,11 @@ void Unk405910(void)
 {
 }
 
+// STUB: ABH 0x405de0
+void Unk405DE0(void)
+{
+}
+
 // STUB: ABH 0x406150
 void Unk406150(ACTOR *a, float start, float end)
 {
@@ -574,6 +579,11 @@ void Unk4271E0(int i, int count)
 {
 }
 
+// STUB: ABH 0x427330
+void Unk427330(void)
+{
+}
+
 // STUB: ABH 0x42a580
 int Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move)
 {
@@ -635,6 +645,11 @@ void Unk42D210(int n)
 
 // STUB: ABH 0x42eb70
 void Unk42EB70(BODY *body)
+{
+}
+
+// STUB: ABH 0x42ec90
+void DebugFlagToggle(int bit)
 {
 }
 
@@ -805,8 +820,18 @@ void Unk43BF50(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x43bfc0
+void Unk43BFC0(void)
+{
+}
+
 // STUB: ABH 0x43c0c0
 void Unk43C0C0(int arg)
+{
+}
+
+// STUB: ABH 0x43c3a0
+void Unk43C3A0(void)
 {
 }
 
@@ -822,6 +847,11 @@ void Unk43C4E0(void)
 
 // STUB: ABH 0x43c5a0
 void Unk43C5A0(void)
+{
+}
+
+// STUB: ABH 0x43c660
+void Unk43C660(MOUSE *m)
 {
 }
 
@@ -993,6 +1023,16 @@ void FxSpawn(FX_DESC *fx)
 
 // STUB: ABH 0x4458e0
 void Unk4458E0(void)
+{
+}
+
+// STUB: ABH 0x446570
+void Unk446570(MOUSE *m)
+{
+}
+
+// STUB: ABH 0x4467a0
+void Unk4467A0(void)
 {
 }
 
@@ -1536,42 +1576,6 @@ void SetMasterGain(float gain)
 
 // STUB: ABH 0x45f2d0
 void Unk45F2D0(int n)
-{
-}
-
-// STUB: ABH 0x493c30
-int Unk493C30(void)
-{
-    return 0;
-}
-
-// STUB: ABH 0x493f40
-void __cdecl MouseButton(int button, int state, int x, int y)
-{
-}
-
-// STUB: ABH 0x494050
-void __cdecl MouseMotion(int x, int y)
-{
-}
-
-// STUB: ABH 0x4940b0
-void __cdecl KeyDown(unsigned char key, int x, int y)
-{
-}
-
-// STUB: ABH 0x494590
-void __cdecl SpecialKeyDown(int key, int x, int y)
-{
-}
-
-// STUB: ABH 0x4957e0
-void Unk4957E0(void)
-{
-}
-
-// STUB: ABH 0x495810
-void GunAxesNormalize(GUNAXIS *ax)
 {
 }
 

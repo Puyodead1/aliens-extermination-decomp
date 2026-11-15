@@ -25,30 +25,47 @@ typedef struct GUNAXIS {
 } GUNAXIS;
 
 /* Per-player control state, 0x318 bytes, array g_input at 0x716243C
-   (PLAYER.control points here). Only the fields used so far are named. */
+   (PLAYER.control points here), updated once a frame by InputUpdate
+   (zio.c). The histories are newest first. */
 typedef struct INPUT_STATE {
     unsigned int buttons;           /* 0x000: raw bits read this frame */
-    unsigned int held;              /* 0x004: debounced ("switch register") */
-    char unk008[0xC4 - 0x008];
-    unsigned int pressed;           /* 0x0C4: went down this frame */
-    char unk0C8[0x124 - 0x0C8];
-    int holdFrames[32];             /* 0x124: per bit, probably frames held */
-    char unk1A4[0x1EC - 0x1A4];
+    unsigned int held[24];          /* 0x004: [0] is the "switch register" */
+    unsigned int released[24];      /* 0x064: went up */
+    unsigned int pressed[24];       /* 0x0C4: went down */
+    int holdFrames[24];             /* 0x124: per bit, frames held */
+    int idleFrames[24];             /* 0x184: per bit, frames released */
+    int unk1E4;
+    int unk1E8;
     int joyRawX;                    /* 0x1EC: (pos - 0x7FFF) / 256 */
     int joyRawY;                    /* 0x1F0 */
     float joyX;                     /* 0x1F4: -1..1 */
     float joyY;                     /* 0x1F8 */
     float joyZ;                     /* 0x1FC */
     float joyR;                     /* 0x200 */
-    float aimHistX[24];             /* 0x204: newest first, -1..1 */
+    float aimHistX[24];             /* 0x204: -1..1 */
     float aimHistY[24];             /* 0x264 */
-    float aimX;                     /* 0x2C4: -1..1 */
+    float aimX;                     /* 0x2C4: weighted mean of the last four */
     float aimY;                     /* 0x2C8 */
-    GUNAXIS cal[2];                 /* 0x2CC: x, y */
-    char unk2EC[0x310 - 0x2EC];
+    GUNAXIS cal[2];                 /* 0x2CC: gun calibration, x and y */
+    GUNAXIS joyCal[2];              /* 0x2EC: used when a joystick answered */
+    int unk30C;
     int joyEnabled;                 /* 0x310 */
-    int unk314;
+    int useJoy;                     /* 0x314: setting 27 */
 } INPUT_STATE;
+
+/* Mouse state at 0x6089040 (zio.c), written by the GLUT callbacks and
+   latched once a frame; the debug mouse handlers read it. */
+typedef struct MOUSE {
+    int unk00;
+    int x, y;                       /* 0x04: this frame */
+    int prevX, prevY;               /* 0x0C */
+    int rawX, rawY;                 /* 0x14: last callback */
+    int alt;                        /* 0x1C */
+    int left;                       /* 0x20 */
+    int right;                      /* 0x24 */
+    int middle;                     /* 0x28 */
+    int moved;                      /* 0x2C */
+} MOUSE;
 
 typedef struct VEC3 {
     float x, y, z;
@@ -1031,12 +1048,6 @@ float VecDot(float *a, float *b);               /* 0x44B8D0 */
 float FastSin(float x);                         /* 0x44F340, polynomial */
 float FastCos(float x);                         /* 0x44F460, polynomial */
 void  Unk45D4C0(void);
-int   Unk493C30(void);                          /* button bits */
-void  __cdecl MouseButton(int button, int state, int x, int y);   /* 0x493F40 */
-void  __cdecl MouseMotion(int x, int y);                          /* 0x494050 */
-void  __cdecl KeyDown(unsigned char key, int x, int y);           /* 0x4940B0 */
-void  __cdecl SpecialKeyDown(int key, int x, int y);              /* 0x494590 */
-void  Unk4957E0(void);
 void *PoolAlloc(void *pool, int size);          /* 0x496000 */
 int   PoolRelease(void *pool, void *top);       /* 0x496100: free back to top */
 void  ZsysPowerup(void);                        /* 0x496AC0 */
@@ -1271,7 +1282,6 @@ float TextWidth(int font, char *text);          /* 0x430C50 */
 void  TextDrawScaled(int font, char *text, float x, float y, float scale);  /* 0x430F90 */
 void  SetListenerGain(float gain);              /* 0x45E9B0 */
 void  SetMasterGain(float gain);                /* 0x45EC20 */
-void  GunAxesNormalize(GUNAXIS *ax);            /* 0x495810 */
 void  SetFrameFn(int (*fn)(int n));             /* 0x496800 */
 
 /* ---- player.c (0x464230..0x464E3D) ----------------------------------- */
@@ -1905,8 +1915,50 @@ void  Unk4312F0(void);
 void  Unk43DEE0(void);
 void  Unk450590(void);
 
-/* avi.c */
-extern int g_unk71633BC;
+/* zio.c */
+extern unsigned int g_zioFrame;         /* 0x716242C */
+extern int g_unk71633F4[2];
+extern float g_unk7163420[3];
+extern int g_unk7163450;
+extern int g_unk716357C;
+
+unsigned int InputSwitches(void);               /* player 1 held[0] */
+void  ZioPowerup(void);
+void  __cdecl MouseButton(int button, int state, int x, int y);
+void  __cdecl MouseMotion(int x, int y);
+void  __cdecl KeyDown(unsigned char key, int x, int y);
+void  __cdecl SpecialKeyDown(int key, int x, int y);
+void  MouseUpdate(void);
+int   MouseGet(int *x, int *y, int *mods);
+int   InputDoubleTap(INPUT_STATE *in, unsigned int mask);
+int   InputUpdate(INPUT_STATE *in, int player);
+void  FreeCamClearKeys(INPUT_STATE *in);
+void  FreeCamInput(INPUT_STATE *in);
+void  ZioUpdate(void);
+void  LampOn(int bits);
+void  LampOff(int bits);
+void  LampsUpdate(void);
+void  Unk4957E0(void);
+void  GunAxesNormalize(GUNAXIS *ax);
+void  ZioRecord(INPUT_STATE *a, INPUT_STATE *b);
+void  ZioPlay(INPUT_STATE *a, INPUT_STATE *b);
+void  ZioLoad(int level);
+void  ZioSave(void);
+int   GunUpdate(UINT id, INPUT_STATE *in);      /* hid.c */
+int   KeyboardUpdate(int a, unsigned int *buttons);   /* hid.c */
+void  SetLamps(int bits);                       /* hid.c */
+void  SetDigits(int idx, int value);            /* hid.c */
+void  FreeCamGrab(void);                        /* camera.c */
+void  DebugFlagToggle(int bit);                 /* 0x42EC90 */
+void  Unk405DE0(void);
+void  Unk427330(void);
+void  Unk43BFC0(void);
+void  Unk43C3A0(void);
+void  Unk43C660(MOUSE *m);
+void  Unk4467A0(void);
+void  Unk446570(MOUSE *m);
+
+/* avi.c */extern int g_unk71633BC;
 
 int   AviPowerup(void);
 void  AviCloseAll(void);

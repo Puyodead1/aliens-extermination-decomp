@@ -41,10 +41,11 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | shader.c (0x489D00..0x48E839) | 25 | 100 % |
 | zg.c (0x48EB50..0x4930B7) | 39 | 100 % |
 | avi.c (0x4930E0..0x493BFF) | 9 | 100 % |
+| zio.c (0x493C30..0x495E3F) | 24 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 563 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 587 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 
