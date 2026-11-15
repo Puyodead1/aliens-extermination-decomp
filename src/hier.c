@@ -280,7 +280,7 @@ int HierBreak(ACTOR *a, int mesh, int hit)
 int HierTouch(ACTOR *a, PLAYER *p, char *hit)
 {
     if (p)
-        Unk4377E0(2, hit);
+        PfxPlayHit(2, (HIT *)hit);
     return 0;
 }
 

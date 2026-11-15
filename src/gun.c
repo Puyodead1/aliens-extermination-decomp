@@ -312,7 +312,7 @@ int GunShoot(PLAYER *p)
                 a->onTouch(a, p, (char *)&p->shot);
             break;
         case 1:
-            Unk4377E0(2, (char *)&p->shot);
+            PfxPlayHit(2, &p->shot);
             break;
         case 3:
             TvShot(&p->shot);

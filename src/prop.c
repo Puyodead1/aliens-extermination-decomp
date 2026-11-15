@@ -249,7 +249,7 @@ int Unk453480(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 10;
-    Unk437710(7, a, hit, inst, &a->pos);
+    PfxPlayHitOn(7, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(0x32, -1, 0, 1.0f, 1.0f, a->pos);
     if (a->state != 1)
         return 0;
@@ -258,7 +258,7 @@ int Unk453480(ACTOR *a, PLAYER *p, char *hit)
         Unk419020(p, 6);
         a->state = 4;
         a->onEffect = NULL;
-        Unk437560(8, &a->pos, &a->ang);
+        PfxPlay(8, &a->pos, &a->ang);
         InstSetModel(inst, inst->unk3D0);
         pos.x = a->pos.x + 0.180022f;
         pos.y = a->pos.y + -0.894896f;
@@ -486,7 +486,7 @@ int Unk4545A0(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 10;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     if (a->state != 1)
         return 0;
@@ -520,7 +520,7 @@ int Unk454800(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 10;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     if (a->state != 1)
         return 0;
     a->health = a->health - 0.2f;
@@ -543,7 +543,7 @@ int Unk454970(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 10;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     if (a->state != 1)
         return 0;
     a->health = a->health - 0.2f;
@@ -568,7 +568,7 @@ int Unk454B00(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 10;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     if (a->state != 1)
         return 0;
@@ -593,7 +593,7 @@ int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 10;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     if (a->state != 1)
         return 0;
@@ -829,7 +829,7 @@ int Unk455F80(ACTOR *a, PLAYER *p, char *hit)
     ACTOR_INST *inst;
 
     inst = &a->inst;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     a->owner = p;
     Unk454EF0(a);
@@ -865,7 +865,7 @@ int Unk456170(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 1;
-    Unk437710(0, a, hit, inst, &a->pos);
+    PfxPlayHitOn(0, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     Unk419020(p, 4);
     return 0;
@@ -878,7 +878,7 @@ int Unk456250(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 0;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     Unk419020(p, 4);
     return 0;
@@ -891,7 +891,7 @@ int Unk456340(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 5;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     Unk419020(p, 4);
     return 0;
@@ -904,7 +904,7 @@ int Unk456430(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 5;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     PropTouchKnock(a, p, hit);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     Unk419020(p, 4);
@@ -920,7 +920,7 @@ int PropTouchDamage(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 5;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     if (a->state != 1)
         return 0;

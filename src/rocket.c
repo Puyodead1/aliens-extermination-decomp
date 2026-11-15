@@ -139,11 +139,11 @@ int RocketUpdate(ACTOR *a)
     PropMatrix(a);
     r = Unk4977F0(100);
     if (r < 45)
-        Unk437560(4, &a->pos, &a->ang);
+        PfxPlay(4, &a->pos, &a->ang);
     else if (r < 90)
-        Unk437560(5, &a->pos, &a->ang);
+        PfxPlay(5, &a->pos, &a->ang);
     else
-        Unk437560(6, &a->pos, &a->ang);
+        PfxPlay(6, &a->pos, &a->ang);
     return 0;
 }
 

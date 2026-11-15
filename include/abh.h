@@ -1238,7 +1238,6 @@ unsigned int Crc32(unsigned char *p, int len);
 /* Called from rocket.c; names and return types provisional. */
 int   Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move);       /* hit test */
 BLAST *Unk4335D0(VEC3 *pos, float radius, float damage, PLAYER *owner);
-void  Unk437560(int kind, VEC3 *pos, VEC3 *ang);        /* smoke puff */
 void  MatRotateInv(VEC3 *v, float *m, VEC3 *out);
 void  MatFromAnglesPosScale(float *m, VEC3 *ang, VEC3 *pos, float *scale);
 void  DirToAngles(VEC3 *ang, VEC3 *dir);
@@ -2086,7 +2085,6 @@ int   PropDraw(ACTOR *a);                       /* 0x456FF0 */
 int   PropDrawXray(ACTOR *a, float *rect, unsigned int color);  /* 0x457110 */
 int   PropHitExplode(ACTOR *a, VEC3 *p, float radius);   /* 0x4571D0 */
 int   PropHitBreak(ACTOR *a, VEC3 *p, float radius);     /* 0x457310 */
-int   Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos);
 void  *Unk42BE50(int n);
 void  MatRotX(float ang, float *m);           /* rotation about x */
 void  MatGetRotation(float *out, float *m);
@@ -2213,7 +2211,6 @@ float Unk417190(ACTOR *a, VEC3 *p, float t);           /* move a towards p */
 float *Unk4175C0(ACTOR *a, VEC3 *out, float dist);
 void  Unk4256D0(BODY *body);                          /* pose the skeleton */
 int   Unk435D50(float *m, MODEL *model, int flags);    /* debris from a model */
-int   Unk4377E0(int kind, char *hit);
 
 
 /* light.c */
@@ -2551,5 +2548,20 @@ struct SPRAY *SprayAlloc(int *index);
 void  SprayAdd(VEC3 *pos, VEC3 *vel, float *rgb, float *range);
 void  SprayBurst(VEC3 *pos, VEC3 *vel, float speed, float *rgb, float *range);
 void  SprayStream(VEC3 *pos, VEC3 *vel, float speed, float *rgb, float *range, float spread);
+
+/* pfx.c */
+struct PFX;
+struct PFX_DEF;
+void  PfxDrawOne(struct PFX *p);
+void  PfxInit(void);
+void  PfxReset(void);
+void  PfxDraw(void);
+struct PFX *PfxAlloc(void);
+void  PfxStart(struct PFX *p, struct PFX_DEF *def);
+void  PfxPlay(int id, VEC3 *pos, VEC3 *ang);
+void  PfxPlayOn(int id, ACTOR *owner, float *parent, VEC3 *pos, VEC3 *ang);
+void  PfxPlayHitOn(int id, ACTOR *owner, HIT *hit, ACTOR_INST *inst, VEC3 *origin);
+void  PfxPlayHit(int id, HIT *hit);
+void  PfxRemoveActor(ACTOR *a);
 
 #endif /* ABH_H */

@@ -1097,20 +1097,3 @@ void Unk4363D0(ACTOR *a)
 void Unk436CB0(VEC3 *from, VEC3 *dir, float len)
 {
 }
-
-// STUB: ABH 0x437560
-void Unk437560(int kind, VEC3 *pos, VEC3 *ang)
-{
-}
-
-// STUB: ABH 0x437710
-int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4377e0
-int Unk4377E0(int kind, char *hit)
-{
-    return 0;
-}

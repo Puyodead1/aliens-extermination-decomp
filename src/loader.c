@@ -604,7 +604,7 @@ int LoaderTouch(ACTOR *a, PLAYER *p, char *hit)
         return 0;
     body = a->body;
     ai = &body->ai;
-    Unk4377E0(2, hit);
+    PfxPlayHit(2, (HIT *)hit);
     r = rand() % 2;
     SoundPlay3D(Unk4977F0(2) + 0x24, -1, 0, 1.0f, 1.0f, g_listenerPos);
     damage = 0.004f;
@@ -631,7 +631,7 @@ int LoaderGunTouch(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 0;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     damage = 0.004f;
     armorDamage = 0.04f;
@@ -673,7 +673,7 @@ int LoaderCannonTouch(ACTOR *a, PLAYER *p, char *hit)
 
     inst = &a->inst;
     a->wobble = 6;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     damage = 0.004f;
     armorDamage = 0.04f;
@@ -786,7 +786,7 @@ int LoaderCrateTouch(ACTOR *a, PLAYER *p, char *hit)
     ACTOR_INST *inst;
 
     inst = &a->inst;
-    Unk437710(2, a, hit, inst, &a->pos);
+    PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     if ((g_ldCrateHealth -= 0.15f / g_ldSpeed) <= 0.0f) {
         Unk4335D0(&a->pos, 1.0f, 1.0f, NULL);
