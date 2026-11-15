@@ -68,6 +68,11 @@ void Unk406590(ACTOR *a, float speed)
 {
 }
 
+// STUB: ABH 0x4065f0
+void Unk4065F0(ACTOR *a, float start, float end, ACTOR_CB done)
+{
+}
+
 // STUB: ABH 0x4067e0
 void Unk4067E0(ACTOR *a, float frame, ACTOR_CB fn)
 {
@@ -83,6 +88,12 @@ void Unk406990(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x4073e0
+int Unk4073E0(BODY *body)
+{
+    return 0;
+}
+
 // STUB: ABH 0x407930
 int Unk407930(ACTOR *a)
 {
@@ -91,6 +102,11 @@ int Unk407930(ACTOR *a)
 
 // STUB: ABH 0x407a40
 void Unk407A40(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x407e70
+void Unk407E70(ACTOR *a)
 {
 }
 
@@ -233,6 +249,11 @@ void Unk411390(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x411530
+void Unk411530(ACTOR *a, VEC3 *ofs, float *m)
+{
+}
+
 // STUB: ABH 0x4119a0
 int Unk4119A0(ACTOR *a)
 {
@@ -286,6 +307,11 @@ int Unk412D00(ACTOR *a, PLAYER *p, char *hit)
     return 0;
 }
 
+// STUB: ABH 0x412f50
+void Unk412F50(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x412fc0
 void Unk412FC0(ACTOR *a)
 {
@@ -310,6 +336,12 @@ void Unk413530(ACTOR *a)
 
 // STUB: ABH 0x4136b0
 int Unk4136B0(ACTOR *a)
+{
+    return 0;
+}
+
+// STUB: ABH 0x413960
+int Unk413960(ACTOR *a)
 {
     return 0;
 }
@@ -357,6 +389,24 @@ int Unk416120(ACTOR *a, PLAYER *p, char *hit)
 // STUB: ABH 0x416b40
 void Unk416B40(ACTOR *a)
 {
+}
+
+// STUB: ABH 0x417120
+int Unk417120(ACTOR *a, VEC3 *p, float dist)
+{
+    return 0;
+}
+
+// STUB: ABH 0x417190
+float Unk417190(ACTOR *a, VEC3 *p, float t)
+{
+    return 0.0f;
+}
+
+// STUB: ABH 0x4175c0
+float* Unk4175C0(ACTOR *a, VEC3 *out, float dist)
+{
+    return NULL;
 }
 
 // STUB: ABH 0x417a30
@@ -529,6 +579,11 @@ void Unk41FD20(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x41fda0
+void Unk41FDA0(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x4206f0
 int Unk4206F0(ACTOR *a, VEC3 *p, float radius)
 {
@@ -607,6 +662,11 @@ void Unk4249D0(void)
 
 // STUB: ABH 0x424b90
 void Unk424B90(void)
+{
+}
+
+// STUB: ABH 0x4256d0
+void Unk4256D0(BODY *body)
 {
 }
 
@@ -702,6 +762,12 @@ void Unk42BC90(void)
 {
 }
 
+// STUB: ABH 0x42be50
+void* Unk42BE50(int n)
+{
+    return NULL;
+}
+
 // STUB: ABH 0x42bef0
 void Unk42BEF0(int n)
 {
@@ -768,6 +834,11 @@ void Unk42D1C0(void)
 
 // STUB: ABH 0x42d210
 void Unk42D210(int n)
+{
+}
+
+// STUB: ABH 0x42e140
+void FloatFixNaN(float *f)
 {
 }
 
@@ -869,6 +940,11 @@ void Unk4312F0(void)
 {
 }
 
+// STUB: ABH 0x431370
+void Unk431370(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x4313d0
 void Unk4313D0(void)
 {
@@ -906,9 +982,37 @@ void *Unk435CD0(int n, VEC3 *pos, void *p, int type, int m)
     return NULL;
 }
 
+// STUB: ABH 0x435d50
+int Unk435D50(float *m, MODEL *model, int flags)
+{
+    return 0;
+}
+
+// STUB: ABH 0x435de0
+void Unk435DE0(void *piece, MATRIX m)
+{
+}
+
+// STUB: ABH 0x4363d0
+void Unk4363D0(ACTOR *a)
+{
+}
+
 // STUB: ABH 0x437560
 void Unk437560(int kind, VEC3 *pos, VEC3 *ang)
 {
+}
+
+// STUB: ABH 0x437710
+int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
+{
+    return 0;
+}
+
+// STUB: ABH 0x4377e0
+int Unk4377E0(int kind, char *hit)
+{
+    return 0;
 }
 
 // STUB: ABH 0x4380f0
@@ -939,6 +1043,18 @@ ACTOR *Unk439470(void)
 
 // STUB: ABH 0x4395f0
 ACTOR *Unk4395F0(int id)
+{
+    return 0;
+}
+
+// STUB: ABH 0x439760
+ACTOR *Unk439760(int id)
+{
+    return 0;
+}
+
+// STUB: ABH 0x439880
+ACTOR *Unk439880(ACTOR *a, int type)
 {
     return 0;
 }
@@ -1255,113 +1371,8 @@ void Unk4467A0(void)
 {
 }
 
-// STUB: ABH 0x447450
-int Unk447450(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x447f70
-void Unk447F70(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x448910
-int Unk448910(ACTOR *a, VEC3 *p, float radius)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4489c0
-int Unk4489C0(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x449850
-int Unk449850(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x449da0
-int Unk449DA0(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x44a9d0
-void Unk44A9D0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x437710
-int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
-{
-    return 0;
-}
-
-// STUB: ABH 0x42be50
-void* Unk42BE50(int n)
-{
-    return NULL;
-}
-
-// STUB: ABH 0x4363d0
-void Unk4363D0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x439880
-ACTOR *Unk439880(ACTOR *a, int type)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41fda0
-void Unk41FDA0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x435de0
-void Unk435DE0(void *piece, MATRIX m)
-{
-}
-
-// STUB: ABH 0x439760
-ACTOR *Unk439760(int id)
-{
-    return 0;
-}
-
-// STUB: ABH 0x412f50
-void Unk412F50(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x407e70
-void Unk407E70(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x431370
-void Unk431370(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x413960
-int Unk413960(ACTOR *a)
-{
-    return 0;
-}
-
 // STUB: ABH 0x446cf0
 int ModelRecLoad(MODEL_REC *r)
 {
     return 0;
-}
-
-// STUB: ABH 0x42e140
-void FloatFixNaN(float *f)
-{
 }

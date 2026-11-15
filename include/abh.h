@@ -292,6 +292,8 @@ typedef struct AI_CTRL {
     AI_PARAMS *defParams;           /* 0xA8: the spawn record's */
     AI_PARAMS *params;              /* 0xAC */
     unsigned int state;             /* 0xB0 */
+    char unkB4[0xC8 - 0xB4];
+    VEC3 target;                    /* 0xC8: point to walk to */
 } AI_CTRL;
 
 /* Animated skeleton of a creature: one 4x4 matrix per bone. pos is the
@@ -326,7 +328,7 @@ typedef struct BODY {
     BODY_PART *parts;               /* 0x0A0 */
     char unk0A4[0xB0 - 0xA4];
     AI_CTRL ai;                     /* 0x0B0 */
-    char unk164[0x25C - 0x164];
+    char unk184[0x25C - 0x184];
     int texId;                      /* 0x25C: replacement texture */
     char unk260[0x274 - 0x260];
     VEC3 radarPos;                  /* 0x274: blip position (hud.c) */
@@ -437,7 +439,9 @@ typedef struct FX_DESC {
 
 /* Explosion returned by Unk4335D0. */
 typedef struct BLAST {
-    char unk00[0x2C];
+    char unk00[0x0C];
+    int unk0C;                      /* 0x0C: lowered to delay it */
+    char unk10[0x2C - 0x10];
     int unk2C;
 } BLAST;
 
@@ -1135,7 +1139,6 @@ void  Unk430E80(int font, char *text, float x, float y);
 void  *Unk435CD0(int n, VEC3 *pos, void *p, int type, int m);  /* spawns a model piece */
 void  Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float size);
 void  Unk438640(VEC3 *pos, char *p);
-void  Unk44A9D0(ACTOR *a);
 void  MatTransform(VEC3 *v, float *m, VEC3 *out);
 void  MatRotate(VEC3 *v, float *m, VEC3 *out);
 void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
@@ -1609,11 +1612,6 @@ int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h, int n);
 void  Unk43A540(ACTOR *a);
-void  Unk447F70(ACTOR *a);
-int   Unk448910(ACTOR *a, VEC3 *p, float radius);
-int   Unk4489C0(ACTOR *a, PLAYER *p, char *hit);
-int   Unk449850(ACTOR *a);
-int   Unk449DA0(ACTOR *a);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
 void  Unk452B90(ACTOR *a);
 void  Unk452C60(ACTOR *a);
@@ -1741,7 +1739,6 @@ void  CamSetupFixed(void);
 AI_CTRL *Unk404C20(ACTOR *a);          /* the actor's AI controller */
 int   Unk409D50(ACTOR *a);             /* boss activation, level 1 */
 int   Unk40D780(ACTOR *a);             /* boss activation, level 3 */
-int   Unk447450(ACTOR *a);             /* boss activation, level 2 */
 void  Unk42B360(void);
 void  Unk439A20(void);
 void  Unk444870(float prev, float frame);
@@ -2191,5 +2188,26 @@ void  ScreenText(int x, int y, unsigned short color, char *text);
 void  __cdecl ScreenPrintf(int x, int y, unsigned short color, char *fmt, ...);
 void  BootScreen(int unused);
 int   PointOffScreen(VEC3 *p);
+
+
+/* loader.c */
+int  LoaderShowBar(ACTOR *a);
+int  LoaderUpdate(ACTOR *a);
+int  LoaderHitTest(ACTOR *a, VEC3 *p, float radius);
+int  LoaderTouch(ACTOR *a, PLAYER *p, char *hit);
+int  LoaderDraw(ACTOR *a);
+int  LoaderInit(ACTOR *a);
+void ActorFaceCamera(ACTOR *a);
+
+/* Not yet matched: actor helpers used by loader.c. */
+int   Unk4073E0(BODY *body);
+void  Unk4065F0(ACTOR *a, float start, float end, ACTOR_CB done);
+void  Unk411530(ACTOR *a, VEC3 *ofs, float *m);        /* fire a shot from m */
+int   Unk417120(ACTOR *a, VEC3 *p, float dist);        /* a within dist of p */
+float Unk417190(ACTOR *a, VEC3 *p, float t);           /* move a towards p */
+float *Unk4175C0(ACTOR *a, VEC3 *out, float dist);
+void  Unk4256D0(BODY *body);                          /* pose the skeleton */
+int   Unk435D50(float *m, MODEL *model, int flags);    /* debris from a model */
+int   Unk4377E0(int kind, char *hit);
 
 #endif /* ABH_H */

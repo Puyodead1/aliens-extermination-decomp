@@ -3,6 +3,7 @@
 # (see docs/layout.md); stubs.c is temporary and goes away as code is matched.
 OBJECTS := \
 	game \
+	loader \
 	main \
 	math3d \
 	model \

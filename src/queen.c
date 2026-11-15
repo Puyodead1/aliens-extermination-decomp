@@ -810,7 +810,7 @@ int QueenNextStage(ACTOR *a)
     case 4:
         a->pos = g_qStages[g_qStage - 1].pos;
         a->ang = g_qStages[g_qStage - 1].ang;
-        Unk44A9D0(a);
+        ActorFaceCamera(a);
         Unk406150(a, 483.0f, 783.0f);
         Unk4067E0(a, 583.0f, QueenRoarSound);
         AiSetState(&body->ai, 0x202);
@@ -840,7 +840,7 @@ int QueenNextStage(ACTOR *a)
     case 8:
         a->pos = g_qStages[g_qStage - 1].pos;
         a->ang = g_qStages[g_qStage - 1].ang;
-        Unk44A9D0(a);
+        ActorFaceCamera(a);
         Unk406150(a, 483.0f, 783.0f);
         Unk4067E0(a, 583.0f, QueenRoarSound);
         AiSetState(&body->ai, 0x202);
@@ -907,7 +907,7 @@ int QueenUpdate(ACTOR *a)
             QueenAdvanceCb(a);
         break;
     case 0x202:
-        Unk44A9D0(a);
+        ActorFaceCamera(a);
         if (ai->timer > 60)
             QueenChooseMove(a);
         break;
@@ -921,7 +921,7 @@ int QueenUpdate(ACTOR *a)
             QueenNextStage(a);
         break;
     case 0x20A:
-        Unk44A9D0(a);
+        ActorFaceCamera(a);
         break;
     case 0x300:
         if (g_qMove == 1)

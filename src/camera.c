@@ -730,7 +730,7 @@ void BossCamSkip(int unused)
             Unk409D50(bc->actor);
             break;
         case 2:
-            Unk447450(bc->actor);
+            LoaderShowBar(bc->actor);
             break;
         case 4:
             Unk40D780(bc->actor);

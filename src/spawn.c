@@ -336,11 +336,11 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         c->parent = NULL;
         break;
     case 0x10003:
-        a->onTouch = Unk4489C0;
-        a->onUpdate = Unk447F70;
-        a->onInit = Unk449DA0;
-        a->onDraw = Unk449850;
-        a->onHitTest = Unk448910;
+        a->onTouch = LoaderTouch;
+        a->onUpdate = (void (*)(ACTOR *))LoaderUpdate;
+        a->onInit = LoaderInit;
+        a->onDraw = LoaderDraw;
+        a->onHitTest = LoaderHitTest;
         SkinAttachShadow(body, 0x1B);
         break;
     case 0x1000E:
