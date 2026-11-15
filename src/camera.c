@@ -220,7 +220,7 @@ void CamSetFar(float f)
 void CamSeek(float frame)
 {
     g_seekFrame = frame;
-    Unk42B360();
+    ChunkReset();
     ScriptReset();
     ScriptRun(0, frame);
     ScriptStop();

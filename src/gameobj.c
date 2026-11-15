@@ -1067,7 +1067,7 @@ void ActorDropDown(void)
     dir.x = 0;
     dir.y = -100.0f;
     dir.z = 0;
-    if (Unk42B150(&a->pos, &dir, &hit, &normal)) {
+    if (ChunkRay(&a->pos, &dir, &hit, &normal)) {
         a->def->pos.x = hit.x;
         a->def->pos.y = hit.y;
         a->def->pos.z = hit.z;
@@ -1090,7 +1090,7 @@ void ActorDropUp(void)
     dir.x = 0;
     dir.y = 100.0f;
     dir.z = 0;
-    if (Unk42B150(&a->pos, &dir, &hit, &normal)) {
+    if (ChunkRay(&a->pos, &dir, &hit, &normal)) {
         a->def->pos.x = hit.x;
         a->def->pos.y = hit.y;
         a->def->pos.z = hit.z;

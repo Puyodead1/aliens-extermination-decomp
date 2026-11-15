@@ -170,6 +170,10 @@ unsigned int g_gameFlags;
 // GLOBAL: ABH 0x716243c
 INPUT_STATE g_input[4];
 
+/* Which of the two attract movies is playing (Unk42CD70, Unk42CE20). */
+// GLOBAL: ABH 0x71633b8
+int g_unk71633B8;
+
 /* Set when a movie frame advanced (AviAdvance). */
 // GLOBAL: ABH 0x71633bc
 int g_unk71633BC;

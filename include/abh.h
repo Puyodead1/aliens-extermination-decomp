@@ -1283,10 +1283,6 @@ void  DirToAngles(VEC3 *ang, VEC3 *dir);
 
 /* Called from script.c; names and return types provisional. */
 void  Unk423A00(int flags);
-void  Unk42B200(int n);
-void  Unk42BEF0(int n);
-void  Unk42C040(int n);
-void  Unk42C0C0(int n);
 void  Unk452E60(int id);                   /* prop.c */
 void  Unk4533F0(int id);                   /* prop.c */
 int   Unk458500(int id);                   /* prop.c */
@@ -1667,7 +1663,6 @@ int   Unk4206F0(ACTOR *a, VEC3 *p, float radius);
 int   Unk420830(ACTOR *a, PLAYER *p, char *hit);
 void  Unk422AF0(ACTOR *a);
 int   Unk4266E0(ACTOR *a, PLAYER *p, char *hit);
-int   Unk42B150(VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -1823,7 +1818,6 @@ void  CamSetupFixed(void);
 AI_CTRL *Unk404C20(ACTOR *a);          /* the actor's AI controller */
 int   Unk409D50(ACTOR *a);             /* boss activation, level 1 */
 int   Unk40D780(ACTOR *a);             /* boss activation, level 3 */
-void  Unk42B360(void);
 void  MatRotAxis(VEC3 *axis, float angle, float *m);  /* rotation about an axis */
 void  MatFromAngles(float *m, VEC3 *ang);  /* rotation from Euler angles */
 void  MatFromEulerXYZ(float *m, VEC3 *ang);  /* rotation from Euler angles */
@@ -2061,8 +2055,6 @@ int   Unk426590(int n);
 int   Unk4265E0(int n);
 void  Unk426A30(void);
 void  Unk4283D0(void);
-void  Unk42AC60(void);
-void  Unk42BC90(void);
 void  Unk42CD70(void);
 int   Unk42CE20(int n);
 int   Unk42CF50(int n);
@@ -2122,7 +2114,6 @@ int   PropDraw(ACTOR *a);                       /* 0x456FF0 */
 int   PropDrawXray(ACTOR *a, float *rect, unsigned int color);  /* 0x457110 */
 int   PropHitExplode(ACTOR *a, VEC3 *p, float radius);   /* 0x4571D0 */
 int   PropHitBreak(ACTOR *a, VEC3 *p, float radius);     /* 0x457310 */
-void  *Unk42BE50(int n);
 void  MatRotX(float ang, float *m);           /* rotation about x */
 void  MatGetRotation(float *out, float *m);
 int   Unk454EF0(ACTOR *a);
@@ -2749,5 +2740,95 @@ void  CheatInput(CHEATS *c, INPUT_STATE *in, PLAYER *p, int i);
 int   CheatDraw(void);
 int   CheatActive(void);
 void  Unk428330(BODY_COLL *c);               /* readies the bone spheres */
+
+
+/* chunk.c */
+
+/* A box with a count, 0x30 bytes: the header of a chunk's model file (the
+   box round all of it and its model count) and the box of each model. */
+typedef struct CHUNK_HDR {
+    VEC3 min;                       /* 0x00 */
+    VEC3 max;                       /* 0x0C */
+    int unk18;
+    int count;                      /* 0x1C */
+    char unk20[0x30 - 0x20];
+} CHUNK_HDR;
+
+/* Collision grid (.wcd) header, 0x30 bytes; its cells follow it and their
+   triangles follow those. */
+typedef struct GRID {
+    VEC3 min;                       /* 0x00 */
+    VEC3 max;                       /* 0x0C */
+    int unk18;
+    int count;                      /* 0x1C: cells */
+    float cellSize;                 /* 0x20 */
+    int dim[3];                     /* 0x24: cells along x, y, z */
+} GRID;
+
+/* A grid cell, 0x30 bytes. */
+typedef struct GRID_CELL {
+    VEC3 min;                       /* 0x00 */
+    VEC3 max;                       /* 0x0C */
+    VEC3 *tris;                     /* 0x18: count triangles of 3 vertices */
+    int count;                      /* 0x1C */
+    float size;                     /* 0x20 */
+    int x, y, z;                    /* 0x24: place in the grid */
+} GRID_CELL;
+
+/* A chunk of level geometry, 0xF4 bytes (per-level tables in .data). */
+typedef struct CHUNK {
+    int id;                         /* 0x00: group (ChunkWant), -1 ends */
+    char model[0x40];               /* 0x04: .mxo */
+    char tex[0x40];                 /* 0x44: .tga */
+    char coll[0x40];                /* 0x84: .wcd, "" for none */
+    int unkC4;
+    int state;                      /* 0xC8: CHUNK_* (chunk.c) */
+    int prevState;                  /* 0xCC: before ChunkReset */
+    struct CHUNK_SLOT *slot;        /* 0xD0: loaded into */
+    int texId;                      /* 0xD4: slot index + 2 */
+    char unkD8[0xE0 - 0xD8];
+    FLOAD load;                     /* 0xE0 */
+} CHUNK;
+
+/* A slot a chunk is loaded into, 0x60 bytes; 8 at 0x7161FC0. */
+typedef struct CHUNK_SLOT {
+    MODEL *models;                  /* 0x00: hdr.count */
+    CHUNK_HDR *bounds;              /* 0x04: box of each model */
+    int state;                      /* 0x08: SLOT_* (chunk.c) */
+    int prevState;                  /* 0x0C */
+    int id;                         /* 0x10: group loaded, -1 none */
+    CHUNK_HDR hdr;                  /* 0x14 */
+    int visible;                    /* 0x44: ChunkHide/ChunkShow */
+    char *data;                     /* 0x48: model file */
+    char *read;                     /* 0x4C: parse position */
+    GRID *grid;                     /* 0x50: collision, NULL if none */
+    GRID_CELL *cells;               /* 0x54 */
+    char *gridData;                 /* 0x58: collision file */
+    VEC3 *tris;                     /* 0x5C */
+} CHUNK_SLOT;
+
+extern int g_unk71633B8;
+
+void  ChunkInit(void);
+void  ChunkGridSetup(CHUNK_SLOT *s);
+void  ChunkGridLoad(CHUNK_SLOT *s, char *name);
+int   ChunkTrace(PLAYER *p, HIT *hit);
+int   ChunkRay(VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal);
+void  ChunkWant(int id);
+void  ChunkRestore(void);
+void  ChunkReset(void);
+int   ChunkGameStart(int level);
+int   ChunkReleaseAll(void);
+int   ChunkCull(CHUNK_HDR *box, float *m);
+int   ChunkDraw(void);
+void *ChunkTex(int id);
+void  ChunkRelease(int id);
+void  ChunkHide(int id);
+void  ChunkShow(int id);
+void  ChunkUpdate(int ms);
+void  ChunkCellsReset(void);
+void  ChunkCellAdd(GRID_CELL *c);
+void  ChunkCellsDraw(void);
+int   Unk429D50(CHUNK_SLOT *s, VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal);  /* trace through a grid */
 
 #endif /* ABH_H */

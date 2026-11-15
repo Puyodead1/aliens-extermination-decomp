@@ -1130,10 +1130,10 @@ int PropDraw(ACTOR *a)
     if (inst->texFlags & 1) {
         switch (a->type) {
         case 0x201E5:
-            model->tex1 = Unk42BE50(0);
+            model->tex1 = ChunkTex(0);
             break;
         default:
-            model->tex1 = Unk42BE50(inst->tex);
+            model->tex1 = ChunkTex(inst->tex);
         }
     }
     LightSelect(&a->pos, 1.0f);

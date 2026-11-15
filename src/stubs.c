@@ -795,6 +795,12 @@ void Unk428460(BODY *body, float radius)
 {
 }
 
+// STUB: ABH 0x429d50
+int Unk429D50(CHUNK_SLOT *s, VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal)
+{
+    return 0;
+}
+
 // STUB: ABH 0x42a4b0
 int Unk42A4B0(VEC3 *pos, VEC3 *vel)
 {
@@ -809,82 +815,6 @@ int Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move)
 
 // STUB: ABH 0x42aaa0
 int Unk42AAA0(VTX0 *verts, int n, HIT *hit, VEC3 *origin, VEC3 *dir)
-{
-    return 0;
-}
-
-// STUB: ABH 0x42ac60
-void Unk42AC60(void)
-{
-}
-
-// STUB: ABH 0x42b150
-int Unk42B150(VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal)
-{
-    return 0;
-}
-
-// STUB: ABH 0x42b200
-void Unk42B200(int n)
-{
-}
-
-// STUB: ABH 0x42b360
-void Unk42B360(void)
-{
-}
-
-// STUB: ABH 0x42bc90
-void Unk42BC90(void)
-{
-}
-
-// STUB: ABH 0x42be50
-void* Unk42BE50(int n)
-{
-    return NULL;
-}
-
-// STUB: ABH 0x42bef0
-void Unk42BEF0(int n)
-{
-}
-
-// STUB: ABH 0x42c040
-void Unk42C040(int n)
-{
-}
-
-// STUB: ABH 0x42c0c0
-void Unk42C0C0(int n)
-{
-}
-
-// STUB: ABH 0x42ca60
-int Unk42CA60(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x42cba0
-int Unk42CBA0(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x42cd70
-void Unk42CD70(void)
-{
-}
-
-// STUB: ABH 0x42ce20
-int Unk42CE20(int n)
-{
-    return 0;
-}
-
-// STUB: ABH 0x42cf50
-int Unk42CF50(int n)
 {
     return 0;
 }

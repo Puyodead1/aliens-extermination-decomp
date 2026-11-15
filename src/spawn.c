@@ -278,7 +278,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
     down.x = 0.0f;
     down.y = -50.0f;
     down.z = 0.0f;
-    if (Unk42B150(&a->pos, &down, &hit, &normal))
+    if (ChunkRay(&a->pos, &down, &hit, &normal))
         a->unk180 = hit.y;
     else
         a->unk180 = a->pos.y;
@@ -1581,7 +1581,7 @@ ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body)
     down.x = 0.0f;
     down.y = -50.0f;
     down.z = 0.0f;
-    if (Unk42B150(&a->pos, &down, &hit, &normal))
+    if (ChunkRay(&a->pos, &down, &hit, &normal))
         a->unk180 = hit.y;
     else
         a->unk180 = a->pos.y;

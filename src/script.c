@@ -370,20 +370,20 @@ int ScriptExec(SCRIPT_CMD *cmd)
         CamSetSpeedRamp(100, 0);
         break;
     case 0x30005:
-        Unk42BEF0(cmd->a20);
-        Unk42B200(cmd->a24);
+        ChunkRelease(cmd->a20);
+        ChunkWant(cmd->a24);
         break;
     case 0x30001:
-        Unk42B200(cmd->a20);
+        ChunkWant(cmd->a20);
         break;
     case 0x30002:
-        Unk42BEF0(cmd->a20);
+        ChunkRelease(cmd->a20);
         break;
     case 0x30003:
-        Unk42C040(cmd->a20);
+        ChunkHide(cmd->a20);
         break;
     case 0x30004:
-        Unk42C0C0(cmd->a20);
+        ChunkShow(cmd->a20);
         break;
     case 0x50001:
         if (cmd->flags & 4)

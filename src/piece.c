@@ -75,7 +75,7 @@ void PieceUpdate(void)
     for (i = 0; i < 64; i++) {
         p = &g_pieces[i];
         if (p->active) {
-            if (Unk42B150(&p->pos, &p->vel, &hit, &normal)) {
+            if (ChunkRay(&p->pos, &p->vel, &hit, &normal)) {
                 p->bounces++;
                 speed = VecNormalize(&p->vel.x);
                 d = VecDot(&normal.x, &p->vel.x) * 2.0f;

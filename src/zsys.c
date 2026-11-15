@@ -245,7 +245,7 @@ void ZsysModeUpdate(void)
 int ZsysPowerup(void)
 {
     PoolResetAll();
-    Unk42AC60();
+    ChunkInit();
     Unk439440();
     LightInit();
     EffectsEarlyInit();
@@ -386,7 +386,7 @@ void __cdecl Display(void)
         LightFrame();
         ProfMark(1);
         if (!(g_debugFlags & 0x200))
-            Unk42BC90();
+            ChunkDraw();
         ProfMark(2);
         if (g_debugFlags & 8) {
             SetOrtho();
