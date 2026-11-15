@@ -38,7 +38,7 @@ void BossBarHold(void)
    The icon under it is the boss's own (bars 1..3) or, for the towers,
    one of three chosen by flags 0x10 / 0x100. */
 // FUNCTION: ABH 0x47f370
-void BossBarDraw(int bar, float health, float armor, int flags, int unused)
+void BossBarDraw(int bar, float health, float armor, int flags, float unused)
 {
     BOSSBAR *b;
     int icon;

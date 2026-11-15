@@ -199,8 +199,8 @@ void GunbaseBreak(ACTOR *a, VEC3 *pos)
     SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
     HierBreak(a, 3, 3);
     AiSetState(ai, 0xE01);
-    Unk409E20(a);
-    g_unk7163A04--;
+    GunFireEnd(a);
+    g_gunCount--;
 }
 
 /* Caught in a blast centred on p: breaks if a point 1 above its origin is
@@ -340,7 +340,7 @@ int GunbaseUpdate(ACTOR *a)
         } else if (ai->unk134 <= 80) {
             a->pos.y += 0.004;
         } else {
-            g_unk7163A04++;
+            g_gunCount++;
             ai->unk134 = 0;
             AiSetState(ai, 0x202);
         }
@@ -352,9 +352,9 @@ int GunbaseUpdate(ACTOR *a)
         }
         break;
     case 0x202:
-        if (Unk409FE0(a)) {
-            Unk409DC0(a);
-            Unk40A0B0(a);
+        if (GunCanFire(a)) {
+            GunFireStart(a);
+            GunFired(a);
             AiSetState(ai, 0x200);
         }
         break;
@@ -383,7 +383,7 @@ int GunbaseUpdate(ACTOR *a)
         ofs.y = -0.113f;
         ofs.z = 1.25f;
         GunbaseFire(a, &ofs, node->matrix);
-        Unk409E20(a);
+        GunFireEnd(a);
         AiSetState(ai, 0x205);
         break;
     case 0x205:
@@ -402,7 +402,7 @@ int GunbaseUpdate(ACTOR *a)
         }
         break;
     case 0xF01:
-        Unk40C3A0(a);
+        CtowerChildGone(a);
         ActorRemove(a);
         break;
     case 0xD01:

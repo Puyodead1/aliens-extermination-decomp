@@ -151,6 +151,11 @@ int g_unkA058BC;
 // GLOBAL: ABH 0x9f06c0
 IMAGE g_unk9F06C0[1];
 
+/* Spark frames (ctower), 64 of them up to g_sprites46; owner unknown,
+ * contents not reproduced yet. */
+// GLOBAL: ABH 0x9f0ba0
+IMAGE g_unk9F0BA0[64];
+
 // GLOBAL: ABH 0x71637cc
 int g_unk71637CC;
 
@@ -527,19 +532,25 @@ float g_unk7163940;
 CHEATS g_cheats;
 
 // GLOBAL: ABH 0x71639f4
-int g_unk71639F4;
+int g_gunsFiring;
+
+// GLOBAL: ABH 0x71639f8
+ACTOR *g_gunFiring1;
+
+// GLOBAL: ABH 0x71639fc
+ACTOR *g_gunFiring2;
 
 // GLOBAL: ABH 0x7163a00
-unsigned int g_unk7163A00;
+unsigned int g_gunFireTime;
 
 // GLOBAL: ABH 0x7163a04
-int g_unk7163A04;
+int g_gunCount;
 
 // GLOBAL: ABH 0x7163a08
-int g_unk7163A08;
+ACTOR *g_gunLast;
 
 // GLOBAL: ABH 0x7163a0c
-int g_unk7163A0C;
+ACTOR *g_gunPrev;
 
 /* Cycles 0..2 to vary the pickup sound. */
 // GLOBAL: ABH 0x7163a10
@@ -1014,11 +1025,11 @@ void GameReset(void)
     g_unk71638D8 = 0;
     g_unk71638DC = NULL;
     g_unk71638E0 = 0;
-    g_unk71639F4 = 0;
-    g_unk7163A00 = g_blinkFlags;
-    g_unk7163A04 = 0;
-    g_unk7163A08 = 0;
-    g_unk7163A0C = 0;
+    g_gunsFiring = 0;
+    g_gunFireTime = g_blinkFlags;
+    g_gunCount = 0;
+    g_gunLast = 0;
+    g_gunPrev = 0;
     for (i = 0; i < 10; i++)
         g_radarHeading[i] = 0;
 }

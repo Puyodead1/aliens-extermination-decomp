@@ -697,7 +697,7 @@ void BossCamSkip(PLAYER *p)
     } else if (bc->state < 6) {
         switch (g_gameMode) {
         case 1:
-            Unk409D50(bc->actor);
+            CtowerActivate(bc->actor);
             break;
         case 2:
             LoaderShowBar(bc->actor);

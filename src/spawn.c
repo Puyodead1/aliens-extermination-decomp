@@ -475,11 +475,11 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onShot = NULL;
         break;
     case 0x40004:
-        a->onUpdate = Unk40C510;
-        a->onInit = Unk40AAD0;
-        a->onTouch = Unk40B320;
-        a->onDraw = Unk40A970;
-        a->onHitTest = Unk40AE90;
+        a->onUpdate = (void (*)(ACTOR *))CtowerUpdate;
+        a->onInit = CtowerInit;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))CtowerTouch;
+        a->onDraw = CtowerDraw;
+        a->onHitTest = CtowerHitTest;
         break;
     case 0x40000:
         a->onUpdate = RoverUpdate;

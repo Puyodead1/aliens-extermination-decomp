@@ -238,7 +238,7 @@ typedef struct MODEL {
     float *matrix;                 /* 0x4C: node matrix of a hierarchy mesh (node index in the file) */
     int visible;                    /* 0x50: hierarchy mesh shown */
     unsigned int color;             /* 0x54: RGBA, kC/xraycolor */
-    char unk58[0x5C - 0x58];
+    unsigned int colorTime;         /* 0x58: frames until color is cleared (ctower) */
 } MODEL;
 
 /* Model table entry (model.c), 0x14C bytes; the same layout as SKIN with
@@ -1187,6 +1187,7 @@ extern int g_unk7163A34, g_unk7163A38, g_unk7163A3C, g_unk7163A40;
 extern IMAGE g_sprites[];                /* HUD atlas, texture 1 */
 extern IMAGE g_sprites46[];
 extern IMAGE g_unk9F06C0[];             /* image table, owner unknown */
+extern IMAGE g_unk9F0BA0[];             /* spark frames (ctower), owner unknown */
 extern INPUT_STATE g_input[4];          /* 0x716243C */
 extern char g_version[];                /* 0x71633C0: "VERSION 1.0.2" */
 extern char g_menuMsg[];                /* 0x7163E44: operator menu message */
@@ -1289,7 +1290,7 @@ void  Unk406860(ACTOR *a, float frame, ACTOR_CB fn);
 void  Unk406990(ACTOR *a);
 void  MatTransform(VEC3 *v, float *m, VEC3 *out);
 void  MatRotate(VEC3 *v, float *m, VEC3 *out);
-void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
+void  BossBarDraw(int bar, float health, float armor, int flags, float unused);
 void  BossBarResetTrail(int bar, float health, float armor);
 void  BossBarHold(void);
 void  VolumeBarDraw(void);
@@ -1639,11 +1640,6 @@ int   Unk4089D0(ACTOR *a);
 int   Unk408B00(ACTOR *a, VEC3 *p, float radius);
 int   Unk408E10(ACTOR *a, PLAYER *p, char *hit);
 void  Unk409680(ACTOR *a);
-int   Unk40A970(ACTOR *a);
-int   Unk40AAD0(ACTOR *a);
-int   Unk40AE90(ACTOR *a, VEC3 *p, float radius);
-int   Unk40B320(ACTOR *a, PLAYER *p, char *hit);
-void  Unk40C510(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -1797,7 +1793,6 @@ void  CamScreenToWorld(VEC3 *in, VEC3 *out);
 void  CamWorldToScreen(VEC3 *world, VEC3 *screen);
 void  CamSetupFixed(void);
 AI_CTRL *Unk404C20(ACTOR *a);          /* the actor's AI controller */
-int   Unk409D50(ACTOR *a);             /* boss activation, level 1 */
 void  MatRotAxis(VEC3 *axis, float angle, float *m);  /* rotation about an axis */
 void  MatFromAngles(float *m, VEC3 *ang);  /* rotation from Euler angles */
 void  MatFromEulerXYZ(float *m, VEC3 *ang);  /* rotation from Euler angles */
@@ -2836,11 +2831,13 @@ extern int g_unk71638D8;
 extern int g_unk71638E4;
 extern int g_unk71638F4;
 extern int g_unk7163938;
-extern int g_unk71639F4;
-extern unsigned int g_unk7163A00;
-extern int g_unk7163A04;
-extern int g_unk7163A08;
-extern int g_unk7163A0C;
+extern int g_gunsFiring;                /* guns firing now (GunFireStart) */
+extern ACTOR *g_gunFiring1;             /* the last two to start */
+extern ACTOR *g_gunFiring2;
+extern unsigned int g_gunFireTime;      /* g_blinkFlags at the last shot (GunFired) */
+extern int g_gunCount;                  /* gun bases and rovers alive */
+extern ACTOR *g_gunLast;                /* the last two to fire */
+extern ACTOR *g_gunPrev;
 
 float LoadProgress(void);
 void  LoadStep(void);
@@ -3039,12 +3036,6 @@ int   RoverHitTest(ACTOR *a, VEC3 *p, float radius);
 int   RoverTouch(ACTOR *a, PLAYER *p, HIT *hit);
 int   RoverInRange(ACTOR *a);
 int   RoverUpdate(ACTOR *a);
-float Unk409D90(void);
-void  Unk409DC0(ACTOR *a);
-void  Unk409E20(ACTOR *a);
-int   Unk409FE0(ACTOR *a);
-void  Unk40A0B0(ACTOR *a);
-int   Unk40C3A0(ACTOR *a);
 
 
 /* playerctl.c */
@@ -3172,5 +3163,32 @@ void  DbursterBurst(ACTOR *a, VEC3 *dir, int quiet);
 int   DbursterHitTest(ACTOR *a, VEC3 *p, float radius);
 int   DbursterTouch(ACTOR *a, PLAYER *p, HIT *hit);
 int   DbursterUpdate(ACTOR *a);
+
+/* ctower.c */
+extern float g_ctRate;
+void  CtowerBeamReset(ACTOR *a);
+int   CtowerActivate(ACTOR *a);
+float CtowerRate(void);
+void  GunFireStart(ACTOR *a);
+void  GunFireEnd(ACTOR *a);
+void  GunFireReset(void);
+int   GunFireRecent(void);
+int   GunCanFire(ACTOR *a);
+void  GunFired(ACTOR *a);
+int   CtowerLockdown1(ACTOR *a);
+int   CtowerLockdown2(ACTOR *a);
+int   CtowerLockdown3(ACTOR *a);
+int   CtowerDrawScan(ACTOR *a);
+int   CtowerDrawBeam(ACTOR *a);
+int   CtowerDraw(ACTOR *a);
+int   CtowerInit(ACTOR *a);
+int   CtowerFinish(ACTOR *a);
+int   CtowerHitTest(ACTOR *a, VEC3 *p, float radius);
+int   CtowerTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   CtowerSpawn(ACTOR *a, int tower);
+int   CtowerChildGone(ACTOR *a);
+void  CtowerDrawSpark(int frame, VEC3 *pos);
+int   CtowerUpdate(ACTOR *a);
+int   CtowerDrop(VEC3 pos);
 
 #endif /* ABH_H */

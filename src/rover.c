@@ -254,8 +254,8 @@ void RoverBreak(ACTOR *a, VEC3 *pos)
     HierBreak(a, 23, 21);
     HierBreak(a, 25, 22);
     HierBreak(a, 27, 23);
-    Unk409E20(a);
-    g_unk7163A04--;
+    GunFireEnd(a);
+    g_gunCount--;
 }
 
 /* Caught in a blast centred on p: breaks if a point 1 above its origin is
@@ -333,7 +333,7 @@ int RoverUpdate(ACTOR *a)
     float t120;
     float fps;
 
-    fps = Unk409D90();
+    fps = CtowerRate();
     t60 = (unsigned int)(60.0f / fps);
     t120 = (unsigned int)(120.0f / fps);
     h = a->hier;
@@ -358,7 +358,7 @@ int RoverUpdate(ACTOR *a)
     }
     switch (ai->state) {
     case 1:
-        g_unk7163A04++;
+        g_gunCount++;
         RoverDrive(a);
         break;
     case 0x202:
@@ -375,9 +375,9 @@ int RoverUpdate(ACTOR *a)
         if (a->pathSpeed > 0.16666667f)
             a->pathSpeed = 0.16666667f;
         RoverTrack(a);
-        if (ai->timer >= t120 && RoverInRange(a) && Unk409FE0(a)) {
-            Unk409DC0(a);
-            Unk40A0B0(a);
+        if (ai->timer >= t120 && RoverInRange(a) && GunCanFire(a)) {
+            GunFireStart(a);
+            GunFired(a);
             AiSetState(ai, 0x202);
         }
         break;
@@ -399,7 +399,7 @@ int RoverUpdate(ACTOR *a)
         node = &h->nodes[8];
         GunbaseFire(a, &ofs, node->matrix);
         SoundPlay3D(0xD5, -1, 0, 1.0f, 1.0f, a->pos);
-        Unk409E20(a);
+        GunFireEnd(a);
         RoverDrive(a);
         break;
     case 0xE01:
@@ -409,7 +409,7 @@ int RoverUpdate(ACTOR *a)
             AiSetState(ai, 0xF01);
         break;
     case 0xF01:
-        Unk40C3A0(a);
+        CtowerChildGone(a);
         ActorRemove(a);
     case 0xD01:
         break;
