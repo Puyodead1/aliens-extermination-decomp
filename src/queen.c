@@ -416,7 +416,7 @@ int QueenDie(ACTOR *a)
     a->state = 4;
     Unk406990(a);
     AiSetState(ai, 0xF01);
-    Unk486B20();
+    CamStop();
     g_bossDead = 1;
     return 0;
 }
@@ -912,12 +912,12 @@ int QueenUpdate(ACTOR *a)
             QueenChooseMove(a);
         break;
     case 0x20C:
-        if (g_qStage == 9 && Unk486CE0() >= 5900.0f) {
+        if (g_qStage == 9 && CamGetTime() >= 5900.0f) {
             a->pos.x = -675.431f;
             a->pos.y = -135.752f;
             a->pos.z = 5.95f;
         }
-        if (Unk486CE0() >= g_qStages[g_qStage - 1].dist)
+        if (CamGetTime() >= g_qStages[g_qStage - 1].dist)
             QueenNextStage(a);
         break;
     case 0x20A:
@@ -977,7 +977,7 @@ int QueenDrawHud(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    Unk4865A0(r);
+    BossCamGetRect(r);
     SetOrtho();
     Unk490380(r[0], r[3], r[2], r[1], 0xFF00, 0xB0000000, 1.0f);
     SetPerspective();
@@ -1124,7 +1124,7 @@ int Queen2Die(ACTOR *a)
     ai = &body->ai;
     AiSetState(ai, 6);
     Unk406150(a, 1350.0f, 1650.0f);
-    Unk486B20();
+    CamStop();
     g_bossDead = 1;
     return 0;
 }
@@ -1145,7 +1145,7 @@ int Queen2Hurt(ACTOR *a)
         dmg = 0.1f;
         if (g_activePlayers > 1)
             dmg = dmg * 0.5f;
-        Unk486D60(&cam);
+        CamGetPos(&cam);
         d = Unk44B560(&a->pos, &cam);
         if (d > 20.0f)
             dmg = 0;
@@ -1288,7 +1288,7 @@ int Queen2Update(ACTOR *a)
 
     Queen2Breath(a);
     Queen2Nop(a);
-    Unk486D60(&cam);
+    CamGetPos(&cam);
     d = Unk44B560(&g_q2->pos, &cam);
     body = a->body;
     ai = &body->ai;

@@ -1252,8 +1252,8 @@ ACTOR *SpawnAtCamera(int type)
     VEC3 cam;
     float frame;
 
-    Unk486D60(&cam);
-    frame = Unk486CE0();
+    CamGetPos(&cam);
+    frame = CamGetTime();
     d = SpawnNew();
     d->id = SpawnNewId();
     d->unk000 = 0x2000000;
@@ -1747,7 +1747,7 @@ int PathSync(ACTOR *a)
     int done;
 
     done = 0;
-    t = Unk486CE0();
+    t = CamGetTime();
     if ((t -= a->pathFrame) < 0.0f)
         t = 0.0f;
     if (t >= a->pathEnd) {
@@ -1766,7 +1766,7 @@ int PathSyncLerp(ACTOR *a)
     int done;
 
     done = 0;
-    t = Unk486CE0();
+    t = CamGetTime();
     if ((t -= a->pathFrame) < 0.0f)
         t = 0.0f;
     if (t >= a->pathEnd) {

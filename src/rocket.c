@@ -200,7 +200,7 @@ int RocketFire(PLAYER *p)
     p->stats[6]++;
     a->unk00C = -1;
     a->def = 0;
-    Unk486D60(&unk);
+    CamGetPos(&unk);
     a->pos.x = p->gunPos.x + p->aimDir.x;
     a->pos.y = p->gunPos.y + p->aimDir.y;
     a->pos.z = p->gunPos.z + p->aimDir.z;
@@ -242,7 +242,7 @@ int RocketFire(PLAYER *p)
         up.y = -up.y;
         up.z = -up.z;
     }
-    Unk489930(&a->bez[0], &a->bez[0]);
+    CamScreenToWorld(&a->bez[0], &a->bez[0]);
     a->bez[3].x = p->lockPos.x;
     a->bez[3].y = p->lockPos.y;
     a->bez[3].z = p->lockPos.z;
@@ -263,7 +263,7 @@ int RocketFire(PLAYER *p)
         a->bez[1].x = 680.0f;
     a->bez[1].y = 300.0f - dist / 100.0f;
     a->bez[1].z = dist * 0.333f + 1.5f;
-    Unk489930(&a->bez[1], &a->bez[1]);
+    CamScreenToWorld(&a->bez[1], &a->bez[1]);
     a->bez[2].x += 0.5f * side.x + 0.5f * up.x;
     a->bez[2].y += 0.5f * side.y + 0.5f * up.y;
     a->bez[2].z += 0.5f * side.z + 0.5f * up.z;

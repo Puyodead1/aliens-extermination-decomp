@@ -96,26 +96,26 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
 
     switch (type) {
     case 144:
-        f = Unk486CE0();
+        f = CamGetTime();
         PugSend(2, 4, (char *)&f);
         break;
     case 145:
-        Unk486B20();
+        CamStop();
         break;
     case 146:
-        Unk486B60();
+        CamGo();
         break;
     case 147:
         memcpy(&f, data, 4);
-        Unk486BB0(f);
+        CamAddTime(f);
         break;
     case 148:
         memcpy(&f, data, 4);
-        Unk486AD0((int)(f * 100.0f));
+        CamSetSpeed((int)(f * 100.0f));
         break;
     case 48:
         memcpy(&f, data, 4);
-        Unk4866A0(f);
+        CamSeek(f);
         break;
     case 3:
         memcpy(&arg, data, 4);

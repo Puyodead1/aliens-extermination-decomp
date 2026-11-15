@@ -297,7 +297,7 @@ void ScriptSeek(float frame)
         cmd = g_scriptPos;
     }
     ScriptStop();
-    Unk486C50(frame);
+    CamSetTime(frame);
 }
 
 // FUNCTION: ABH 0x46c7f0
@@ -324,7 +324,7 @@ int LockDefault(int lock)
         return 1;
     if (Unk439E30(lock))
         return 1;
-    if (SpawnLockdownDue(Unk486CE0(), lock))
+    if (SpawnLockdownDue(CamGetTime(), lock))
         return 1;
     if (g_lockTimer < 60)
         return 1;
@@ -341,14 +341,14 @@ int ScriptExec(SCRIPT_CMD *cmd)
 
     switch (cmd->type) {
     case 0x10001:
-        Unk486B20();
+        CamStop();
         break;
     case 0x10007:
-        Unk486AD0(cmd->a20);
+        CamSetSpeed(cmd->a20);
         break;
     case 0x10008:
         f = cmd->a20;
-        Unk486600(f);
+        CamSetFar(f);
         break;
     case 0x20001:
         Unk492EC0(cmd->a20);
@@ -366,8 +366,8 @@ int ScriptExec(SCRIPT_CMD *cmd)
         g_lockFrameI = (int)cmd->frame;
         g_lockFrame = (int)cmd->frame;
         g_lockdown = 1;
-        Unk486C50(cmd->frame);
-        Unk487060(100, 0);
+        CamSetTime(cmd->frame);
+        CamSetSpeedRamp(100, 0);
         break;
     case 0x30005:
         Unk42BEF0(cmd->a20);
@@ -447,10 +447,10 @@ int ScriptExec(SCRIPT_CMD *cmd)
         ScriptSpecial(cmd->a20);
         break;
     case 0x10004:
-        Unk487060(cmd->a20, cmd->a24);
+        CamSetSpeedRamp(cmd->a20, cmd->a24);
         break;
     case 0x10006:
-        Unk486060(cmd->a20);
+        BossCamStart(cmd->a20);
         break;
     case 0x40007:
         Unk459450(cmd->a20);
@@ -475,7 +475,7 @@ int ScriptRun(float from, float to)
     int elapsed;
 
     if (g_gameMode == 1 && from <= 10940.0f && 10940.0f < to)
-        Unk486060(0x44b);
+        BossCamStart(0x44b);
     cmd = g_scriptPos;
     frame = cmd->frame;
     if (from <= frame && frame < to) {
@@ -490,7 +490,7 @@ int ScriptRun(float from, float to)
     msg = g_msg;
     if (msg) {
         if (msg->unk14)
-            Unk486C50(from);
+            CamSetTime(from);
         g_msgTimer++;
         if (msg->unk20) {
             elapsed = (int)(TimerMicroseconds() - msg->start) / 16666;
@@ -504,13 +504,13 @@ int ScriptRun(float from, float to)
         if (g_waitTimer > 600)
             g_waitFlags[g_waitIndex] = 0;
         if (g_waitFlags[g_waitIndex])
-            Unk486C50(from);
+            CamSetTime(from);
         else
             g_waitFlag = 0;
     }
     if (g_lockdown && g_lockFrame <= to) {
         if (g_lockFn((ACTOR *)g_lockIndex) && !g_unk71633EC) {
-            Unk486C50(g_lockFrameI);
+            CamSetTime(g_lockFrameI);
             if (g_debugFlags & 0x80)
                 ;
             else
@@ -676,9 +676,9 @@ void ScriptDebugDraw(void)
 
     Unk42F2E0("SCRIPT");
     if (g_debugFlags & 0x80)
-        sprintf(g_tmpStr, "FRAME %.1f LOOP OFF", Unk486CE0());
+        sprintf(g_tmpStr, "FRAME %.1f LOOP OFF", CamGetTime());
     else
-        sprintf(g_tmpStr, "FRAME %.1f LOOP %d", Unk486CE0(), g_lockTimer);
+        sprintf(g_tmpStr, "FRAME %.1f LOOP %d", CamGetTime(), g_lockTimer);
     Unk42F360(g_tmpStr);
     if (g_lockIndex >= 0) {
         lock = &g_locks[g_lockIndex];

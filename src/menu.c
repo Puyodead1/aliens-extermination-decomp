@@ -1309,7 +1309,7 @@ int GunCalDraw(int n)
     GUNCAL *c;
     unsigned int color;
 
-    Unk489B20();
+    CamSetupFixed();
     if (g_calGun == 0)
         cal = g_gunCal[0];
     else

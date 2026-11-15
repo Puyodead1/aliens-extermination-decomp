@@ -136,6 +136,10 @@ char g_version[32];
 /* Debug switches; bit 0x4000000 forces a fixed fog. */
 // GLOBAL: ABH 0x71633e0
 unsigned int g_debugFlags;
+/* Nonzero while the debug (free) camera drives the view (camera.c). */
+// GLOBAL: ABH 0x71633e8
+int g_freeCam;
+
 
 // GLOBAL: ABH 0x71633ec
 int g_unk71633EC;
@@ -146,6 +150,10 @@ ACTOR *g_unk716345C;
 
 // GLOBAL: ABH 0x7163574
 int g_unk7163574;
+/* Frame the camera last seeked to (CamSeek). */
+// GLOBAL: ABH 0x7163578
+float g_seekFrame;
+
 
 /* Nonzero while the game is paused; AI timers stop. */
 // GLOBAL: ABH 0x7163580
@@ -156,13 +164,38 @@ int g_unk71635A0;
 
 // GLOBAL: ABH 0x71635bc
 float g_viewMatrix[16];
+/* Inverse of g_viewMatrix (camera to world). */
+// GLOBAL: ABH 0x71635fc
+float g_viewMatrixInv[16];
+
 
 /* World-to-view matrix used for culling. */
 // GLOBAL: ABH 0x716363c
 float g_unk716363C[16];
+/* Inverse of g_unk716363C; CamScreenToWorld uses it. */
+// GLOBAL: ABH 0x716367c
+float g_unk716367C[16];
+
 
 // GLOBAL: ABH 0x71636fc
 float g_unk71636FC[16];
+/* Projection: focal lengths in pixels and the screen centre. */
+// GLOBAL: ABH 0x716373c
+float g_focalX;
+
+// GLOBAL: ABH 0x7163740
+float g_focalY;
+
+// GLOBAL: ABH 0x7163744
+float g_screenCX;
+
+// GLOBAL: ABH 0x7163748
+float g_screenCY;
+
+/* Vertical field of view (CamSetFov). */
+// GLOBAL: ABH 0x7163754
+float g_fov;
+
 
 // GLOBAL: ABH 0x7163758
 float g_frustLeft;
@@ -181,6 +214,19 @@ float g_frustNear;
 
 // GLOBAL: ABH 0x716376c
 float g_frustFar;
+// GLOBAL: ABH 0x7163770
+float g_tanHalfFov;
+
+/* Copy of g_unk716367C taken while the free camera is active. */
+// GLOBAL: ABH 0x7163774
+float g_unk7163774[16];
+
+// GLOBAL: ABH 0x71637b4
+float g_unk71637B4;
+
+// GLOBAL: ABH 0x71637b8
+float g_unk71637B8;
+
 
 /* Debug view switches; bit 0x20 outlines the picked actor. */
 // GLOBAL: ABH 0x71637d0
@@ -210,6 +256,10 @@ int g_gameMode;
 /* Bit per completed level (1, 2, 4, 8; 0x10 final). */
 // GLOBAL: ABH 0x71638b8
 unsigned int g_levelsDone;
+/* g_missionTime when the boss camera started. */
+// GLOBAL: ABH 0x71638c0
+int g_bossCamTime;
+
 
 // GLOBAL: ABH 0x71638d4
 void *g_memPool;

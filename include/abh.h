@@ -912,6 +912,17 @@ extern int g_unk7163814;
 extern int g_unk7163904;
 extern int g_settingsReset;
 extern unsigned int g_auditFrames;
+extern int g_freeCam;                   /* 0x71633E8 */
+extern float g_seekFrame;               /* 0x7163578 */
+extern float g_viewMatrixInv[16];       /* 0x71635FC */
+extern float g_unk716367C[16];
+extern float g_focalX, g_focalY;        /* 0x716373C */
+extern float g_screenCX, g_screenCY;    /* 0x7163744 */
+extern float g_fov;                     /* 0x7163754 */
+extern float g_tanHalfFov;              /* 0x7163770 */
+extern float g_unk7163774[16];
+extern float g_unk71637B4, g_unk71637B8;
+extern int g_bossCamTime;               /* 0x71638C0 */
 extern unsigned int g_upSeconds;
 extern unsigned int g_lastSave;
 extern unsigned int g_diskSerial;
@@ -1057,8 +1068,6 @@ char *Unk426DD0(int player);                     /* credit prompt text */
 char *Unk426ED0(int player);                     /* credits text */
 void  Unk48FD20(float x0, float y0, float x1, float y1, unsigned int color);  /* 2D line */
 int   Unk44AE00(float *v, float target, float step);   /* move v toward target, 1 when there */
-VEC3 *Unk489A10(VEC3 *world, VEC3 *screen);       /* world -> screen */
-void  Unk486D60(VEC3 *out);
 void  Unk48A480(void);                          /* MODEL_STATE.onAnimEnd */
 void  ModelDraw(int model);                     /* 0x48EC80 */
 
@@ -1118,7 +1127,6 @@ void  Unk481840(void);
 unsigned int Crc32(unsigned char *p, int len);
 void  HiscoreReset(void);
 void  HiscoreLoad(void);
-void  Unk4865A0(float *rect);
 void  Unk490380(float x0, float y0, float x1, float y1,
                 unsigned int c1, unsigned int c2, float alpha);
 void  Unk493010(int n, int x, int y);
@@ -1132,7 +1140,6 @@ void  Unk44B2B0(VEC3 *out, VEC3 *a, VEC3 *b);           /* cross product */
 void  Unk44C3F0(VEC3 *v, float *m, VEC3 *out);
 void  Unk44D840(float *m, VEC3 *ang, VEC3 *pos, float *scale);
 void  Unk44FEC0(VEC3 *ang, VEC3 *dir);
-void  Unk489930(VEC3 *out, VEC3 *in);
 
 /* Called from scene.c; names and return types provisional. */
 void  Unk42F430(SCENE_REC *rec, float *color);
@@ -1177,10 +1184,6 @@ void  Unk45DAC0(int n);
 void  Unk45E950(int n, int flags);
 int   TextDrawMarkup(char *text, int n, float x, float y);
 void  TextMeasureMarkup(char *text, float *w, float *h);   /* text size */
-void  Unk486060(int n);
-void  Unk486600(float f);
-void  Unk486C50(float frame);
-void  Unk487060(int a, int b);
 void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
                 float x1, float y1, float u1, float v1);
 
@@ -1258,12 +1261,6 @@ void  Unk43C420(void);
 void  Unk43C4E0(void);
 void  Unk43C5A0(void);
 void  Unk43CB10(char **data, int *count, int arg);
-void  Unk4866A0(float x);
-void  Unk486AD0(int x);
-void  Unk486B20(void);
-void  Unk486B60(void);
-void  Unk486BB0(float x);
-float Unk486CE0(void);
 void  Unk492EC0(int arg);
 void  Unk492F90(float x);
 void  Unk492FD0(float x);
@@ -1273,7 +1270,6 @@ float TextWidth(int font, char *text);          /* 0x430C50 */
 void  TextDrawScaled(int font, char *text, float x, float y, float scale);  /* 0x430F90 */
 void  SetListenerGain(float gain);              /* 0x45E9B0 */
 void  SetMasterGain(float gain);                /* 0x45EC20 */
-void  Unk489B20(void);                          /* camera setup */
 void  Unk48F7C0(float x0, float y0, float x1, float y1, float x2, float y2,
                 unsigned int color);            /* filled triangle */
 void  Unk4904C0(float x0, float y0, float x1, float y1, unsigned int color,
@@ -1710,5 +1706,63 @@ void  Unk456A30(ACTOR *a);              /* onUpdate: follow ACTOR_INST.attach */
 int   Unk439A90(void);                  /* counts live creatures */
 void  Unk43BF50(ACTOR *a);              /* editor: pick */
 void  Unk43CBD0(int type);              /* editor: retype the picked actor */
+
+/* camera.c */
+extern int g_spawnUnk44, g_spawnUnk4C;  /* spawn.c: queued spawn record / placement type */
+void  CamLookMatrix(float *m, VEC3 *dir, VEC3 *up);
+void  BossCamStart(int id);
+void  BossCamGetRect(float *rect);
+void  CamSetFar(float f);
+void  CamSeek(float frame);
+float CamFovToFocal(float fov);
+float CamFocalToFovX(float focal);
+float CamFocalToFovY(float focal);
+void  CamShake(float amount);
+void  CamSetSpeed(int pct);
+void  CamStop(void);
+void  CamGo(void);
+void  CamAddTime(float dt);
+void  CamSetTime(float frame);
+float CamGetTime(void);
+float CamGetEnd(void);
+void  CamGetPos(VEC3 *out);
+float CamGetFov(void);
+void  CamGetVel(VEC3 *out);
+void  CamGetDir(VEC3 *out);
+void  CamGetUp(VEC3 *out);
+float CamGetSpeed(void);
+void  CamAlongDir(VEC3 *out, VEC3 *in);
+void  CamSetSpeedRamp(int pct, int frames);
+void  CamApplyShake(float *m);
+void  BossCamEnd(void);
+void  BossCamSkip(int unused);
+void  CamUpdate(void);
+void  CamReset(void);
+void  CamGameStart(int level);
+void  CamRestart(void);
+void  FreeCamMove(float dx, float dy, float dz);
+void  FreeCamRotate(float rx, float ry, float rz);
+void  FreeCamZoom(float f);
+void  FreeCamResetDir(void);
+void  CamSetFov(float fov);
+void  CamScreenToWorld(VEC3 *in, VEC3 *out);
+void  CamWorldToScreen(VEC3 *world, VEC3 *screen);
+void  CamSetupFixed(void);
+AI_CTRL *Unk404C20(ACTOR *a);          /* the actor's AI controller */
+int   Unk409D50(ACTOR *a);             /* boss activation, level 1 */
+int   Unk40D780(ACTOR *a);             /* boss activation, level 3 */
+int   Unk447450(ACTOR *a);             /* boss activation, level 2 */
+void  Unk42B360(void);
+void  Unk439A20(void);
+void  Unk444870(float prev, float frame);
+void  Unk4458E0(void);
+float Unk44B7E0(VEC3 *v);
+void  Unk44C920(VEC3 *axis, float angle, float *m);  /* rotation about an axis */
+void  Unk44CF60(float *m, VEC3 *t);    /* translation matrix */
+void  Unk44D360(float *m, VEC3 *ang);  /* rotation from Euler angles */
+void  Unk44DCE0(float *m);             /* invert in place */
+void  Unk44EC50(float *m, float *q);   /* matrix from quaternion */
+void  Unk44F080(float *q, float *m);   /* quaternion from matrix */
+float Unk44FA10(float lo, float hi);   /* random number in [lo, hi] */
 
 #endif /* ABH_H */

@@ -26,6 +26,7 @@ OBJECTS := \
 	bossbar \
 	settings \
 	menu \
+	camera \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).

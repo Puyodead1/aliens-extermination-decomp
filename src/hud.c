@@ -141,7 +141,7 @@ void PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos)
     e->active = 1;
     e->time = 0;
     e->type = type;
-    Unk489A10(pos, &e->from);
+    CamWorldToScreen(pos, &e->from);
     e->to.x = p->unk018;
     if (p->id)
         e->to.x -= 160.0f;

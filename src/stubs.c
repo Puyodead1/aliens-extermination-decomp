@@ -7,6 +7,12 @@
  */
 #include "abh.h"
 
+// STUB: ABH 0x404c20
+AI_CTRL *Unk404C20(ACTOR *a)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4050c0
 void AiSetState(AI_CTRL *ai, unsigned int state)
 {
@@ -86,6 +92,12 @@ void Unk409680(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x409d50
+int Unk409D50(ACTOR *a)
+{
+    return 0;
+}
+
 // STUB: ABH 0x40a970
 int Unk40A970(ACTOR *a)
 {
@@ -136,6 +148,12 @@ int Unk40D320(ACTOR *a, PLAYER *p, char *hit)
 // STUB: ABH 0x40d430
 void Unk40D430(ACTOR *a)
 {
+}
+
+// STUB: ABH 0x40d780
+int Unk40D780(ACTOR *a)
+{
+    return 0;
 }
 
 // STUB: ABH 0x40d9c0
@@ -558,6 +576,11 @@ void Unk42B200(int n)
 {
 }
 
+// STUB: ABH 0x42b360
+void Unk42B360(void)
+{
+}
+
 // STUB: ABH 0x42bef0
 void Unk42BEF0(int n)
 {
@@ -708,6 +731,11 @@ ACTOR *Unk4395F0(int id)
 
 // STUB: ABH 0x439910
 void ActorRemove(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x439a20
+void Unk439A20(void)
 {
 }
 
@@ -928,9 +956,25 @@ int Unk444780(VEC3 *pos, int light, float *m, float ground)
     return 0;
 }
 
+// STUB: ABH 0x444870
+void Unk444870(float prev, float frame)
+{
+}
+
 // STUB: ABH 0x444a30
 void FxSpawn(FX_DESC *fx)
 {
+}
+
+// STUB: ABH 0x4458e0
+void Unk4458E0(void)
+{
+}
+
+// STUB: ABH 0x447450
+int Unk447450(ACTOR *a)
+{
+    return 0;
 }
 
 // STUB: ABH 0x447f70
@@ -1025,6 +1069,12 @@ float VecLength(float *v)
     return 0;
 }
 
+// STUB: ABH 0x44b7e0
+float Unk44B7E0(VEC3 *v)
+{
+    return 0;
+}
+
 // STUB: ABH 0x44b8d0
 float VecDot(float *a, float *b)
 {
@@ -1081,8 +1131,23 @@ void Unk44C8A0(float *m, float x, float y, float z)
 {
 }
 
+// STUB: ABH 0x44c920
+void Unk44C920(VEC3 *axis, float angle, float *m)
+{
+}
+
 // STUB: ABH 0x44cea0
 void Unk44CEA0(float angle, float *m)
+{
+}
+
+// STUB: ABH 0x44cf60
+void Unk44CF60(float *m, VEC3 *t)
+{
+}
+
+// STUB: ABH 0x44d360
+void Unk44D360(float *m, VEC3 *ang)
 {
 }
 
@@ -1101,8 +1166,23 @@ void MatrixFromEuler(float *m, VEC3 *ang)
 {
 }
 
+// STUB: ABH 0x44dce0
+void Unk44DCE0(float *m)
+{
+}
+
 // STUB: ABH 0x44ea30
 void Unk44EA30(float *q, VEC3 *ang)
+{
+}
+
+// STUB: ABH 0x44ec50
+void Unk44EC50(float *m, float *q)
+{
+}
+
+// STUB: ABH 0x44f080
+void Unk44F080(float *q, float *m)
 {
 }
 
@@ -1114,6 +1194,12 @@ float FastSin(float x)
 
 // STUB: ABH 0x44f460
 float FastCos(float x)
+{
+    return 0;
+}
+
+// STUB: ABH 0x44fa10
+float Unk44FA10(float lo, float hi)
 {
     return 0;
 }
@@ -1420,83 +1506,6 @@ void SetMasterGain(float gain)
 
 // STUB: ABH 0x45f2d0
 void Unk45F2D0(int n)
-{
-}
-
-// STUB: ABH 0x486060
-void Unk486060(int n)
-{
-}
-
-// STUB: ABH 0x4865a0
-void Unk4865A0(float *rect)
-{
-}
-
-// STUB: ABH 0x486600
-void Unk486600(float f)
-{
-}
-
-// STUB: ABH 0x4866a0
-void Unk4866A0(float x)
-{
-}
-
-// STUB: ABH 0x486ad0
-void Unk486AD0(int x)
-{
-}
-
-// STUB: ABH 0x486b20
-void Unk486B20(void)
-{
-}
-
-// STUB: ABH 0x486b60
-void Unk486B60(void)
-{
-}
-
-// STUB: ABH 0x486bb0
-void Unk486BB0(float x)
-{
-}
-
-// STUB: ABH 0x486c50
-void Unk486C50(float frame)
-{
-}
-
-// STUB: ABH 0x486ce0
-float Unk486CE0(void)
-{
-    return 0;
-}
-
-// STUB: ABH 0x486d60
-void Unk486D60(VEC3 *out)
-{
-}
-
-// STUB: ABH 0x487060
-void Unk487060(int a, int b)
-{
-}
-
-// STUB: ABH 0x489930
-void Unk489930(VEC3 *out, VEC3 *in)
-{
-}
-
-// STUB: ABH 0x489a10
-VEC3 *Unk489A10(VEC3 *world, VEC3 *screen)
-{
-    return screen;
-}
-
-// STUB: ABH 0x489b20
-void Unk489B20(void)
 {
 }
 

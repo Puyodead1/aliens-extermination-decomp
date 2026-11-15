@@ -181,7 +181,7 @@ int PickupToss(int type, int unused, VEC3 pos)
     a->onUpdate = PickupUpdate;
     a->onTouch = PickupTouch;
     a->onInit = PickupInit;
-    Unk486D60(&target);
+    CamGetPos(&target);
     dir.x = target.x - a->pos.x;
     dir.y = 0;
     dir.z = target.z - a->pos.z;
@@ -215,7 +215,7 @@ int PickupTossForward(int type, int unused, VEC3 pos)
     a->onUpdate = PickupUpdate;
     a->onTouch = PickupTouch;
     a->onInit = PickupInit;
-    Unk486D60(&target);
+    CamGetPos(&target);
     dir.x = target.x - a->pos.x * 0.5;
     dir.y = 0;
     dir.z = -1.0f;
