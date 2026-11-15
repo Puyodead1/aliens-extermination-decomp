@@ -393,9 +393,9 @@ void DragonDie(ACTOR *a)
     SoundUnqueue(0xF);
     SoundPlay3D(0x5B, 0xB, 0, 1.0f, 1.0f, g_listenerPos);
     if (!g_drEscortDead[0])
-        Unk40CFC0(g_drEscorts[0], &g_drEscorts[0]->pos, 0);
+        DbursterBurst(g_drEscorts[0], &g_drEscorts[0]->pos, 0);
     if (!g_drEscortDead[1])
-        Unk40CFC0(g_drEscorts[1], &g_drEscorts[1]->pos, 0);
+        DbursterBurst(g_drEscorts[1], &g_drEscorts[1]->pos, 0);
 }
 
 // FUNCTION: ABH 0x40e100

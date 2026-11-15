@@ -1644,10 +1644,6 @@ int   Unk40AAD0(ACTOR *a);
 int   Unk40AE90(ACTOR *a, VEC3 *p, float radius);
 int   Unk40B320(ACTOR *a, PLAYER *p, char *hit);
 void  Unk40C510(ACTOR *a);
-int   Unk40CD80(ACTOR *a);
-int   Unk40CE40(ACTOR *a, PLAYER *p, HIT *hit);
-int   Unk40D320(ACTOR *a, PLAYER *p, char *hit);
-void  Unk40D430(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -3165,6 +3161,16 @@ int   DragonEscortIn(ACTOR *a);
 int   DragonUpdate(ACTOR *a);
 int   DragonDrawHud(ACTOR *a);
 int   DragonDrop(VEC3 pos);
-int   Unk40CFC0(ACTOR *a, VEC3 *dir, int quiet);
+
+/* dburster.c */
+QANIM *DbursterAnimFind(int id);
+int   DbursterInit(ACTOR *a);
+int   DbursterShot(ACTOR *a, PLAYER *p, HIT *hit);
+int   DbursterDie(ACTOR *a);
+int   DbursterNop(ACTOR *a);
+void  DbursterBurst(ACTOR *a, VEC3 *dir, int quiet);
+int   DbursterHitTest(ACTOR *a, VEC3 *p, float radius);
+int   DbursterTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   DbursterUpdate(ACTOR *a);
 
 #endif /* ABH_H */

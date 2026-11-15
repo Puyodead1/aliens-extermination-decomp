@@ -256,34 +256,3 @@ int Unk40C3A0(ACTOR *a)
 void Unk40C510(ACTOR *a)
 {
 }
-
-// STUB: ABH 0x40cd80
-int Unk40CD80(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x40ce40
-int Unk40CE40(ACTOR *a, PLAYER *p, HIT *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x40cfc0
-int Unk40CFC0(ACTOR *a, VEC3 *dir, int quiet)
-{
-    return 0;
-}
-
-// STUB: ABH 0x40d320
-int Unk40D320(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x40d430
-void Unk40D430(ACTOR *a)
-{
-}
-
-

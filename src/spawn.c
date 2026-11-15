@@ -454,10 +454,10 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SkinAttachShadow(body, 0x25);
         break;
     case 0x1000F:
-        a->onTouch = Unk40D320;
-        a->onUpdate = Unk40D430;
-        a->onInit = Unk40CD80;
-        a->onShot = Unk40CE40;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))DbursterTouch;
+        a->onUpdate = (void (*)(ACTOR *))DbursterUpdate;
+        a->onInit = DbursterInit;
+        a->onShot = DbursterShot;
         SkinAttachShadow(body, 0x2A);
         break;
     case 0x1000D:
@@ -1606,10 +1606,10 @@ ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body)
 
     switch (def->type) {
     case 0x1000F:
-        a->onTouch = Unk40D320;
-        a->onUpdate = Unk40D430;
-        a->onInit = Unk40CD80;
-        a->onShot = Unk40CE40;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))DbursterTouch;
+        a->onUpdate = (void (*)(ACTOR *))DbursterUpdate;
+        a->onInit = DbursterInit;
+        a->onShot = DbursterShot;
         SkinAttachShadow(b, 0x2A);
         break;
     case 0x40000:
