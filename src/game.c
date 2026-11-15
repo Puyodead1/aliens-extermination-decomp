@@ -432,6 +432,10 @@ int g_unk7163A3C;
 // GLOBAL: ABH 0x7163a40
 int g_unk7163A40;
 
+/* High score tables, the image of hstd.dat (hiscore.c). */
+// GLOBAL: ABH 0x7163a44
+HSTD g_hstd;
+
 /* Operator menu message (menu.c) and the frames left to show it. */
 // GLOBAL: ABH 0x7163e44
 char g_menuMsg[256];

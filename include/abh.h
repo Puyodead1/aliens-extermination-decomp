@@ -121,7 +121,7 @@ typedef struct PLAYER {
     int state;                      /* 0x004: PLAYER_* */
     struct INPUT_STATE *control;    /* 0x008 */
     unsigned int color;            /* 0x00C: 0xAA00 player 1, 0xAA0000 player 2 */
-    int unk010;
+    int nameDone;                   /* 0x010: high-score initials entered */
     char name[4];                   /* 0x014: high-score initials */
     float unk018;
     float unk01C;                   /* 0x01C: 1 / -1 (side of the screen) */
@@ -140,10 +140,10 @@ typedef struct PLAYER {
     int unk050;
     int tally[20];                  /* 0x054: [0] warriors, [1] eggs, [2] face huggers, [3] marines hit, [18] powerups */
     int unk0A4;
-    int unk0A8;
-    int unk0AC;
-    int unk0B0;
-    int unk0B4;
+    int kills;                      /* 0x0A8: high score body count */
+    int damage;                     /* 0x0AC: high score damage */
+    int missionTime;                /* 0x0B0: frames, for the high scores */
+    int levels;                     /* 0x0B4: level bits completed */
     int unk0B8;
     int unk0BC;
     int unk0C0;
@@ -1197,8 +1197,6 @@ void  AudPlayerFinish(int player);
 void  AudPlayerStats(int player);
 void  Unk481840(void);
 unsigned int Crc32(unsigned char *p, int len);
-void  HiscoreReset(void);
-void  HiscoreLoad(void);
 
 /* Called from rocket.c; names and return types provisional. */
 int   Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move);       /* hit test */
@@ -2282,5 +2280,55 @@ void  Special46(void);
 void  Special40(void);
 void  Unk431CA0(int n);                 /* stub */
 int   Unk420050(ACTOR *a);              /* stub */
+
+
+/* ---- hiscore.c (0x43EFD0..0x440F3F) ------------------------------------ */
+typedef struct HSENTRY {
+    int score;
+    char name[4];
+} HSENTRY;
+
+/* hstd.dat, 0x400 bytes; the checksum covers the five tables. */
+typedef struct HSTD {
+    HSENTRY scores[5][10];
+    char unk190[0x370 - 0x190];
+    unsigned int crc;               /* 0x370 */
+    char unk374[0x400 - 0x374];
+} HSTD;
+
+/* One high score category, 0x5C bytes. */
+typedef struct HSCAT {
+    int table;                      /* 0x00: index in g_hstd.scores */
+    char title[0x40];               /* 0x04 */
+    int unk44;
+    int unk48;
+    int rank[2];                    /* 0x4C: place reached by player 1/2, -1 none */
+    int shown[2];                   /* 0x54: places highlighted on the page */
+} HSCAT;
+
+extern HSTD g_hstd;                     /* 0x7163A44, game block */
+extern HSCAT g_hsCats[5];
+extern IMAGE g_statsBack;               /* hud.c */
+void  HsCensor(char *name);
+void  HsNextPage(void);
+void  HsDrawPage(void);
+int   HsInsertHigh(HSENTRY *tab, PLAYER *p, int score);
+int   HsInsertLow(HSENTRY *tab, PLAYER *p, int score);
+int   HsQualify(HSCAT *c, PLAYER *p1, PLAYER *p2);
+int   HsCheck(void);
+int   HsFindEntry(void);
+void  HsStartEntry(void);
+void  HsBegin(void);
+void  HsAccept(void);
+void  HsEnd(void);
+void  HsUpdate(int dt);
+char  HsLetterAt(float x, float y);
+int   HsInput(void);
+void  HsDrawEntry(void);
+void  HiscoreReset(void);
+void  HiscoreLoad(void);
+void  HiscoreSave(void);
+void  Unk430920(int font, char c, float x, float y, float scale, unsigned int color);   /* stub */
+void  Unk424600(void);                  /* stub */
 
 #endif /* ABH_H */

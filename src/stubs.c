@@ -656,6 +656,11 @@ void Unk4243F0(unsigned int level)
 {
 }
 
+// STUB: ABH 0x424600
+void Unk424600(void)
+{
+}
+
 // STUB: ABH 0x424920
 void Unk424920(void)
 {
@@ -917,6 +922,11 @@ void Unk430580(unsigned int color)
 float Unk4306D0(int font, char c, float x, float y)
 {
     return 0;
+}
+
+// STUB: ABH 0x430920
+void Unk430920(int font, char c, float x, float y, float scale, unsigned int color)
+{
 }
 
 // STUB: ABH 0x430c50
@@ -1228,15 +1238,5 @@ void Unk43DE50(PLAYER *p)
 
 // STUB: ABH 0x43dee0
 void Unk43DEE0(void)
-{
-}
-
-// STUB: ABH 0x440ab0
-void HiscoreReset(void)
-{
-}
-
-// STUB: ABH 0x440d20
-void HiscoreLoad(void)
 {
 }

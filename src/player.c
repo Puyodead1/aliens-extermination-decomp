@@ -62,10 +62,10 @@ void PlayerResetStats(PLAYER *p)
 void PlayerResetSession(PLAYER *p)
 {
     p->score = 0;
-    p->unk0A8 = 0;
-    p->unk0B0 = 0;
-    p->unk0AC = 0;
-    p->unk0B4 = 0;
+    p->kills = 0;
+    p->missionTime = 0;
+    p->damage = 0;
+    p->levels = 0;
     PlayerResetStats(p);
     memset(p->statsSession, 0, sizeof(p->statsSession));
     p->credits = 0;
@@ -167,7 +167,7 @@ void PlayerResetName(PLAYER *p)
     p->name[1] = 'A';
     p->name[2] = 'A';
     p->name[3] = 0;
-    p->unk010 = 0;
+    p->nameDone = 0;
     p->cursor.x = 400.0f;
     p->cursor.y = 300.0f;
     p->cursor.z = 0;
