@@ -2594,6 +2594,13 @@ void  FlameLights(void);
 void  FlameFire(PLAYER *p);
 void  FlameAddFuel(PLAYER *p);
 int   Unk427470(PLAYER *p, HIT *hit, VEC3 *origin, VEC3 *dir);   /* traces a shot ray into hit; nonzero if it hit */
-void  Unk433E40(VEC3 *pos, float scale);   /* fire ring */
+
+/* firering.c */
+extern IMAGE g_flameImages[42];   /* flame.c */
+void  FireRingInit(void);
+void  FireRingReset(void);
+void  FireRingUpdate(int frames);
+void  FireRingDraw(void);
+void  FireRingAdd(VEC3 *pos, float scale);
 
 #endif /* ABH_H */

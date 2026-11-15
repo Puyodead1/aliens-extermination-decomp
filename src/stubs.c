@@ -1071,8 +1071,3 @@ BLAST *Unk4335D0(VEC3 *pos, float radius, float damage, PLAYER *owner)
 {
     return 0;
 }
-
-// STUB: ABH 0x433e40
-void Unk433E40(VEC3 *pos, float scale)
-{
-}

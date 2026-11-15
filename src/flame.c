@@ -5,7 +5,7 @@
  * one animation frame older than the one before. The chain is drawn as
  * flame sprites (flame.tga, 42 frames) spaced along a curve through every
  * three particles, it lights the scene at both ends, and the far end sets
- * alight (onTouch) what it reaches and leaves fire rings (0x433E40).
+ * alight (onTouch) what it reaches and leaves fire rings (firering.c).
  *
  * Original object boundaries: functions 0x433FB0..0x43540F, .data
  * 0x528EF8..0x5296D7 (the sprite frames), bss 0x69FE460..0x69FF05F, data
@@ -372,7 +372,7 @@ void FlameStep(FLAME *f)
                 }
             }
             if (g_unk7162424 % 3 == 0 && p->active && i == 29)
-                Unk433E40(&p->pos, 1.0f);
+                FireRingAdd(&p->pos, 1.0f);
             if (p->active) {
                 p->pos.x += p->vel.x;
                 p->pos.y += p->vel.y;
