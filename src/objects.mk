@@ -4,6 +4,7 @@
 OBJECTS := \
 	game \
 	effects \
+	blood \
 	trail \
 	blast \
 	firering \

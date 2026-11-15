@@ -2579,8 +2579,7 @@ PIECE *PieceAdd(int n, VEC3 *pos, VEC3 *ang, MODEL *model, int flags);
 PIECE *PieceSpawn(int n, VEC3 *pos, VEC3 *ang, int type, int flags);
 PIECE *PieceFromMatrix(float *m, MODEL *model, int flags);
 void  PieceFling(PIECE *p, MATRIX m);   /* random fling in m's frame */
-void  Unk432320(VEC3 *pos, VEC3 *vel, float *rgb, float *range);   /* smoke puff */
-extern float g_unk520E88[4], g_unk520E98[4], g_unk520EC8[4], g_unk520ED8[4];   /* smoke colours, owner unknown */
+extern float g_unk520E88[4], g_unk520E98[4], g_unk520EC8[4], g_unk520ED8[4];   /* blood colour and spread pairs */
 
 /* flame.c */
 void  FlameInit(void);
@@ -2638,9 +2637,16 @@ void  FillScreen(unsigned int color);
 void  VisionUpdate(void);
 void  VisionDraw(void);
 void  VisionSet(int tex);
-void  Unk431D00(void);   /* blood */
-void  Unk431DC0(void);
-void  Unk431E50(void);
-void  Unk4320D0(void);
+
+
+/* blood.c */
+void  BloodInit(void);
+void  BloodReset(void);
+void  BloodUpdate(void);
+void  BloodDraw(void);
+void  BloodAdd(VEC3 *pos, VEC3 *vel, float *rgb, float *range);
+void  BloodBurst(VEC3 *pos, VEC3 *vel, float speed, float *rgb, float *range);
+void  BloodTest(void);
+int   Unk42A4B0(VEC3 *pos, VEC3 *vel);    /* pos + vel crosses the near plane */
 
 #endif /* ABH_H */

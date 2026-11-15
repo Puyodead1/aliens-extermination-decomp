@@ -2,16 +2,16 @@
  * piece.c - model pieces: chunks of a broken prop, a hierarchy mesh or the
  * queen's hide flung out as whole models that tumble, fall, bounce off the
  * scenery (losing half their speed each time) and vanish after ten
- * bounces, on stopping or below y -200. Pieces can trail acid or white
- * smoke. Up to 64 pieces in a ring.
+ * bounces, on stopping or below y -200. Pieces can trail drops (blood.c)
+ * of yellow-green acid or white. Up to 64 pieces in a ring.
  *
  * Original object boundaries: functions 0x435410..0x435EDF, bss
  * 0x69FB320..0x69FE45F. Driven from effects.c.
  */
 #include "abh.h"
 
-#define PIECE_ACID      1           /* trails yellow-green smoke */
-#define PIECE_SMOKE     2           /* trails white smoke */
+#define PIECE_ACID      1           /* trails yellow-green acid drops */
+#define PIECE_SMOKE     2           /* trails white drops */
 
 /* A piece, 0xA4 bytes. */
 struct PIECE {
@@ -95,9 +95,9 @@ void PieceUpdate(void)
                 }
             } else {
                 if (p->flags & PIECE_ACID)
-                    Unk432320(&p->pos, &g_unkA05728, g_unk520E88, g_unk520E98);
+                    BloodAdd(&p->pos, &g_unkA05728, g_unk520E88, g_unk520E98);
                 if (p->flags & PIECE_SMOKE)
-                    Unk432320(&p->pos, &g_unkA05728, g_unk520EC8, g_unk520ED8);
+                    BloodAdd(&p->pos, &g_unkA05728, g_unk520EC8, g_unk520ED8);
                 p->pos.x += p->vel.x;
                 p->pos.y += p->vel.y;
                 p->pos.z += p->vel.z;

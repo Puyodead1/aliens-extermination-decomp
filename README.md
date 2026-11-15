@@ -16,6 +16,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
 | effects.c (0x4312B0..0x431CFF) | 17 | 100 % |
+| blood.c (0x431D00..0x43284F) | 8 | 100 % |
 | trail.c (0x432850..0x432DFF) | 7 | 100 % |
 | blast.c (0x432E00..0x43379F) | 5 | 100 % |
 | firering.c (0x4337A0..0x433FAF) | 5 | 100 % |
@@ -72,7 +73,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,075 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,083 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

@@ -35,7 +35,7 @@ void EffectsInit(void)
 {
     PfxInit();
     PieceInit();
-    Unk431D00();
+    BloodInit();
     SprayInit();
     TrailInit();
     BlastInit();
@@ -67,7 +67,7 @@ void EffectsDraw(void)
     SetOrtho();
     MuzzleDraw();
     SetPerspective();
-    Unk4320D0();
+    BloodDraw();
     SprayDraw();
     TrailDraw();
     PfxDraw();
@@ -85,7 +85,7 @@ void EffectsUpdate(int frames)
     TvUpdate(frames);
     FlameUpdate();
     FireRingUpdate(frames);
-    Unk431E50();
+    BloodUpdate();
     SprayUpdate();
     TrailUpdate();
 }
@@ -95,7 +95,7 @@ int EffectsReset(void)
 {
     g_flashAlpha = 0;
     PieceReset();
-    Unk431DC0();
+    BloodReset();
     SprayReset();
     TrailReset();
     BlastReset();

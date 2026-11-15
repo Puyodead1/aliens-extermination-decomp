@@ -790,6 +790,12 @@ void Unk428460(BODY *body, float radius)
 {
 }
 
+// STUB: ABH 0x42a4b0
+int Unk42A4B0(VEC3 *pos, VEC3 *vel)
+{
+    return 0;
+}
+
 // STUB: ABH 0x42a580
 int Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move)
 {
@@ -1013,30 +1019,5 @@ void Unk430E80(int font, char *text, float x, float y)
 
 // STUB: ABH 0x430f90
 void TextDrawScaled(int font, char *text, float x, float y, float scale)
-{
-}
-
-// STUB: ABH 0x431d00
-void Unk431D00(void)
-{
-}
-
-// STUB: ABH 0x431dc0
-void Unk431DC0(void)
-{
-}
-
-// STUB: ABH 0x431e50
-void Unk431E50(void)
-{
-}
-
-// STUB: ABH 0x4320d0
-void Unk4320D0(void)
-{
-}
-
-// STUB: ABH 0x432320
-void Unk432320(VEC3 *pos, VEC3 *vel, float *rgb, float *range)
 {
 }
