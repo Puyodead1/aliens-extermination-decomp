@@ -568,42 +568,12 @@ void Unk41E2D0(ACTOR *a)
 {
 }
 
-// STUB: ABH 0x41ec00
-int Unk41EC00(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41ecf0
-int Unk41ECF0(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41ee00
-int Unk41EE00(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41ee70
-void Unk41EE70(ACTOR *a)
+// STUB: ABH 0x4086e0
+void Unk4086E0(ACTOR *a, VEC3 *pos, VEC3 *dir)
 {
 }
 
-// STUB: ABH 0x41f210
-int Unk41F210(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41f3a0
-int Unk41F3A0(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x41f890
-void Unk41F890(ACTOR *a)
+// STUB: ABH 0x408820
+void Unk408820(ACTOR *a, VEC3 *pos, VEC3 *dir)
 {
 }

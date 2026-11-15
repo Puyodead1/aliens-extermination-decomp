@@ -439,10 +439,10 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SkinAttachShadow(body, 0x15);
         break;
     case 0x1000B:
-        a->onEffect = Unk41ECF0;
-        a->onTouch = Unk41EE00;
-        a->onUpdate = Unk41EE70;
-        a->onInit = Unk41EC00;
+        a->onEffect = UtilLightEffect;
+        a->onTouch = UtilLightTouch;
+        a->onUpdate = UtilLightUpdate;
+        a->onInit = UtilLightInit;
         SkinAttachShadow(body, 0x17);
         break;
     case 0x1000C:
@@ -469,9 +469,9 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SkinAttachShadow(body, 0x35);
         break;
     case 0x10012:
-        a->onTouch = Unk41F3A0;
-        a->onUpdate = Unk41F890;
-        a->onInit = Unk41F210;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))VictimTouch;
+        a->onUpdate = VictimUpdate;
+        a->onInit = VictimInit;
         a->onShot = NULL;
         break;
     case 0x40004:

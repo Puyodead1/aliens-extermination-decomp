@@ -1677,13 +1677,6 @@ int   Unk41C810(ACTOR *a);
 int   Unk41CF40(ACTOR *a, VEC3 *p, float radius);
 int   Unk41D0E0(ACTOR *a, PLAYER *p, char *hit);
 void  Unk41E2D0(ACTOR *a);
-int   Unk41EC00(ACTOR *a);
-int   Unk41ECF0(ACTOR *a);
-int   Unk41EE00(ACTOR *a, PLAYER *p, char *hit);
-void  Unk41EE70(ACTOR *a);
-int   Unk41F210(ACTOR *a);
-int   Unk41F3A0(ACTOR *a, PLAYER *p, char *hit);
-void  Unk41F890(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -2996,5 +2989,28 @@ int   Unk404CB0(ACTOR *a, int n);             /* script goto: opcode n of defPar
 int   Unk404DB0(ACTOR *a);                    /* moves along the leap */
 void  Unk406360(ACTOR *a, float start, float end);
 int   Unk406C70(ACTOR *a);                    /* advances the animation */
+
+
+/* utility_light.c */
+int   UtilLightInit(ACTOR *a);
+int   UtilLightOff(ACTOR *a);
+int   UtilLightEffect(ACTOR *a);
+int   UtilLightTouch(ACTOR *a, PLAYER *p, char *hit);   /* shot out */
+int   UtilLightUpdate(ACTOR *a);
+
+/* victim.c */
+extern QANIM g_victimAnims[3];
+int   VictimBurst(ACTOR *a);                /* the chestburster comes out */
+int   VictimShot(ACTOR *a);
+QANIM *VictimAnimFind(int id);
+int   VictimInit(ACTOR *a);
+int   VictimDeathDone(ACTOR *a);
+int   VictimDraw(ACTOR *a);
+int   VictimTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   VictimScript(ACTOR *a);
+int   VictimUpdate(ACTOR *a);
+void  Unk4086E0(ACTOR *a, VEC3 *pos, VEC3 *dir);  /* launch a chestburster */
+void  Unk408820(ACTOR *a, VEC3 *pos, VEC3 *dir);
+extern float g_unk520EA8[4], g_unk520EB8[4];      /* blood colour and spread (game.c) */
 
 #endif /* ABH_H */
