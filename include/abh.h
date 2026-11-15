@@ -106,7 +106,7 @@ typedef struct PLAYER {
     float unk048;
     int timer;                      /* 0x04C: frames (60 per second) */
     int unk050;
-    int unk054[20];
+    int tally[20];                  /* 0x054: [0] warriors, [1] eggs, [2] face huggers, [3] marines hit, [18] powerups */
     int unk0A4;
     int unk0A8;
     int unk0AC;
@@ -143,8 +143,8 @@ typedef struct PLAYER {
 } PLAYER;
 
 #define PLAYER_IDLE     1
-#define PLAYER_PLAYING  2
-#define PLAYER_DEAD     4
+#define PLAYER_JOINED   2
+#define PLAYER_PLAYING  4
 #define PLAYER_CONTINUE 8
 #define PLAYER_GAMEOVER 16
 
@@ -267,6 +267,10 @@ typedef struct BODY {
     AI_CTRL ai;                     /* 0x0B0 */
     char unk164[0x25C - 0x164];
     int texId;                      /* 0x25C: replacement texture */
+    char unk260[0x274 - 0x260];
+    VEC3 radarPos;                  /* 0x274: blip position (hud.c) */
+    float radarAlpha;               /* 0x280 */
+    int radarInside;                /* 0x284: inside the sweep last frame */
 } BODY;
 
 /* Result of a shot hitting a creature. */
@@ -570,7 +574,19 @@ extern ACTOR *g_unk716345C;             /* actor picked in the debug view */
 extern float g_unk71636FC[16];          /* camera rotation (editor placement) */
 extern int g_unk71635A0;
 extern int g_unk71637D0;                /* frame counter (blinking, text cycling) */
-extern float g_unk716363C[16];          /* culling view matrix */
+extern float g_unk716363C[16];
+extern float g_unk71636BC[16];
+extern float g_radarHeading[10];
+extern int g_radarAhead;
+extern int g_missionTime;
+extern int g_unkA0A594;
+extern unsigned int g_unk7163818;
+extern float g_unk7163808;
+extern float g_unk716380C;
+extern float g_unk7163810;
+extern int g_unk71638C4;
+extern int g_unk71638C8;
+extern unsigned int g_unk71638F0;          /* culling view matrix */
 extern int g_unk7163920;
 extern SKIN *g_skinTab;                 /* 0x716392C */
 extern int g_skinCount;                 /* 0x7163930 */
@@ -699,6 +715,22 @@ void  FormatThousands(char *dst, int value, char sep);
 void  HudHealth(PLAYER *p);
 void  HudCursor(PLAYER *p);
 void  HudAmmo(PLAYER *p);
+void  HudRadar(void);
+int   HudDraw(void);
+float Unk4306D0(int font, char c, float x, float y); /* draws a glyph, returns its advance */
+float Unk430D80(int font, char c);              /* glyph advance */
+void  Unk45E8B0(int a, int b);
+void  HudGameOver(void);
+void  HudFadeOut(void);
+void  HudStatsSkip(PLAYER *p);
+void  HudStats(void);
+void  Unk4319A0(unsigned int color);              /* full screen overlay */
+void  Unk424920(void);
+void  Unk426380(void);
+ACTOR *Unk439470(void);                         /* boss actor of the current stage */
+float Unk45EB60(void);                          /* listener gain */
+void  Unk45F2D0(int n);                          /* sound source debug */
+void  Unk491490(IMAGE *img, float x, float y, float angle, float *out, unsigned int color, float scale);  /* rotated image */
 void  Unk48F5D0(float x0, float y0, float x1, float y1, unsigned int color);  /* filled rect */
 void  Unk490B40(float fill, float x, float y, float phase, unsigned int color, float dir);  /* health bar */
 char *Unk426DD0(int player);                     /* credit prompt text */
@@ -792,8 +824,8 @@ void  Unk45D8D0(int n, int m);
 void  Unk45D950(int id, int n);
 void  Unk45DAC0(int n);
 void  Unk45E950(int n, int flags);
-int   Unk47E120(char *text, int n, float x, float y);
-void  Unk47E500(char *text, float *w, float *h);   /* text size */
+int   TextDrawMarkup(char *text, int n, float x, float y);
+void  TextMeasureMarkup(char *text, float *w, float *h);   /* text size */
 void  Unk486060(int n);
 void  Unk486600(float f);
 void  Unk486C50(float frame);
@@ -858,8 +890,8 @@ void  SpriteDrawScaled(int id, float x, float y, float scale, unsigned int color
 void  SpriteDrawColor(int id, float x, float y, unsigned int color);
 void  SpriteDrawColor379(int id, float x, float y, unsigned int color);
 void  SpriteDrawDir(int id, float x, float y, unsigned int color, float dir);
-void  SpriteDrawRot(int id, float x, float y, float angle, float scale, unsigned int color);
-void  SpriteDrawRot46(int id, float x, float y, float angle, float scale, unsigned int color);
+void  SpriteDrawRot(int id, float x, float y, unsigned int color, float angle, float scale);
+void  SpriteDrawRot46(int id, float x, float y, unsigned int color, float angle, float scale);
 void  Unk44CEA0(float angle, float *m);            /* rotation about z */
 void  Unk44C8A0(float *m, float x, float y, float z);   /* scale */
 void  Unk490940(int tex, float x0, float y0, float u0, float v0,
@@ -904,7 +936,7 @@ void PlayerRejoin(PLAYER *p);
 int  PlayerCanAct(int id);
 int  PlayerMaskIsSet(int id);
 int  PlayersMaskCount(void);
-void PlayerSetDead(PLAYER *p);
+void PlayerSetPlaying(PLAYER *p);
 
 /* ---- pickup.c (0x464E50..0x465E06) ----------------------------------- */
 int  PickupInit(ACTOR *a);

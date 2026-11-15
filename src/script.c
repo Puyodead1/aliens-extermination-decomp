@@ -265,7 +265,7 @@ void MessageDraw(void)
             if (elapsed >= m->duration - 120)
                 m->done = 1;
         } else {
-            Unk47E500(m->text, &w, &h);
+            TextMeasureMarkup(m->text, &w, &h);
             x = 400.0f + m->x - w / 2.0f;
             y = 300.0f + m->y - h / 2.0f;
             Unk490380(x - b, y - b, x + w + b, y + h + b * 2, 0xff00, 0xb0000000, 2.0f);
@@ -276,9 +276,9 @@ void MessageDraw(void)
                 SpriteDraw(0x2b, 400.0f, y + h + b * 2);
             if (m->unk20) {
                 elapsed = (TimerMicroseconds() - m->start) / 16666;
-                if (Unk47E120(m->text, elapsed, x, y))
+                if (TextDrawMarkup(m->text, elapsed, x, y))
                     m->done = 1;
-            } else if (Unk47E120(m->text, g_msgTimer, x, y))
+            } else if (TextDrawMarkup(m->text, g_msgTimer, x, y))
                 m->done = 1;
         }
     } else

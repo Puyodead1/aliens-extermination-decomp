@@ -71,6 +71,50 @@ int g_unk7162420;
 // GLOBAL: ABH 0x7163820
 int g_unk7163820;
 
+// GLOBAL: ABH 0x71636bc
+float g_unk71636BC[16];
+
+/* Sound volumes shown by the debug overlay. */
+// GLOBAL: ABH 0x7163808
+float g_unk7163808;
+
+// GLOBAL: ABH 0x716380c
+float g_unk716380C;
+
+// GLOBAL: ABH 0x7163810
+float g_unk7163810;
+
+/* Threat pedal hint: shown while >= 0, frames shown. */
+// GLOBAL: ABH 0x71638c4
+int g_unk71638C4;
+
+// GLOBAL: ABH 0x71638c8
+int g_unk71638C8;
+
+/* Frames the MISSION COMPLETE text has shown. */
+// GLOBAL: ABH 0x71638f0
+unsigned int g_unk71638F0;
+
+/* Camera heading of the last 10 frames; the radar shows the oldest. */
+// GLOBAL: ABH 0x71637dc
+float g_radarHeading[10];
+
+/* Blips in front on the radar (never set: they are all behind). */
+// GLOBAL: ABH 0xa0a590
+int g_radarAhead;
+
+/* Set while the typing sound of the markup text plays. */
+// GLOBAL: ABH 0xa0a594
+int g_unkA0A594;
+
+/* Frames since the mission started. */
+// GLOBAL: ABH 0x71638bc
+int g_missionTime;
+
+/* Player colour used by the 'i'/'j' markup codes. */
+// GLOBAL: ABH 0x7163818
+unsigned int g_unk7163818;
+
 // GLOBAL: ABH 0x7162424
 unsigned int g_unk7162424;
 

@@ -45,15 +45,15 @@ void SelectStart(void)
     SoundPlay3D(0x40, 0xb, 0, 1.0f, 1.0f, g_listenerPos);
     if (g_levelsDone == 0xf) {
         for (i = 0; i < g_numPlayers; i++) {
-            if (g_players[i].state == PLAYER_PLAYING)
-                PlayerSetDead(&g_players[i]);
+            if (g_players[i].state == PLAYER_JOINED)
+                PlayerSetPlaying(&g_players[i]);
         }
         Unk4243F0(0x10);
         return;
     }
     if (g_levelsDone == 0x1f) {
         for (i = 0; i < g_numPlayers; i++) {
-            if (g_players[i].state == PLAYER_DEAD) {
+            if (g_players[i].state == PLAYER_PLAYING) {
                 Unk481610(i);
                 Unk4814D0(i);
             }
@@ -66,8 +66,8 @@ void SelectStart(void)
     if (SettingGet(0x1a)) {
         g_levelsDone |= 0xc;
         for (i = 0; i < g_numPlayers; i++) {
-            if (g_players[i].state == PLAYER_PLAYING)
-                PlayerSetDead(&g_players[i]);
+            if (g_players[i].state == PLAYER_JOINED)
+                PlayerSetPlaying(&g_players[i]);
         }
         if (!(g_levelsDone & 1))
             Unk4243F0(1);
@@ -79,8 +79,8 @@ void SelectStart(void)
         Unk423A00(0x4000);
     } else {
         for (i = 0; i < g_numPlayers; i++) {
-            if (g_players[i].state == PLAYER_PLAYING)
-                PlayerSetDead(&g_players[i]);
+            if (g_players[i].state == PLAYER_JOINED)
+                PlayerSetPlaying(&g_players[i]);
         }
         if (!(g_levelsDone & 1))
             Unk4243F0(1);
@@ -279,7 +279,7 @@ void SelectDraw(void)
         }
         for (i = 0; i < g_numPlayers; i++) {
             p = &g_players[i];
-            if (p->state == PLAYER_DEAD)
+            if (p->state == PLAYER_PLAYING)
                 SpriteDrawColor(1, p->cursor.x, p->cursor.y, p->color3);
         }
         secs = t / 60 + 1;

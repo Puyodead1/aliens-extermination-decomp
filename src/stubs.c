@@ -508,6 +508,16 @@ void Unk4243F0(unsigned int level)
 {
 }
 
+// STUB: ABH 0x424920
+void Unk424920(void)
+{
+}
+
+// STUB: ABH 0x426380
+void Unk426380(void)
+{
+}
+
 // STUB: ABH 0x4266e0
 int Unk4266E0(ACTOR *a, PLAYER *p, char *hit)
 {
@@ -615,8 +625,25 @@ void Unk430580(unsigned int color)
 {
 }
 
+// STUB: ABH 0x4306d0
+float Unk4306D0(int font, char c, float x, float y)
+{
+    return 0;
+}
+
+// STUB: ABH 0x430d80
+float Unk430D80(int font, char c)
+{
+    return 0;
+}
+
 // STUB: ABH 0x430e80
 void Unk430E80(int font, char *text, float x, float y)
+{
+}
+
+// STUB: ABH 0x4319a0
+void Unk4319A0(unsigned int color)
 {
 }
 
@@ -654,6 +681,12 @@ void Unk438640(VEC3 *pos, char *p)
 // STUB: ABH 0x4391b0
 void Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h, int n)
 {
+}
+
+// STUB: ABH 0x439470
+ACTOR *Unk439470(void)
+{
+    return 0;
 }
 
 // STUB: ABH 0x4395f0
@@ -1338,19 +1371,24 @@ void SoundPlay3D(int id, int channel, int flags, float volume, float pitch, VEC3
 {
 }
 
+// STUB: ABH 0x45e8b0
+void Unk45E8B0(int a, int b)
+{
+}
+
 // STUB: ABH 0x45e950
 void Unk45E950(int n, int flags)
 {
 }
 
-// STUB: ABH 0x47e120
-int Unk47E120(char *text, int n, float x, float y)
+// STUB: ABH 0x45eb60
+float Unk45EB60(void)
 {
     return 0;
 }
 
-// STUB: ABH 0x47e500
-void Unk47E500(char *text, float *w, float *h)
+// STUB: ABH 0x45f2d0
+void Unk45F2D0(int n)
 {
 }
 
@@ -1545,6 +1583,11 @@ void Unk490940(int tex, float x0, float y0, float u0, float v0, float x1, float 
 
 // STUB: ABH 0x490b40
 void Unk490B40(float fill, float x, float y, float phase, unsigned int color, float dir)
+{
+}
+
+// STUB: ABH 0x491490
+void Unk491490(IMAGE *img, float x, float y, float angle, float *out, unsigned int color, float scale)
 {
 }
 

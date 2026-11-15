@@ -46,7 +46,7 @@ void PlayerResetStats(PLAYER *p)
 
     p->unk050 = 0;
     for (i = 0; i < 20; i++)
-        p->unk054[i] = 0;
+        p->tally[i] = 0;
     memset(p->statsTotal, 0, sizeof(p->statsTotal));
     Unk43D9B0(p);
     p->guns[0].ammo = 99.0f;
@@ -111,12 +111,12 @@ void PlayerJoin(PLAYER *p)
     case PLAYER_CONTINUE:
         PlayerAddStats(p);
         break;
+    case PLAYER_JOINED:
     case PLAYER_PLAYING:
-    case PLAYER_DEAD:
         DebugPrintf("Player error");
         break;
     }
-    p->state = PLAYER_PLAYING;
+    p->state = PLAYER_JOINED;
     p->unk0B8 = 0;
     g_playerMask &= ~(1 << p->id);
     Unk43D9B0(p);
@@ -239,9 +239,9 @@ int PlayerCanAct(int id)
     if (PlayerMaskIsSet(id))
         return 0;
     if (!p->unk0B8) {
-        if (p->state == PLAYER_DEAD)
-            return 0;
         if (p->state == PLAYER_PLAYING)
+            return 0;
+        if (p->state == PLAYER_JOINED)
             return 0;
     }
     return 1;
@@ -268,7 +268,7 @@ int PlayersMaskCount(void)
 }
 
 // FUNCTION: ABH 0x464e10
-void PlayerSetDead(PLAYER *p)
+void PlayerSetPlaying(PLAYER *p)
 {
-    p->state = PLAYER_DEAD;
+    p->state = PLAYER_PLAYING;
 }

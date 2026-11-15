@@ -77,7 +77,7 @@ void SpriteDrawDir(int id, float x, float y, unsigned int color, float dir)
 }
 
 // FUNCTION: ABH 0x479da0
-void SpriteDrawRot(int id, float x, float y, float angle, float scale, unsigned int color)
+void SpriteDrawRot(int id, float x, float y, unsigned int color, float angle, float scale)
 {
     float mat[16];
     IMAGE *e;
@@ -92,7 +92,7 @@ void SpriteDrawRot(int id, float x, float y, float angle, float scale, unsigned 
 }
 
 // FUNCTION: ABH 0x479ec0
-void SpriteDrawRot46(int id, float x, float y, float angle, float scale, unsigned int color)
+void SpriteDrawRot46(int id, float x, float y, unsigned int color, float angle, float scale)
 {
     float mat[16];
     IMAGE *e;
