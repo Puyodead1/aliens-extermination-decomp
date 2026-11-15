@@ -71,6 +71,11 @@ typedef struct VEC3 {
     float x, y, z;
 } VEC3;
 
+/* A 4x4 matrix passed by value. */
+typedef struct MATRIX {
+    float m[16];
+} MATRIX;
+
 /* Pickup popup of a player (PLAYER+0x1BC, 4-entry ring, hud.c): flies
    from where the pickup was on screen to the player's HUD corner. */
 typedef struct POPUP {
@@ -208,12 +213,8 @@ typedef struct ACTOR_INST {
     unsigned int texFlags;          /* 0x3AC */
     int tex;                        /* 0x3B0 */
     int unk3B4;
-    int unk3B8;
-    float unk3BC;
-    float unk3C0;
-    float unk3C4;
-    float unk3C8;
-    float unk3CC;
+    VEC3 glowPos;                   /* 0x3B8: glow (onEffect) in prop space */
+    VEC3 glowColor;                 /* 0x3C4 */
     int unk3D0;                     /* 0x3D0: a type code (SpawnActor) */
     int unk3D4;
     int unk3D8;
@@ -1118,7 +1119,7 @@ void  Unk417AA0(ACTOR *a, float x, int n);
 int   Unk4181C0(ACTOR *a);
 void  Unk430580(unsigned int color);
 void  Unk430E80(int font, char *text, float x, float y);
-void  Unk435CD0(int n, VEC3 *pos, void *p, int type, int m);
+void  *Unk435CD0(int n, VEC3 *pos, void *p, int type, int m);  /* spawns a model piece */
 void  Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float size);
 void  Unk438640(VEC3 *pos, char *p);
 void  Unk44A9D0(ACTOR *a);
@@ -1200,10 +1201,10 @@ void  Unk442900(void);
 void  Unk4429B0(void);
 void  Unk442A60(void);
 void  Unk442B10(void);
-void  Unk452E60(int n);
-void  Unk4533F0(int n);
-void  Unk458500(int n);
-void  Unk459450(int n);
+void  Unk452E60(int id);                   /* prop.c */
+void  Unk4533F0(int id);                   /* prop.c */
+int   Unk458500(int id);                   /* prop.c */
+int   Unk459450(int id);                   /* prop.c */
 int   TextDrawMarkup(char *text, int n, float x, float y);
 void  TextMeasureMarkup(char *text, float *w, float *h);   /* text size */
 
@@ -1619,6 +1620,7 @@ int   Unk454CB0(ACTOR *a, PLAYER *p, char *hit);
 int   Unk457460(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45A110(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45A170(ACTOR *a, PLAYER *p, char *hit);
+int   Unk45AA80(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45B640(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45C140(ACTOR *a, PLAYER *p, char *hit);
 int   Unk45CD80(ACTOR *a, PLAYER *p, char *hit);
@@ -2081,5 +2083,17 @@ void  Unk44CD00(float ang, float *m);           /* rotation matrix */
 void  Unk44DC30(float *out, float *m);
 void  Unk450480(ACTOR_INST *inst, int id);
 void  Unk454EF0(ACTOR *a);
+int   Unk452810(ACTOR *a, PLAYER *p, char *hit);
+int   Unk452900(ACTOR *a);
+int   Unk4529A0(ACTOR *a);
+void  Unk452A30(ACTOR *a);
+int   Unk452A90(ACTOR *a);
+ACTOR *Unk439760(int id);              /* actor of record id, any kind */
+void  Unk412F50(ACTOR *a);
+void  Unk407E70(ACTOR *a);
+void  Unk4363D0(ACTOR *a);               /* burst into generic debris */
+ACTOR *Unk439880(ACTOR *a, int type);   /* child of a with that type */
+void  Unk41FDA0(ACTOR *a);               /* creature leaps at the camera */
+void  Unk435DE0(void *piece, MATRIX m);  /* random fling in m's frame */
 
 #endif /* ABH_H */

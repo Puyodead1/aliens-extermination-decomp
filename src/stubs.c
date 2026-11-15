@@ -901,8 +901,9 @@ void Unk435390(PLAYER *p)
 }
 
 // STUB: ABH 0x435cd0
-void Unk435CD0(int n, VEC3 *pos, void *p, int type, int m)
+void *Unk435CD0(int n, VEC3 *pos, void *p, int type, int m)
 {
+    return NULL;
 }
 
 // STUB: ABH 0x437560
@@ -1518,32 +1519,6 @@ void Unk452020(int type, int tex1, int tex2)
 {
 }
 
-// STUB: ABH 0x452b90
-void Unk452B90(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x452c60
-void Unk452C60(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x452d20
-int Unk452D20(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x452e60
-void Unk452E60(int n)
-{
-}
-
-// STUB: ABH 0x4533f0
-void Unk4533F0(int n)
-{
-}
-
 // STUB: ABH 0x453480
 int Unk453480(ACTOR *a, PLAYER *p, char *hit)
 {
@@ -1592,52 +1567,6 @@ int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
     return 0;
 }
 
-// STUB: ABH 0x457460
-int Unk457460(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x458500
-void Unk458500(int n)
-{
-}
-
-// STUB: ABH 0x459450
-void Unk459450(int n)
-{
-}
-
-// STUB: ABH 0x45a110
-int Unk45A110(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x45a170
-int Unk45A170(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x45b640
-int Unk45B640(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x45c140
-int Unk45C140(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x45cd80
-int Unk45CD80(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
 // STUB: ABH 0x437710
 int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
 {
@@ -1667,5 +1596,42 @@ void Unk450480(ACTOR_INST *inst, int id)
 
 // STUB: ABH 0x454ef0
 void Unk454EF0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x4363d0
+void Unk4363D0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x439880
+ACTOR *Unk439880(ACTOR *a, int type)
+{
+    return 0;
+}
+
+// STUB: ABH 0x41fda0
+void Unk41FDA0(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x435de0
+void Unk435DE0(void *piece, MATRIX m)
+{
+}
+
+// STUB: ABH 0x439760
+ACTOR *Unk439760(int id)
+{
+    return 0;
+}
+
+// STUB: ABH 0x412f50
+void Unk412F50(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x407e70
+void Unk407E70(ACTOR *a)
 {
 }

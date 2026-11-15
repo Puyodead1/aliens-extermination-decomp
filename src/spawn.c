@@ -541,12 +541,12 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
     case 0x20022:
         a->onEffect = Unk452D20;
         inst = &a->inst;
-        inst->unk3B8 = 0;
-        inst->unk3BC = -1.1f;
-        inst->unk3C0 = 0.0f;
-        inst->unk3C4 = 0.9f;
-        inst->unk3C8 = 0.9f;
-        inst->unk3CC = 1.0f;
+        inst->glowPos.x = 0;
+        inst->glowPos.y = -1.1f;
+        inst->glowPos.z = 0.0f;
+        inst->glowColor.x = 0.9f;
+        inst->glowColor.y = 0.9f;
+        inst->glowColor.z = 1.0f;
         inst->unk3D0 = 0x20047;
         a->health = 0.1f;
         a->onTouch = Unk4545A0;
@@ -554,12 +554,12 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
     case 0x2002D:
         a->onEffect = Unk452D20;
         inst = &a->inst;
-        inst->unk3B8 = 0;
-        inst->unk3BC = 0.2f;
-        inst->unk3C0 = 0.1f;
-        inst->unk3C4 = 0.9f;
-        inst->unk3C8 = 0.9f;
-        inst->unk3CC = 0.5f;
+        inst->glowPos.x = 0;
+        inst->glowPos.y = 0.2f;
+        inst->glowPos.z = 0.1f;
+        inst->glowColor.x = 0.9f;
+        inst->glowColor.y = 0.9f;
+        inst->glowColor.z = 0.5f;
         inst->unk3D0 = 0x20049;
         a->health = 0.1f;
         a->onTouch = Unk4545A0;
