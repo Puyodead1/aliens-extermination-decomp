@@ -433,9 +433,9 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         }
         break;
     case 0x10008:
-        a->onTouch = Unk413410;
-        a->onUpdate = Unk413530;
-        a->onInit = Unk413330;
+        a->onTouch = HoseTouch;
+        a->onUpdate = (void (*)(ACTOR *))HoseUpdate;
+        a->onInit = HoseInit;
         SkinAttachShadow(body, 0x15);
         break;
     case 0x1000B:

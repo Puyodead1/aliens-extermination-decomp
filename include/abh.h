@@ -1667,9 +1667,6 @@ int   Unk412AA0(ACTOR *a);
 int   Unk412B30(ACTOR *a, VEC3 *p, float radius);
 int   Unk412D00(ACTOR *a, PLAYER *p, char *hit);
 void  Unk412FC0(ACTOR *a);
-int   Unk413330(ACTOR *a);
-int   Unk413410(ACTOR *a, PLAYER *p, char *hit);
-void  Unk413530(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -3133,5 +3130,11 @@ int   HuggyLand(ACTOR *a);
 int   HuggyInTube(ACTOR *a);
 int   HuggyScript(ACTOR *a);
 int   HuggyUpdate(ACTOR *a);
+
+/* hose.c */
+int   HoseInit(ACTOR *a);
+int   HoseDie(ACTOR *a);
+int   HoseTouch(ACTOR *a, PLAYER *p, char *hit);
+int   HoseUpdate(ACTOR *a);
 
 #endif /* ABH_H */
