@@ -375,7 +375,7 @@ void LightFrame(void)
             a->onEffect(a);
         a = ActorNext(a);
     }
-    Unk432E00();
+    BlastLights();
     FlameLights();
     for (i = 0; i < g_lightCount; i++) {
         l = &g_lightList[i];

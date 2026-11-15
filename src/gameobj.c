@@ -115,7 +115,7 @@ ACTOR *ActorById(int id)
 
 /* A blast (or the like) at pos: every actor that can be hit tests it. */
 // FUNCTION: ABH 0x439670
-void ActorHitTestAll(VEC3 *pos, PLAYER *owner, float radius)
+void ActorHitTestAll(VEC3 *pos, float radius, PLAYER *owner)
 {
     ACTOR *a;
 

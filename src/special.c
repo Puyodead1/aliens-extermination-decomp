@@ -59,14 +59,14 @@ void Special0(void)
     v.x = 41.0f;
     v.y = 1.1f;
     v.z = 74.6f;
-    Unk4335D0(&v, 5.0f, 1.0f, 0);
+    BlastAdd(&v, 5.0f, 1.0f, 0);
     SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, v);
     for (i = 0; i < 10; i++) {
         v.x = 41.0f;
         v.y = RandF(2.3f);
         v.z = RandF(3.0f) + 73.3f;
-        b = Unk4335D0(&v, 1.0f, 0.0f, 0);
-        b->unk0C -= i;
+        b = BlastAdd(&v, 1.0f, 0.0f, 0);
+        b->frame -= i;
     }
     SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, v);
 }

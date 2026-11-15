@@ -1060,14 +1060,3 @@ void Unk431CA0(int n)
 void Unk432320(VEC3 *pos, VEC3 *vel, float *rgb, float *range)
 {
 }
-
-// STUB: ABH 0x432e00
-void Unk432E00(void)
-{
-}
-
-// STUB: ABH 0x4335d0
-BLAST *Unk4335D0(VEC3 *pos, float radius, float damage, PLAYER *owner)
-{
-    return 0;
-}

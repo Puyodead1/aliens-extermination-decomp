@@ -495,7 +495,7 @@ int Unk4545A0(ACTOR *a, PLAYER *p, char *hit)
         Unk419020(p, 5);
         a->state = 4;
         a->onEffect = NULL;
-        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
         InstSetModel(inst, inst->unk3D0);
         a = ActorChild(a, 0x2000e);
@@ -528,7 +528,7 @@ int Unk454800(ACTOR *a, PLAYER *p, char *hit)
         Unk419020(p, 5);
         a->state = 4;
         a->onEffect = NULL;
-        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(4) + 0x28, -1, 0, 1.0f, 1.0f, a->pos);
         Unk431370(a);
     }
@@ -551,7 +551,7 @@ int Unk454970(ACTOR *a, PLAYER *p, char *hit)
         Unk419020(p, 5);
         a->state = 4;
         a->onEffect = NULL;
-        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(4) + 0x28, -1, 0, 1.0f, 1.0f, a->pos);
         InstSetModel(inst, inst->unk3D0);
         Unk431370(a);
@@ -600,14 +600,14 @@ int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
     old = a->health;
     a->health = a->health - 0.2f;
     if (old > 0.5f && a->health <= 0.5f) {
-        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
         InstSetModel(inst, inst->unk3D0);
     }
     if (a->health <= 0.0f) {
         Unk419020(p, 5);
         a->state = 4;
         a->onEffect = NULL;
-        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
         InstSetModel(inst, inst->unk3D4);
     }
@@ -818,7 +818,7 @@ int Unk454EF0(ACTOR *a)
     at.y = at.y + 0.5;
     a->state = 4;
     a->onEffect = NULL;
-    Unk4335D0(&at, 3.0f, 1.0f, a->owner);
+    BlastAdd(&at, 3.0f, 1.0f, a->owner);
     SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
     InstSetModel(inst, inst->unk3D0);
     return 0;
@@ -929,7 +929,7 @@ int PropTouchDamage(ACTOR *a, PLAYER *p, char *hit)
         Unk419020(p, 5);
         a->state = 4;
         a->onEffect = NULL;
-        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        BlastAdd(HIT_POS(hit), 3.0f, 1.0f, p);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
         InstSetModel(inst, inst->unk3D0);
     }
@@ -1177,7 +1177,7 @@ int PropHitExplode(ACTOR *a, VEC3 *p, float radius)
         a->health = 0.0f;
         a->state = 4;
         a->onEffect = NULL;
-        Unk4335D0(&a->pos, 3.0f, 1.0f, a->owner);
+        BlastAdd(&a->pos, 3.0f, 1.0f, a->owner);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
         ActorRemove(a);
         return 1;
@@ -1200,7 +1200,7 @@ int PropHitBreak(ACTOR *a, VEC3 *p, float radius)
         a->health = 0.0f;
         a->state = 4;
         a->onEffect = NULL;
-        Unk4335D0(&a->pos, 3.0f, 1.0f, a->owner);
+        BlastAdd(&a->pos, 3.0f, 1.0f, a->owner);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
         InstSetModel(inst, inst->unk3D0);
         return 1;

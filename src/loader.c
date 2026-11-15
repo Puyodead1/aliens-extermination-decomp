@@ -508,8 +508,8 @@ int LoaderExplode(ACTOR *a)
 
     body = a->body;
     for (i = 0; i < 30; i++) {
-        blast = Unk4335D0((VEC3 *)&body->skel->bones[i][12], 1.0f, 0, NULL);
-        blast->unk0C -= i * 2;
+        blast = BlastAdd((VEC3 *)&body->skel->bones[i][12], 1.0f, 0, NULL);
+        blast->frame -= i * 2;
     }
     return 0;
 }
@@ -557,7 +557,7 @@ int LoaderDamage(ACTOR *a, VEC3 *pos, float damage, float armorDamage)
         LoaderExplode(a);
         CamStop();
     } else if (armorHit && g_ldArmor > 0.0f && (g_ldArmor -= armorDamage) <= 0.0f) {
-        Unk4335D0(pos, 1.0f, 0, NULL);
+        BlastAdd(pos, 1.0f, 0, NULL);
         at.x = pos->x;
         at.y = pos->y;
         at.z = pos->z;
@@ -789,7 +789,7 @@ int LoaderCrateTouch(ACTOR *a, PLAYER *p, char *hit)
     PfxPlayHitOn(2, a, (HIT *)hit, inst, &a->pos);
     SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
     if ((g_ldCrateHealth -= 0.15f / g_ldSpeed) <= 0.0f) {
-        Unk4335D0(&a->pos, 1.0f, 1.0f, NULL);
+        BlastAdd(&a->pos, 1.0f, 1.0f, NULL);
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
         ActorRemove(a);
     }
@@ -808,7 +808,7 @@ int LoaderCrateUpdate(ACTOR *a)
     if (g_ldThrown) {
         PropMatrix(a);
         if (VecDist(&a->pos, &cam) < 1.0f) {
-            Unk4335D0(&a->pos, 1.0f, 1.0f, NULL);
+            BlastAdd(&a->pos, 1.0f, 1.0f, NULL);
             SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
             a->unk040 = Unk4181C0(a);
             Unk417AA0(a, 2.0f, 6);

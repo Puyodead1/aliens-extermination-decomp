@@ -520,12 +520,19 @@ typedef struct LIGHT {
 #define LIGHT_TIMED  0x0800         /* goes off after life */
 #define LIGHT_PATH   0x1000         /* runs along the camera path */
 
-/* Explosion returned by Unk4335D0. */
+/* Explosion (blast.c), 0x34 bytes. */
 typedef struct BLAST {
-    char unk00[0x0C];
-    int unk0C;                      /* 0x0C: lowered to delay it */
-    char unk10[0x2C - 0x10];
-    int unk2C;
+    VEC3 pos;                       /* 0x00 */
+    int frame;                      /* 0x0C: sprite frame; set negative to delay the start */
+    float size;                     /* 0x10 */
+    float damage;                   /* 0x14 */
+    unsigned int rgb;               /* 0x18 */
+    int alpha;                      /* 0x1C */
+    int active;                     /* 0x20 */
+    int pending;                    /* 0x24: damage test still to come */
+    int lit;                        /* 0x28: lights the scene */
+    int instant;                    /* 0x2C: damage test on the first frame, not frame 20 */
+    PLAYER *owner;                  /* 0x30 */
 } BLAST;
 
 /* Scene file record (scene.c), 0x50 bytes. */
@@ -1235,7 +1242,6 @@ unsigned int Crc32(unsigned char *p, int len);
 
 /* Called from rocket.c; names and return types provisional. */
 int   Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move);       /* hit test */
-BLAST *Unk4335D0(VEC3 *pos, float radius, float damage, PLAYER *owner);
 void  MatRotateInv(VEC3 *v, float *m, VEC3 *out);
 void  MatFromAnglesPosScale(float *m, VEC3 *ang, VEC3 *pos, float *scale);
 void  DirToAngles(VEC3 *ang, VEC3 *dir);
@@ -2253,7 +2259,6 @@ void  LightSort(VEC3 *pos);
 
 /* Not yet matched: used by light.c. */
 void  Unk42F1E0(VEC3 *pos, float size, VEC3 *color);   /* debug sphere */
-void  Unk432E00(void);
 
 
 /* ---- special.c (0x440F40..0x443DAF) ------------------------------------ */
@@ -2447,7 +2452,7 @@ void  Unk439440(void);
 ACTOR *ActorBoss(void);                         /* boss of the current stage */
 void  ActorCheck(ACTOR *a);
 ACTOR *ActorById(int id);                       /* actor spawned from record id */
-void  ActorHitTestAll(VEC3 *pos, PLAYER *owner, float radius);
+void  ActorHitTestAll(VEC3 *pos, float radius, PLAYER *owner);
 void  Unk439720(int a, int b);
 ACTOR *ActorById2(int id);
 void  ActorCallType(unsigned int type);
@@ -2612,5 +2617,12 @@ void  TrailUpdate(void);
 void  TrailDraw(void);
 void  TrailRemoveActor(ACTOR *a);
 void  TrailStart(ACTOR *a, float *m, VEC3 *offset);
+
+/* blast.c */
+void  BlastLights(void);
+void  BlastInit(void);
+void  BlastReset(void);
+void  BlastDraw(void);
+BLAST *BlastAdd(VEC3 *pos, float radius, float damage, PLAYER *owner);
 
 #endif /* ABH_H */

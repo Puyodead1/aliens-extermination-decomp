@@ -4,6 +4,7 @@
 OBJECTS := \
 	game \
 	trail \
+	blast \
 	firering \
 	flame \
 	piece \

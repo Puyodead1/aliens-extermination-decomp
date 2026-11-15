@@ -116,8 +116,8 @@ int GrenadeUpdate(ACTOR *a)
 
     PropMatrix(a);
     if (a->age > 150.0 || a->unk194 >= 1 || GrenadeHit(a)) {
-        b = Unk4335D0(&a->pos, 3.0f, 1.0f, a->owner);
-        b->unk2C = 1;
+        b = BlastAdd(&a->pos, 3.0f, 1.0f, a->owner);
+        b->instant = 1;
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
         ActorRemove(a);
     }

@@ -139,7 +139,7 @@ void TvShot(HIT *hit)
     tv = (TV *)hit->actor;
     TvRemove(tv);
     SoundPlay3D(Unk4977F0(4) + 0x28, -1, 0, 1.0f, 1.0f, tv->center);
-    Unk4335D0(&tv->center, 1.0f, 0.0f, 0);
+    BlastAdd(&tv->center, 1.0f, 0.0f, 0);
 }
 
 /* Shortens the shot to the nearest screen it passes through. */

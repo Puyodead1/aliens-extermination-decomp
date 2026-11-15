@@ -127,8 +127,8 @@ int RocketUpdate(ACTOR *a)
     Bezier3(&a->bez[0], &a->bez[1], &a->bez[2], &a->bez[3], a->bezT, &a->pos);
     a->bezT += a->bezStep;
     if (a->bezT > 1.0f) {
-        blast = Unk4335D0(&a->pos, 3.0f, 1.0f, a->owner);
-        blast->unk2C = 1;
+        blast = BlastAdd(&a->pos, 3.0f, 1.0f, a->owner);
+        blast->instant = 1;
         SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
         ActorRemove(a);
         return 0;
