@@ -77,17 +77,17 @@ void ModelRecStream(MODEL_REC *r)
             r->stage = 3;
             return;
         }
-        fload_open(r->tex1, &r->model.load);
-        r->model.load.buf = TexUnkData();
+        fload_open(r->tex1, &r->load);
+        r->load.buf = TexUnkData();
         r->stage++;
         break;
     case 1:
-        fload_partial(&r->model.load, 4000);
-        if (r->model.load.state == FLOAD_DONE)
+        fload_partial(&r->load, 4000);
+        if (r->load.state == FLOAD_DONE)
             r->stage++;
         break;
     case 2:
-        TexFromTga((unsigned char *)r->model.load.buf, r->tex1Id, 0);
+        TexFromTga((unsigned char *)r->load.buf, r->tex1Id, 0);
         r->stage++;
         break;
     case 3:
@@ -103,31 +103,31 @@ void ModelRecStream(MODEL_REC *r)
             r->stage = 6;
             return;
         }
-        fload_open(r->tex2, &r->model.load);
-        r->model.load.buf = TexUnkData();
+        fload_open(r->tex2, &r->load);
+        r->load.buf = TexUnkData();
         r->stage++;
         break;
     case 4:
-        fload_partial(&r->model.load, 4000);
-        if (r->model.load.state == FLOAD_DONE)
+        fload_partial(&r->load, 4000);
+        if (r->load.state == FLOAD_DONE)
             r->stage++;
         break;
     case 5:
-        TexFromTga((unsigned char *)r->model.load.buf, r->tex2Id, 0);
+        TexFromTga((unsigned char *)r->load.buf, r->tex2Id, 0);
         r->stage++;
         break;
     case 6:
-        fload_open(r->file, &r->model.load);
-        r->model.load.buf = PoolAlloc(g_memPool, r->model.load.size);
+        fload_open(r->file, &r->load);
+        r->load.buf = PoolAlloc(g_memPool, r->load.size);
         r->stage++;
         break;
     case 7:
-        fload_partial(&r->model.load, 4000);
-        if (r->model.load.state == FLOAD_DONE)
+        fload_partial(&r->load, 4000);
+        if (r->load.state == FLOAD_DONE)
             r->stage++;
         break;
     case 8:
-        ModelParse(r->model.load.buf, &r->model, r->tex1Id, r->tex2Id, r->flags);
+        ModelParse(r->load.buf, &r->model, r->tex1Id, r->tex2Id, r->flags);
         if (r->flags & 1)
             ModelCompile(&r->model);
         r->loaded = 1;

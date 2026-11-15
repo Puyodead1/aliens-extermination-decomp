@@ -161,7 +161,7 @@ typedef struct PLAYER {
     POPUP popups[4];                /* 0x1BC */
     VEC3 cursor;                    /* 0x27C: (400, 300) on the select screen */
     VEC3 gunPos;                    /* 0x288 */
-    char unk294[0x2A0 - 0x294];
+    VEC3 aimEnd;                    /* 0x294: far end of the shot ray */
     VEC3 aimDir;                    /* 0x2A0 */
     GUN guns[2];                    /* 0x2AC: [0] rifle, [1] flame unit */
     WEAPON weapon;                  /* 0x2FC */
@@ -213,10 +213,11 @@ typedef struct MODEL {
     void *unk38;
     int unk3C;                      /* 0x3C: count of 12-byte records */
     void *unk40;
-    char unk44[0x54 - 0x44];
+    char unk44[0x4C - 0x44];
+    float *matrix;                  /* 0x4C: node matrix of a hierarchy mesh (node index in the file) */
+    int visible;                    /* 0x50: hierarchy mesh shown */
     unsigned int color;             /* 0x54: RGBA, kC/xraycolor */
     char unk58[0x5C - 0x58];
-    FLOAD load;                     /* 0x5C: stepwise loading (ModelRecStep) */
 } MODEL;
 
 /* Model table entry (model.c), 0x14C bytes; the same layout as SKIN with
@@ -233,6 +234,7 @@ typedef struct MODEL_REC {
     int keep;                       /* 0xD4: survives a level change */
     int stage;                      /* 0xD8 */
     MODEL model;                    /* 0xDC */
+    FLOAD load;                     /* 0x138: stepwise loading (ModelRecStep) */
 } MODEL_REC;
 
 /* Per-type part of an actor (0x3E0 bytes at ACTOR+0x1E0). */
@@ -352,9 +354,12 @@ typedef struct BODY {
 
 /* Result of a shot hitting a creature. */
 typedef struct HIT {
-    char unk00[0x28];
+    char unk00[0x24];
+    struct ACTOR *actor;            /* 0x24: actor hit (hier.c) */
     int part;                       /* 0x28: BODY.parts index */
     VEC3 pos;                       /* 0x2C */
+    VEC3 normal;                    /* 0x38 */
+    char unk44[0x6C - 0x44];
 } HIT;
 
 /* Game object (enemies, pickups, ...). Only the fields used so far are
@@ -423,7 +428,7 @@ struct ACTOR {
     int unk1CC;
     float spin[2];                  /* 0x1D0 */
     BODY *body;                     /* 0x1D8 */
-    char unk1DC[0x1E0 - 0x1DC];
+    struct HIER *hier;              /* 0x1DC: hier.c objects */
     ACTOR_INST inst;                /* 0x1E0 */
     int  (*onInit)(ACTOR *a);       /* 0x5C0 */
     int unk5C4;
@@ -1888,7 +1893,6 @@ void  Unk4052C0(VEC3 *pos, VEC3 *eye, float angle, float *out);  /* billboard ma
 void  Unk405910(void);
 void  Unk424B90(void);
 void  Unk4312F0(void);
-void  Unk43DEE0(void);
 
 /* zio.c */
 extern unsigned int g_zioFrame;         /* 0x716242C */
@@ -2330,5 +2334,79 @@ void  HiscoreLoad(void);
 void  HiscoreSave(void);
 void  Unk430920(int font, char c, float x, float y, float scale, unsigned int color);   /* stub */
 void  Unk424600(void);                  /* stub */
+
+
+/* ---- hier.c (0x43DEE0..0x43EFCF) --------------------------------------- */
+
+/* One node of a hierarchy (0x98 bytes). */
+typedef struct HIER_NODE {
+    int unk00;
+    int parent;                     /* 0x04: index; node 0 hangs off the root */
+    char unk08[0x10 - 0x08];
+    VEC3 pos;                       /* 0x10 */
+    VEC3 ang;                       /* 0x1C */
+    char unk28[0x34 - 0x28];
+    VEC3 posOfs;                    /* 0x34: added to pos */
+    VEC3 angOfs;                    /* 0x40: added to ang */
+    char unk4C[0x58 - 0x4C];
+    float matrix[16];               /* 0x58: world matrix (HierPose) */
+} HIER_NODE;
+
+/* A hit mesh riding on one node (0x18 bytes). */
+typedef struct HIER_HIT {
+    int vertCount;                  /* 0x00 */
+    VEC3 *verts;                    /* 0x04 */
+    int triCount;                   /* 0x08 */
+    int *tris;                      /* 0x0C: three vertex indices each */
+    float *matrix;                  /* 0x10: node matrix (node index in the file) */
+    int enabled;                    /* 0x14 */
+} HIER_HIT;
+
+/* A loaded .mxh hierarchy: nodes, the meshes hung on them and hit meshes
+ * (0x4FC bytes). */
+typedef struct HIER {
+    float matrix[16];               /* 0x000: root, from the actor */
+    int id;                         /* 0x040: g_hiers index in the low byte */
+    int nodeCount;                  /* 0x044 */
+    int meshCount;                  /* 0x048 */
+    int hitCount;                   /* 0x04C */
+    HIER_NODE *nodes;               /* 0x050 */
+    MODEL *meshes;                  /* 0x054 */
+    HIER_HIT *hits;                 /* 0x058 */
+    char unk05C[0x1F0 - 0x5C];
+    char hitWork[0x4FC - 0x1F0];    /* 0x1F0: a hit mesh moved into place (Unk427960) */
+} HIER;
+
+/* Hierarchy table entry (0x5CC bytes). */
+typedef struct HIER_REC {
+    char file[0x40];                /* 0x00: .mxh */
+    char tex1[0x40];                /* 0x40 */
+    int tex1Id;                     /* 0x80 */
+    char tex2[0x40];                /* 0x84 */
+    int tex2Id;                     /* 0xC4 */
+    unsigned int flags;             /* 0xC8: vertex format and bind (ModelParse) */
+    int unkCC;
+    HIER hier;                      /* 0xD0: the master copy (HierCopy) */
+} HIER_REC;
+
+extern HIER_REC g_hiers[6];
+
+void  HierLoadAll(void);
+void  HierBindAll(int unused);
+void  HierCopy(HIER *h, int id);
+int   HierLoad(HIER *h, char *file, int tex1, int tex2, unsigned int flags);
+int   HierPose(ACTOR *a);
+int   HierDraw(ACTOR *a);
+int   HierDrawTinted(ACTOR *a);
+int   HierDrawXray(ACTOR *a, float *rect, int sel);
+void  HierSwap(ACTOR *a, int off, int on);
+int   HierBreak(ACTOR *a, int mesh, int hit);
+int   HierTouch(ACTOR *a, PLAYER *p, char *hit);
+int   HierHitTest(ACTOR *a, PLAYER *p, HIT *hit);
+void  HierDrawNodes(HIER *h);
+void  HierDrawHits(HIER *h);
+void  Unk427960(HIER_HIT *hh, float *m, char *work);    /* moves a hit mesh */
+int   Unk427A00(PLAYER *p, char *work, HIER_HIT *hh, VEC3 *dir, HIT *hit);  /* shot against a hit mesh */
+void  Unk42D330(HIER_HIT *hh, float *m);                /* debug lines of a hit mesh */
 
 #endif /* ABH_H */

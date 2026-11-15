@@ -736,6 +736,17 @@ void Unk427330(void)
 {
 }
 
+// STUB: ABH 0x427960
+void Unk427960(HIER_HIT *hh, float *m, char *work)
+{
+}
+
+// STUB: ABH 0x427a00
+int Unk427A00(PLAYER *p, char *work, HIER_HIT *hh, VEC3 *dir, HIT *hit)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4283d0
 void Unk4283D0(void)
 {
@@ -845,6 +856,11 @@ void Unk42D1C0(void)
 
 // STUB: ABH 0x42d210
 void Unk42D210(int n)
+{
+}
+
+// STUB: ABH 0x42d330
+void Unk42D330(HIER_HIT *hh, float *m)
 {
 }
 
@@ -1233,10 +1249,5 @@ void Unk43D9B0(PLAYER *p)
 
 // STUB: ABH 0x43de50
 void Unk43DE50(PLAYER *p)
-{
-}
-
-// STUB: ABH 0x43dee0
-void Unk43DEE0(void)
 {
 }

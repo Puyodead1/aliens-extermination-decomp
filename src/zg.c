@@ -386,7 +386,7 @@ void ZgLoadTextures(void)
     Unk424B90();
     Unk405910();
     Unk4312F0();
-    Unk43DEE0();
+    HierLoadAll();
     g_unk7163934 = 1;
     g_unk7163920 = 1;
 }
