@@ -54,16 +54,16 @@ void SelectStart(void)
     if (g_levelsDone == 0x1f) {
         for (i = 0; i < g_numPlayers; i++) {
             if (g_players[i].state == PLAYER_PLAYING) {
-                Unk481610(i);
-                Unk4814D0(i);
+                AudPlayerStats(i);
+                AudPlayerFinish(i);
             }
             PlayerSetGameOver(&g_players[i]);
         }
-        Unk480690(0xae, 1);
+        SettingAdd(SET_GAME_COMPLETED, 1);
         Unk496840(0x80);
         return;
     }
-    if (SettingGet(0x1a)) {
+    if (SettingGet(SET_GAME_VERSION)) {
         g_levelsDone |= 0xc;
         for (i = 0; i < g_numPlayers; i++) {
             if (g_players[i].state == PLAYER_JOINED)
@@ -73,7 +73,7 @@ void SelectStart(void)
             Unk4243F0(1);
         else if (!(g_levelsDone & 2))
             Unk4243F0(2);
-    } else if (SettingGet(0x19)) {
+    } else if (SettingGet(SET_SELECT_SCREEN)) {
         Unk493900(2);
         TexReload("selectscreen.tga", 0x381);
         Unk423A00(0x4000);

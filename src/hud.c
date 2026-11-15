@@ -347,7 +347,7 @@ void HudHealth(PLAYER *p)
     p->unk048 += g_unk7162420 * 0.02f * rate;
     if (p->unk048 >= 1.0f)
         p->unk048 = 0;
-    FormatThousands(g_tmpStr, p->unk040, ':');
+    FormatThousands(g_tmpStr, p->score, ':');
     Unk430E80(0x205, g_tmpStr, p->unk030, p->unk034 + 16.0f);
 }
 
@@ -967,7 +967,7 @@ void HudStats(void)
             y2 += lineH * 1.5f;
             n = t - line * 40;
             line++;
-            sprintf(g_tmpStr, "cSCORE %d", p->unk040);
+            sprintf(g_tmpStr, "cSCORE %d", p->score);
             TextDrawMarkup(g_tmpStr, n, i * 400 + x, y2);
             y2 += lineH * 1.5f;
             n = t - line * 40;

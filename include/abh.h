@@ -101,7 +101,7 @@ typedef struct PLAYER {
     float unk034;
     unsigned int color2;            /* 0x038 */
     unsigned int color3;            /* 0x03C */
-    int unk040;
+    int score;                      /* 0x040 */
     float unk044;
     float unk048;
     int timer;                      /* 0x04C: frames (60 per second) */
@@ -469,6 +469,274 @@ typedef struct BOSSBAR {
     float trail;                    /* 0x90: lagging armour value */
 } BOSSBAR;
 
+/* Operator adjustment or audit counter (settings.c), 0x78 bytes. */
+typedef struct SETTING {
+    int value;
+    int def;                        /* 0x04 */
+    int min;                        /* 0x08 */
+    int max;                        /* 0x0C */
+    char *(*format)(struct SETTING *s); /* 0x10: value as text */
+    char name[0x20];                /* 0x14 */
+    char help[0x40];                /* 0x34 */
+    float avg;                      /* 0x74: value per game, filled on demand */
+} SETTING;
+
+/* Header of ABH.ADJ (settings.c). */
+typedef struct ADJHEADER {
+    int magic;                      /* 'PMAD' */
+    int unk04;
+    unsigned int serial;            /* 0x08: volume serial of the disk */
+    unsigned int checksum;          /* 0x0C: CRC-32 of the values */
+    int size;                       /* 0x10: bytes of values */
+    int dirty;                      /* 0x14: values changed since the last save */
+    int unk18;
+    int unk1C;
+} ADJHEADER;
+
+enum {
+    SET_ADJ_FIRST,                       /* 0 0x00 */
+    SET_MASTER_VOLUME,                   /* 1 0x01 */
+    SET_ATTRACT_VOLUME,                  /* 2 0x02 */
+    SET_PLAY_ATTRACT_SOUNDS,             /* 3 0x03 */
+    SET_WATCHDOG,                        /* 4 0x04 */
+    SET_GAMMA,                           /* 5 0x05 */
+    SET_COIN_SLOT_1_UNITS,               /* 6 0x06 */
+    SET_COIN_SLOT_2_UNITS,               /* 7 0x07 */
+    SET_COIN_SLOT_3_UNITS,               /* 8 0x08 */
+    SET_COIN_SLOT_4_UNITS,               /* 9 0x09 */
+    SET_CREDITS_TO_START,                /* 10 0x0A */
+    SET_CREDITS_TO_CONTINUE,             /* 11 0x0B */
+    SET_MAXIMUM_CREDITS,                 /* 12 0x0C */
+    SET_FREE_PLAY,                       /* 13 0x0D */
+    SET_INSERT_COIN_MESSAGE,             /* 14 0x0E */
+    SET_TICKET_DISPENSER,                /* 15 0x0F */
+    SET_IDEAL_PAYOUT,                    /* 16 0x10 */
+    SET_TICKET_MINIMUM,                  /* 17 0x11 */
+    SET_DISPENSE_WHILE_PLAYING,          /* 18 0x12 */
+    SET_TICKET_MAXIMUM,                  /* 19 0x13 */
+    SET_MINIMUM_GAME_TIME,               /* 20 0x14 */
+    SET_MINIMUM_BOSS_FIGHT_TIME,         /* 21 0x15 */
+    SET_MINIMUM_RECOVERY_TIME,           /* 22 0x16 */
+    SET_CHESTBURSTER_BLOOD,              /* 23 0x17 */
+    SET_CHESTBURSTER_GORE,               /* 24 0x18 */
+    SET_SELECT_SCREEN,                   /* 25 0x19 */
+    SET_GAME_VERSION,                    /* 26 0x1A */
+    SET_CONTROLLER_TYPE,                 /* 27 0x1B */
+    SET_LETHALNESS,                      /* 28 0x1C */
+    SET_BOSS1_AGGRESSIVENESS,            /* 29 0x1D */
+    SET_BOSS1_HEARTINESS,                /* 30 0x1E */
+    SET_BOSS1_LETHALNESS,                /* 31 0x1F */
+    SET_GUN_OUTPUT_CONTROL,              /* 32 0x20 */
+    SET_GUN_INPUT_CONTROL,               /* 33 0x21 */
+    SET_GUN_KICKER,                      /* 34 0x22 */
+    SET_GUN_LED,                         /* 35 0x23 */
+    SET_P1_GUN_POWER,                    /* 36 0x24 */
+    SET_P2_GUN_POWER,                    /* 37 0x25 */
+    SET_GUN_BOARD_REVISION,              /* 38 0x26 */
+    SET_BOSS2_AGGRESSIVENESS,            /* 39 0x27 */
+    SET_BOSS2_HEARTINESS,                /* 40 0x28 */
+    SET_BOSS2_LETHALNESS,                /* 41 0x29 */
+    SET_BOSS3_AGGRESSIVENESS,            /* 42 0x2A */
+    SET_BOSS3_HEARTINESS,                /* 43 0x2B */
+    SET_BOSS3_LETHALNESS,                /* 44 0x2C */
+    SET_BOSS4_AGGRESSIVENESS,            /* 45 0x2D */
+    SET_BOSS4_HEARTINESS,                /* 46 0x2E */
+    SET_BOSS4_LETHALNESS,                /* 47 0x2F */
+    SET_1P_LAGTIME,                      /* 48 0x30 */
+    SET_L1_VERTEX_LIGHT,                 /* 49 0x31 */
+    SET_L1_DYNAMIC_LIGHT,                /* 50 0x32 */
+    SET_L1_CAMERA_LIGHT,                 /* 51 0x33 */
+    SET_L2_VERTEX_LIGHT,                 /* 52 0x34 */
+    SET_L2_DYNAMIC_LIGHT,                /* 53 0x35 */
+    SET_L2_CAMERA_LIGHT,                 /* 54 0x36 */
+    SET_L3_VERTEX_LIGHT,                 /* 55 0x37 */
+    SET_L3_DYNAMIC_LIGHT,                /* 56 0x38 */
+    SET_L3_CAMERA_LIGHT,                 /* 57 0x39 */
+    SET_L4_VERTEX_LIGHT,                 /* 58 0x3A */
+    SET_L4_DYNAMIC_LIGHT,                /* 59 0x3B */
+    SET_L4_CAMERA_LIGHT,                 /* 60 0x3C */
+    SET_ADJ_LAST,                        /* 61 0x3D */
+    SET_AUD_FIRST,                       /* 62 0x3E */
+    SET_COIN_1,                          /* 63 0x3F */
+    SET_COIN_2,                          /* 64 0x40 */
+    SET_COIN_3,                          /* 65 0x41 */
+    SET_COIN_4,                          /* 66 0x42 */
+    SET_PAID_CREDITS,                    /* 67 0x43 */
+    SET_UNSPENT_CREDITS,                 /* 68 0x44 */
+    SET_TOTAL_GAMES,                     /* 69 0x45 */
+    SET_PLAYER_1_STARTS,                 /* 70 0x46 */
+    SET_PLAYER_2_STARTS,                 /* 71 0x47 */
+    SET_PLAYER_3_STARTS,                 /* 72 0x48 */
+    SET_PLAYER_4_STARTS,                 /* 73 0x49 */
+    SET_PLAYER_1_FINISHES,               /* 74 0x4A */
+    SET_PLAYER_2_FINISHES,               /* 75 0x4B */
+    SET_PLAYER_3_FINISHES,               /* 76 0x4C */
+    SET_PLAYER_4_FINISHES,               /* 77 0x4D */
+    SET_PLAY_TIME,                       /* 78 0x4E */
+    SET_UP_TIME,                         /* 79 0x4F */
+    SET_1P_TIME,                         /* 80 0x50 */
+    SET_2P_TIME,                         /* 81 0x51 */
+    SET_3P_TIME,                         /* 82 0x52 */
+    SET_4P_TIME,                         /* 83 0x53 */
+    SET_AVERAGE_SCORE,                   /* 84 0x54 */
+    SET_TICKETS_WON,                     /* 85 0x55 */
+    SET_AVERAGE_TIX,                     /* 86 0x56 */
+    SET_TIX_DISPENSED_1,                 /* 87 0x57 */
+    SET_TIX_DISPENSED_2,                 /* 88 0x58 */
+    SET_TIX_DISPENSED_3,                 /* 89 0x59 */
+    SET_TIX_DISPENSED_4,                 /* 90 0x5A */
+    SET_HIGH_SCORE,                      /* 91 0x5B */
+    SET_HIGH_TICKET,                     /* 92 0x5C */
+    SET_INITIAL_STARTS,                  /* 93 0x5D */
+    SET_CONTINUE_01,                     /* 94 0x5E */
+    SET_CONTINUE_02,                     /* 95 0x5F */
+    SET_CONTINUE_03,                     /* 96 0x60 */
+    SET_CONTINUE_04,                     /* 97 0x61 */
+    SET_CONTINUE_05,                     /* 98 0x62 */
+    SET_CONTINUE_06,                     /* 99 0x63 */
+    SET_CONTINUE_07,                     /* 100 0x64 */
+    SET_CONTINUE_08,                     /* 101 0x65 */
+    SET_CONTINUE_09,                     /* 102 0x66 */
+    SET_CONTINUE_10,                     /* 103 0x67 */
+    SET_CONTINUE_11,                     /* 104 0x68 */
+    SET_CONTINUE_12,                     /* 105 0x69 */
+    SET_CONTINUE_13,                     /* 106 0x6A */
+    SET_CONTINUE_14,                     /* 107 0x6B */
+    SET_CONTINUE_15,                     /* 108 0x6C */
+    SET_CONTINUE_16,                     /* 109 0x6D */
+    SET_CONTINUE_17,                     /* 110 0x6E */
+    SET_CONTINUE_18,                     /* 111 0x6F */
+    SET_CONTINUE_19,                     /* 112 0x70 */
+    SET_CONTINUE_OVER_19,                /* 113 0x71 */
+    SET_AUD_CONTINUE_TOTAL,              /* 114 0x72 */
+    SET_AUD_CONTINUE_AVG,                /* 115 0x73 */
+    SET_TIME_0_20,                       /* 116 0x74 */
+    SET_TIME_0_40,                       /* 117 0x75 */
+    SET_TIME_1_00,                       /* 118 0x76 */
+    SET_TIME_1_20,                       /* 119 0x77 */
+    SET_TIME_1_40,                       /* 120 0x78 */
+    SET_TIME_2_00,                       /* 121 0x79 */
+    SET_TIME_2_20,                       /* 122 0x7A */
+    SET_TIME_2_40,                       /* 123 0x7B */
+    SET_TIME_3_00,                       /* 124 0x7C */
+    SET_TIME_3_20,                       /* 125 0x7D */
+    SET_TIME_3_40,                       /* 126 0x7E */
+    SET_TIME_4_00,                       /* 127 0x7F */
+    SET_TIME_4_20,                       /* 128 0x80 */
+    SET_TIME_4_40,                       /* 129 0x81 */
+    SET_TIME_5_00,                       /* 130 0x82 */
+    SET_TIME_5_20,                       /* 131 0x83 */
+    SET_TIME_5_40,                       /* 132 0x84 */
+    SET_TIME_6_00,                       /* 133 0x85 */
+    SET_TIME_6_20,                       /* 134 0x86 */
+    SET_TIME_6_40,                       /* 135 0x87 */
+    SET_TIME_7_00,                       /* 136 0x88 */
+    SET_TIME_7_20,                       /* 137 0x89 */
+    SET_TIME_7_40,                       /* 138 0x8A */
+    SET_TIME_8_00,                       /* 139 0x8B */
+    SET_TIME_8_20,                       /* 140 0x8C */
+    SET_TIME_8_40,                       /* 141 0x8D */
+    SET_TIME_9_00,                       /* 142 0x8E */
+    SET_TIME_9_20,                       /* 143 0x8F */
+    SET_TIME_9_40,                       /* 144 0x90 */
+    SET_TIME_10_00,                      /* 145 0x91 */
+    SET_TIME_OVER_10_00,                 /* 146 0x92 */
+    SET_INITIAL_START_AVG_TIME,          /* 147 0x93 */
+    SET_CONTINUE_START_AVG_TIME,         /* 148 0x94 */
+    SET_CONTINUE_PERCENTAGE,             /* 149 0x95 */
+    SET_LEVEL_1_START,                   /* 150 0x96 */
+    SET_LEVEL_1_FINISH,                  /* 151 0x97 */
+    SET_LEVEL_1_TIME,                    /* 152 0x98 */
+    SET_LEVEL_1_BOSS_START,              /* 153 0x99 */
+    SET_LEVEL_1_BOSS_FINISH,             /* 154 0x9A */
+    SET_LEVEL_1_BOSS_TIME,               /* 155 0x9B */
+    SET_LEVEL_2_START,                   /* 156 0x9C */
+    SET_LEVEL_2_FINISH,                  /* 157 0x9D */
+    SET_LEVEL_2_TIME,                    /* 158 0x9E */
+    SET_LEVEL_2_BOSS_START,              /* 159 0x9F */
+    SET_LEVEL_2_BOSS_FINISH,             /* 160 0xA0 */
+    SET_LEVEL_2_BOSS_TIME,               /* 161 0xA1 */
+    SET_LEVEL_3_START,                   /* 162 0xA2 */
+    SET_LEVEL_3_FINISH,                  /* 163 0xA3 */
+    SET_LEVEL_3_TIME,                    /* 164 0xA4 */
+    SET_LEVEL_3_BOSS_START,              /* 165 0xA5 */
+    SET_LEVEL_3_BOSS_FINISH,             /* 166 0xA6 */
+    SET_LEVEL_3_BOSS_TIME,               /* 167 0xA7 */
+    SET_LEVEL_4_START,                   /* 168 0xA8 */
+    SET_LEVEL_4_FINISH,                  /* 169 0xA9 */
+    SET_LEVEL_4_TIME,                    /* 170 0xAA */
+    SET_LEVEL_4_BOSS_START,              /* 171 0xAB */
+    SET_LEVEL_4_BOSS_FINISH,             /* 172 0xAC */
+    SET_LEVEL_4_BOSS_TIME,               /* 173 0xAD */
+    SET_GAME_COMPLETED,                  /* 174 0xAE */
+    SET_SHOTS,                           /* 175 0xAF */
+    SET_HITS,                            /* 176 0xB0 */
+    SET_ROCKETS_SHOT,                    /* 177 0xB1 */
+    SET_GRENADES_SHOT,                   /* 178 0xB2 */
+    SET_FLAME_SHOT,                      /* 179 0xB3 */
+    SET_TIME_W_M41A,                     /* 180 0xB4 */
+    SET_TIME_W_9MM,                      /* 181 0xB5 */
+    SET_GUN_KICKS_LEFT,                  /* 182 0xB6 */
+    SET_GUN_KICKS_RIGHT,                 /* 183 0xB7 */
+    SET_AMMO_COLLECTED,                  /* 184 0xB8 */
+    SET_GRENADES_COLLECTED,              /* 185 0xB9 */
+    SET_ROCKETS_COLLECTED,               /* 186 0xBA */
+    SET_FLAME_COLLECTED,                 /* 187 0xBB */
+    SET_HEALTH_COLLECTED,                /* 188 0xBC */
+    SET_POWERUPS_MISSED,                 /* 189 0xBD */
+    SET_MARINES_SHOT,                    /* 190 0xBE */
+    SET_MARINE_WARNING,                  /* 191 0xBF */
+    SET_AMMO_WARNING,                    /* 192 0xC0 */
+    SET_GRENADE_WARNING,                 /* 193 0xC1 */
+    SET_FLAME_WARNING,                   /* 194 0xC2 */
+    SET_AUD_LAST,                        /* 195 0xC3 */
+    SET_SYS_FIRST,                       /* 196 0xC4 */
+    SET_LIFETIME_COIN_COUNT,             /* 197 0xC5 */
+    SET_TICKET_ERROR_1,                  /* 198 0xC6 */
+    SET_TICKET_ERROR_2,                  /* 199 0xC7 */
+    SET_TICKET_ERROR_3,                  /* 200 0xC8 */
+    SET_TICKET_ERROR_4,                  /* 201 0xC9 */
+    SET_TICKET_PAYOUT_GAMES,             /* 202 0xCA */
+    SET_TICKET_PAYOUT_TOTAL,             /* 203 0xCB */
+    SET_TICKET_PAYOUT_FACTOR,            /* 204 0xCC */
+    SET_SYS_LAST,                        /* 205 0xCD */
+    SET_EEPROM_FIRST,                    /* 206 0xCE */
+    SET_EEPROM_CHECKSUM,                 /* 207 0xCF */
+    SET_EEPROM_CHECKSUM_START,           /* 208 0xD0 */
+    SET_EEPROM_CREDITS_1,                /* 209 0xD1 */
+    SET_EEPROM_CREDITS_2,                /* 210 0xD2 */
+    SET_EEPROM_CREDITS_3,                /* 211 0xD3 */
+    SET_EEPROM_CREDITS_4,                /* 212 0xD4 */
+    SET_EEPROM_VOLUMEGAME,               /* 213 0xD5 */
+    SET_EEPROM_VOLUMEATT,                /* 214 0xD6 */
+    SET_EEPROM_TIXNOW1,                  /* 215 0xD7 */
+    SET_EEPROM_TIXNOW2,                  /* 216 0xD8 */
+    SET_EEPROM_TIXNOW3,                  /* 217 0xD9 */
+    SET_EEPROM_TIXNOW4,                  /* 218 0xDA */
+    SET_EEPROM_TIXLATER1,                /* 219 0xDB */
+    SET_EEPROM_TIXLATER2,                /* 220 0xDC */
+    SET_EEPROM_TIXLATER3,                /* 221 0xDD */
+    SET_EEPROM_TIXLATER4,                /* 222 0xDE */
+    SET_EEPROM_IP12,                     /* 223 0xDF */
+    SET_EEPROM_IP34,                     /* 224 0xE0 */
+    SET_EEPROM_COINMETER_1,              /* 225 0xE1 */
+    SET_EEPROM_COINMETER_2,              /* 226 0xE2 */
+    SET_EEPROM_COINMETER_3,              /* 227 0xE3 */
+    SET_EEPROM_COINMETER_4,              /* 228 0xE4 */
+    SET_EEPROM_GUNCALIB0X,               /* 229 0xE5 */
+    SET_EEPROM_GUNCALIB0X2,              /* 230 0xE6 */
+    SET_EEPROM_GUNCALIB0Y,               /* 231 0xE7 */
+    SET_EEPROM_GUNCALIB0Y2,              /* 232 0xE8 */
+    SET_EEPROM_GUNCALIB1X,               /* 233 0xE9 */
+    SET_EEPROM_GUNCALIB1X2,              /* 234 0xEA */
+    SET_EEPROM_GUNCALIB1Y,               /* 235 0xEB */
+    SET_EEPROM_GUNCALIB1Y2,              /* 236 0xEC */
+    SET_EEPROM_CHECKSUM_END,             /* 237 0xED */
+    SET_EEPROM_LAST,                     /* 238 0xEE */
+};
+
+#define NUM_SETTINGS 239
+
 /* Mesh vertex (skin.c), 0x40 bytes. */
 typedef struct MESH_VERT {
     VEC3 pos;                       /* 0x00 */
@@ -632,6 +900,12 @@ extern unsigned int g_levelsDone;       /* 0x71638B8: level bits */
 extern int g_unk71633EC;
 extern int g_unk7163814;
 extern int g_unk7163904;
+extern int g_settingsReset;
+extern unsigned int g_auditFrames;
+extern unsigned int g_upSeconds;
+extern unsigned int g_lastSave;
+extern unsigned int g_diskSerial;
+extern int g_unk7163A34, g_unk7163A38, g_unk7163A3C, g_unk7163A40;
 extern IMAGE g_sprites[];                /* HUD atlas, texture 1 */
 extern IMAGE g_sprites46[];
 extern IMAGE g_unk9F06C0[];             /* image table, owner unknown */
@@ -687,8 +961,6 @@ float VecDot(float *a, float *b);               /* 0x44B8D0 */
 float FastSin(float x);                         /* 0x44F340, polynomial */
 float FastCos(float x);                         /* 0x44F460, polynomial */
 void  Unk45D4C0(void);
-void  Unk480690(int id, int value);
-int   SettingGet(int id);                       /* 0x480700 */
 void  Unk48D6F0(int arg);
 void  Unk493880(void);
 int   Unk493C30(void);                          /* button bits */
@@ -790,7 +1062,34 @@ void  BossBarResetTrail(int bar, float health, float armor);
 void  BossBarHold(void);
 void  VolumeBarDraw(void);
 void  Unk47FA80(void);
-float SettingGetF(int id);                                      /* 0x480740 */
+
+/* settings.c */
+void  SettingSet(int id, int value);
+void  SettingAdd(int id, int delta);
+int   SettingGet(int id);
+float SettingGetF(int id);
+int   SettingSum(int first, int last);
+void  SettingMax(int id, int value);
+void  SettingAverageAll(int n);
+void  SettingAverage(int id, int n);
+void  SettingDefaults(int first, int last);
+void  AudUpdate(int frames);
+int   AudInit(void);
+void  AudFlush(void);
+int   AudLoad(void);
+int   AudSave(void);
+int   AdjFileRead(char *path, ADJHEADER *h, void *data);
+int   AdjFileWrite(char *path, ADJHEADER *h, void *data);
+void  AudClearTickets(void);
+void  AudClearCredits(void);
+void  AudReset(int mask);
+void  AudPlayerStart(int player);
+void  AudPlayerFinish(int player);
+void  AudPlayerStats(int player);
+void  Unk481840(void);
+unsigned int Crc32(unsigned char *p, int len);
+void  HiscoreReset(void);
+void  HiscoreLoad(void);
 void  Unk4865A0(float *rect);
 void  Unk490380(float x0, float y0, float x1, float y1,
                 unsigned int c1, unsigned int c2, float alpha);
@@ -884,8 +1183,6 @@ void  Unk44C6A0(VEC3 *v, float *m, VEC3 *out, float w);
 
 /* Called from select.c; names and return types provisional. */
 void  Unk4243F0(unsigned int level);            /* start a level */
-void  Unk4814D0(int player);
-void  Unk481610(int player);
 void *TexUnkData(void);
 void  TexFree(TEXTURE *t);
 void  TexFreePool(void *pool);

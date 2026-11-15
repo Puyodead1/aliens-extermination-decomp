@@ -200,7 +200,7 @@ void ApplyGammaSetting(void)
 {
     int level;
 
-    level = SettingGet(5);
+    level = SettingGet(SET_GAMMA);
     SetGamma(level);
 }
 

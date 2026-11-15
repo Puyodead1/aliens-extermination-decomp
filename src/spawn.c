@@ -85,7 +85,7 @@ void SpawnResolve(void)
 
     for (i = 0; i < g_spawnCount; i++) {
         s = &g_spawns[i];
-        s->skip = SettingGetF(0x30) * 60.0f;
+        s->skip = SettingGetF(SET_1P_LAGTIME) * 60.0f;
         s->lockdownId = LockdownFind(s->lockdown);
         s->pathData = SceneGetDataB(s->path);
     }

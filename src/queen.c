@@ -891,8 +891,8 @@ int QueenUpdate(ACTOR *a)
         g_qToughness = 2.0f;
         g_qSpeed = 2.0f;
     }
-    g_qToughness *= SettingGetF(46);
-    g_qSpeed *= SettingGetF(45);
+    g_qToughness *= SettingGetF(SET_BOSS4_HEARTINESS);
+    g_qSpeed *= SettingGetF(SET_BOSS4_AGGRESSIVENESS);
     closed = 1;
     if (ai->state == 0x20A || ai->state == 0x300)
         closed = 0;

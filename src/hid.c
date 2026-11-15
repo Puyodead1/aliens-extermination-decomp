@@ -228,9 +228,9 @@ JOYINFOEX *GunRead(UINT id)
 // FUNCTION: ABH 0x460af0
 void GunInitRecoil(void)
 {
-    g_recoilPower[0] = SettingGet(36) * 24 / 100;
+    g_recoilPower[0] = SettingGet(SET_P1_GUN_POWER) * 24 / 100;
     g_recoilLen[0] = 64;
-    g_recoilPower[1] = SettingGet(37) * 24 / 100;
+    g_recoilPower[1] = SettingGet(SET_P2_GUN_POWER) * 24 / 100;
     g_recoilLen[1] = 64;
     GunRecoil(0);
     GunRecoil(1);
@@ -265,7 +265,7 @@ void SetLamps(int bits)
         g_lampPulse[0] |= 1;
     if (bits & 2)
         g_lampPulse[1] |= 1;
-    if (SettingGet(38) == 1) {
+    if (SettingGet(SET_GUN_BOARD_REVISION) == 1) {
         if (bits & 4)
             g_lamp[0] |= 4;
         else
@@ -361,7 +361,7 @@ void GunRecoil(int idx)
     char len;
     HIDDEV *dev;
 
-    if (SettingGet(32))
+    if (SettingGet(SET_GUN_OUTPUT_CONTROL))
         idx = 1 - idx;
     if (idx + 1 > g_gunCount)
         return;
@@ -502,7 +502,7 @@ DWORD WINAPI GunThread(LPVOID param)
     }
 
     SequenceReset();
-    if (!SettingGet(27)) {
+    if (!SettingGet(SET_CONTROLLER_TYPE)) {
         g_keys[0].vkey = VK_LCONTROL;
         g_keys[1].vkey = VK_LSHIFT;
         g_keys[2].vkey = VK_RCONTROL;
@@ -546,7 +546,7 @@ DWORD WINAPI GunThread(LPVOID param)
         }
         LeaveCriticalSection(&g_keyLock);
 
-        if (SettingGet(32)) {
+        if (SettingGet(SET_GUN_OUTPUT_CONTROL)) {
             gunA = 1;
             gunB = 0;
         } else {
@@ -604,7 +604,7 @@ int KeyboardUpdate(int a, unsigned int *buttons)
     pressed = 0;
     mask = 0;
     for (i = 0; i < sizeof(g_keyMapA) / sizeof(g_keyMapA[0]); i++) {
-        if (!SettingGet(27))
+        if (!SettingGet(SET_CONTROLLER_TYPE))
             map = &g_keyMapA[i];
         else
             map = &g_keyMapB[i];
@@ -685,7 +685,7 @@ void SequenceUpdate(void)
             ScrollLockOn(s);
             s->state = 1;
             s->counter = 0;
-            Unk480690(s->setting, -1);
+            SettingAdd(s->setting, -1);
         }
         break;
     case 1:

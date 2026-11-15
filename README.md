@@ -35,10 +35,11 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | tex.c (0x479FE0..0x47BB45) | 23 | 100 % |
 | hud.c (0x47BB80..0x47F0EA) | 22 | 100 % |
 | bossbar.c (0x47F2C0..0x47FAA1) | 5 | 100 % |
+| settings.c (0x47FAB0..0x4818EF) | 42 | 100 % |
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 348 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 390 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

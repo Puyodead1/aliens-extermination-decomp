@@ -243,6 +243,37 @@ int g_selectChosen;
 // GLOBAL: ABH 0x7163a1c
 int g_selectIndex;
 
+/* Set when the settings were restored to defaults. */
+// GLOBAL: ABH 0x7162434
+int g_settingsReset;
+
+/* Frames not yet counted as a second (settings.c). */
+// GLOBAL: ABH 0x7163a20
+unsigned int g_auditFrames;
+
+// GLOBAL: ABH 0x7163a24
+unsigned int g_upSeconds;
+
+/* g_upSeconds at the last timed save. */
+// GLOBAL: ABH 0x7163a28
+unsigned int g_lastSave;
+
+/* Volume serial of drive C:, stored in ABH.ADJ. */
+// GLOBAL: ABH 0x7163a30
+unsigned int g_diskSerial;
+
+// GLOBAL: ABH 0x7163a34
+int g_unk7163A34;
+
+// GLOBAL: ABH 0x7163a38
+int g_unk7163A38;
+
+// GLOBAL: ABH 0x7163a3c
+int g_unk7163A3C;
+
+// GLOBAL: ABH 0x7163a40
+int g_unk7163A40;
+
 // GLOBAL: ABH 0x7163f48
 int g_optLog;
 

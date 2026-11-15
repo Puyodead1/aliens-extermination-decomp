@@ -796,6 +796,16 @@ void Unk43DE50(PLAYER *p)
 {
 }
 
+// STUB: ABH 0x440ab0
+void HiscoreReset(void)
+{
+}
+
+// STUB: ABH 0x440d20
+void HiscoreLoad(void)
+{
+}
+
 // STUB: ABH 0x440f40
 void Unk440F40(void)
 {
@@ -1389,33 +1399,6 @@ float Unk45EB60(void)
 
 // STUB: ABH 0x45f2d0
 void Unk45F2D0(int n)
-{
-}
-
-// STUB: ABH 0x480690
-void Unk480690(int id, int value)
-{
-}
-
-// STUB: ABH 0x480700
-int SettingGet(int id)
-{
-    return 0;
-}
-
-// STUB: ABH 0x480740
-float SettingGetF(int id)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4814d0
-void Unk4814D0(int player)
-{
-}
-
-// STUB: ABH 0x481610
-void Unk481610(int player)
 {
 }
 

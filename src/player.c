@@ -61,7 +61,7 @@ void PlayerResetStats(PLAYER *p)
 // FUNCTION: ABH 0x464420
 void PlayerResetSession(PLAYER *p)
 {
-    p->unk040 = 0;
+    p->score = 0;
     p->unk0A8 = 0;
     p->unk0B0 = 0;
     p->unk0AC = 0;

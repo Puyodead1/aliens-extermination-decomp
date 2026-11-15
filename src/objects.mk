@@ -24,6 +24,7 @@ OBJECTS := \
 	tex \
 	hud \
 	bossbar \
+	settings \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).
