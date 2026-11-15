@@ -19,12 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-
-This license covers the work of this project only. It does not cover:
-
-- Aliens: Extermination itself (its executable, data, audio, movies and
-  other assets), which belongs to its rights holders and is not included.
-- The files under 3rdparty/ (GLUT, freealut, OpenAL, HID), which keep their
-  own licenses and terms.
