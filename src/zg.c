@@ -383,7 +383,7 @@ void ZgLoadTextures(void)
     TexLoad("tower_arc.tga", 0x48, 0);
     ModelsInit();
     SkinInit();
-    Unk424B90();
+    AnimLoadAll();
     Unk405910();
     EffectsInit();
     HierLoadAll();

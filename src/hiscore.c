@@ -324,7 +324,7 @@ void HsStartEntry(void)
 // FUNCTION: ABH 0x43fe50
 void HsBegin(void)
 {
-    Unk424600();
+    LevelFree();
     SoundStopAll();
     TexReload("rubg.tga", 0x381);
     HsFindEntry();
@@ -360,7 +360,7 @@ void HsAccept(void)
 void HsEnd(void)
 {
     HiscoreSave();
-    Unk423A00(0x100);
+    GameSetState(0x100);
 }
 
 /* One frame of the initials screen. */

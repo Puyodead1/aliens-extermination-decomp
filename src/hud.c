@@ -896,11 +896,11 @@ void HudFadeOut(void)
     } else {
         color = 0xFF000000;
         if (g_unk7163904) {
-            Unk424920();
+            GameStop();
             Unk426380();
             Unk496840(2);
         } else {
-            Unk423A00(0x80000);
+            GameSetState(0x80000);
         }
     }
     FillScreen(color);

@@ -570,19 +570,19 @@ void ActorInit(ACTOR *a, int type)
         body->extra = 0;
         m = body->meshes[0];
         body->skel = PoolAlloc(2, m->bones * 64);
-        body->ai.anim.unk40 = PoolAlloc(2, m->bones * 16);
-        body->ai.anim.unk44 = PoolAlloc(2, m->bones * 12);
-        body->ai.anim.unk54 = PoolAlloc(2, m->bones * 16);
-        body->ai.anim.unk58 = PoolAlloc(2, m->bones * 16);
-        body->ai.anim.unk4C = PoolAlloc(2, m->bones * 12);
-        body->ai.anim.unk50 = PoolAlloc(2, m->bones * 12);
+        body->ai.anim.quats = PoolAlloc(2, m->bones * 16);
+        body->ai.anim.bonePos = PoolAlloc(2, m->bones * 12);
+        body->ai.anim.fromQuats = PoolAlloc(2, m->bones * 16);
+        body->ai.anim.toQuats = PoolAlloc(2, m->bones * 16);
+        body->ai.anim.fromPos = PoolAlloc(2, m->bones * 12);
+        body->ai.anim.toPos = PoolAlloc(2, m->bones * 12);
         body->boneData = PoolAlloc(2, m->bones * 0x60);
         body->parts = PoolAlloc(2, m->bones * 8);
         memcpy(body->boneData, body->meshes[0]->boneData, m->bones * 0x60);
-        Unk424C60(body, t->anim);
+        BodySetAnim(body, t->anim);
         body->ai.anim.unk04 = 1.0f;
         Unk4062B0(a, 0, 10.0f);
-        Unk4256D0(body);
+        BodyPose(body);
         body->unk268 = 0;
         body->unk258 = 0;
         body->ai.unk10 = 0.016666668f;
@@ -603,7 +603,7 @@ void ActorInit(ACTOR *a, int type)
             part->flash = 0;
         }
         Unk406AE0(body);
-        body->ai.anim.unk30 = 1;
+        body->ai.anim.rootHeight = 1;
         BodyCollInit(body, t->radius);
         body->coll.unk08 = t->unk1C;
         if (t->onDraw)
@@ -724,10 +724,10 @@ void ActorInitBody(ACTOR *a, int type, void *data)
         body->extra = 0;
         m = body->meshes[0];
         memcpy(body->boneData, body->meshes[0]->boneData, m->bones * 0x60);
-        Unk424C60(body, t->anim);
+        BodySetAnim(body, t->anim);
         body->ai.anim.unk04 = 1.0f;
         Unk4062B0(a, 0, 10.0f);
-        Unk4256D0(body);
+        BodyPose(body);
         body->unk268 = 0;
         body->unk258 = 0;
         body->ai.unk10 = 0.016666668f;
@@ -748,7 +748,7 @@ void ActorInitBody(ACTOR *a, int type, void *data)
             part->flash = 0;
         }
         Unk406AE0(body);
-        body->ai.anim.unk30 = 1;
+        body->ai.anim.rootHeight = 1;
         body->coll.unk08 = t->unk1C;
         if (t->onDraw)
             a->onDraw = t->onDraw;

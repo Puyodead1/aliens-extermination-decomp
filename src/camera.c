@@ -119,7 +119,7 @@ void BossCamStart(int id)
     ai = Unk404C20(a);
     if (ai == NULL)
         return;
-    Unk423A00(0x20000);
+    GameSetState(0x20000);
     AiSetState(ai, 0x101);
     bc->rect[0] = 400.0f;
     bc->rect[1] = 300.0f;
@@ -898,7 +898,7 @@ void CamUpdate(void)
             cam->up.y = m[5];
             cam->up.z = m[6];
             if (bc->t <= 0)
-                Unk423A00(1);
+                GameSetState(1);
             break;
         }
         memcpy(render, &g_camMain, sizeof(CAMERA));

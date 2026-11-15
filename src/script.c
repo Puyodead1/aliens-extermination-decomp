@@ -424,7 +424,7 @@ int ScriptExec(SCRIPT_CMD *cmd)
         g_bossDead = 1;
         break;
     case 0x10005:
-        Unk423A00(0x8000);
+        GameSetState(0x8000);
         break;
     case 0x80000:
         g_waitFlags[cmd->a20] = 1;

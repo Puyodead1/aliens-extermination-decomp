@@ -1150,7 +1150,7 @@ void MenuEnter(void)
 
     for (i = 0; i < g_numPlayers; i++)
         PlayerSetIdle(&g_players[i]);
-    Unk424920();
+    GameStop();
     SoundStopAll();
     g_menuMsgTime = 0;
     SettingSet(SET_TOTAL_GAMES, SettingSum(SET_PLAYER_1_FINISHES, SET_PLAYER_4_FINISHES));

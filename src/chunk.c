@@ -762,7 +762,7 @@ int Unk42CBA0(ACTOR *a, PLAYER *p, char *hit)
 // FUNCTION: ABH 0x42cd70
 void Unk42CD70(void)
 {
-    Unk423A00(0x400);
+    GameSetState(0x400);
     SoundStopAll();
     AviSelect(3);
     SoundPlay3D(0x57, 0xB, 0, 1.0f, 1.0f, g_listenerPos);
@@ -789,9 +789,9 @@ int Unk42CE20(int n)
             SoundStopAll();
             Unk496840(0x100);
             if (HsCheck())
-                Unk423A00(0x10);
+                GameSetState(0x10);
             else
-                Unk423A00(0x100);
+                GameSetState(0x100);
             return 1;
         }
     }

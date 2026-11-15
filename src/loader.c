@@ -1053,9 +1053,9 @@ int LoaderInit(ACTOR *a)
     g_ldCrate = NULL;
     AiSetState(&body->ai, 0x207);
     Unk4062B0(a, 0, 1.0f);
-    Unk4256D0(body);
+    BodyPose(body);
     Unk4065F0(a, 484.0f, 744.0f, LoaderIntroDone);
-    Unk4256D0(body);
+    BodyPose(body);
     BossBarResetTrail(1, a->health, 0.34f);
     return 0;
 }

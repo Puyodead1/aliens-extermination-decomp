@@ -48,7 +48,7 @@ void SelectStart(void)
             if (g_players[i].state == PLAYER_JOINED)
                 PlayerSetPlaying(&g_players[i]);
         }
-        Unk4243F0(0x10);
+        LevelStart(0x10);
         return;
     }
     if (g_levelsDone == 0x1f) {
@@ -70,26 +70,26 @@ void SelectStart(void)
                 PlayerSetPlaying(&g_players[i]);
         }
         if (!(g_levelsDone & 1))
-            Unk4243F0(1);
+            LevelStart(1);
         else if (!(g_levelsDone & 2))
-            Unk4243F0(2);
+            LevelStart(2);
     } else if (SettingGet(SET_SELECT_SCREEN)) {
         AviSelect(2);
         TexReload("selectscreen.tga", 0x381);
-        Unk423A00(0x4000);
+        GameSetState(0x4000);
     } else {
         for (i = 0; i < g_numPlayers; i++) {
             if (g_players[i].state == PLAYER_JOINED)
                 PlayerSetPlaying(&g_players[i]);
         }
         if (!(g_levelsDone & 1))
-            Unk4243F0(1);
+            LevelStart(1);
         else if (!(g_levelsDone & 2))
-            Unk4243F0(2);
+            LevelStart(2);
         else if (!(g_levelsDone & 4))
-            Unk4243F0(4);
+            LevelStart(4);
         else
-            Unk4243F0(8);
+            LevelStart(8);
     }
     for (i = 0; i < NUM_SELECT; i++) {
         s = &g_select[i];
@@ -107,13 +107,13 @@ void SelectStart(void)
 void SelectDefault(void)
 {
     if (!(g_levelsDone & 1))
-        Unk4243F0(1);
+        LevelStart(1);
     else if (!(g_levelsDone & 2))
-        Unk4243F0(2);
+        LevelStart(2);
     else if (!(g_levelsDone & 4))
-        Unk4243F0(4);
+        LevelStart(4);
     else
-        Unk4243F0(8);
+        LevelStart(8);
 }
 
 // FUNCTION: ABH 0x46e0b0
@@ -162,7 +162,7 @@ void SelectDraw(void)
         }
         s = &g_select[g_selectIndex];
         SelectDrawImage(s->imgSel, s->x, s->y, c);
-        Unk4243F0(s->level);
+        LevelStart(s->level);
     } else if (g_selectIndex > -1 && !g_selectChosen) {
         n = 0;
         for (i = 0; i < NUM_SELECT; i++) {

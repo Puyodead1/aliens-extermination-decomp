@@ -152,7 +152,7 @@ typedef struct PLAYER {
     int damage;                     /* 0x0AC: high score damage */
     int missionTime;                /* 0x0B0: frames, for the high scores */
     int levels;                     /* 0x0B4: level bits completed */
-    int unk0B8;
+    int demo;
     int unk0BC;
     int unk0C0;
     int unk0C4;
@@ -319,22 +319,23 @@ typedef struct ACTOR_DEF {
     int lockdownId;                 /* 0x2E0: LockdownFind(lockdown) */
 } ACTOR_DEF;
 
-/* Animation player of a creature (AI_CTRL.anim, 0x60 bytes). */
+/* Animation player of a creature (AI_CTRL.anim, 0x64 bytes). */
 typedef struct AI_ANIM {
     int unk00;
     float unk04;                    /* 0x04: 1.0 */
     float frame;                    /* 0x08: current animation frame */
     char unk0C[0x30 - 0x0C];
-    int unk30;                      /* 0x30 */
-    char unk34[0x40 - 0x34];
-    float *unk40;                   /* 0x40: four floats per bone */
-    float *unk44;                   /* 0x44: three per bone */
+    int rootHeight;                 /* 0x30: scale pos.y by the root bone's height */
+    VEC3 pos;                       /* 0x34: root motion of the frame */
+    float (*quats)[4];              /* 0x40: rotation per bone */
+    VEC3 *bonePos;                  /* 0x44: translation per bone */
     int blending;                   /* 0x48: blending into the next animation */
-    float *unk4C;                   /* 0x4C: three per bone */
-    float *unk50;                   /* 0x50: three per bone */
-    float *unk54;                   /* 0x54: four per bone */
-    float *unk58;                   /* 0x58: four per bone */
-    float blend;                    /* 0x5C: blend amount */
+    VEC3 *fromPos;                  /* 0x4C: per bone, blend start */
+    VEC3 *toPos;                    /* 0x50 */
+    float (*fromQuats)[4];          /* 0x54 */
+    float (*toQuats)[4];            /* 0x58 */
+    float blend;                    /* 0x5C: blend amount, 0..1 */
+    float blendSpeed;               /* 0x60: per frame */
 } AI_ANIM;
 
 /* AI state machine of a creature (BODY.ai). */
@@ -347,7 +348,7 @@ typedef struct AI_CTRL {
     char unk14[0x18 - 0x14];
     float unk18;                    /* 0x18: 1.0 */
     AI_ANIM anim;                   /* 0x1C */
-    char unk7C[0xA0 - 0x7C];
+    char unk80[0xA0 - 0x80];
     int unkA0;
     int unkA4;
     AI_PARAMS *defParams;           /* 0xA8: the spawn record's */
@@ -402,14 +403,17 @@ typedef struct BODY_COLL {
 
 /* Creature body (ACTOR.body). */
 typedef struct BODY {
-    char unk000[0x80];
+    float matrix[16];               /* 0x000: actor placement */
+    float rootMatrix[16];           /* 0x040: parent of the root bones */
     struct MESH *meshes[4];         /* 0x080: by ACTOR.lod */
     struct MESH *extra;             /* 0x090: drawn on top (e.g. a held item) */
     struct MESH *shadow;            /* 0x094: shadow volume mesh */
     char *boneData;                 /* 0x098: copy of meshes[0]->boneData */
     SKEL *skel;                     /* 0x09C */
     BODY_PART *parts;               /* 0x0A0 */
-    char unk0A4[0xB0 - 0xA4];
+    char *animData;                 /* 0x0A4: animation file (BodySetAnim) */
+    int animStride;                 /* 0x0A8: bytes per frame */
+    int animFlags;                  /* 0x0AC */
     AI_CTRL ai;                     /* 0x0B0 */
     char unk184[0x1C8 - 0x184];
     int unk1C8;
@@ -1236,7 +1240,6 @@ void  HudGameOver(void);
 void  HudFadeOut(void);
 void  HudStatsSkip(PLAYER *p);
 void  HudStats(void);
-void  Unk424920(void);
 void  Unk426380(void);
 char *Unk426DD0(int player);                     /* credit prompt text */
 char *Unk426ED0(int player);                     /* credits text */
@@ -1296,7 +1299,6 @@ void  DirToAngles(VEC3 *ang, VEC3 *dir);
 /* Called from scene.c; names and return types provisional. */
 
 /* Called from script.c; names and return types provisional. */
-void  Unk423A00(int flags);
 void  Unk452E60(int id);                   /* prop.c */
 void  Unk4533F0(int id);                   /* prop.c */
 int   Unk458500(int id);                   /* prop.c */
@@ -1315,7 +1317,6 @@ void  MatRotateScale(VEC3 *v, float *m, VEC3 *out, float w);
 void  MatRotateAdd(VEC3 *v, float *m, VEC3 *out, float w);
 
 /* Called from select.c; names and return types provisional. */
-void  Unk4243F0(unsigned int level);            /* start a level */
 void *TexUnkData(void);
 void  TexFree(TEXTURE *t);
 void  TexFreePool(int pool);
@@ -1967,12 +1968,11 @@ void  DrawAtlasImage(int n, int x, int y);
 /* Not decompiled yet; called from zg.c. */
 void  Unk4052C0(VEC3 *pos, VEC3 *eye, float angle, float *out);  /* billboard matrix */
 void  Unk405910(void);
-void  Unk424B90(void);
 
 /* zio.c */
 extern unsigned int g_zioFrame;         /* 0x716242C */
-extern int g_unk71633F4[2];
-extern float g_unk7163420[3];
+extern int g_unk71633F0[12];
+extern float g_unk7163420[12];
 extern int g_unk7163450;
 extern int g_unk716357C;
 
@@ -2056,14 +2056,6 @@ void  GunInit(void);                            /* hid.c */
 void  Unk405A10(void);
 void  Unk405C10(void);
 void  Unk418550(PLAYER *p);
-float Unk423110(void);                          /* permanent load progress, 0..1 */
-void  Unk423250(void);                          /* loads the next permanent resource */
-int   Unk423450(int n);
-int   Unk423550(int n);
-int   Unk423640(int n);
-void  Unk423DD0(void);
-void  Unk4241F0(int n);
-void  Unk4249D0(void);
 void  Unk426400(void);
 int   Unk426590(int n);
 int   Unk4265E0(int n);
@@ -2246,7 +2238,6 @@ void  Unk411530(ACTOR *a, VEC3 *ofs, float *m);        /* fire a shot from m */
 int   Unk417120(ACTOR *a, VEC3 *p, float dist);        /* a within dist of p */
 float Unk417190(ACTOR *a, VEC3 *p, float t);           /* move a towards p */
 float *Unk4175C0(ACTOR *a, VEC3 *out, float dist);
-void  Unk4256D0(BODY *body);                          /* pose the skeleton */
 
 
 /* light.c */
@@ -2369,7 +2360,6 @@ void  HsDrawEntry(void);
 void  HiscoreReset(void);
 void  HiscoreLoad(void);
 void  HiscoreSave(void);
-void  Unk424600(void);                  /* stub */
 
 
 /* ---- hier.c (0x43DEE0..0x43EFCF) --------------------------------------- */
@@ -2457,7 +2447,7 @@ int   GunFlamerReset(PLAYER *p);
 typedef struct ACTOR_TYPE {
     int skin;                       /* 0x00: SKIN of LOD 0; LOD n is skin + n */
     float lodDist[4];               /* 0x04: 0 = no such LOD */
-    int anim;                       /* 0x14: Unk424C60 */
+    int anim;                       /* 0x14: BodySetAnim */
     float radius;                   /* 0x18: BodyCollInit */
     float unk1C;                    /* 0x1C: BODY.coll.unk08 */
     int (*onDraw)(ACTOR *a);        /* 0x20: 0 = ActorDrawCreature */
@@ -2496,7 +2486,6 @@ void  ActorSaveBase(ACTOR *a);
 void  ActorInit(ACTOR *a, int type);
 void  ActorInitBody(ACTOR *a, int type, void *data);
 void  Unk406AE0(BODY *body);
-void  Unk424C60(BODY *body, int anim);
 
 
 /* gameobj.c, the visible list and the editor */
@@ -2877,5 +2866,64 @@ int   ActorSegHit(ACTOR *a, VEC3 *pos, VEC3 *move);       /* hit test */
 int   ActorSegHitMesh(ACTOR *a, VEC3 *pos, VEC3 *move);
 int   MeshSegHit(MESH *mesh, float *m, HIT *hit, VEC3 *orig, VEC3 *dir);
 int   StripShot(VTX0 *verts, int n, HIT *hit, VEC3 *origin, VEC3 *dir);  /* ray against a strip */
+
+
+/* game.c: game states, level start and end, animation tables */
+typedef struct ANIM_FILE {
+    char name[0x40];
+    int stride;                     /* 0x40: bytes per frame, rounded up to 4 once loaded */
+    int flags;                      /* 0x44 */
+    char *data;                     /* 0x48 */
+} ANIM_FILE;
+
+extern QANIM g_queenAnimsDbg[13];        /* copy of queen.c's g_queenAnims */
+extern ANIM_FILE g_animFiles[14];
+extern float g_animFrame;
+extern float g_unk7164800[16];
+extern int g_unk71633B4;
+extern int g_unk71638D8;
+extern int g_unk71638E4;
+extern int g_unk71638F4;
+extern int g_unk7163938;
+extern int g_unk71639F4;
+extern unsigned int g_unk7163A00;
+extern int g_unk7163A04;
+extern int g_unk7163A08;
+extern int g_unk7163A0C;
+
+float LoadProgress(void);
+void  LoadStep(void);
+int   GameUpdate(int n);
+int   GameDraw(int n);
+int   GameLogic(int ms);
+void  GameSetState(unsigned int state);
+void  GlobalPowerup(void);
+void  GameReset(void);
+void  GameStart(int demo);
+void  LevelStart(unsigned int level);
+void  LevelFree(void);
+void  LevelDone(void);
+void  GameStop(void);
+void  QueenAnimDebug(void);
+void  AnimLoadAll(void);
+void  BodySetAnim(BODY *body, int anim);
+
+/* A bone of a skinned mesh (MESH.boneData, BODY.boneData), 0x60 bytes. */
+typedef struct BONE {
+    int unk00;
+    int parent;                     /* 0x04: bone index, -1 for a root */
+    char unk08[0x50 - 0x08];
+    VEC3 pos;                       /* 0x50: bind-pose translation */
+    int unk5C;
+} BONE;
+
+void  QuatUnpack(short *s, float *q);
+void  BodyAnimPose(BODY *body, float quats[][4], float *pos, float frame);
+void  QuatSlerpPacked(short *a, short *b, float *out, float t);
+int   QuatBad(float *q);
+void  BodyAnimate(BODY *body);
+void  BodyPose(BODY *body);
+void  BodyAnimPoseRaw(BODY *body, float quats[][4], VEC3 *pos, float frame);
+void  BodyAnimateRaw(BODY *body);
 
 #endif /* ABH_H */

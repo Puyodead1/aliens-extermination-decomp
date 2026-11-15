@@ -63,7 +63,7 @@ int ZsysLoadUpdate(int n)
     else if (!g_unk7163934)
         ZgLoadTextures();
     else if (g_unk7163920)
-        Unk423250();
+        LoadStep();
     else {
         g_memPool = 1;
         Unk496840(MODE_02);
@@ -155,7 +155,7 @@ int ZsysLoadDraw(int n)
             sprintf(g_tmpStr, "LOADING PERMANENT MEMORY...COMPLETE");
             TextDraw(3, g_tmpStr, x, y);
             y = y + step;
-            pct = (int)(Unk423110() * 100.0f);
+            pct = (int)(LoadProgress() * 100.0f);
             sprintf(g_tmpStr, "LOADING GRAPHICS SYSTEMS...  %d %%", pct);
             TextDraw(3, g_tmpStr, x, y);
             y = y + step;
@@ -184,7 +184,7 @@ void Unk496840(unsigned int mode)
     g_nextMode.mode = mode;
     switch (mode) {
     case MODE_LOAD:
-        Unk423A00(0x10000);
+        GameSetState(0x10000);
         g_nextMode.update = ZsysLoadUpdate;
         g_nextMode.draw = ZsysLoadDraw;
         g_nextMode.sound = ZsysLoadSound;
@@ -193,12 +193,12 @@ void Unk496840(unsigned int mode)
     case MODE_04:
     case MODE_40:
     case MODE_100:
-        g_nextMode.update = Unk423450;
-        g_nextMode.draw = Unk423550;
-        g_nextMode.sound = Unk423640;
+        g_nextMode.update = GameUpdate;
+        g_nextMode.draw = GameDraw;
+        g_nextMode.sound = GameLogic;
         break;
     case MODE_02:
-        Unk423A00(0x200000);
+        GameSetState(0x200000);
         g_nextMode.update = Unk426590;
         g_nextMode.draw = NULL;
         g_nextMode.sound = Unk4265E0;
@@ -231,10 +231,10 @@ void ZsysModeUpdate(void)
             Unk426400();
             break;
         case MODE_04:
-            Unk4241F0(0);
+            GameStart(0);
             break;
         case MODE_MENU:
-            Unk423A00(0x800);
+            GameSetState(0x800);
             MenuEnter();
             break;
         }
@@ -250,7 +250,7 @@ int ZsysPowerup(void)
     LightInit();
     EffectsEarlyInit();
     StartLog("zmem_powerup");
-    Unk423DD0();
+    GlobalPowerup();
     StartLog("global_powerup");
     AudInit();
     StartLog("vpAdj_powerup");
@@ -390,7 +390,7 @@ void __cdecl Display(void)
         ProfMark(2);
         if (g_debugFlags & 8) {
             SetOrtho();
-            Unk4249D0();
+            QueenAnimDebug();
             SetPerspective();
         }
 

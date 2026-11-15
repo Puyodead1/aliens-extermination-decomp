@@ -117,7 +117,7 @@ void PlayerJoin(PLAYER *p)
         break;
     }
     p->state = PLAYER_JOINED;
-    p->unk0B8 = 0;
+    p->demo = 0;
     g_playerMask &= ~(1 << p->id);
     GunRifleCounted(p);
     p->guns[0].ammo = 99.0f;
@@ -238,7 +238,7 @@ int PlayerCanAct(int id)
         return 0;
     if (PlayerMaskIsSet(id))
         return 0;
-    if (!p->unk0B8) {
+    if (!p->demo) {
         if (p->state == PLAYER_PLAYING)
             return 0;
         if (p->state == PLAYER_JOINED)

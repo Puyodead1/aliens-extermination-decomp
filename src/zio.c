@@ -516,7 +516,7 @@ void Unk495260(INPUT_STATE *in, int i)
     g_unk7163420[i + 2] += f;
 }
 
-/* Unused: accumulates the raw axes into g_unk71633F4. */
+/* Unused: accumulates the raw axes into g_unk71633F0[1..]. */
 // FUNCTION: ABH 0x495350
 void Unk495350(INPUT_STATE *in, int i)
 {
@@ -529,11 +529,11 @@ void Unk495350(INPUT_STATE *in, int i)
     f = in->joyRawY;
     f = f / 51.2f;
     n = f;
-    g_unk71633F4[i] += (int)f;
+    g_unk71633F0[i + 1] += (int)f;
     f = in->unk1E4 - in->unk1E8;
     f = f / 102.4f;
     n = f;
-    g_unk71633F4[i + 1] += (int)f;
+    g_unk71633F0[i + 2] += (int)f;
 }
 
 /* Once a frame: all players, the mouse, the shared switches, and the
