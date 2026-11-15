@@ -343,7 +343,7 @@ typedef struct AI_ANIM {
     float blendSpeed;               /* 0x60: per frame */
 } AI_ANIM;
 
-/* Muzzle flash of a creature's gun, 0x54 bytes (Unk412010 sets it up). */
+/* Muzzle flash of a creature's gun, 0x54 bytes (GunfxInit sets it up). */
 typedef struct GUNFX {
     char unk00[0x24];
     float unk24;                    /* 0x24: 200 */
@@ -1657,16 +1657,6 @@ int   Unk410730(ACTOR *a);
 int   Unk410A40(ACTOR *a, VEC3 *p, float radius);
 int   Unk410C00(ACTOR *a, PLAYER *p, char *hit);
 void  Unk411390(ACTOR *a);
-int   Unk4119A0(ACTOR *a);
-int   Unk411B70(ACTOR *a);
-int   Unk411DE0(ACTOR *a, VEC3 *p, float radius);
-int   Unk411EA0(ACTOR *a, PLAYER *p, char *hit);
-void  Unk4123D0(ACTOR *a);
-int   Unk4128C0(ACTOR *a);
-int   Unk412AA0(ACTOR *a);
-int   Unk412B30(ACTOR *a, VEC3 *p, float radius);
-int   Unk412D00(ACTOR *a, PLAYER *p, char *hit);
-void  Unk412FC0(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -2110,7 +2100,6 @@ int   Unk452900(ACTOR *a);
 int   Unk4529A0(ACTOR *a);
 void  Unk452A30(ACTOR *a);
 int   Unk452A90(ACTOR *a);
-void  Unk412F50(ACTOR *a);
 void  Unk407E70(ACTOR *a);
 
 
@@ -2215,7 +2204,6 @@ void ActorFaceCamera(ACTOR *a);
 /* Not yet matched: actor helpers used by loader.c. */
 int   Unk4073E0(BODY *body);
 void  Unk4065F0(ACTOR *a, float start, float end, ACTOR_CB done);
-void  Unk411530(ACTOR *a, VEC3 *ofs, float *m);        /* fire a shot from m */
 
 
 /* light.c */
@@ -3033,7 +3021,6 @@ int   SynthShootAgain(ACTOR *a);
 int   SynthScript(ACTOR *a);
 int   SynthUpdate(ACTOR *a);
 void  SynthFlash(ACTOR *a, VEC3 *pos);
-GUNFX *Unk412010(GUNFX *g);                /* sets up a GUNFX */
 
 /* slug.c */
 extern QANIM g_slugAnims[18];
@@ -3072,8 +3059,6 @@ void  Unk409E20(ACTOR *a);
 int   Unk409FE0(ACTOR *a);
 void  Unk40A0B0(ACTOR *a);
 int   Unk40C3A0(ACTOR *a);
-void  Unk4120D0(ACTOR *a, VEC3 *pos);
-void  Unk412360(ACTOR *a, VEC3 *pos, GUNFX *g);
 
 
 /* playerctl.c */
@@ -3136,5 +3121,29 @@ int   HoseInit(ACTOR *a);
 int   HoseDie(ACTOR *a);
 int   HoseTouch(ACTOR *a, PLAYER *p, char *hit);
 int   HoseUpdate(ACTOR *a);
+
+
+/* gunbase.c */
+void  GunbaseFire(ACTOR *a, VEC3 *ofs, float *m);   /* a shot from ofs in m */
+int   GunbaseTrack(VEC3 *ang, float *m, VEC3 *ofs, float step, VEC3 *angOfs);
+void  GunbaseLaser(VEC3 *ofs, float len, float *m);
+int   GunbaseShake(ACTOR *a);
+int   GunbaseDraw(ACTOR *a);
+int   GunbaseInit(ACTOR *a);
+void  GunbaseBreak(ACTOR *a, VEC3 *pos);
+int   GunbaseHitTest(ACTOR *a, VEC3 *p, float radius);
+int   GunbaseTouch(ACTOR *a, PLAYER *p, HIT *hit);
+void  GunfxInit(GUNFX *g);
+void  GunfxDrawFlash(ACTOR *a, VEC3 *pos);
+void  GunfxDrawGlow(ACTOR *a, VEC3 *pos, GUNFX *g);
+int   GunbaseUpdate(ACTOR *a);
+
+/* guntri.c */
+int   GuntriDraw(ACTOR *a);
+int   GuntriInit(ACTOR *a);
+int   GuntriHitTest(ACTOR *a, VEC3 *p, float radius);
+int   GuntriTouch(ACTOR *a, PLAYER *p, HIT *hit);
+void  GuntriCharge(ACTOR *a);
+int   GuntriUpdate(ACTOR *a);
 
 #endif /* ABH_H */

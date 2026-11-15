@@ -489,18 +489,18 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onHitTest = RoverHitTest;
         break;
     case 0x40001:
-        a->onUpdate = Unk4123D0;
-        a->onInit = Unk411B70;
-        a->onTouch = Unk411EA0;
-        a->onDraw = Unk4119A0;
-        a->onHitTest = Unk411DE0;
+        a->onUpdate = (void (*)(ACTOR *))GunbaseUpdate;
+        a->onInit = GunbaseInit;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))GunbaseTouch;
+        a->onDraw = GunbaseDraw;
+        a->onHitTest = GunbaseHitTest;
         break;
     case 0x40003:
-        a->onUpdate = Unk412FC0;
-        a->onInit = Unk412AA0;
-        a->onTouch = Unk412D00;
-        a->onDraw = Unk4128C0;
-        a->onHitTest = Unk412B30;
+        a->onUpdate = (void (*)(ACTOR *))GuntriUpdate;
+        a->onInit = GuntriInit;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))GuntriTouch;
+        a->onDraw = GuntriDraw;
+        a->onHitTest = GuntriHitTest;
         break;
     case 0x40002:
         a->onUpdate = Unk407A40;
@@ -1620,11 +1620,11 @@ ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body)
         a->onHitTest = RoverHitTest;
         break;
     case 0x40001:
-        a->onUpdate = Unk4123D0;
-        a->onInit = Unk411B70;
-        a->onTouch = Unk411EA0;
-        a->onDraw = Unk4119A0;
-        a->onHitTest = Unk411DE0;
+        a->onUpdate = (void (*)(ACTOR *))GunbaseUpdate;
+        a->onInit = GunbaseInit;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))GunbaseTouch;
+        a->onDraw = GunbaseDraw;
+        a->onHitTest = GunbaseHitTest;
         break;
     case 0x200A9: case 0x200AA: case 0x200AB: case 0x200AC: case 0x20141:
         a->onDraw = PickupDraw;

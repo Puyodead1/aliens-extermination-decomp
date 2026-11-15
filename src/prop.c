@@ -165,7 +165,7 @@ void Unk452E60(int id)
     if (a == NULL)
         return;
     if (a->type == 0x40003) {
-        Unk412F50(a);
+        GuntriCharge(a);
         return;
     }
     if (a->unk014 != 0x20000)

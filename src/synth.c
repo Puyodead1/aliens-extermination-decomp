@@ -191,7 +191,7 @@ int SynthInit(ACTOR *a)
     ai = &body->ai;
     ai->unk134 = 1;
     a->unk020 = 0;
-    Unk412010(&ai->gun);
+    GunfxInit(&ai->gun);
     Unk4062B0(a, 131.0f, 272.0f);
     return 0;
 }

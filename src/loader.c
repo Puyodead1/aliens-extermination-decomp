@@ -708,7 +708,7 @@ int LoaderCannonUpdate(ACTOR *a)
     if (g_ldFire) {
         g_ldFlash = 50.0f / g_ldSpeed;
         a->prey = PlayerNextAlive(a);
-        Unk411530(a, &muzzle, inst->matrix);
+        GunbaseFire(a, &muzzle, inst->matrix);
         SoundPlay3D(0xD5, -1, 0, 1.0f, 1.0f, a->pos);
     }
     return 0;

@@ -178,7 +178,7 @@ int RoverDraw(ACTOR *a)
         ofs.z = 1.256f;
         node = &h->nodes[8];
         MatTransform(&ofs, node->matrix, &pos);
-        Unk4120D0(a, &pos);
+        GunfxDrawFlash(a, &pos);
     }
     if (gun->unk40) {
         ofs.x = 0;
@@ -186,7 +186,7 @@ int RoverDraw(ACTOR *a)
         ofs.z = 1.256f;
         node = &h->nodes[8];
         MatTransform(&ofs, node->matrix, &pos2);
-        Unk412360(a, &pos2, gun);
+        GunfxDrawGlow(a, &pos2, gun);
     }
     return 0;
 }
@@ -215,7 +215,7 @@ int RoverInit(ACTOR *a)
     h->meshes[26].visible = 0;
     ai = &h->ai;
     gun = &h->ai.gun;
-    Unk412010(gun);
+    GunfxInit(gun);
     AiSetState(ai, 1);
     return 0;
 }
@@ -397,7 +397,7 @@ int RoverUpdate(ACTOR *a)
         ofs.y = -0.113f;
         ofs.z = 1.25f;
         node = &h->nodes[8];
-        Unk411530(a, &ofs, node->matrix);
+        GunbaseFire(a, &ofs, node->matrix);
         SoundPlay3D(0xD5, -1, 0, 1.0f, 1.0f, a->pos);
         Unk409E20(a);
         RoverDrive(a);
