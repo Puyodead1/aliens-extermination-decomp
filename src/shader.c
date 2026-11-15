@@ -34,39 +34,6 @@ typedef struct SHADER {
     int unk38[4];
 } SHADER;
 
-/* Vertex layouts by format number (ShaderSetArrays). */
-typedef struct VTX0 {               /* 0: position, normal, texcoord */
-    VEC3 pos;
-    VEC3 normal;
-    float u, v;
-    float unk20[2];
-} VTX0;
-
-typedef struct VTX2 {               /* 2: position, texcoord, colour */
-    VEC3 pos;
-    float u, v;
-    unsigned char color[4];
-} VTX2;
-
-typedef struct VTX3 {               /* 3: position, colour */
-    VEC3 pos;
-    float unk0C;
-    float color[4];
-} VTX3;
-
-typedef struct VTX4 {               /* 4: position, 4D texcoord, colour */
-    VEC3 pos;
-    float uv[4];
-    float color[4];
-} VTX4;
-
-typedef struct VTX5 {               /* 5: position, normal, texcoord, colour */
-    VEC3 pos;
-    VEC3 normal;
-    float u, v;
-    unsigned char color[4];
-} VTX5;
-
 // GLOBAL: ABH 0x608ab60
 char g_shaderSrc[0x5000];
 
@@ -338,7 +305,7 @@ void ShaderSetArrays(int fmt, void *verts)
     case 2:
         v2 = verts;
         glVertexPointer(3, GL_FLOAT, sizeof(VTX2), v2);
-        glColorPointer(4, GL_UNSIGNED_BYTE, sizeof(VTX2), v2->color);
+        glColorPointer(4, GL_UNSIGNED_BYTE, sizeof(VTX2), &v2->color);
         g_glClientActiveTextureARB(GL_TEXTURE0_ARB);
         glTexCoordPointer(2, GL_FLOAT, sizeof(VTX2), &v2->u);
         break;
@@ -346,7 +313,7 @@ void ShaderSetArrays(int fmt, void *verts)
         v5 = verts;
         glVertexPointer(3, GL_FLOAT, sizeof(VTX5), v5);
         glNormalPointer(GL_FLOAT, sizeof(VTX5), &v5->normal);
-        glColorPointer(4, GL_UNSIGNED_BYTE, sizeof(VTX5), v5->color);
+        glColorPointer(4, GL_UNSIGNED_BYTE, sizeof(VTX5), &v5->color);
         g_glClientActiveTextureARB(GL_TEXTURE0_ARB);
         glTexCoordPointer(2, GL_FLOAT, sizeof(VTX5), &v5->u);
         break;

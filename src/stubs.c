@@ -18,6 +18,16 @@ void AiSetState(AI_CTRL *ai, unsigned int state)
 {
 }
 
+// STUB: ABH 0x4052c0
+void Unk4052C0(VEC3 *pos, VEC3 *eye, float angle, float *out)
+{
+}
+
+// STUB: ABH 0x405910
+void Unk405910(void)
+{
+}
+
 // STUB: ABH 0x406150
 void Unk406150(ACTOR *a, float start, float end)
 {
@@ -531,6 +541,11 @@ void Unk424920(void)
 {
 }
 
+// STUB: ABH 0x424b90
+void Unk424B90(void)
+{
+}
+
 // STUB: ABH 0x426380
 void Unk426380(void)
 {
@@ -673,6 +688,11 @@ void Unk430E80(int font, char *text, float x, float y)
 
 // STUB: ABH 0x430f90
 void TextDrawScaled(int font, char *text, float x, float y, float scale)
+{
+}
+
+// STUB: ABH 0x4312f0
+void Unk4312F0(void)
 {
 }
 
@@ -832,6 +852,11 @@ void Unk43D9B0(PLAYER *p)
 
 // STUB: ABH 0x43de50
 void Unk43DE50(PLAYER *p)
+{
+}
+
+// STUB: ABH 0x43dee0
+void Unk43DEE0(void)
 {
 }
 
@@ -1215,9 +1240,14 @@ void Unk44FEC0(VEC3 *ang, VEC3 *dir)
 }
 
 // STUB: ABH 0x4503d0
-int ModelGet(int id)
+MODEL *ModelGet(int id)
 {
     return 0;
+}
+
+// STUB: ABH 0x450590
+void Unk450590(void)
+{
 }
 
 // STUB: ABH 0x450980
@@ -1506,91 +1536,6 @@ void SetMasterGain(float gain)
 
 // STUB: ABH 0x45f2d0
 void Unk45F2D0(int n)
-{
-}
-
-// STUB: ABH 0x48ec80
-void ModelDraw(int model)
-{
-}
-
-// STUB: ABH 0x48f300
-void Unk48F300(MESH *mesh)
-{
-}
-
-// STUB: ABH 0x48f3b0
-void Unk48F3B0(MESH *mesh)
-{
-}
-
-// STUB: ABH 0x48f5d0
-void Unk48F5D0(float x0, float y0, float x1, float y1, unsigned int color)
-{
-}
-
-// STUB: ABH 0x48f7c0
-void Unk48F7C0(float x0, float y0, float x1, float y1, float x2, float y2, unsigned int color)
-{
-}
-
-// STUB: ABH 0x48fd20
-void Unk48FD20(float x0, float y0, float x1, float y1, unsigned int color)
-{
-}
-
-// STUB: ABH 0x490380
-void Unk490380(float x0, float y0, float x1, float y1, unsigned int c1, unsigned int c2, float alpha)
-{
-}
-
-// STUB: ABH 0x4904c0
-void Unk4904C0(float x0, float y0, float x1, float y1, unsigned int color, float width)
-{
-}
-
-// STUB: ABH 0x4905c0
-void Unk4905C0(int tex, float x0, float y0, float u0, float v0, float x1, float y1, float u1, float v1)
-{
-}
-
-// STUB: ABH 0x490780
-void Unk490780(int tex, float x0, float y0, float u0, float v0, float x1, float y1, float u1, float v1, unsigned int color)
-{
-}
-
-// STUB: ABH 0x490940
-void Unk490940(int tex, float x0, float y0, float u0, float v0, float x1, float y1, float u1, float v1, unsigned int color, float *m)
-{
-}
-
-// STUB: ABH 0x490b40
-void Unk490B40(float fill, float x, float y, float phase, unsigned int color, float dir)
-{
-}
-
-// STUB: ABH 0x491490
-void Unk491490(IMAGE *img, float x, float y, float angle, float *out, unsigned int color, float scale)
-{
-}
-
-// STUB: ABH 0x492ec0
-void Unk492EC0(int arg)
-{
-}
-
-// STUB: ABH 0x492f90
-void Unk492F90(float x)
-{
-}
-
-// STUB: ABH 0x492fd0
-void Unk492FD0(float x)
-{
-}
-
-// STUB: ABH 0x493010
-void Unk493010(int n, int x, int y)
 {
 }
 

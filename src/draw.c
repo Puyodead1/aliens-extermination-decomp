@@ -22,7 +22,7 @@ int ActorDrawSimple(ACTOR *a)
     if (a == g_unk716345C && (g_unk71637D0 & 0x20)) {
         ShaderSet(0xB01, mesh->fmt, mesh->verts);
     }
-    Unk48F300(mesh);
+    MeshDrawStrips(mesh);
     return 0;
 }
 
@@ -67,7 +67,7 @@ int ActorDrawCreature(ACTOR *a)
         ShaderSet(0xB01, mesh->fmt, mesh->verts);
     }
     Unk42D210(0x14);
-    Unk48F300(mesh);
+    MeshDrawStrips(mesh);
     Unk42D210(0x12);
     if (g_debugFlags & 0x10000000) {
         Unk42EB70(body);
@@ -78,7 +78,7 @@ int ActorDrawCreature(ACTOR *a)
         SkinCopySeams(mesh);
         SkinBinormals(mesh->verts, mesh->vertCount);
         MeshBindCreature(mesh);
-        Unk48F300(mesh);
+        MeshDrawStrips(mesh);
     }
     if ((g_debugFlags & 0x10) && body->shadow) {
         mesh = body->shadow;
@@ -86,7 +86,7 @@ int ActorDrawCreature(ACTOR *a)
         SkinCopySeams(mesh);
         ShaderSet(0x205, mesh->fmt, mesh->verts);
         ShaderSetKC(1.0f, g_unk520E28);
-        Unk48F3B0(mesh);
+        MeshDrawWire(mesh);
     }
     return 0;
 }
@@ -111,7 +111,7 @@ int ActorDrawHighlight(ACTOR *a, float *rect)
     v.y = 1.0f;
     v.z = 0;
     ShaderSetXray(&v, rect, 1.0f);
-    Unk48F300(mesh);
+    MeshDrawStrips(mesh);
     return 0;
 }
 
@@ -130,14 +130,14 @@ int ActorDrawParts(ACTOR *a)
     SkinCopySeamsAll(mesh);
     SkinBinormals(mesh->verts, mesh->vertCount);
     ShaderSet(0xB12, 6, mesh->verts);
-    Unk48F300(mesh);
+    MeshDrawStrips(mesh);
     if ((g_debugFlags & 0x10) && body->shadow) {
         mesh = body->shadow;
         SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
         SkinCopySeams(mesh);
         ShaderSet(0x205, mesh->fmt, mesh->verts);
         ShaderSetKC(1.0f, g_unk520E28);
-        Unk48F3B0(mesh);
+        MeshDrawWire(mesh);
     }
     return 0;
 }
@@ -158,7 +158,7 @@ int ActorDrawAnimParts(ACTOR *a)
     SkinCopySeams(mesh);
     SkinBinormals(mesh->verts, mesh->vertCount);
     ShaderSet(0xB12, 6, mesh->verts);
-    Unk48F300(mesh);
+    MeshDrawStrips(mesh);
     return 0;
 }
 
@@ -177,7 +177,7 @@ int ActorDrawAnim(ACTOR *a)
     SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
     SkinCopySeams(mesh);
     SkinBinormals(mesh->verts, mesh->vertCount);
-    Unk48F300(mesh);
+    MeshDrawStrips(mesh);
     return 0;
 }
 
@@ -200,7 +200,7 @@ int ActorDrawShadow(ACTOR *a)
         SkinTransform(mesh->skin, body->skel, mesh->verts, mesh->bones);
         SkinCopySeams(mesh);
         ShaderSet(0x609, mesh->fmt, mesh->verts);
-        Unk48F300(mesh);
+        MeshDrawStrips(mesh);
     }
     Unk42D210(0x13);
     return 0;

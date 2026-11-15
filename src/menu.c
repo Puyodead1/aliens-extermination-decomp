@@ -1067,7 +1067,7 @@ void SystemInfo(void)
     sprintf(g_tmpStr, "Hard Disk ID:%08X", g_diskSerial);
     InfoLine(&x, &y, &w);
     Unk430580(0xFFFFFFFF);
-    Unk4904C0(x0 - 10.0f, y0 - 10.0f, x0 + 10.0f + w, y + 10.0f, 0xFFFF0000, 1.0f);
+    DrawBorder(x0 - 10.0f, y0 - 10.0f, x0 + 10.0f + w, y + 10.0f, 0xFFFF0000, 1.0f);
 }
 
 // FUNCTION: ABH 0x4831d0
@@ -1099,10 +1099,10 @@ int MenuDraw(int n)
     it = &m->items[m->cur];
     if (it->fn == MenuGamma && it->editing) {
         img = &g_sprites[0];
-        Unk4905C0(0x381, -img->ox, -img->oy, img->u0, img->v0,
+        DrawImage(0x381, -img->ox, -img->oy, img->u0, img->v0,
                   -img->ox + img->w, -img->oy + img->h, img->u1, img->v1);
     } else {
-        Unk48F5D0(0, 0, 800.0f, 600.0f, 0xFF000000);
+        DrawRect(0, 0, 800.0f, 600.0f, 0xFF000000);
     }
     MenuHeader();
     x = 60;
@@ -1174,9 +1174,9 @@ void MenuEnter(void)
     SettingAverage(SET_LEVEL_3_BOSS_TIME, SettingGet(SET_LEVEL_3_BOSS_FINISH));
     SettingAverage(SET_LEVEL_4_BOSS_TIME, SettingGet(SET_LEVEL_4_BOSS_FINISH));
     g_mainMenu.cur = 0;
-    Unk492EC0(0);
-    Unk492F90(0.99f);
-    Unk492FD0(1.0f);
+    ZgSetClearColor(0);
+    ZgSetFogStart(0.99f);
+    ZgSetFogEnd(1.0f);
     TexReload("gamma.tga", 0x381);
     MenuStart();
 }
@@ -1322,7 +1322,7 @@ int GunCalDraw(int n)
                 color = 0xFFFF0000;
             else
                 color = 0xFFFFFF00;
-            Unk48F7C0(c->x, c->y, c->x + c->arrow[0], c->y + c->arrow[1],
+            DrawTri(c->x, c->y, c->x + c->arrow[0], c->y + c->arrow[1],
                       c->x + c->arrow[2], c->y + c->arrow[3], color);
         }
         if (i > g_calStep)
@@ -1362,10 +1362,10 @@ void GunTestDraw(float x, float y, int gun)
         color = 0xFF00FFFF;
     else
         color = 0xFFFFFFFF;
-    Unk48F7C0(x, y, x - 6.0f, y + 20.0f, x + 6.0f, y + 20.0f, color);
-    Unk48F7C0(x, y, x + 6.0f, y - 20.0f, x - 6.0f, y - 20.0f, color);
-    Unk48F7C0(x, y, x - 20.0f, y - 6.0f, x - 20.0f, y + 6.0f, color);
-    Unk48F7C0(x, y, x + 20.0f, y + 6.0f, x + 20.0f, y - 6.0f, color);
+    DrawTri(x, y, x - 6.0f, y + 20.0f, x + 6.0f, y + 20.0f, color);
+    DrawTri(x, y, x + 6.0f, y - 20.0f, x - 6.0f, y - 20.0f, color);
+    DrawTri(x, y, x - 20.0f, y - 6.0f, x - 20.0f, y + 6.0f, color);
+    DrawTri(x, y, x + 20.0f, y + 6.0f, x + 20.0f, y - 6.0f, color);
     if (gun == 0) {
         Unk430580(0xFF00FF00);
         sprintf(g_tmpStr, "LEFT GUN");
@@ -1469,7 +1469,7 @@ int GunTestUpdate(int n)
     int out0;
     int out1;
 
-    Unk48F5D0(0, 0, 800.0f, 600.0f, 0xFF000000);
+    DrawRect(0, 0, 800.0f, 600.0f, 0xFF000000);
     if (g_calibrating) {
         GunCalUpdate(n);
         return GunCalDraw(n);
@@ -1614,29 +1614,29 @@ void ColorBars(void)
     y1 = 396.00003f;
     for (i = 0; i < 7; i++) {
         x1 = (x0 = i * 114.285713f) + 114.285713f;
-        Unk48F5D0(x0, y0, x1, y1, g_barsTop[i] | 0xFF000000);
+        DrawRect(x0, y0, x1, y1, g_barsTop[i] | 0xFF000000);
     }
     y0 = y1;
     y1 = 450.0f;
     for (i = 0; i < 7; i++) {
         x1 = (x0 = i * 114.285713f) + 114.285713f;
-        Unk48F5D0(x0, y0, x1, y1, g_barsMiddle[i] | 0xFF000000);
+        DrawRect(x0, y0, x1, y1, g_barsMiddle[i] | 0xFF000000);
     }
     y0 = y1;
     y1 = 600.0f;
     for (i = 0; i < 6; i++) {
         if (i == 4) {
             x1 = (x0 = i * 133.333328f) + 44.4444427f;
-            Unk48F5D0(x0, y0, x1, y1, 0xFF0C0C0C);
+            DrawRect(x0, y0, x1, y1, 0xFF0C0C0C);
             x0 = x1;
             x1 = x1 + 44.4444427f;
-            Unk48F5D0(x0, y0, x1, y1, 0xFF131313);
+            DrawRect(x0, y0, x1, y1, 0xFF131313);
             x0 = x1;
             x1 = x1 + 44.4444427f;
-            Unk48F5D0(x0, y0, x1, y1, 0xFF191919);
+            DrawRect(x0, y0, x1, y1, 0xFF191919);
         } else {
             x1 = (x0 = i * 133.333328f) + 133.333328f;
-            Unk48F5D0(x0, y0, x1, y1, g_barsBottom[i] | 0xFF000000);
+            DrawRect(x0, y0, x1, y1, g_barsBottom[i] | 0xFF000000);
         }
     }
 }
@@ -1665,7 +1665,7 @@ void ColorRamp(unsigned int color)
         c = ((int)(i * r / 15.0f * 255.0f) & 0xFF)
             | (((int)(i * g / 15.0f * 255.0f) & 0xFF) << 8)
             | (((int)(i * b / 15.0f * 255.0f) & 0xFF) << 16);
-        Unk48F5D0(x0, y0, x1, y1, c | 0xFF000000);
+        DrawRect(x0, y0, x1, y1, c | 0xFF000000);
     }
 }
 
@@ -1678,7 +1678,7 @@ void ScreenGrid(void)
 
     for (y = 0; y < 600.0f; y += 100.0f)
         for (x = 0; x < 800.0f; x += 100.0f)
-            Unk490380(x, y, x + 100.0f, y + 100.0f, 0xFFFFFF, 0xFF000000, 1.0f);
+            DrawBorderRect(x, y, x + 100.0f, y + 100.0f, 0xFFFFFF, 0xFF000000, 1.0f);
 }
 
 // FUNCTION: ABH 0x485420
@@ -1798,7 +1798,7 @@ void HistogramDraw(void)
             color = 0xFFFFAA88;
         f = s->value / hi;
         Unk430580(color);
-        Unk48F5D0(left, i * rowH + top, width * f + left, (i + 1) * rowH + top, color);
+        DrawRect(left, i * rowH + top, width * f + left, (i + 1) * rowH + top, color);
         sprintf(g_tmpStr, "%s", s->name);
         Unk430E80(0, g_tmpStr, left, i * rowH + top);
         sprintf(g_tmpStr, "%d", s->value);

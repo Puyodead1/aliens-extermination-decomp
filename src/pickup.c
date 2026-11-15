@@ -17,8 +17,8 @@ int PickupInit(ACTOR *a)
     ACTOR_INST *inst;
 
     inst = &a->inst;
-    inst->model->anim = 0xB0E;
-    inst->model->onAnimEnd = MeshBindPowerup;
+    inst->model->mode = 0xB0E;
+    inst->model->bind = MeshBindPowerup;
     a->state = 1;
     inst->timer = 0;
     return 0;
@@ -251,7 +251,7 @@ int PickupDraw(ACTOR *a)
     float view[16];
     float m[16];
     float *base;
-    int model;
+    MODEL *model;
 
     Unk456FF0(a);
     base = a->inst.matrix;

@@ -57,8 +57,8 @@ void BossBarDraw(int bar, float health, float armor, int flags, int unused)
     b->fillW = b->fillX1 - b->fillX0;
     b->fillW = health * b->fillW;
     b->drop = 20.0f;
-    Unk490380(b->x0, b->y0, b->x1, b->y1, 0xFFFFFF, 0xFF000000, b->border);
-    Unk48F5D0(b->fillX0, b->fillY0, b->fillX0 + b->fillW, b->fillY1, 0xFF0000FF);
+    DrawBorderRect(b->x0, b->y0, b->x1, b->y1, 0xFFFFFF, 0xFF000000, b->border);
+    DrawRect(b->fillX0, b->fillY0, b->fillX0 + b->fillW, b->fillY1, 0xFF0000FF);
     SpriteDrawDir(b->icon, 400.0f, 16.0f, 0xFFFFFFFF, 1.0f);
 
     b->x0 = 275.0f;
@@ -83,11 +83,11 @@ void BossBarDraw(int bar, float health, float armor, int flags, int unused)
         b->fillW = armor * b->fillW;
         b->trailW = b->fillX1 - b->fillX0;
         b->trailW = b->trailW * b->trail;
-        Unk490380(b->x0, b->y0 + b->drop, b->x1, b->y1 + b->drop,
+        DrawBorderRect(b->x0, b->y0 + b->drop, b->x1, b->y1 + b->drop,
                   0xFFFFFF, 0xFF000000, b->border);
-        Unk48F5D0(b->fillX0, b->fillY0 + b->drop, b->fillX0 + b->fillW,
+        DrawRect(b->fillX0, b->fillY0 + b->drop, b->fillX0 + b->fillW,
                   b->fillY1 + b->drop, 0xFF2D5D94);
-        Unk48F5D0(b->fillX0 + b->fillW, b->fillY0 + b->drop, b->fillX0 + b->trailW,
+        DrawRect(b->fillX0 + b->fillW, b->fillY0 + b->drop, b->fillX0 + b->trailW,
                   b->fillY1 + b->drop, 0xFF00FFFF);
         if (bar) {
             SpriteDrawDir(0x2D, 400.0f, 66.0f, 0xFFFFFFFF, 1.0f);
@@ -122,11 +122,11 @@ void VolumeBarDraw(void)
         x1 = x0 + 400;
         y1 = y0 + 20;
         vol = g_unk7163808;
-        Unk490380((float)x0, (float)y0, (float)x1, (float)y1, 0xFF00, 0xFF000000, 1.0f);
+        DrawBorderRect((float)x0, (float)y0, (float)x1, (float)y1, 0xFF00, 0xFF000000, 1.0f);
         w = x1 - x0;
         w = w * vol;
         if (vol > 0.0f)
-            Unk48F5D0((float)(x0 + 1), (float)(y0 + 1), (float)(x0 + w - 1),
+            DrawRect((float)(x0 + 1), (float)(y0 + 1), (float)(x0 + w - 1),
                       (float)(y1 - 1), 0xFFFF0000);
         sprintf(g_tmpStr, "VOLUME %.00f", vol * 100.0f);
         Unk430E80(0x100, g_tmpStr, 400.0f, (float)y0);

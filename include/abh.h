@@ -158,22 +158,31 @@ typedef struct PLAYER {
 #define PLAYER_CONTINUE 8
 #define PLAYER_GAMEOVER 16
 
-/* Animation state of a model instance. */
-typedef struct MODEL_STATE {
-    int unk00;
-    int unk04;
-    int anim;                       /* 0x08 */
-    char unk0C[0x28 - 0x0C];
-    void (*onAnimEnd)();            /* 0x28 */
+/* A zg model: triangle strips over one vertex buffer, optionally compiled
+ * to a display list. Skinned meshes (MESH) share the first 0x2C bytes. */
+typedef struct MODEL {
+    void *tex1;                     /* 0x00 */
+    void *tex2;                     /* 0x04 */
+    int mode;                       /* 0x08: render mode (ShaderSet) */
+    int fmt;                        /* 0x0C: vertex format */
+    int vertCount;                  /* 0x10 */
+    void *verts;                    /* 0x14 */
+    int stripCount;                 /* 0x18 */
+    int *strips;                    /* 0x1C: vertices per strip */
+    unsigned int list;              /* 0x20: display list */
+    int hasList;                    /* 0x24 */
+    void (*bind)();                 /* 0x28: binds program and textures */
     PATH_KEY *keys;                 /* 0x2C: keyframes (PathAnimate) */
     int frames;                     /* 0x30 */
-} MODEL_STATE;
+    char unk34[0x54 - 0x34];
+    unsigned int color;             /* 0x54: RGBA, kC/xraycolor */
+} MODEL;
 
 /* Per-type part of an actor (0x3E0 bytes at ACTOR+0x1E0). */
 typedef struct ACTOR_INST {
     float matrix[16];               /* 0x000 */
     char unk040[0x80 - 0x40];
-    MODEL_STATE *model;             /* 0x080 */
+    MODEL *model;                   /* 0x080 */
     char unk084[0x394 - 0x84];
     struct ACTOR *attach;           /* 0x394: actor this part rides on */
     int bone;                       /* 0x398: bone of attach */
@@ -1051,7 +1060,7 @@ float Unk44B260(float x);
 float VecSetLength(float *v, float len);        /* 0x44B460 */
 void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
 void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
-int   ModelGet(int id);                         /* 0x4503D0 */
+MODEL *ModelGet(int id);                       /* 0x4503D0 */
 void  Unk456B30(ACTOR *a);
 void  Unk456FF0(ACTOR *a);
 void  SoundPlay3D(int id, int channel, int flags, float volume, float pitch,
@@ -1082,15 +1091,10 @@ void  Unk426380(void);
 ACTOR *Unk439470(void);                         /* boss actor of the current stage */
 float Unk45EB60(void);                          /* listener gain */
 void  Unk45F2D0(int n);                          /* sound source debug */
-void  Unk491490(IMAGE *img, float x, float y, float angle, float *out, unsigned int color, float scale);  /* rotated image */
-void  Unk48F5D0(float x0, float y0, float x1, float y1, unsigned int color);  /* filled rect */
-void  Unk490B40(float fill, float x, float y, float phase, unsigned int color, float dir);  /* health bar */
 char *Unk426DD0(int player);                     /* credit prompt text */
 char *Unk426ED0(int player);                     /* credits text */
-void  Unk48FD20(float x0, float y0, float x1, float y1, unsigned int color);  /* 2D line */
 int   Unk44AE00(float *v, float target, float step);   /* move v toward target, 1 when there */
-void  MeshBindPowerup(MESH *mesh);                    /* MODEL_STATE.onAnimEnd */
-void  ModelDraw(int model);                     /* 0x48EC80 */
+void  MeshBindPowerup(MESH *mesh);                    /* MODEL.bind */
 
 /* Called from queen.c; names and return types provisional. */
 void  AiSetState(AI_CTRL *ai, unsigned int state);              /* 0x4050C0 */
@@ -1148,9 +1152,6 @@ void  Unk481840(void);
 unsigned int Crc32(unsigned char *p, int len);
 void  HiscoreReset(void);
 void  HiscoreLoad(void);
-void  Unk490380(float x0, float y0, float x1, float y1,
-                unsigned int c1, unsigned int c2, float alpha);
-void  Unk493010(int n, int x, int y);
 int   Unk4977F0(int n);
 
 /* Called from rocket.c; names and return types provisional. */
@@ -1205,8 +1206,6 @@ void  Unk45DAC0(int n);
 void  Unk45E950(int n, int flags);
 int   TextDrawMarkup(char *text, int n, float x, float y);
 void  TextMeasureMarkup(char *text, float *w, float *h);   /* text size */
-void  Unk4905C0(int tex, float x0, float y0, float u0, float v0,
-                float x1, float y1, float u1, float v1);
 
 /* Called from skins.c; names and return types provisional. */
 void  Unk450980(int type);                                      /* preload actor type */
@@ -1218,8 +1217,6 @@ void  Unk42D210(int n);                                         /* profiler mark
 void  Unk42EB70(BODY *body);
 int   Unk444780(VEC3 *pos, struct LIGHT *light, float *m, float ground);
 void  Unk4440D0(VEC3 *pos, float s);
-void  Unk48F300(MESH *mesh);
-void  Unk48F3B0(MESH *mesh);
 
 /* Called from skin.c; weighted variants of Unk44BFE0/Unk44C4D0. */
 void  Unk44C0E0(VEC3 *v, float *m, VEC3 *out, float w);
@@ -1261,10 +1258,6 @@ void  SpriteDrawRot(int id, float x, float y, unsigned int color, float angle, f
 void  SpriteDrawRot46(int id, float x, float y, unsigned int color, float angle, float scale);
 void  Unk44CEA0(float angle, float *m);            /* rotation about z */
 void  Unk44C8A0(float *m, float x, float y, float z);   /* scale */
-void  Unk490940(int tex, float x0, float y0, float u0, float v0,
-                float x1, float y1, float u1, float v1, unsigned int color, float *m);
-void  Unk490780(int tex, float x0, float y0, float u0, float v0,
-                float x1, float y1, float u1, float v1, unsigned int color);
 void  Unk493900(int n);
 void  Unk4939F0(void);
 void  Unk493B30(int n);
@@ -1276,19 +1269,12 @@ void  Unk43C420(void);
 void  Unk43C4E0(void);
 void  Unk43C5A0(void);
 void  Unk43CB10(char **data, int *count, int arg);
-void  Unk492EC0(int arg);
-void  Unk492F90(float x);
-void  Unk492FD0(float x);
 
 /* Called from menu.c; names and return types provisional. */
 float TextWidth(int font, char *text);          /* 0x430C50 */
 void  TextDrawScaled(int font, char *text, float x, float y, float scale);  /* 0x430F90 */
 void  SetListenerGain(float gain);              /* 0x45E9B0 */
 void  SetMasterGain(float gain);                /* 0x45EC20 */
-void  Unk48F7C0(float x0, float y0, float x1, float y1, float x2, float y2,
-                unsigned int color);            /* filled triangle */
-void  Unk4904C0(float x0, float y0, float x1, float y1, unsigned int color,
-                float width);                   /* rectangle outline */
 void  GunAxesNormalize(GUNAXIS *ax);            /* 0x495810 */
 void  SetFrameFn(int (*fn)(int n));             /* 0x496800 */
 
@@ -1792,6 +1778,11 @@ typedef struct LIGHT {
     float range;                    /* 0x74 */
 } LIGHT;
 
+extern int g_curVertFmt;
+extern int g_curGlState;
+extern int g_unk609079C;                /* bytes held in display lists */
+extern int g_arrVertex, g_arrNormal, g_arrColor, g_arrTex0, g_arrTex1;
+
 void  ShaderInitUniforms(void);
 void  MeshBindClear(MESH *mesh, int pass);
 void  MeshBind(MESH *mesh);
@@ -1816,5 +1807,106 @@ char *ShaderReadFile(char *name);
 unsigned int ShaderCompileVert(char *name);
 unsigned int ShaderCompileFrag(char *name);
 int   ShaderLoadAll(void);
+
+/* Vertex layouts by format number (ShaderSetArrays). */
+typedef struct VTX0 {               /* 0: position, normal, texcoord */
+    VEC3 pos;
+    VEC3 normal;
+    float u, v;
+    float unk20[2];
+} VTX0;
+
+typedef struct VTX2 {               /* 2: position, texcoord, colour */
+    VEC3 pos;
+    float u, v;
+    unsigned int color;             /* RGBA bytes */
+} VTX2;
+
+typedef struct VTX3 {               /* 3: position, colour */
+    VEC3 pos;
+    float unk0C;
+    float color[4];
+} VTX3;
+
+typedef struct VTX4 {               /* 4: position, 4D texcoord, colour */
+    VEC3 pos;
+    float uv[4];
+    float color[4];
+} VTX4;
+
+typedef struct VTX5 {               /* 5: position, normal, texcoord, colour */
+    VEC3 pos;
+    VEC3 normal;
+    float u, v;
+    unsigned int color;             /* RGBA bytes */
+} VTX5;
+
+/* zg.c */
+extern int g_unk7163934;
+extern unsigned int g_unk7163F5C;           /* clear colour, RGBA */
+
+int   ZgPowerup(void);
+void  ModelDraw(MODEL *m);
+void  ModelDrawBlink(MODEL *m);
+void  ModelDrawTinted(MODEL *m);
+void  ModelDrawXray(MODEL *m, float *rect);
+int   ZgListBytes(void);
+int   ModelListBytes(MODEL *m);
+void  ModelCompile(MODEL *m);
+void  ModelRelease(MODEL *m);
+void  MeshDrawStrips(MESH *mesh);
+void  MeshDrawWire(MESH *mesh);
+void  ZgLoadTextures(void);
+int   Unk48F5A0(void);
+void  DrawRect(float x0, float y0, float x1, float y1, unsigned int color);
+void  DrawTri(float x0, float y0, float x1, float y1, float x2, float y2,
+              unsigned int color);
+void  DrawLine3D(VEC3 *a, VEC3 *b, float alpha, float *color);
+void  DrawLine3DWidth(VEC3 *a, VEC3 *b, float alpha, float *color, float width);
+void  DrawLine(float x0, float y0, float x1, float y1, unsigned int color);
+void  DrawGradientRect(float x0, float y0, float x1, float y1,
+                       unsigned int left, unsigned int right);
+void  DrawFadeRect(float x0, float y0, float x1, float y1,
+                   unsigned int edge, unsigned int fill, float width);
+void  Unk490340(float x0, float y0, float x1, float y1,
+                unsigned int c1, unsigned int c2);
+void  DrawBorderRect(float x0, float y0, float x1, float y1,
+                     unsigned int border, unsigned int fill, float width);
+void  DrawBorder(float x0, float y0, float x1, float y1, unsigned int color,
+                 float width);
+void  DrawImage(int tex, float x0, float y0, float u0, float v0,
+                float x1, float y1, float u1, float v1);
+void  DrawImageColor(int tex, float x0, float y0, float u0, float v0,
+                     float x1, float y1, float u1, float v1, unsigned int color);
+void  DrawImageXform(int tex, float x0, float y0, float u0, float v0,
+                     float x1, float y1, float u1, float v1, unsigned int color,
+                     float *m);
+void  DrawBar(float fill, float x, float y, float phase, unsigned int color,
+              float dir);
+void  DrawBorderRect2(float x0, float y0, float x1, float y1,
+                      unsigned int border, unsigned int fill, float width);
+void  DrawBillboard(IMAGE *img, int tex, VEC3 *pos, float angle, float size,
+                    unsigned int color);
+void  DrawBillboardRect(IMAGE *img, int tex, VEC3 *pos, float angle, float w,
+                        float h, unsigned int color);
+void  DrawImageZ(int tex, float x0, float y0, float u0, float v0,
+                 float x1, float y1, float u1, float v1, float z);
+void  DrawImageRot(IMAGE *img, float x, float y, float angle, float *clip,
+                   unsigned int color, float scale);
+void  VtxLerp(VTX2 *a, VTX2 *b, VTX2 *out, float t);
+void  DrawTriClipped(int mode, VTX2 *a, VTX2 *b, VTX2 *c, float *clip);
+void  ZgLoadExtensions(void);
+void  ZgSetClearColor(unsigned int color);
+void  ZgSetFogStart(float x);
+void  ZgSetFogEnd(float x);
+void  DrawAtlasImage(int n, int x, int y);
+
+/* Not decompiled yet; called from zg.c. */
+void  Unk4052C0(VEC3 *pos, VEC3 *eye, float angle, float *out);  /* billboard matrix */
+void  Unk405910(void);
+void  Unk424B90(void);
+void  Unk4312F0(void);
+void  Unk43DEE0(void);
+void  Unk450590(void);
 
 #endif /* ABH_H */

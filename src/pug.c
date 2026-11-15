@@ -184,15 +184,15 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
         break;
     case 64:
         memcpy(&arg, data, 4);
-        Unk492EC0(arg);
+        ZgSetClearColor(arg);
         break;
     case 65:
         memcpy(&f, data, 4);
-        Unk492F90(f);
+        ZgSetFogStart(f);
         break;
     case 66:
         memcpy(&f, data, 4);
-        Unk492FD0(f);
+        ZgSetFogEnd(f);
         break;
     }
 }

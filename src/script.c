@@ -257,10 +257,10 @@ void MessageDraw(void)
             img = &g_unk9F06C0[m->img];
             x = 400.0f + m->x - g_unk9F06C0[m->img].w / 2.0f;
             y = 300.0f + m->y - g_unk9F06C0[m->img].h / 2.0f;
-            Unk4905C0(0x379, x - img->ox, y - img->oy, img->u0, img->v0,
+            DrawImage(0x379, x - img->ox, y - img->oy, img->u0, img->v0,
                       x - img->ox + img->w, y - img->oy + img->h, img->u1, img->v1);
             if (m->unk34)
-                Unk493010(25, 300, (int)(y + 180.0f));
+                DrawAtlasImage(25, 300, (int)(y + 180.0f));
             elapsed = (TimerMicroseconds() - m->start) / 16666;
             if (elapsed >= m->duration - 120)
                 m->done = 1;
@@ -268,7 +268,7 @@ void MessageDraw(void)
             TextMeasureMarkup(m->text, &w, &h);
             x = 400.0f + m->x - w / 2.0f;
             y = 300.0f + m->y - h / 2.0f;
-            Unk490380(x - b, y - b, x + w + b, y + h + b * 2, 0xff00, 0xb0000000, 2.0f);
+            DrawBorderRect(x - b, y - b, x + w + b, y + h + b * 2, 0xff00, 0xb0000000, 2.0f);
             SpriteDraw(0x27, 400.0f, y - b);
             if (m->unk34)
                 SpriteDraw(0x2c, 400.0f, y + h + b * 2);
@@ -351,13 +351,13 @@ int ScriptExec(SCRIPT_CMD *cmd)
         CamSetFar(f);
         break;
     case 0x20001:
-        Unk492EC0(cmd->a20);
+        ZgSetClearColor(cmd->a20);
         break;
     case 0x20002:
-        Unk492F90(cmd->f10);
+        ZgSetFogStart(cmd->f10);
         break;
     case 0x20003:
-        Unk492FD0(cmd->f10);
+        ZgSetFogEnd(cmd->f10);
         break;
     case 0x10003:
         g_lockIndex = cmd->lockIdx;

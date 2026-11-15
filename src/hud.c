@@ -110,7 +110,7 @@ void HintUpdate(PLAYER *p)
             x = p->x + 30.0f;
             y = p->y - 50.0f;
         }
-        Unk4905C0(0x379, x - e->ox, y - e->oy, e->u0, e->v0,
+        DrawImage(0x379, x - e->ox, y - e->oy, e->u0, e->v0,
                   x - e->ox + e->w, y - e->oy + e->h, e->u1, e->v1);
     } else {
         TextMeasureMarkup(text, &w, &h);
@@ -121,7 +121,7 @@ void HintUpdate(PLAYER *p)
         else
             x = 800.0f - (20.0f + w);
         y = 500.0f - (h + 30.0f);
-        Unk490380(x - border, y - border, x + w + border, y + h + border,
+        DrawBorderRect(x - border, y - border, x + w + border, y + h + border,
                   p->color, 0x80000000, 1.0f);
         TextDrawMarkup(text, 360 - p->unk0C0, x, y);
     }
@@ -209,8 +209,8 @@ void PopupDraw(PLAYER *p)
                 sprintf(g_tmpStr, "HUD TEST");
                 break;
             }
-            Unk48FD20(e->to.x, e->to.y, e->to.x, e->from.y, color);
-            Unk48FD20(e->to.x, e->from.y, x, e->from.y, color);
+            DrawLine(e->to.x, e->to.y, e->to.x, e->from.y, color);
+            DrawLine(e->to.x, e->from.y, x, e->from.y, color);
             if (e->time < 30) {
                 if (icon && !(e->time & 4))
                     SpriteDraw(icon, x, y);
@@ -334,7 +334,7 @@ void HudHealth(PLAYER *p)
         color = p->color2;
     else
         color = 0xFF0000FF;
-    Unk490B40(p->unk044, 2.0f * p->unk01C + x, y + 30.0f, p->unk048, color, p->unk01C);
+    DrawBar(p->unk044, 2.0f * p->unk01C + x, y + 30.0f, p->unk048, color, p->unk01C);
     SpriteDrawDir(0x30, 92.0f * p->unk01C + x, y + 40.0f, color, 1.0f);
     if (p->id == 0)
         SpriteDrawDir(0x20, 84.0f * p->unk01C + x, y + 30.0f, p->color2, p->unk01C);
@@ -389,13 +389,13 @@ void HudAmmo(PLAYER *p)
         y0 = y + 13.5 + 19.0;
         w = 1.57f * g->ammo;
         h = 19.0f;
-        Unk48F5D0(x0, y0, x0 + w, y0 - h, 0xFF0078FF);
+        DrawRect(x0, y0, x0 + w, y0 - h, 0xFF0078FF);
     } else {
         x0 = x + 37.5;
         y0 = y + 13.5 + 19.0;
         w = -g->ammo * 1.57f;
         h = 19.0f;
-        Unk48F5D0(x0, y0, x0 + w, y0 - h, 0xFF0078FF);
+        DrawRect(x0, y0, x0 + w, y0 - h, 0xFF0078FF);
     }
     if (p->id == 0)
         SpriteDrawDir(0x1A, x, y, p->color2, p->unk01C);
@@ -477,8 +477,8 @@ void HudRadar(void)
     g_radarHeading[9] = angle;
     angle = g_radarHeading[0];
     y2 = y;
-    Unk491490(img, x, y, angle, m, 0xAAFFFFFF, 1.5f);
-    Unk491490(&g_sprites[7], x + 0.5f, y, angle, m, 0x88FFFFFF, 1.5f * g_radarSweep);
+    DrawImageRot(img, x, y, angle, m, 0xAAFFFFFF, 1.5f);
+    DrawImageRot(&g_sprites[7], x + 0.5f, y, angle, m, 0x88FFFFFF, 1.5f * g_radarSweep);
     SpriteDrawDir(0x1E, x, y, 0xFFFFFFFF, 1.0f);
     if ((g_radarSweep += g_unk7162420 * 0.04f) >= 1.82f) {
         g_radarSweep = 0.1f;
@@ -608,7 +608,7 @@ int HudDraw(void)
         if (p->state & 8) {
             x = p->x - 100.0f;
             y = 250.0f;
-            Unk490380(x, y, x + 200.0f, y + 150.0f, p->color, 0x80000000, 1.0f);
+            DrawBorderRect(x, y, x + 200.0f, y + 150.0f, p->color, 0x80000000, 1.0f);
             Unk430E80(0x103, "CONTINUE ?", p->x, y + 20.0f);
             sprintf(g_tmpStr, "%d", p->timer / 60 + 1);
             Unk430E80(0x108, g_tmpStr, p->x, y + 55.0f);
@@ -631,7 +631,7 @@ int HudDraw(void)
             TextDrawMarkup(g_missionComplete, g_unk71638F0, w, h);
             g_unk71638F0++;
             if (g_unk7163F7C == 1 && g_unk71638F0 > 60)
-                Unk493010(0x18, 0xE1, (int)(h + 45.0f));
+                DrawAtlasImage(0x18, 0xE1, (int)(h + 45.0f));
         }
     }
     if ((g_gameFlags & 0x8001) && !g_unk7163904) {
@@ -871,7 +871,7 @@ void HudGameOver(void)
         x = 400.0f - w / 2.0f;
         y = 300.0f - h / 2.0f;
         if (TextDrawMarkup(g_gameOver, g_unk7162424, x, y))
-            Unk493010(0x17, (int)(x - 12.0f), (int)(y + 45.0f));
+            DrawAtlasImage(0x17, (int)(x - 12.0f), (int)(y + 45.0f));
     } else {
         TextMeasureMarkup(g_gameOverEnd, &w, &h);
         x = 400.0f - w / 2.0f;
@@ -939,7 +939,7 @@ void HudStats(void)
     IMAGE *img = &g_statsBack;
     int other;
 
-    Unk4905C0(0x381, -img->ox, -img->oy, img->u0, img->v0,
+    DrawImage(0x381, -img->ox, -img->oy, img->u0, img->v0,
               -img->ox + img->w, -img->oy + img->h, img->u1, img->v1);
     x = 40.0f;
     y = 40.0f;

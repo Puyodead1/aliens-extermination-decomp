@@ -136,7 +136,7 @@ void SelectDrawImage(int img, float x, float y, unsigned int color)
     IMAGE *e;
 
     e = &g_selectImages[img];
-    Unk490780(0x381, x - e->ox, y - e->oy, e->u0, e->v0,
+    DrawImageColor(0x381, x - e->ox, y - e->oy, e->u0, e->v0,
               x - e->ox + e->w, y - e->oy + e->h, e->u1, e->v1, color);
 }
 

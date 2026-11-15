@@ -56,66 +56,6 @@ int g_unkA058BC;
 // GLOBAL: ABH 0x9f06c0
 IMAGE g_unk9F06C0[1];
 
-/* glActiveTextureARB, from wglGetProcAddress (set at 0x491F17). */
-// GLOBAL: ABH 0x6090be0
-void (__stdcall *g_glActiveTextureARB)(unsigned int unit);
-
-/* Other ARB entry points loaded at 0x491E20. */
-// GLOBAL: ABH 0x60907b4
-void (__stdcall *g_glClientActiveTextureARB)(unsigned int unit);
-
-// GLOBAL: ABH 0x608fc00
-unsigned int (__stdcall *g_glCreateShaderObjectARB)(unsigned int type);
-
-// GLOBAL: ABH 0x608ab44
-void (__stdcall *g_glShaderSourceARB)(unsigned int sh, int count, char **src, int *len);
-
-// GLOBAL: ABH 0x608fb60
-void (__stdcall *g_glCompileShaderARB)(unsigned int sh);
-
-// GLOBAL: ABH 0x608fc7c
-unsigned int (__stdcall *g_glCreateProgramObjectARB)(void);
-
-// GLOBAL: ABH 0x6091478
-void (__stdcall *g_glAttachObjectARB)(unsigned int prog, unsigned int sh);
-
-// GLOBAL: ABH 0x608fc70
-void (__stdcall *g_glLinkProgramARB)(unsigned int prog);
-
-// GLOBAL: ABH 0x6090120
-void (__stdcall *g_glUseProgramObjectARB)(unsigned int prog);
-
-// GLOBAL: ABH 0x608fc88
-void (__stdcall *g_glUniform1fARB)(int loc, float x);
-
-// GLOBAL: ABH 0x6091464
-void (__stdcall *g_glUniform3fARB)(int loc, float x, float y, float z);
-
-// GLOBAL: ABH 0x6090128
-void (__stdcall *g_glUniform4fARB)(int loc, float x, float y, float z, float w);
-
-// GLOBAL: ABH 0x60907b8
-void (__stdcall *g_glUniform1iARB)(int loc, int x);
-
-// GLOBAL: ABH 0x6089644
-void (__stdcall *g_glGetInfoLogARB)(unsigned int obj, int max, int *len, char *log);
-
-// GLOBAL: ABH 0x6091480
-int (__stdcall *g_glGetUniformLocationARB)(unsigned int prog, char *name);
-
-// GLOBAL: ABH 0x608fc8c
-int (__stdcall *g_glGetAttribLocationARB)(unsigned int prog, char *name);
-
-// GLOBAL: ABH 0x60907c0
-void (__stdcall *g_glEnableVertexAttribArrayARB)(unsigned int index);
-
-// GLOBAL: ABH 0x60900a0
-void (__stdcall *g_glDisableVertexAttribArrayARB)(unsigned int index);
-
-// GLOBAL: ABH 0x6091474
-void (__stdcall *g_glVertexAttribPointerARB)(unsigned int index, int size, unsigned int type,
-                                            unsigned char norm, int stride, void *ptr);
-
 // GLOBAL: ABH 0x71637cc
 int g_unk71637CC;
 
@@ -348,6 +288,9 @@ SKIN *g_skinTab;
 // GLOBAL: ABH 0x7163930
 int g_skinCount;
 
+// GLOBAL: ABH 0x7163934
+int g_unk7163934;
+
 /* Cycles 0..2 to vary the pickup sound. */
 // GLOBAL: ABH 0x7163a10
 int g_pickupSound;
@@ -413,6 +356,9 @@ int g_optNoAvi;
 
 // GLOBAL: ABH 0x7163f58
 int g_optNoOverload;
+
+// GLOBAL: ABH 0x7163f5c
+unsigned int g_unk7163F5C;
 
 // GLOBAL: ABH 0x7163f60
 float g_clearAlpha;

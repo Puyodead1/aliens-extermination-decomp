@@ -979,7 +979,7 @@ int QueenDrawHud(ACTOR *a)
     ai = &body->ai;
     BossCamGetRect(r);
     SetOrtho();
-    Unk490380(r[0], r[3], r[2], r[1], 0xFF00, 0xB0000000, 1.0f);
+    DrawBorderRect(r[0], r[3], r[2], r[1], 0xFF00, 0xB0000000, 1.0f);
     SetPerspective();
     r[1] = 600.0f - r[1];
     r[3] = 600.0f - r[3];
@@ -990,14 +990,14 @@ int QueenDrawHud(ACTOR *a)
         if (g_unk7163F7C == 1) {
             x = 560.0f;
             y = 300.0f;
-            Unk493010(7, x, y);
+            DrawAtlasImage(7, x, y);
         } else {
             x = 500.0f;
             w = 290.0f;
             h = 150.0f;
             y = 300.0f - h * 0.5f;
             lineH = 35.0f;
-            Unk490380(x, y, x + w, y + h, 0xFF00, 0xB0000000, 1.0f);
+            DrawBorderRect(x, y, x + w, y + h, 0xFF00, 0xB0000000, 1.0f);
             x = x + 5.0f;
             y = y + 5.0f;
             Unk430E80(3, "ALIEN QUEEN", x, y);

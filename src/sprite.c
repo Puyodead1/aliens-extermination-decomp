@@ -18,7 +18,7 @@ void SpriteDraw(int id, float x, float y)
     IMAGE *e;
 
     e = &g_sprites[id];
-    Unk4905C0(1, x - e->ox, y - e->oy, e->u0, e->v0,
+    DrawImage(1, x - e->ox, y - e->oy, e->u0, e->v0,
               x - e->ox + e->w, y - e->oy + e->h, e->u1, e->v1);
 }
 
@@ -36,7 +36,7 @@ void SpriteDrawScaled(int id, float x, float y, float scale, unsigned int color)
     oy = scale * e->oy;
     w = scale * e->w;
     h = scale * e->h;
-    Unk490780(1, x - ox, y - oy, e->u0, e->v0,
+    DrawImageColor(1, x - ox, y - oy, e->u0, e->v0,
               x - ox + w, y - oy + h, e->u1, e->v1, color);
 }
 
@@ -46,7 +46,7 @@ void SpriteDrawColor(int id, float x, float y, unsigned int color)
     IMAGE *e;
 
     e = &g_sprites[id];
-    Unk490780(1, x - e->ox, y - e->oy, e->u0, e->v0,
+    DrawImageColor(1, x - e->ox, y - e->oy, e->u0, e->v0,
               x - e->ox + e->w, y - e->oy + e->h, e->u1, e->v1, color);
 }
 
@@ -57,7 +57,7 @@ void SpriteDrawColor379(int id, float x, float y, unsigned int color)
     IMAGE *e;
 
     e = &g_unk9F06C0[id];
-    Unk490780(0x379, x - e->ox, y - e->oy, e->u0, e->v0,
+    DrawImageColor(0x379, x - e->ox, y - e->oy, e->u0, e->v0,
               x - e->ox + e->w, y - e->oy + e->h, e->u1, e->v1, color);
 }
 
@@ -69,10 +69,10 @@ void SpriteDrawDir(int id, float x, float y, unsigned int color, float dir)
 
     e = &g_sprites[id];
     if (dir > 0.0f)
-        Unk490780(1, x - e->ox, y - e->oy, e->u0, e->v0,
+        DrawImageColor(1, x - e->ox, y - e->oy, e->u0, e->v0,
                   x - e->ox + e->w, y - e->oy + e->h, e->u1, e->v1, color);
     else
-        Unk490780(1, x + e->ox - e->w, y - e->oy, e->u1, e->v0,
+        DrawImageColor(1, x + e->ox - e->w, y - e->oy, e->u1, e->v0,
                   x + e->ox, y - e->oy + e->h, e->u0, e->v1, color);
 }
 
@@ -87,7 +87,7 @@ void SpriteDrawRot(int id, float x, float y, unsigned int color, float angle, fl
     Unk44C8A0(mat, scale, scale, 1.0f);
     mat[12] = x;
     mat[13] = y;
-    Unk490940(1, -e->ox, -e->oy, e->u0, e->v0,
+    DrawImageXform(1, -e->ox, -e->oy, e->u0, e->v0,
               -e->ox + e->w, -e->oy + e->h, e->u1, e->v1, color, mat);
 }
 
@@ -102,6 +102,6 @@ void SpriteDrawRot46(int id, float x, float y, unsigned int color, float angle, 
     Unk44C8A0(mat, scale, scale, 1.0f);
     mat[12] = x;
     mat[13] = y;
-    Unk490940(0x46, -e->ox, -e->oy, e->u0, e->v0,
+    DrawImageXform(0x46, -e->ox, -e->oy, e->u0, e->v0,
               -e->ox + e->w, -e->oy + e->h, e->u1, e->v1, color, mat);
 }
