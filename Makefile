@@ -104,15 +104,21 @@ $(BUILD)/%.lib: $(BUILD)/lib_%.obj
 # go last.
 $(BUILD)/abh.exe: $(OBJS) $(GENLIBS) $(STUBLIB_FILES)
 	$(LD) $(LDFLAGS) $(OBJS) $(SYSLIBS) $(TPLIBS) $(STUBLIB_FILES)
+	@if exist "$(call win,$(BUILD)/hid.dll)" del "$(call win,$(BUILD)/hid.dll)"
 
 # HID import library (see docs/libraries.md). LIB -def would keep the @N
 # decoration in the import names; LINK -dll with an undecorated .def over
 # stdcall stand-ins gives "undecorate" imports, as in the DDK hid.lib.
+# The stand-in DLL is only a by-product and goes in a subdirectory: next to
+# abh.exe it would be loaded instead of the system HID.DLL, by the game and
+# by winmm's joystick code (joyGetPosEx then fails with JOYERR_PARMS). The
+# abh.exe rule removes one left there by older builds.
 $(BUILD)/hid.lib: $(TP)/ddk/lib/hid.def $(TP)/ddk/lib/hid_exports.c | $(BUILD)
-	@$(CC) -nologo -c -Zl -O1 -Fo"$(BUILD)/hid_exports.obj" "$(TP)/ddk/lib/hid_exports.c"
+	@if not exist "$(call win,$(BUILD)/hidstub)" mkdir "$(call win,$(BUILD)/hidstub)"
+	@$(CC) -nologo -c -Zl -O1 -Fo"$(BUILD)/hidstub/hid_exports.obj" "$(TP)/ddk/lib/hid_exports.c"
 	@$(LD) -nologo -dll -noentry -nodefaultlib -machine:I386 \
-		-def:"$(TP)/ddk/lib/hid.def" -out:"$(BUILD)/hid.dll" -implib:"$@" \
-		"$(BUILD)/hid_exports.obj"
+		-def:"$(TP)/ddk/lib/hid.def" -out:"$(BUILD)/hidstub/hid.dll" -implib:"$@" \
+		"$(BUILD)/hidstub/hid_exports.obj"
 
 # Tells reccmp where the recompiled binary and its PDB are.
 $(BUILD)/reccmp-build.yml: | $(BUILD)

@@ -36,6 +36,12 @@ those hints differ between library versions.
   decorated names produces the same hints but keeps the `@N` in the import
   name, and the exe would then fail to load (HID.DLL exports plain names).
   reccmp shows that difference as a call-target mismatch.
+  The stand-in DLL that LINK writes alongside is a by-product and goes in
+  `build/hidstub/`. Left next to abh.exe, it would be loaded instead of
+  the system HID.DLL, both by the game and by winmm's joystick code. Every
+  `joyGetPosEx` would then fail with JOYERR_PARMS (165), and in `-win` mode
+  the screen would show "GUN INPUT n ERROR 165", which the original never
+  shows.
 - **Dongle / HASP**: abh.exe *does* statically link a dongle library, placed
   after LIBCD at 0x4AF5C0. It is optimised release code: accessors over a
   record at 0xA0A8F8. Its reader (0x4AF7D0) tries two password pairs
