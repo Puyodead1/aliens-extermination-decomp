@@ -1634,8 +1634,6 @@ float BallisticTimeUp(float *from, float *to, float *up, float scale, float angl
 int   InterceptTime(float *from, float *to, float *vel, float *t1, float *t2, float speed);
 
 /* Called from spawn.c (SpawnActor): actor callbacks and setup helpers. */
-int   Unk407930(ACTOR *a);
-void  Unk407A40(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -2077,7 +2075,6 @@ int   Unk452900(ACTOR *a);
 int   Unk4529A0(ACTOR *a);
 void  Unk452A30(ACTOR *a);
 int   Unk452A90(ACTOR *a);
-void  Unk407E70(ACTOR *a);
 
 
 /* model.c */
@@ -3203,5 +3200,12 @@ int   BurstyHitTest(ACTOR *a, VEC3 *p, float radius);
 int   BurstyTouch(ACTOR *a, PLAYER *p, HIT *hit);
 int   BurstyScript(ACTOR *a);
 int   BurstyUpdate(ACTOR *a);
+
+
+/* apc.c */
+int   ApcInit(ACTOR *a);
+int   ApcShot(ACTOR *a, PLAYER *p);
+int   ApcUpdate(ACTOR *a);
+int   ApcRide(ACTOR *a);
 
 #endif /* ABH_H */

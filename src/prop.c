@@ -117,7 +117,7 @@ void Unk452C60(ACTOR *a)
         return;
     if (!(a->unk00C == 0x1d || a->unk00C == 0x1f2))
         return;
-    a->onUpdate = Unk407E70;
+    a->onUpdate = (void (*)(ACTOR *))ApcRide;
     PathStart(a, a->def->path);
     a->unkA4 = 3.0f;
     a->unkA8 = 3.0f;

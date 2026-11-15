@@ -503,8 +503,8 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onHitTest = GuntriHitTest;
         break;
     case 0x40002:
-        a->onUpdate = Unk407A40;
-        a->onInit = Unk407930;
+        a->onUpdate = (void (*)(ACTOR *))ApcUpdate;
+        a->onInit = ApcInit;
         Unk452C60(a);
         break;
     case 0x20033:

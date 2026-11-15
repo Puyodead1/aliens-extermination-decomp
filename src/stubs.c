@@ -140,19 +140,3 @@ int Unk4073E0(BODY *body)
     return 0;
 }
 
-// STUB: ABH 0x407930
-int Unk407930(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x407a40
-void Unk407A40(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x407e70
-void Unk407E70(ACTOR *a)
-{
-}
-
