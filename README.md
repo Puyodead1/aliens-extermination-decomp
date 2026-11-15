@@ -21,7 +21,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | ctower.c (0x409CE0..0x40CCDF) | 24 | 100 % |
 | dburster.c (0x40CCE0..0x40D6DF) | 9 | 100 % |
 | dragon.c (0x40D6E0..0x41068F) | 33 | 100 % |
-| egg.c (0x410690..0x41152F) | 10 | 100 % |
+| egg.c (0x410690..0x41152F) | 9 | 100 % |
 | gunbase.c (0x411530..0x4128BF) | 13 | 100 % |
 | guntri.c (0x4128C0..0x41332F) | 6 | 100 % |
 | hose.c (0x413330..0x41360F) | 4 | 100 % |
@@ -29,7 +29,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | jarhead.c (0x415B60..0x416C6F) | 10 | 100 % |
 | playerctl.c (0x416C70..0x4192EF) | 20 | 100 % |
 | rover.c (0x4192F0..0x41A69F) | 12 | 100 % |
-| slug.c (0x41A6A0..0x41C4BF) | 15 | 100 % |
+| slug.c (0x41A6A0..0x41C4BF) | 14 | 100 % |
 | synth.c (0x41C4C0..0x41E88F) | 20 | 100 % |
 | synthload.c (0x41E890..0x41EBFF) | 6 | 100 % |
 | utility_light.c (0x41EC00..0x41EF2F) | 5 | 100 % |
@@ -37,7 +37,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | warrior.c (0x41F9F0..0x42310F) | 22 | 100 % |
 | game.c (0x423110..0x42746F) | 55 | 100 % |
 | collide.c (0x427470..0x42AC5F) | 31 | 100 % |
-| chunk.c (0x42AC60..0x42CF7F) | 24 | 100 % |
+| chunk.c (0x42AC60..0x42CF7F) | 25 | 100 % |
 | debug.c (0x42CF80..0x4303CF) | 34 | 100 % |
 | text.c (0x4303D0..0x4312AF) | 11 | 100 % |
 | effects.c (0x4312B0..0x431CFF) | 17 | 100 % |
@@ -67,7 +67,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | prop.c (0x452810..0x45D3BF) | 52 | 100 % |
 | audio.c (0x45D3C0..0x45F48F) | 29 | 100 % |
 | dongle.c (0x45F490..0x45F7D0) | 6 | 100 % |
-| gs.c (0x45F800..0x46087D) | 18 + 2 glut.h wrappers | 100 % |
+| gs.c (0x45F800..0x46087D) | 17 + 2 glut.h wrappers | 100 % |
 | hid.c (0x4608C0..0x462521) | 23 | 100 % |
 | ballistic.c (0x4636E0..0x4641A5) | 7 | 100 % |
 | player.c (0x464230..0x464E3D) | 17 | 100 % |
@@ -80,11 +80,11 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | select.c (0x46DC10..0x46ED7A) | 6 | 100 % |
 | skin.c (0x46EE20..0x46F5CF) | 6 | 100 % |
 | draw.c (0x46F5F0..0x47013B) | 7 | 100 % |
-| skins.c (0x470190..0x473460) | 15 | 100 % |
+| skins.c (0x470190..0x473460) | 14 | 100 % |
 | spawn.c (0x473470..0x479858) | 53 | 100 % |
 | sprite.c (0x4798A0..0x479F9D) | 7 | 100 % |
 | tex.c (0x479FE0..0x47BB45) | 23 | 100 % |
-| hud.c (0x47BB80..0x47F0EA) | 22 | 100 % |
+| hud.c (0x47BB80..0x47F0EA) | 19 | 100 % |
 | bossbar.c (0x47F2C0..0x47FAA1) | 5 | 100 % |
 | settings.c (0x47FAB0..0x4818EF) | 42 | 100 % |
 | menu.c (0x481910..0x485EAB) | 46 | 100 % |
@@ -97,14 +97,11 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | zsys.c (0x496260..0x4979A8) | 14 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,540 are
-matched so far. reccmp's "Implemented" total counts only the functions that
-have an annotation (matched plus stubs), not the whole program.
-
-Everything else is still a stub ([src/stubs.c](src/stubs.c)). The work
-proceeds outward from the entry point:
-`WinMainCRTStartup` → `WinMain` → `ParseCommandLine`, `DongleStart`, `main`
-→ `gs_init` (GLUT window, callbacks, `glutMainLoop`).
+The game's own code (0x404C20..0x497B6F, after the incremental-link thunk
+table) has 1,538 functions, one per thunk, and all of them are matched:
+every one is byte-identical except ActorTurnTo (ai.c), where one register
+choice differs. The C runtime and the other libraries are linked as in
+the original (see docs/libraries.md).
 
 ## Building
 
@@ -131,11 +128,10 @@ cd build
 | Path | Contents |
 |---|---|
 | `src/*.c` | one file per original object, `src/objects.mk` gives link order |
-| `src/stubs.c` | placeholders carrying original addresses (temporary) |
 | `src/lib/libcd.h` | generated CRT annotations, never compiled |
 | `include/abh.h` | shared prototypes and structures |
 | `3rdparty/` | GLUT, freealut, OpenAL, HID headers/libs |
-| `tools/` | setup script, helper scripts (`disasm.py`, `dumpdata.py`, `layout.py`, `sort_stubs.py`), reccmp patches |
+| `tools/` | setup script, helper scripts (`disasm.py`, `dumpdata.py`, `layout.py`), reccmp patches |
 | `docs/` | findings and conventions |
 
 ## Documentation

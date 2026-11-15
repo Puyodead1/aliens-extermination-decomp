@@ -13,13 +13,13 @@
 
 ```c
 // FUNCTION: ABH 0x462d50        matched function, must be 100 %
-// STUB: ABH 0x423c30            placeholder, src/stubs.c only
 // GLOBAL: ABH 0x68fa4a0         followed by the variable definition
 // LIBRARY: ABH 0x4984c0 SYMBOL  generated, src/lib/libcd.h only
 ```
 
-Calls through the incremental-link thunks resolve to STUB-annotated
-functions, so every callee should at least have a stub. Data references
+Calls through the incremental-link thunks resolve to the annotated callee.
+(While the work was in progress, unmatched callees were `// STUB:`-annotated
+placeholders in src/stubs.c; all are gone now.) Data references
 compare by name: an unannotated variable shows as `<OFFSETn>`.
 
 ## CRT annotations
