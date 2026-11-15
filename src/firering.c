@@ -178,7 +178,7 @@ void FireRingDraw(void)
         } else if (r->active) {
             MatTransform(&r->pos, g_unk716363C, &view);
             if (view.z > 4.0f) {
-                Unk4052C0(&r->pos, &eye, r->angle, bill);
+                MatLookAtRoll(&r->pos, &eye, r->angle, bill);
                 MatMul(g_viewMatrix, bill, m);
                 GlLoadMatrix(m);
                 img = &g_flameImages[(int)r->frame];

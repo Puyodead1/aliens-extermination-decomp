@@ -116,7 +116,7 @@ void BossCamStart(int id)
     a = ActorById(id);
     if (a == NULL)
         return;
-    ai = Unk404C20(a);
+    ai = ActorAi(a);
     if (ai == NULL)
         return;
     GameSetState(0x20000);
@@ -664,7 +664,7 @@ void CamLerp(CAMERA *out, CAMERA *a, CAMERA *b, float t)
 void BossCamEnd(void)
 {
     BOSSCAM *bc = &g_bossCam;
-    AI_CTRL *ai = Unk404C20(bc->actor);
+    AI_CTRL *ai = ActorAi(bc->actor);
 
     memcpy(bc->rect, bc->rect3, 0x10);
     bc->state = 7;
@@ -687,7 +687,7 @@ void BossCamEnd(void)
 void BossCamSkip(PLAYER *p)
 {
     BOSSCAM *bc = &g_bossCam;
-    AI_CTRL *ai = Unk404C20(bc->actor);
+    AI_CTRL *ai = ActorAi(bc->actor);
 
     if (bc->state < 5) {
         memcpy(bc->rect, bc->rect2, 0x10);
@@ -760,7 +760,7 @@ void CamUpdate(void)
     cam->prevPos.z = cam->pos.z;
     switch (g_gameFlags) {
     case 0x20000:
-        ai = Unk404C20(bc->actor);
+        ai = ActorAi(bc->actor);
         switch (bc->state) {
         case 0:
             bc->t += bc->dt;

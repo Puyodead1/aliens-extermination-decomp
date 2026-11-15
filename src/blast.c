@@ -169,7 +169,7 @@ void BlastDraw(void)
             if (!g_paused)
                 b->frame++;
         } else if (b->active) {
-            Unk4052C0(&b->pos, &eye, 0, bill);
+            MatLookAtRoll(&b->pos, &eye, 0, bill);
             MatMul(g_viewMatrix, bill, m);
             if (m[14] < -3.0f) {
                 GlLoadMatrix(m);

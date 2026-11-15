@@ -19,7 +19,7 @@
     if (g_debugFlags & 0x20000) {                       \
         AiSetState(ai, 0x200);                          \
         (ai)->unkA4 = 0;                                \
-        Unk406150(a, 110.0f, 170.0f);                   \
+        AnimPlay(a, 110.0f, 170.0f);                   \
         return 0;                                       \
     }                                                   \
     ActorRemove(a);                                     \
@@ -88,7 +88,7 @@ int HuggyInit(ACTOR *a)
     CamAlongDir(&ai->target, &fwd);
     ai->target.y = 0;
     a->prey = PlayerNextAlive(a);
-    Unk4062B0(a, 0, 48.0f);
+    AnimSet(a, 0, 48.0f);
     BodyPose(body);
     ai->unk10 = 0.11666667f;
     body->ai.anim.rootHeight = 0;
@@ -105,7 +105,7 @@ int HuggyCrawl(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     AiSetState(ai, 0x502);
-    Unk406150(a, 0, 48.0f);
+    AnimPlay(a, 0, 48.0f);
     return 0;
 }
 
@@ -132,7 +132,7 @@ int HuggyHatch(ACTOR *a)
     a->unk194 = 0;
     a->moving = 1;
     a->pos.y += 0.5f;
-    Unk406150(a, 420.0f, 480.0f);
+    AnimPlay(a, 420.0f, 480.0f);
     AiSetState(ai, 0x501);
     return 0;
 }
@@ -160,7 +160,7 @@ int HuggyJumpOut(ACTOR *a)
     a->unk194 = 0;
     a->moving = 1;
     a->pos.y += 0.5f;
-    Unk406150(a, 420.0f, 480.0f);
+    AnimPlay(a, 420.0f, 480.0f);
     AiSetState(ai, 0x504);
     return 0;
 }
@@ -173,7 +173,7 @@ int HuggyDeathDone(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    Unk406990(a);
+    AnimStop(a);
     a->unk020 = 1;
     return 0;
 }
@@ -281,20 +281,20 @@ int HuggyTouch(ACTOR *a, PLAYER *p, HIT *hit)
             SkinAttach(body, 0x20, 0, 9999999.0f);
             PieceSpawn(1, BONE(0), &g_unkA05728, 0x200FA, 1);
             PieceSpawn(1, BONE(0), &g_unkA05728, 0x200FB, 1);
-            Unk4066B0(a, 1300.0f, 1400.0f, HuggyNop);
+            AnimInterrupt(a, 1300.0f, 1400.0f, HuggyNop);
             return 0;
         case 13: case 14: case 15: case 16: case 17: case 18:
         case 19: case 20: case 21: case 22: case 23: case 24:
             SkinAttach(body, 0x20, 0, 9999999.0f);
             PieceSpawn(1, BONE(0), &g_unkA05728, 0x200FA, 1);
             PieceSpawn(1, BONE(0), &g_unkA05728, 0x200FB, 1);
-            Unk4066B0(a, 1199.0f, 1299.0f, HuggyNop);
+            AnimInterrupt(a, 1199.0f, 1299.0f, HuggyNop);
             return 0;
         }
     }
     PieceSpawn(1, BONE(0), &g_unkA05728, 0x200FC, 1);
     if ((body->ai.state == 0x301 || body->ai.state == 0x302) && Unk4977F0(10) == 7) {
-        Unk4064E0(a, 171.0f, 231.0f, HuggyDeathDone);
+        AnimPlayThen(a, 171.0f, 231.0f, HuggyDeathDone);
         SkinAttach(body, 0x20, 0, 9999999.0f);
         PieceSpawn(1, BONE(0), &g_unkA05728, 0x200FA, 1);
         PieceSpawn(1, BONE(0), &g_unkA05728, 0x200FB, 1);
@@ -339,9 +339,9 @@ int HuggyLeap(ACTOR *a)
     r = rand() % 2;
     SoundPlay3D(r + 0x7A, -1, 0, 1.0f, 1.0f, a->pos);
     AiSetState(ai, 0x301);
-    body->ai.anim.unk04 = 2.0f;
+    body->ai.anim.rate = 2.0f;
     AttackPoint(a, &ai->target, 0.7f);
-    Unk4065F0(a, 1865.0f, 1945.0f, HuggyLand);
+    AnimSetThen(a, 1865.0f, 1945.0f, HuggyLand);
     body->ai.jumpFrom.x = a->pos.x;
     body->ai.jumpFrom.y = a->pos.y;
     body->ai.jumpFrom.z = a->pos.z;
@@ -393,14 +393,14 @@ int HuggyLand(ACTOR *a)
         SoundPlay3D(r + 0x7E, -1, 0, 1.0f, 1.0f, a->pos);
         AiSetState(ai, 0x302);
         a->moving = 0;
-        Unk406150(a, 1401.0f, 1783.0f);
-        Unk406860(a, 1406.0f, HuggyBite);
+        AnimPlay(a, 1401.0f, 1783.0f);
+        AnimEvent(a, 1406.0f, HuggyBite);
         MatTransform(&ai->target, g_unk716363C, &ai->camPos);
     } else {
         if (g_debugFlags & 0x20000) {
             AiSetState(ai, 0x200);
             ai->unkA4 = 0;
-            Unk406150(a, 110.0f, 170.0f);
+            AnimPlay(a, 110.0f, 170.0f);
             return 0;
         }
         ActorRemove(a);
@@ -419,7 +419,7 @@ int HuggyInTube(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     AiSetState(ai, 0x503);
-    Unk4062B0(a, 481.0f, 561.0f);
+    AnimSet(a, 481.0f, 561.0f);
     return 0;
 }
 
@@ -472,14 +472,14 @@ int HuggyScript(ACTOR *a)
             if (g_debugFlags & 0x20000) {
                 AiSetState(ai, 0x200);
                 ai->unkA4 = 0;
-                Unk406150(a, 110.0f, 170.0f);
+                AnimPlay(a, 110.0f, 170.0f);
                 return 0;
             }
             ai->unkA4 = 0;
             ActorRemove(a);
             return 0;
         case 1:
-            Unk406410(a, 110.0f, 170.0f);
+            AnimPlayKeep(a, 110.0f, 170.0f);
             AiSetState(ai, 0x200);
             ai->unkA4 = 0;
             cont = 0;
@@ -491,7 +491,7 @@ int HuggyScript(ACTOR *a)
         case 0x21:
             a->pathSpeed = 0.11666667f;
             AiSetState(ai, 0x408);
-            Unk406150(a, 0, 48.0f);
+            AnimPlay(a, 0, 48.0f);
             break;
         case 0x10100:
             if ((int)((t = a->pathT / a->pathEnd) * 100.0f) < (int)p1)
@@ -504,16 +504,16 @@ int HuggyScript(ACTOR *a)
         case 0x10030:
             AiSetState(ai, 0x600);
             q = HuggyAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             break;
         case 0x10033:
             q = HuggyAnimFind(p1);
-            Unk406360(a, q->start, q->end);
+            AnimSetHold(a, q->start, q->end);
             BodyPose(body);
             break;
         case 0x20032:
             q = HuggyAnimFind(p2);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = p1;
             return 1;
         default:
@@ -556,31 +556,31 @@ int HuggyUpdate(ACTOR *a)
     case 0x502:
         AttackPointLevel(a, &ai->target, 1.1f);
         d = VecDist(&a->pos, &ai->target);
-        Unk405520(a, &ai->target, 0.08726646f);
+        ActorTurnTo(a, &ai->target, 0.08726646f);
         if (d > 4.0f) {
             if (ActorWalkTo(a, &ai->target, ai->unk10) == 0.0f) {
                 if (a->unk12C > 60)
                     ActorMoveTo(a, &ai->target, ai->unk10);
-                Unk406410(a, 110.0f, 170.0f);
+                AnimPlayKeep(a, 110.0f, 170.0f);
             } else {
-                Unk406410(a, 0, 48.0f);
+                AnimPlayKeep(a, 0, 48.0f);
             }
         } else {
             HuggyLeap(a);
         }
         break;
     case 0x401:
-        Unk406410(a, 0, 48.0f);
+        AnimPlayKeep(a, 0, 48.0f);
         PathStep(a);
         break;
     case 0x402:
-        Unk406410(a, 0, 48.0f);
+        AnimPlayKeep(a, 0, 48.0f);
         PathStep(a);
         if (a->pathT >= a->pathEnd)
             a->pathT = a->pathStart;
         break;
     case 0x403:
-        Unk406410(a, 0, 48.0f);
+        AnimPlayKeep(a, 0, 48.0f);
         PathStep(a);
         if (a->pathT >= a->pathEnd)
             ActorRemove(a);
@@ -589,7 +589,7 @@ int HuggyUpdate(ACTOR *a)
         PathUpdateSpeed(a);
         break;
     case 0x405:
-        Unk406410(a, 0, 48.0f);
+        AnimPlayKeep(a, 0, 48.0f);
         PathStep(a);
         AttackPoint(a, &ai->target, 0.7f);
         if ((d = VecDistXZ(&a->pos, &ai->target)) < 5.0f)
@@ -613,7 +613,7 @@ int HuggyUpdate(ACTOR *a)
             if (g_debugFlags & 0x20000) {
                 AiSetState(ai, 0x200);
                 ai->unkA4 = 0;
-                Unk406150(a, 110.0f, 170.0f);
+                AnimPlay(a, 110.0f, 170.0f);
                 return 0;
             }
             ActorRemove(a);
@@ -624,7 +624,7 @@ int HuggyUpdate(ACTOR *a)
             if (g_debugFlags & 0x20000) {
                 AiSetState(ai, 0x200);
                 ai->unkA4 = 0;
-                Unk406150(a, 110.0f, 170.0f);
+                AnimPlay(a, 110.0f, 170.0f);
                 return 0;
             }
             ActorRemove(a);
@@ -637,18 +637,18 @@ int HuggyUpdate(ACTOR *a)
     case 0x501:
         if (a->unk194 >= 2 || !a->moving) {
             AiSetState(ai, 0x205);
-            Unk406150(a, 110.0f, 170.0f);
+            AnimPlay(a, 110.0f, 170.0f);
         }
         break;
     case 0x504:
         if (a->unk194 >= 1 || !a->moving) {
             AiSetState(ai, 0x205);
-            Unk406150(a, 110.0f, 170.0f);
+            AnimPlay(a, 110.0f, 170.0f);
         }
         break;
     case 0x205:
-        Unk406410(a, 0, 48.0f);
-        if (Unk405520(a, &ai->target, 0.05235988f))
+        AnimPlayKeep(a, 0, 48.0f);
+        if (ActorTurnTo(a, &ai->target, 0.05235988f))
             HuggyCrawl(a);
         break;
     case 0x503:

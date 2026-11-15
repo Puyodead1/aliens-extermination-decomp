@@ -167,7 +167,7 @@ void __cdecl KeyDown(unsigned char key, int x, int y)
         SpawnPlace(0x200AA);
     }
     if (key == 'a')
-        Unk405DE0();
+        ActorsReset();
     if (key == 'b')
         SpawnPlace(0x20038);
     if (key == 'B')

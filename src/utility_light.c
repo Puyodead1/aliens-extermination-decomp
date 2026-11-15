@@ -15,7 +15,7 @@ int UtilLightInit(ACTOR *a)
     BODY *body;
 
     body = a->body;
-    Unk4062B0(a, 1.0f, 120.0f);
+    AnimSet(a, 1.0f, 120.0f);
     return 0;
 }
 
@@ -28,7 +28,7 @@ int UtilLightOff(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     a->state = 4;
-    Unk406990(a);
+    AnimStop(a);
     AiSetState(ai, 0xF01);
     return 0;
 }
@@ -84,7 +84,7 @@ int UtilLightUpdate(ACTOR *a)
         AiSetState(ai, 0x200);
         break;
     case 0x200:
-        Unk406410(a, 1.0f, 120.0f);
+        AnimPlayKeep(a, 1.0f, 120.0f);
         break;
     default:
         DebugPrintf("untility_light_ai: bad ai state");

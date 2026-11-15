@@ -191,7 +191,7 @@ int JarheadInit(ACTOR *a)
     BODY *body;
 
     body = a->body;
-    Unk4062B0(a, 0, 10360.0f);
+    AnimSet(a, 0, 10360.0f);
     if (a->def->pathData)
         PathStart(a, a->def->path);
     switch (g_gameMode) {
@@ -221,7 +221,7 @@ int JarheadDeathDone(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     a->state = 4;
-    Unk406990(a);
+    AnimStop(a);
     AiSetState(ai, 0xF01);
     ActorRemove(a);
     return 0;
@@ -256,7 +256,7 @@ int JarheadTouch(ACTOR *a, PLAYER *p, char *hit)
         PopupAdd(p, 1, (VEC3 *)(hit + 0x2C));
     }
     SoundPlay3D(sounds[Unk4977F0(4)], -1, 0, 1.0f, 1.0f, g_listenerPos);
-    Unk4064E0(a, 8108.0f, 8350.0f, JarheadDeathDone);
+    AnimPlayThen(a, 8108.0f, 8350.0f, JarheadDeathDone);
     return 0;
 }
 
@@ -325,12 +325,12 @@ int JarheadScript(ACTOR *a)
             ActorRemove(a);
             return 0;
         case 1:
-            Unk406410(a, 131.0f, 272.0f);
+            AnimPlayKeep(a, 131.0f, 272.0f);
             AiSetState(ai, 0x200);
             break;
         case 9:
             a->unk048 = 1;
-            Unk406990(a);
+            AnimStop(a);
             break;
         case 0x10020:
             PathStart(a, a->def->paths[p1]);
@@ -338,7 +338,7 @@ int JarheadScript(ACTOR *a)
         case 0x21:
             a->pathSpeed = 0.16666667f;
             AiSetState(ai, 0x408);
-            Unk406150(a, 87.0f, 130.0f);
+            AnimPlay(a, 87.0f, 130.0f);
             break;
         case 0x10025:
             AiSetState(ai, 0x408);
@@ -359,26 +359,26 @@ int JarheadScript(ACTOR *a)
                 cont = 0;
             break;
         case 0x10110:
-            Unk404CB0(a, p1);
+            AiScriptGoto(a, p1);
             return 1;
         case 0x10030:
             q = JarheadAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             break;
         case 0x10033:
             q = JarheadAnimFind(p1);
-            Unk406360(a, q->start, q->end);
+            AnimSetHold(a, q->start, q->end);
             BodyPose(body);
             AiSetState(ai, 0x600);
             break;
         case 0x10031:
             q = JarheadAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = 1;
             return 1;
         case 0x20032:
             q = JarheadAnimFind(p2);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = p1;
             return 1;
         case 0x10050:

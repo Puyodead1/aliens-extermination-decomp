@@ -45,7 +45,7 @@ int DbursterInit(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    Unk4062B0(a, 0, 26.0f);
+    AnimSet(a, 0, 26.0f);
     if (a->def->pathData) {
         PathStart(a, a->def->path);
         AiSetState(ai, 0x401);
@@ -81,7 +81,7 @@ int DbursterDie(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     a->state = 4;
-    Unk406990(a);
+    AnimStop(a);
     AiSetState(ai, 0xF01);
     r = rand() % 2;
     return 0;

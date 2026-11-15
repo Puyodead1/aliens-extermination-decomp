@@ -175,7 +175,7 @@ int LoaderShowBar(ACTOR *a)
 // FUNCTION: ABH 0x447490
 int LoaderStand(ACTOR *a)
 {
-    Unk406150(a, 0, 100.0f);
+    AnimPlay(a, 0, 100.0f);
     return 0;
 }
 
@@ -185,8 +185,8 @@ int LoaderIntroDone(ACTOR *a)
     BODY *body;
 
     body = a->body;
-    Unk4073E0(body);
-    Unk4064E0(a, 1088.0f, 1258.0f, LoaderStand);
+    BodyRootYaw(body);
+    AnimPlayThen(a, 1088.0f, 1258.0f, LoaderStand);
     return 0;
 }
 
@@ -245,8 +245,8 @@ int LoaderNextStage(ACTOR *a)
     g_ldArmor = 1.0f;
     g_ldUnk8C = 0;
     AiSetState(ai, 0x40A);
-    Unk406150(a, 745.0f, 825.0f);
-    Unk406590(a, 2.0f);
+    AnimPlay(a, 745.0f, 825.0f);
+    AnimSetSpeed(a, 2.0f);
     PathStart(a, stage->path);
     return 0;
 }
@@ -270,8 +270,8 @@ int LoaderCharge(ACTOR *a)
     m = &g_ldCharge[g_ldMove];
     if (g_ldMove == 1)
         AttackPointLevel(a, &body->ai.target, 3.5f);
-    Unk4064E0(a, m->start, m->end, LoaderAttack);
-    Unk406590(a, g_ldSpeed);
+    AnimPlayThen(a, m->start, m->end, LoaderAttack);
+    AnimSetSpeed(a, g_ldSpeed);
     return 0;
 }
 
@@ -286,18 +286,18 @@ int LoaderAttack(ACTOR *a)
     m = &g_ldAttack[g_ldMove];
     switch (g_ldMove) {
     case 2:
-        Unk4064E0(a, m->start, m->end, LoaderRecover);
-        Unk406590(a, g_ldSpeed);
+        AnimPlayThen(a, m->start, m->end, LoaderRecover);
+        AnimSetSpeed(a, g_ldSpeed);
         break;
     case 1:
-        Unk406150(a, m->start, m->end);
-        Unk4067E0(a, m->event, LoaderStrike);
-        Unk406590(a, g_ldSpeed);
+        AnimPlay(a, m->start, m->end);
+        AnimEventOnce(a, m->event, LoaderStrike);
+        AnimSetSpeed(a, g_ldSpeed);
         break;
     case 3:
-        Unk4064E0(a, m->start, m->end, LoaderRecover);
-        Unk406590(a, g_ldSpeed);
-        Unk4067E0(a, 234.0f, LoaderThrow);
+        AnimPlayThen(a, m->start, m->end, LoaderRecover);
+        AnimSetSpeed(a, g_ldSpeed);
+        AnimEventOnce(a, 234.0f, LoaderThrow);
         break;
     }
     a->unk1BC = m->next;
@@ -315,12 +315,12 @@ int LoaderRecover(ACTOR *a)
     AiSetState(ai, 0x20B);
     switch (g_ldMove) {
     case 1:
-        Unk4064E0(a, 1884.0f, 2054.0f, LoaderIdle);
-        Unk406590(a, 2.0f);
+        AnimPlayThen(a, 1884.0f, 2054.0f, LoaderIdle);
+        AnimSetSpeed(a, 2.0f);
         break;
     case 2:
-        Unk4064E0(a, 1460.0f, 1550.0f, LoaderIdle);
-        Unk406590(a, g_ldSpeed);
+        AnimPlayThen(a, 1460.0f, 1550.0f, LoaderIdle);
+        AnimSetSpeed(a, g_ldSpeed);
         break;
     default:
         return LoaderIdle(a);
@@ -337,7 +337,7 @@ int LoaderIdle(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     AiSetState(ai, 0x20C);
-    Unk406150(a, 0, 100.0f);
+    AnimPlay(a, 0, 100.0f);
     if (LockdownTimer())
         g_ldRelease = 1;
     return 0;
@@ -522,8 +522,8 @@ int LoaderDie(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     a->state = 4;
-    Unk406990(a);
-    Unk406990(g_ldDriver);
+    AnimStop(a);
+    AnimStop(g_ldDriver);
     AiSetState(ai, 0xF01);
     g_bossDead = 1;
     return 0;
@@ -552,7 +552,7 @@ int LoaderDamage(ACTOR *a, VEC3 *pos, float damage, float armorDamage)
         a->state = 2;
         a->health = 0;
         AiSetState(ai, 0xE01);
-        Unk4064E0(a, 826.0f, 1026.0f, LoaderDie);
+        AnimPlayThen(a, 826.0f, 1026.0f, LoaderDie);
         LoaderExplode(a);
         CamStop();
     } else if (armorHit && g_ldArmor > 0.0f && (g_ldArmor -= armorDamage) <= 0.0f) {
@@ -567,7 +567,7 @@ int LoaderDamage(ACTOR *a, VEC3 *pos, float damage, float armorDamage)
         chest.z = (double)body->skel->bones[2][14];
         g_ldArmor = 0;
         AiSetState(ai, 0x206);
-        Unk4064E0(a, 1027.0f, 1087.0f, LoaderIdle);
+        AnimPlayThen(a, 1027.0f, 1087.0f, LoaderIdle);
         LoaderExplode(a);
         SoundPlay3D(Unk4977F0(2) + 0x87, -1, 0, 1.0f, 1.0f, a->pos);
     }
@@ -1048,12 +1048,12 @@ int LoaderInit(ACTOR *a)
 
     g_ldDriver = SpawnChild(a, 0x1000E, a->def);
     g_ldDriver->onDraw = NULL;
-    Unk406990(g_ldDriver);
+    AnimStop(g_ldDriver);
     g_ldCrate = NULL;
     AiSetState(&body->ai, 0x207);
-    Unk4062B0(a, 0, 1.0f);
+    AnimSet(a, 0, 1.0f);
     BodyPose(body);
-    Unk4065F0(a, 484.0f, 744.0f, LoaderIntroDone);
+    AnimSetThen(a, 484.0f, 744.0f, LoaderIntroDone);
     BodyPose(body);
     BossBarResetTrail(1, a->health, 0.34f);
     return 0;

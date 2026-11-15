@@ -192,7 +192,7 @@ int SynthInit(ACTOR *a)
     ai->unk134 = 1;
     a->unk020 = 0;
     GunfxInit(&ai->gun);
-    Unk4062B0(a, 131.0f, 272.0f);
+    AnimSet(a, 131.0f, 272.0f);
     return 0;
 }
 
@@ -258,7 +258,7 @@ int SynthDeathDone(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    Unk406990(a);
+    AnimStop(a);
     a->unk020 = 1;
     return 0;
 }
@@ -442,9 +442,9 @@ int SynthHit(ACTOR *a, PLAYER *p, HIT *hit)
         }
         m = MovePick(g_synDie);
         if (body->ai.unkA0 == 1)
-            Unk4064E0(a, 6916.0f, 7060.0f, SynthDeathDone);
+            AnimPlayThen(a, 6916.0f, 7060.0f, SynthDeathDone);
         else
-            Unk4064E0(a, m->start, m->end, SynthDeathDone);
+            AnimPlayThen(a, m->start, m->end, SynthDeathDone);
         a->state = 2;
         AiSetState(ai, 0xE01);
         ai->unkA4 = 0;
@@ -453,9 +453,9 @@ int SynthHit(ACTOR *a, PLAYER *p, HIT *hit)
                && a->health < 0.5f && damage + a->health >= 0.5f) {
         AiSetState(ai, 0xD01);
         if (body->ai.unkA0 == 1)
-            Unk4066B0(a, 6702.0f, 6823.0f, SynthStaggerDone);
+            AnimInterrupt(a, 6702.0f, 6823.0f, SynthStaggerDone);
         else
-            Unk4066B0(a, start, end, SynthStaggerDone);
+            AnimInterrupt(a, start, end, SynthStaggerDone);
         body->unk270 = savedBlink;
         if (heavy) {
             SkinAttach(body, 0x37, 0, 9999999.0f);
@@ -490,7 +490,7 @@ int SynthSpread(ACTOR *a)
     ai = &body->ai;
     SoundPlay3D(0x89, -1, 0, 1.0f, 1.0f, a->pos);
     AiSetState(ai, 0x302);
-    Unk4065F0(a, 10269.0f, 10359.0f, SynthSpread);
+    AnimSetThen(a, 10269.0f, 10359.0f, SynthSpread);
     return 0;
 }
 
@@ -512,7 +512,7 @@ int SynthShootStart(ACTOR *a)
         m = MovePick(g_synShootStart2);
     else
         m = MovePick(g_synShootStart);
-    Unk4064E0(a, m->start, m->end, SynthShoot);
+    AnimPlayThen(a, m->start, m->end, SynthShoot);
     return 0;
 }
 
@@ -531,7 +531,7 @@ int SynthShoot(ACTOR *a)
         m = MovePick(g_synShootEnd2);
     else
         m = MovePick(g_synShootEnd);
-    Unk406150(a, m->start, m->end);
+    AnimPlay(a, m->start, m->end);
     return 0;
 }
 
@@ -549,7 +549,7 @@ int SynthShootTail(ACTOR *a)
         m = MovePick(g_synShootTail2);
     else
         m = MovePick(g_synShootTail);
-    Unk4065F0(a, m->start, m->end, SynthShootAgain);
+    AnimSetThen(a, m->start, m->end, SynthShootAgain);
     return 0;
 }
 
@@ -617,7 +617,7 @@ int SynthScript(ACTOR *a)
             cont = 0;
             break;
         case 0x10110:
-            Unk404CB0(a, p1);
+            AiScriptGoto(a, p1);
             return 1;
         case 0x101:
             ai->waitLoops = 1;
@@ -628,7 +628,7 @@ int SynthScript(ACTOR *a)
             break;
         case 0x21:
             a->pathSpeed = 0.23333333f;
-            Unk406150(a, 87.0f, 130.0f);
+            AnimPlay(a, 87.0f, 130.0f);
             AiSetState(ai, 0x408);
             break;
         case 0x10100:
@@ -637,22 +637,22 @@ int SynthScript(ACTOR *a)
             break;
         case 0x10030:
             q = SynthAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             break;
         case 0x10033:
             q = SynthAnimFind(p1);
-            Unk406360(a, q->start, q->end);
+            AnimSetHold(a, q->start, q->end);
             AiSetState(ai, 0x600);
             BodyPose(body);
             break;
         case 0x10031:
             q = SynthAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = 1;
             return 1;
         case 0x20032:
             q = SynthAnimFind(p2);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = p1;
             return 1;
         case 0x51:
@@ -688,7 +688,7 @@ int SynthUpdate(ACTOR *a)
     ai = &body->ai;
     gun = &ai->gun;
     ai->timer++;
-    if (ai->unk84)
+    if (ai->anim.saved)
         return 0;
     ai->camDist = VecDist(&cam, &a->pos);
     SynthScript(a);

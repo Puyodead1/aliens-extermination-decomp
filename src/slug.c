@@ -17,7 +17,7 @@
     if (g_debugFlags & 0x20000) {                       \
         AiSetState(ai, 0x200);                          \
         (ai)->unkA4 = 0;                                \
-        Unk406150(a, 671.0f, 821.0f);                   \
+        AnimPlay(a, 671.0f, 821.0f);                   \
         return 0;                                       \
     }                                                   \
     ActorRemove(a);                                     \
@@ -75,7 +75,7 @@ int SlugInit(ACTOR *a)
     CamAlongDir(&ai->target, &fwd);
     ai->target.y = 0;
     a->prey = PlayerNextAlive(a);
-    Unk4062B0(a, 101.0f, 181.0f);
+    AnimSet(a, 101.0f, 181.0f);
     BodyPose(body);
     ai->unk10 = 0.06666667f;
     return 0;
@@ -91,7 +91,7 @@ int SlugCrawl(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     AiSetState(ai, 0x502);
-    Unk406150(a, 101.0f, 181.0f);
+    AnimPlay(a, 101.0f, 181.0f);
     return 0;
 }
 
@@ -104,7 +104,7 @@ int SlugDeathDone(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    Unk406990(a);
+    AnimStop(a);
     a->unk020 = 1;
     return 0;
 }
@@ -237,9 +237,9 @@ int SlugLeap(ACTOR *a)
     ai = &body->ai;
     SoundPlay3D(Unk4977F0(2) + 0x7A, -1, 0, 1.0f, 1.0f, a->pos);
     AiSetState(ai, 0x301);
-    body->ai.anim.unk04 = 2.0f;
+    body->ai.anim.rate = 2.0f;
     AttackPoint(a, &ai->target, 1.5f);
-    Unk4065F0(a, 1073.0f, 1123.0f, SlugLand);
+    AnimSetThen(a, 1073.0f, 1123.0f, SlugLand);
     body->ai.jumpFrom.x = a->pos.x;
     body->ai.jumpFrom.y = a->pos.y;
     body->ai.jumpFrom.z = a->pos.z;
@@ -287,14 +287,14 @@ int SlugLand(ACTOR *a)
         SoundPlay3D(Unk4977F0(2) + 0x7E, -1, 0, 1.0f, 1.0f, a->pos);
         AiSetState(ai, 0x302);
         a->moving = 0;
-        Unk406150(a, 1337.0f, 1468.0f);
-        Unk406860(a, 1342.0f, SlugBite);
+        AnimPlay(a, 1337.0f, 1468.0f);
+        AnimEvent(a, 1342.0f, SlugBite);
         MatTransform(&ai->target, g_unk716363C, &ai->camPos);
     } else {
         if (g_debugFlags & 0x20000) {
             AiSetState(ai, 0x200);
             ai->unkA4 = 0;
-            Unk406150(a, 671.0f, 821.0f);
+            AnimPlay(a, 671.0f, 821.0f);
             return 0;
         }
         ActorRemove(a);
@@ -351,14 +351,14 @@ int SlugScript(ACTOR *a)
             if (g_debugFlags & 0x20000) {
                 AiSetState(ai, 0x200);
                 ai->unkA4 = 0;
-                Unk406150(a, 671.0f, 821.0f);
+                AnimPlay(a, 671.0f, 821.0f);
                 return 0;
             }
             ai->unkA4 = 0;
             ActorRemove(a);
             return 0;
         case 1:
-            Unk406410(a, 671.0f, 821.0f);
+            AnimPlayKeep(a, 671.0f, 821.0f);
             AiSetState(ai, 0x200);
             ai->unkA4 = 0;
             cont = 0;
@@ -373,7 +373,7 @@ int SlugScript(ACTOR *a)
         case 0x21:
             a->pathSpeed = 0.06666667f;
             AiSetState(ai, 0x408);
-            Unk406150(a, 101.0f, 181.0f);
+            AnimPlay(a, 101.0f, 181.0f);
             break;
         case 0x10100:
             if ((int)((t = a->pathT / a->pathEnd) * 100.0f) < (int)p1)
@@ -386,21 +386,21 @@ int SlugScript(ACTOR *a)
         case 0x10030:
             AiSetState(ai, 0x600);
             q = SlugAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             break;
         case 0x10033:
             q = SlugAnimFind(p1);
-            Unk406360(a, q->start, q->end);
+            AnimSetHold(a, q->start, q->end);
             BodyPose(body);
             break;
         case 0x20032:
             q = SlugAnimFind(p2);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = p1;
             return 1;
         case 0x10031:
             q = SlugAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = 1;
             AiSetState(ai, 0x600);
             return 1;
@@ -444,31 +444,31 @@ int SlugUpdate(ACTOR *a)
     case 0x502:
         AttackPointLevel(a, &ai->target, 1.1f);
         d = VecDist(&a->pos, &ai->target);
-        Unk405520(a, &ai->target, 0.08726646f);
+        ActorTurnTo(a, &ai->target, 0.08726646f);
         if (d > 4.0f) {
             if (ActorWalkTo(a, &ai->target, ai->unk10) == 0.0f) {
                 if (a->unk12C > 60)
                     ActorMoveTo(a, &ai->target, ai->unk10);
-                Unk406410(a, 671.0f, 821.0f);
+                AnimPlayKeep(a, 671.0f, 821.0f);
             } else {
-                Unk406410(a, 101.0f, 181.0f);
+                AnimPlayKeep(a, 101.0f, 181.0f);
             }
         } else {
             SlugLeap(a);
         }
         break;
     case 0x401:
-        Unk406410(a, 101.0f, 181.0f);
+        AnimPlayKeep(a, 101.0f, 181.0f);
         PathStep(a);
         break;
     case 0x402:
-        Unk406410(a, 101.0f, 181.0f);
+        AnimPlayKeep(a, 101.0f, 181.0f);
         PathStep(a);
         if (a->pathT >= a->pathEnd)
             a->pathT = a->pathStart;
         break;
     case 0x403:
-        Unk406410(a, 101.0f, 181.0f);
+        AnimPlayKeep(a, 101.0f, 181.0f);
         PathStep(a);
         if (a->pathT >= a->pathEnd)
             ActorRemove(a);
@@ -477,7 +477,7 @@ int SlugUpdate(ACTOR *a)
         PathUpdateSpeed(a);
         break;
     case 0x405:
-        Unk406410(a, 101.0f, 181.0f);
+        AnimPlayKeep(a, 101.0f, 181.0f);
         PathStep(a);
         AttackPoint(a, &ai->target, 1.5f);
         if ((d = VecDistXZ(&a->pos, &ai->target)) < 5.0f)
@@ -502,7 +502,7 @@ int SlugUpdate(ACTOR *a)
             if (g_debugFlags & 0x20000) {
                 AiSetState(ai, 0x200);
                 ai->unkA4 = 0;
-                Unk406150(a, 671.0f, 821.0f);
+                AnimPlay(a, 671.0f, 821.0f);
                 return 0;
             }
             ActorRemove(a);
@@ -513,7 +513,7 @@ int SlugUpdate(ACTOR *a)
             if (g_debugFlags & 0x20000) {
                 AiSetState(ai, 0x200);
                 ai->unkA4 = 0;
-                Unk406150(a, 671.0f, 821.0f);
+                AnimPlay(a, 671.0f, 821.0f);
                 return 0;
             }
             ActorRemove(a);
@@ -526,18 +526,18 @@ int SlugUpdate(ACTOR *a)
     case 0x501:
         if (a->unk194 >= 1 || !a->moving) {
             AiSetState(ai, 0x205);
-            Unk406150(a, 671.0f, 821.0f);
+            AnimPlay(a, 671.0f, 821.0f);
         }
         break;
     case 0x504:
         if (a->unk194 >= 1 || !a->moving) {
             AiSetState(ai, 0x205);
-            Unk406150(a, 671.0f, 821.0f);
+            AnimPlay(a, 671.0f, 821.0f);
         }
         break;
     case 0x205:
-        Unk406410(a, 101.0f, 181.0f);
-        if (Unk405520(a, &ai->target, 0.05235988f))
+        AnimPlayKeep(a, 101.0f, 181.0f);
+        if (ActorTurnTo(a, &ai->target, 0.05235988f))
             SlugCrawl(a);
         break;
     case 0x503:

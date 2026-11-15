@@ -393,14 +393,14 @@ int CtowerDrawBeam(ACTOR *a)
         p1.x = 0;
         p1.y = 1.0f;
         p1.z = 0;
-        Unk4052C0(&org, &scr, -rot.z, m);
+        MatLookAtRoll(&org, &scr, -rot.z, m);
         MatTransform(&p1, m, &p1);
         t = 0;
         p2.x = 0;
         p2.y = 0.12f - g_ctBeamTime * 0.001f;
         p2.z = 0;
         t = g_ctBeamTime * 0.1f;
-        Unk4052C0(&scr, &org, rot.z, m);
+        MatLookAtRoll(&scr, &org, rot.z, m);
         MatTransform(&p2, m, &p2);
         DrawLine3DWidth(&org, &p1, 0.7f, g_unk520E18, 10.0f);
         if (t > 2.0f)

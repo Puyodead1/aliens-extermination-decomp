@@ -170,7 +170,7 @@ void FlameSprite(FLAMEPART *p0, FLAMEPART *p1, FLAMEPART *p2, float t)
     if (PointOffScreen(&pos))
         return;
     CamGetPos(&eye);
-    Unk4052C0(&pos, &eye, t + g_flameRoll, bill);
+    MatLookAtRoll(&pos, &eye, t + g_flameRoll, bill);
     MatMul(g_viewMatrix, bill, m);
     GlLoadMatrix(m);
     size = t * p1->size + (1.0f - t) * p0->size;

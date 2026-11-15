@@ -405,10 +405,10 @@ void __cdecl Display(void)
             g_paused = ~g_paused;
         }
         if (g_paused)
-            Unk405C10();
+            ActorsPose();
         else {
             g_unk7162424 += g_unk7162420;
-            Unk405A10();
+            ActorsUpdate();
         }
         ActorSortVisible();
         ProfMark(7);

@@ -580,8 +580,8 @@ void ActorInit(ACTOR *a, int type)
         body->parts = PoolAlloc(2, m->bones * 8);
         memcpy(body->boneData, body->meshes[0]->boneData, m->bones * 0x60);
         BodySetAnim(body, t->anim);
-        body->ai.anim.unk04 = 1.0f;
-        Unk4062B0(a, 0, 10.0f);
+        body->ai.anim.rate = 1.0f;
+        AnimSet(a, 0, 10.0f);
         BodyPose(body);
         body->unk268 = 0;
         body->unk258 = 0;
@@ -602,7 +602,7 @@ void ActorInit(ACTOR *a, int type)
             part->unk0 = 0;
             part->flash = 0;
         }
-        Unk406AE0(body);
+        AnimReset(body);
         body->ai.anim.rootHeight = 1;
         BodyCollInit(body, t->radius);
         body->coll.unk08 = t->unk1C;
@@ -725,8 +725,8 @@ void ActorInitBody(ACTOR *a, int type, void *data)
         m = body->meshes[0];
         memcpy(body->boneData, body->meshes[0]->boneData, m->bones * 0x60);
         BodySetAnim(body, t->anim);
-        body->ai.anim.unk04 = 1.0f;
-        Unk4062B0(a, 0, 10.0f);
+        body->ai.anim.rate = 1.0f;
+        AnimSet(a, 0, 10.0f);
         BodyPose(body);
         body->unk268 = 0;
         body->unk258 = 0;
@@ -747,7 +747,7 @@ void ActorInitBody(ACTOR *a, int type, void *data)
             part->unk0 = 0;
             part->flash = 0;
         }
-        Unk406AE0(body);
+        AnimReset(body);
         body->ai.anim.rootHeight = 1;
         body->coll.unk08 = t->unk1C;
         if (t->onDraw)

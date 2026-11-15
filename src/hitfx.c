@@ -81,7 +81,7 @@ void HitFxDraw(void)
     for (i = 0; i < 16; i++) {
         f = &g_hitFx[i];
         if (f->alpha) {
-            Unk4052C0(&f->pos, &eye, f->angle, m);
+            MatLookAtRoll(&f->pos, &eye, f->angle, m);
             MatMul(g_viewMatrix, m, world);
             GlLoadMatrix(world);
             color = (f->alpha << 24) | f->color;

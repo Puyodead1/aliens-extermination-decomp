@@ -83,7 +83,7 @@ int EggInit(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     ai->unk100 = rand() % 180;
-    Unk4062B0(a, 40.0f, 69.0f);
+    AnimSet(a, 40.0f, 69.0f);
     v.y = 0.1f;
     skel = body->skel;
     return 0;
@@ -101,9 +101,9 @@ int EggOpen(ACTOR *a)
     r = rand() % 2;
     SoundPlay3D(r + 0x73, -1, 0, 1.0f, 1.0f, a->pos);
     body = a->body;
-    if (body->ai.unk84)
+    if (body->ai.anim.saved)
         DebugPrintf("Warning: potential problem in egg_open");
-    Unk406410(a, 70.0f, 109.0f);
+    AnimPlayKeep(a, 70.0f, 109.0f);
     child = SpawnChild(a, 0x10001, a->def);
     child->scale[0] = 1.0f;
     child->scale[1] = 1.0f;
@@ -124,7 +124,7 @@ int EggDie(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     a->state = 4;
-    Unk406990(a);
+    AnimStop(a);
     AiSetState(ai, 0xF01);
     r = rand() % 2;
     SoundPlay3D(r + 0x75, -1, 0, 1.0f, 1.0f, a->pos);
@@ -202,8 +202,8 @@ int EggTouch(ACTOR *a, PLAYER *p, HIT *hit)
     HitFxAdd(&hit->pos, &p->aimDir);
     a->health -= 0.3f;
     if (a->health > 0.0f) {
-        if (!body->ai.unk84)
-            Unk4066B0(a, 110.0f, 149.0f, EggNop);
+        if (!body->ai.anim.saved)
+            AnimInterrupt(a, 110.0f, 149.0f, EggNop);
         r = rand() % EGG_PIECES;
         pc = &g_eggPieces[r];
         at.x = a->pos.x + pc->ofs.x;
@@ -278,7 +278,7 @@ int EggScript(ACTOR *a)
             EggOpen(a);
             break;
         case 1:
-            Unk406410(a, 40.0f, 69.0f);
+            AnimPlayKeep(a, 40.0f, 69.0f);
             AiSetState(ai, 0x200);
             cont = 0;
             break;
@@ -287,16 +287,16 @@ int EggScript(ACTOR *a)
             return 1;
         case 0x10030:
             q = EggAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             break;
         case 0x10031:
             q = EggAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = 1;
             return 1;
         case 0x20032:
             q = EggAnimFind(p2);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = p1;
             return 1;
         case 0x10109:
@@ -327,7 +327,7 @@ int EggUpdate(ACTOR *a)
     r = rand() % 2;
     body = a->body;
     ai = &body->ai;
-    if (ai->unk84)
+    if (ai->anim.saved)
         return 0;
     EggScript(a);
     switch (ai->state) {
@@ -341,7 +341,7 @@ int EggUpdate(ACTOR *a)
         ai->unk100--;
         if (ai->unk100 <= 0) {
             AiSetState(ai, 0x203);
-            Unk4064E0(a, 0, 39.0f, EggOpen);
+            AnimPlayThen(a, 0, 39.0f, EggOpen);
         }
         break;
     case 0x203:

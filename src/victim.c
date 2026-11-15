@@ -46,7 +46,7 @@ int VictimBurst(ACTOR *a)
         BurstyEmergeBite(child, bone, &dir);
     else
         BurstyEmerge(child, bone, &dir);
-    Unk406990(a);
+    AnimStop(a);
     a->state = 8;
     return 0;
 }
@@ -55,8 +55,8 @@ int VictimBurst(ACTOR *a)
 // FUNCTION: ABH 0x41f100
 int VictimShot(ACTOR *a)
 {
-    Unk4064E0(a, 0, 200.0f, VictimDeathDone);
-    Unk4067E0(a, 120.0f, VictimBurst);
+    AnimPlayThen(a, 0, 200.0f, VictimDeathDone);
+    AnimEventOnce(a, 120.0f, VictimBurst);
     return 0;
 }
 
@@ -84,10 +84,10 @@ int VictimInit(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    Unk4062B0(a, 0, 503.0f);
+    AnimSet(a, 0, 503.0f);
     if (g_gameMode == 4 && CamGetTime() > 4910.0f) {
         AiSetState(ai, 0x506);
-        Unk406150(a, 0, 200.0f);
+        AnimPlay(a, 0, 200.0f);
         ai->unkA4 = 0;
     }
     return 0;
@@ -102,7 +102,7 @@ int VictimDeathDone(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    Unk406990(a);
+    AnimStop(a);
     AiSetState(ai, 0xF01);
     r = rand() % 2;
     return 0;
@@ -174,7 +174,7 @@ int VictimScript(ACTOR *a)
             ai->waitLoops = 1;
             return 1;
         case 1:
-            Unk406990(a);
+            AnimStop(a);
             AiSetState(ai, 0x200);
             cont = 0;
             break;
@@ -191,22 +191,22 @@ int VictimScript(ACTOR *a)
             break;
         case 0x10033:
             q = VictimAnimFind(p1);
-            Unk406360(a, q->start, q->end);
+            AnimSetHold(a, q->start, q->end);
             AiSetState(ai, 0x600);
             BodyPose(body);
             break;
         case 0x10030:
             q = VictimAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             break;
         case 0x10031:
             q = VictimAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = 1;
             return 1;
         case 0x20032:
             q = VictimAnimFind(p2);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = p1;
             return 1;
         default:
@@ -233,7 +233,7 @@ int VictimUpdate(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    if (ai->unk84)
+    if (ai->anim.saved)
         return 0;
     VictimScript(a);
     switch (ai->state) {

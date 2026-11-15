@@ -322,13 +322,19 @@ typedef struct ACTOR_DEF {
     int lockdownId;                 /* 0x2E0: LockdownFind(lockdown) */
 } ACTOR_DEF;
 
-/* Animation player of a creature (AI_CTRL.anim, 0x64 bytes). */
+/* Animation player of a creature (AI_CTRL.anim, 0x84 bytes, ai.c). */
 typedef struct AI_ANIM {
     int unk00;
-    float unk04;                    /* 0x04: 1.0 */
+    float rate;                     /* 0x04: frames per tick, 1.0 */
     float frame;                    /* 0x08: current animation frame */
     float speed;                    /* 0x0C: frames per tick multiplier */
-    char unk10[0x2C - 0x10];
+    float start;                    /* 0x10: first frame of the animation */
+    float end;                      /* 0x14: last frame; done runs on reaching it */
+    float eventFrame;               /* 0x18: eventFn runs on passing it */
+    int eventOnce;                  /* 0x1C: clear eventFn once it has run */
+    int (*eventFn)(struct ACTOR *a);    /* 0x20 */
+    int (*done)(struct ACTOR *a);       /* 0x24: AnimLoop, AnimHold, ... */
+    int unk28;
     int loops;                      /* 0x2C: times the animation reached its end */
     int rootHeight;                 /* 0x30: scale pos.y by the root bone's height */
     VEC3 pos;                       /* 0x34: root motion of the frame */
@@ -341,6 +347,14 @@ typedef struct AI_ANIM {
     float (*toQuats)[4];            /* 0x58 */
     float blend;                    /* 0x5C: blend amount, 0..1 */
     float blendSpeed;               /* 0x60: per frame */
+    int slow;                       /* 0x64: plays at half speed */
+    int saved;                      /* 0x68: an interrupting animation (AnimInterrupt) is playing */
+    float savedFrame;               /* 0x6C: the interrupted animation */
+    float savedSpeed;               /* 0x70 */
+    float savedStart;               /* 0x74 */
+    float savedEnd;                 /* 0x78 */
+    int (*savedEventFn)(struct ACTOR *a);   /* 0x7C */
+    int (*savedDone)(struct ACTOR *a);      /* 0x80 */
 } AI_ANIM;
 
 /* Muzzle flash of a creature's gun, 0x54 bytes (GunfxInit sets it up). */
@@ -364,15 +378,12 @@ typedef struct GUNFX {
 typedef struct AI_CTRL {
     unsigned int timer;             /* 0x00: frames in the current state */
     float unk04;                    /* 0x04: 200 */
-    int unk08;
-    char unk0C[0x10 - 0x0C];
+    int unk08;                      /* 0x08: AiTick count */
+    int unk0C;                      /* 0x0C: AiTick: Chance(unk04) came up */
     float unk10;                    /* 0x10: 1/60 */
     char unk14[0x18 - 0x14];
     float unk18;                    /* 0x18: 1.0 */
     AI_ANIM anim;                   /* 0x1C */
-    int unk80;
-    int unk84;                      /* 0x84: nonzero = frozen */
-    char unk88[0xA0 - 0x88];
     int unkA0;
     int unkA4;
     AI_PARAMS *defParams;           /* 0xA8: the spawn record's */
@@ -1277,17 +1288,6 @@ void  HudStats(void);
 void  MeshBindPowerup(MESH *mesh);                    /* MODEL.bind */
 
 /* Called from queen.c; names and return types provisional. */
-void  AiSetState(AI_CTRL *ai, unsigned int state);              /* 0x4050C0 */
-void  Unk406150(ACTOR *a, float start, float end);
-void  Unk4062B0(ACTOR *a, float start, float end);
-void  Unk406410(ACTOR *a, float start, float end);
-void  Unk4064E0(ACTOR *a, float start, float end, ACTOR_CB done);
-int   Unk404FB0(ACTOR *a);                 /* starts falling */
-AI_ANIM *Unk4066B0(ACTOR *a, float start, float end, ACTOR_CB done);
-void  Unk406590(ACTOR *a, float speed);
-void  Unk4067E0(ACTOR *a, float frame, ACTOR_CB fn);
-void  Unk406860(ACTOR *a, float frame, ACTOR_CB fn);
-void  Unk406990(ACTOR *a);
 void  MatTransform(VEC3 *v, float *m, VEC3 *out);
 void  MatRotate(VEC3 *v, float *m, VEC3 *out);
 void  BossBarDraw(int bar, float health, float armor, int flags, float unused);
@@ -1786,7 +1786,6 @@ void  CamSetFov(float fov);
 void  CamScreenToWorld(VEC3 *in, VEC3 *out);
 void  CamWorldToScreen(VEC3 *world, VEC3 *screen);
 void  CamSetupFixed(void);
-AI_CTRL *Unk404C20(ACTOR *a);          /* the actor's AI controller */
 void  MatRotAxis(VEC3 *axis, float angle, float *m);  /* rotation about an axis */
 void  MatFromAngles(float *m, VEC3 *ang);  /* rotation from Euler angles */
 void  MatFromEulerXYZ(float *m, VEC3 *ang);  /* rotation from Euler angles */
@@ -1920,8 +1919,6 @@ void  ZgSetFogEnd(float x);
 void  DrawAtlasImage(int n, int x, int y);
 
 /* Not decompiled yet; called from zg.c. */
-void  Unk4052C0(VEC3 *pos, VEC3 *eye, float angle, float *out);  /* billboard matrix */
-void  Unk405910(void);
 
 /* zio.c */
 extern unsigned int g_zioFrame;         /* 0x716242C */
@@ -1957,7 +1954,6 @@ int   KeyboardUpdate(int a, unsigned int *buttons);   /* hid.c */
 void  SetLamps(int bits);                       /* hid.c */
 void  SetDigits(int idx, int value);            /* hid.c */
 void  FreeCamGrab(void);                        /* camera.c */
-void  Unk405DE0(void);
 
 /* avi.c */
 extern int g_unk71633BC;
@@ -2006,8 +2002,6 @@ void  RegionDetect(void);                       /* menu.c */
 int   GunCount(void);                           /* hid.c */
 int   IoCount(void);                            /* hid.c */
 void  GunInit(void);                            /* hid.c */
-void  Unk405A10(void);
-void  Unk405C10(void);
 void  Unk42CD70(void);
 int   Unk42CE20(int n);
 int   Unk42CF50(int n);
@@ -2176,8 +2170,6 @@ int  LoaderInit(ACTOR *a);
 void ActorFaceCamera(ACTOR *a);
 
 /* Not yet matched: actor helpers used by loader.c. */
-int   Unk4073E0(BODY *body);
-void  Unk4065F0(ACTOR *a, float start, float end, ACTOR_CB done);
 
 
 /* light.c */
@@ -2425,7 +2417,6 @@ int   ActorSetCull(ACTOR *a);
 void  ActorSaveBase(ACTOR *a);
 void  ActorInit(ACTOR *a, int type);
 void  ActorInitBody(ACTOR *a, int type, void *data);
-void  Unk406AE0(BODY *body);
 
 
 /* gameobj.c, the visible list and the editor */
@@ -2853,7 +2844,9 @@ void  BodySetAnim(BODY *body, int anim);
 typedef struct BONE {
     int unk00;
     int parent;                     /* 0x04: bone index, -1 for a root */
-    char unk08[0x50 - 0x08];
+    VEC3 ang;                       /* 0x08: degrees */
+    VEC3 ang2;                      /* 0x14: degrees, applied before ang */
+    char unk20[0x50 - 0x20];
     VEC3 pos;                       /* 0x50: bind-pose translation */
     int unk5C;
 } BONE;
@@ -2934,10 +2927,6 @@ void  WarriorBoneAdjust(ACTOR *a);
 int   WarriorUpdate(ACTOR *a);
 void  CreatureLodPick(ACTOR **list, int n);   /* sets their lod */
 int   LoaderTurnToward(ACTOR *a, VEC3 *target, float step);
-int   Unk404CB0(ACTOR *a, int n);             /* script goto: opcode n of defParams */
-int   Unk404DB0(ACTOR *a);                    /* moves along the leap */
-void  Unk406360(ACTOR *a, float start, float end);
-int   Unk406C70(ACTOR *a);                    /* advances the animation */
 
 
 /* utility_light.c */
@@ -3012,7 +3001,6 @@ int   SlugBite(ACTOR *a);
 int   SlugLand(ACTOR *a);
 int   SlugScript(ACTOR *a);
 int   SlugUpdate(ACTOR *a);
-int   Unk405520(ACTOR *a, VEC3 *target, float step);       /* turn towards target by up to step; 1 when facing it */
 
 /* rover.c */
 int   RoverCharge(ACTOR *a);
@@ -3207,5 +3195,57 @@ int   ApcInit(ACTOR *a);
 int   ApcShot(ACTOR *a, PLAYER *p);
 int   ApcUpdate(ACTOR *a);
 int   ApcRide(ACTOR *a);
+
+/* ai.c */
+AI_CTRL *ActorAi(ACTOR *a);
+void  AiScriptGoto(ACTOR *a, int n);
+void  AiLeapMove(ACTOR *a);
+int   Chance(float p);
+int   ActorStartFall(ACTOR *a);
+int   AiFlag(BODY *body);
+void  AiReset(BODY *body);
+void  AiSetState(AI_CTRL *ai, unsigned int state);
+void  MatLookAt(VEC3 *pos, VEC3 *at, float *m);
+void  MatLookAtRoll(VEC3 *pos, VEC3 *at, float angle, float *out);
+void  ActorFaceDir(ACTOR *a, VEC3 *d);
+void  ActorFaceActor(ACTOR *a, ACTOR *b);
+void  ActorFacePoint(ACTOR *a, VEC3 *p);
+int   ActorTurnTo(ACTOR *a, VEC3 *target, float step);
+int   ActorTurnToActor(ACTOR *a, ACTOR *b, float step);
+void  ActorFaceMatrix(ACTOR *a, VEC3 *p, float *m);
+void  ActorPointToward(ACTOR *a, ACTOR *b, float dist, VEC3 *out);
+void  ActorPlaceAt(ACTOR *a, ACTOR *b, VEC3 *ofs);
+void  AiNop(void);
+void  AiTick(BODY *body);
+void  ActorsUpdate(void);
+void  ActorsPose(void);
+void  ActorsReset(void);
+void  PickWeighted(int *tbl, int *a, int *b);
+void  AnimPlay(ACTOR *a, float start, float end);
+void  AnimPlayBlended(ACTOR *a, float start, float end);
+void  AnimSet(ACTOR *a, float start, float end);
+void  AnimSetHold(ACTOR *a, float start, float end);
+void  AnimPlayKeep(ACTOR *a, float start, float end);
+void  AnimPlayThen(ACTOR *a, float start, float end, ACTOR_CB done);
+void  AnimSetSpeed(ACTOR *a, float speed);
+void  AnimSetThen(ACTOR *a, float start, float end, ACTOR_CB done);
+void  AnimInterrupt(ACTOR *a, float start, float end, ACTOR_CB done);
+void  AnimEventOnce(ACTOR *a, float frame, ACTOR_CB fn);
+void  AnimEvent(ACTOR *a, float frame, ACTOR_CB fn);
+void  AnimFreeze(ACTOR *a, float frame);
+int   AnimStop(ACTOR *a);
+int   AnimPause(ACTOR *a);
+void  AnimReset(BODY *body);
+void  AnimSlowBoth(BODY *a, BODY *b);
+float AnimTimeToEvent(BODY *body);
+int   AnimStep(ACTOR *a);
+int   AnimNop(ACTOR *a);
+void  AnimBlendTo(BODY *body, AI_ANIM *anim, float frame, float blendSpeed);
+void  AnimRootMove(BODY *body);
+int   AnimHold(ACTOR *a);
+int   AnimLoop(ACTOR *a);
+int   AnimLoopBlend(ACTOR *a);
+int   BodyRootYaw(BODY *body);
+void  ActorRootDelta(ACTOR *a, float *q1, float *q2, VEC3 *from, VEC3 *to);
 
 #endif /* ABH_H */

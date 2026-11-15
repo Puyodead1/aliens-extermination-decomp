@@ -279,7 +279,7 @@ int DragonInit(ACTOR *a)
 
     body = a->body;
     ai = &body->ai;
-    Unk4062B0(a, 250.0f, 295.0f);
+    AnimSet(a, 250.0f, 295.0f);
     g_drArmor = 1.0f;
     g_drBusy = 0;
     g_drPrevPath = -1;
@@ -401,7 +401,7 @@ void DragonDie(ACTOR *a)
 // FUNCTION: ABH 0x40e100
 int DragonFall(ACTOR *a)
 {
-    Unk406150(a, 438.0f, 528.0f);
+    AnimPlay(a, 438.0f, 528.0f);
     return 0;
 }
 
@@ -412,7 +412,7 @@ int DragonRecover(ACTOR *a)
     BODY *body;
 
     body = a->body;
-    Unk406150(a, 250.0f, 295.0f);
+    AnimPlay(a, 250.0f, 295.0f);
     AiSetState(&body->ai, 0x206);
     return 0;
 }
@@ -437,7 +437,7 @@ int DragonHurt(ACTOR *a, float dmg, float armorDmg)
     if (a->health <= 0.05f && !g_drDying) {
         g_drDying = 1;
         AiSetState(&body->ai, 0xD01);
-        Unk4064E0(a, 812.0f, 862.0f, DragonRecover);
+        AnimPlayThen(a, 812.0f, 862.0f, DragonRecover);
         return 0;
     }
     if (g_drStage < 4 && a->health < 1.0f - g_drStage * 0.25f)
@@ -445,7 +445,7 @@ int DragonHurt(ACTOR *a, float dmg, float armorDmg)
     if (a->health <= 0 && a->state == 1) {
         a->state = 2;
         AiSetState(&body->ai, 0xE01);
-        Unk4064E0(a, 387.0f, 437.0f, DragonFall);
+        AnimPlayThen(a, 387.0f, 437.0f, DragonFall);
         DragonDie(a);
         a->health = 0;
     } else if (open) {
@@ -454,7 +454,7 @@ int DragonHurt(ACTOR *a, float dmg, float armorDmg)
             if (g_drArmor <= 0) {
                 g_drArmor = 0;
                 AiSetState(&body->ai, 0xD01);
-                Unk4064E0(a, 812.0f, 862.0f, DragonRecover);
+                AnimPlayThen(a, 812.0f, 862.0f, DragonRecover);
             }
         }
     }
@@ -595,7 +595,7 @@ int DragonFlyOff(ACTOR *a)
     BODY *body;
 
     body = a->body;
-    Unk406150(a, 112.0f, 157.0f);
+    AnimPlay(a, 112.0f, 157.0f);
     AiSetState(&body->ai, 0x20B);
     return 0;
 }
@@ -607,7 +607,7 @@ int DragonDiveEnd(ACTOR *a)
     BODY *body;
 
     body = a->body;
-    Unk406150(a, 112.0f, 157.0f);
+    AnimPlay(a, 112.0f, 157.0f);
     AiSetState(&body->ai, 0x20E);
     return 0;
 }
@@ -619,7 +619,7 @@ void DragonScan(ACTOR *a)
     BODY *body;
 
     body = a->body;
-    Unk406150(a, 112.0f, 157.0f);
+    AnimPlay(a, 112.0f, 157.0f);
     PathStart(a, "BOSS_Scan");
     a->pathSpeed = 0.41666666f;
     PathUpdateSpeed(a);
@@ -633,7 +633,7 @@ void DragonScanExit(ACTOR *a)
     BODY *body;
 
     body = a->body;
-    Unk406150(a, 112.0f, 157.0f);
+    AnimPlay(a, 112.0f, 157.0f);
     PathStart(a, "BOSS_Scan_Exit");
     a->pathSpeed = 0.2f;
     PathUpdateSpeed(a);
@@ -666,7 +666,7 @@ void DragonAttack(ACTOR *a)
     a->pathSpeed = 0.25f;
     PathUpdateSpeed(a);
     AiSetState(&body->ai, 0x300);
-    Unk406150(a, 112.0f, 157.0f);
+    AnimPlay(a, 112.0f, 157.0f);
 }
 
 /* An escort has flown its entrance: on to its attack path (dburster). */
@@ -706,7 +706,7 @@ void DragonDeathEntrance(ACTOR *a)
     a->pathSpeed = 0.33333334f;
     PathUpdateSpeed(a);
     AiSetState(&body->ai, 0x20D);
-    Unk406150(a, 112.0f, 157.0f);
+    AnimPlay(a, 112.0f, 157.0f);
     SoundPlay3D(Unk4977F0(3) + 0xDB, -1, 0, 1.0f, 1.0f, a->pos);
 }
 
@@ -721,8 +721,8 @@ void DragonBite(ACTOR *a)
     SoundPlay3D(Unk4977F0(3) + 0xDB, -1, 0, 1.0f, 1.0f, a->pos);
     AiSetState(&body->ai, 0x200);
     m = MovePick(g_dragonMoves);
-    Unk4064E0(a, m->start, m->end, DragonFlyOff);
-    Unk4067E0(a, m->event, DragonStrike);
+    AnimPlayThen(a, m->start, m->end, DragonFlyOff);
+    AnimEventOnce(a, m->event, DragonStrike);
     a->unk1BC = m->next;
 }
 
@@ -737,8 +737,8 @@ void DragonDive(ACTOR *a)
     SoundPlay3D(Unk4977F0(3) + 0xDB, -1, 0, 1.0f, 1.0f, a->pos);
     AiSetState(&body->ai, 0x305);
     m = MovePick(g_dragonMoves);
-    Unk4064E0(a, m->start, m->end, DragonDiveEnd);
-    Unk4067E0(a, m->event, DragonStrike);
+    AnimPlayThen(a, m->start, m->end, DragonDiveEnd);
+    AnimEventOnce(a, m->event, DragonStrike);
     a->unk1BC = m->next;
 }
 
@@ -798,7 +798,7 @@ void DragonNextRun(ACTOR *a)
     a->pathSpeed = 0.33333334f;
     PathUpdateSpeed(a);
     AiSetState(&body->ai, 0x20A);
-    Unk406150(a, 112.0f, 157.0f);
+    AnimPlay(a, 112.0f, 157.0f);
     SoundPlay3D(Unk4977F0(3) + 0xDB, -1, 0, 1.0f, 1.0f, a->pos);
 }
 
@@ -840,7 +840,7 @@ void DragonNextStage(ACTOR *a)
     a->pathSpeed = 0;
     PathUpdateSpeed(a);
     AiSetState(&body->ai, 0x20C);
-    Unk406150(a, 250.0f, 295.0f);
+    AnimPlay(a, 250.0f, 295.0f);
 }
 
 // FUNCTION: ABH 0x40fb40

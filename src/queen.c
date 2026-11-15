@@ -183,7 +183,7 @@ int QueenBreath(ACTOR *a)
     float f;
 
     body = a->body;
-    Unk406410(a, 483.0f, 783.0f);
+    AnimPlayKeep(a, 483.0f, 783.0f);
     lo = 553;
     hi = 803;
     frame = body->ai.anim.frame;
@@ -356,7 +356,7 @@ int QueenInit(ACTOR *a)
     BODY *body;
 
     body = a->body;
-    Unk4062B0(a, 825.0f, 1065.0f);
+    AnimSet(a, 825.0f, 1065.0f);
     a->health = 1.0f;
     g_qUnkB0 = 0;
     g_qArmor = 1.0f;
@@ -414,7 +414,7 @@ int QueenDie(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     a->state = 4;
-    Unk406990(a);
+    AnimStop(a);
     AiSetState(ai, 0xF01);
     CamStop();
     g_bossDead = 1;
@@ -441,7 +441,7 @@ int QueenHurt(ACTOR *a, float dmg, float armorDmg)
     if (a->health <= 0 && a->state == 1) {
         a->state = 2;
         AiSetState(&body->ai, 0xE01);
-        Unk4064E0(a, 0, 210.0f, QueenDie);
+        AnimPlayThen(a, 0, 210.0f, QueenDie);
         SoundStop(0xF);
         SoundUnqueue(0xF);
         SoundPlay3D(0x5F, 0xB, 0, 1.0f, 1.0f, g_listenerPos);
@@ -453,7 +453,7 @@ int QueenHurt(ACTOR *a, float dmg, float armorDmg)
             if (g_qArmor <= 0) {
                 g_qArmor = 0;
                 AiSetState(&body->ai, 0xD01);
-                Unk4064E0(a, 211.0f, 281.0f, QueenAdvanceCb);
+                AnimPlayThen(a, 211.0f, 281.0f, QueenAdvanceCb);
                 SoundPlay3D(Unk4977F0(2) + 0xDE, -1, 0, 1.0f, 1.0f, g_listenerPos);
             }
         }
@@ -588,8 +588,8 @@ int QueenRoar(ACTOR *a)
 
     body = a->body;
     AiSetState(&body->ai, 0x20C);
-    Unk406150(a, 483.0f, 783.0f);
-    Unk406860(a, 583.0f, QueenRoarSound);
+    AnimPlay(a, 483.0f, 783.0f);
+    AnimEvent(a, 583.0f, QueenRoarSound);
     return 0;
 }
 
@@ -602,9 +602,9 @@ int QueenAttack(ACTOR *a)
     body = a->body;
     AiSetState(&body->ai, 0x20B);
     m = &g_qMovesC[g_qMove];
-    Unk4064E0(a, m->start, m->end, QueenAdvanceCb);
-    Unk4067E0(a, m->event, QueenRoarSound);
-    Unk406590(a, 2.0f);
+    AnimPlayThen(a, m->start, m->end, QueenAdvanceCb);
+    AnimEventOnce(a, m->event, QueenRoarSound);
+    AnimSetSpeed(a, 2.0f);
     return 0;
 }
 
@@ -637,15 +637,15 @@ int QueenMove(ACTOR *a)
     switch (g_qMove) {
     case 1:
         SoundPlay3D(0xE5, -1, 0, 1.0f, 1.0f, g_listenerPos);
-        Unk4064E0(a, m->start, m->end, QueenAttack);
-        Unk4067E0(a, m->event, QueenStrike);
-        Unk406590(a, g_qSpeed);
+        AnimPlayThen(a, m->start, m->end, QueenAttack);
+        AnimEventOnce(a, m->event, QueenStrike);
+        AnimSetSpeed(a, g_qSpeed);
         break;
     case 2:
     case 3:
-        Unk4064E0(a, m->start, m->end, QueenAttack);
-        Unk4067E0(a, m->event, QueenStrike);
-        Unk406590(a, g_qSpeed);
+        AnimPlayThen(a, m->start, m->end, QueenAttack);
+        AnimEventOnce(a, m->event, QueenStrike);
+        AnimSetSpeed(a, g_qSpeed);
         SoundPlay3D(Unk4977F0(2) + 0xDE, -1, 0, 1.0f, 1.0f, g_listenerPos);
         break;
     }
@@ -778,11 +778,11 @@ int QueenChooseMove(ACTOR *a)
         break;
     }
     m = &g_qMovesA[g_qMove];
-    Unk4064E0(a, m->start, m->end, QueenMove);
+    AnimPlayThen(a, m->start, m->end, QueenMove);
     g_qArmor = 1.0f;
     a->state = 1;
-    Unk4067E0(a, m->event, QueenRoarSound);
-    Unk406590(a, g_qSpeed);
+    AnimEventOnce(a, m->event, QueenRoarSound);
+    AnimSetSpeed(a, g_qSpeed);
     return 0;
 }
 
@@ -799,20 +799,20 @@ int QueenNextStage(ACTOR *a)
         break;
     case 2:
         QueenFollowPath(a, g_qStages[g_qStage - 1].path, 12.0f);
-        Unk406150(a, 784.0f, 824.0f);
+        AnimPlay(a, 784.0f, 824.0f);
         AiSetState(&body->ai, 0x406);
         break;
     case 3:
         QueenFollowPath(a, g_qStages[g_qStage - 1].path, 13.0f);
-        Unk406150(a, 784.0f, 824.0f);
+        AnimPlay(a, 784.0f, 824.0f);
         AiSetState(&body->ai, 0x403);
         break;
     case 4:
         a->pos = g_qStages[g_qStage - 1].pos;
         a->ang = g_qStages[g_qStage - 1].ang;
         ActorFaceCamera(a);
-        Unk406150(a, 483.0f, 783.0f);
-        Unk4067E0(a, 583.0f, QueenRoarSound);
+        AnimPlay(a, 483.0f, 783.0f);
+        AnimEventOnce(a, 583.0f, QueenRoarSound);
         AiSetState(&body->ai, 0x202);
         break;
     case 5:
@@ -829,26 +829,26 @@ int QueenNextStage(ACTOR *a)
     case 6:
         a->pos = g_qStages[g_qStage - 1].pos;
         a->ang = g_qStages[g_qStage - 1].ang;
-        Unk4062B0(a, 282.0f, 482.0f);
+        AnimSet(a, 282.0f, 482.0f);
         AiSetState(&body->ai, 0x202);
         break;
     case 7:
         QueenFollowPath(a, g_qStages[g_qStage - 1].path, 12.0f);
-        Unk406150(a, 784.0f, 824.0f);
+        AnimPlay(a, 784.0f, 824.0f);
         AiSetState(&body->ai, 0x406);
         break;
     case 8:
         a->pos = g_qStages[g_qStage - 1].pos;
         a->ang = g_qStages[g_qStage - 1].ang;
         ActorFaceCamera(a);
-        Unk406150(a, 483.0f, 783.0f);
-        Unk4067E0(a, 583.0f, QueenRoarSound);
+        AnimPlay(a, 483.0f, 783.0f);
+        AnimEventOnce(a, 583.0f, QueenRoarSound);
         AiSetState(&body->ai, 0x202);
         break;
     case 10:
         a->pos = g_qStages[g_qStage - 1].pos;
         a->ang = g_qStages[g_qStage - 1].ang;
-        Unk4062B0(a, 282.0f, 482.0f);
+        AnimSet(a, 282.0f, 482.0f);
         AiSetState(&body->ai, 0x202);
         break;
     }
@@ -1123,7 +1123,7 @@ int Queen2Die(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     AiSetState(ai, 6);
-    Unk406150(a, 1350.0f, 1650.0f);
+    AnimPlay(a, 1350.0f, 1650.0f);
     CamStop();
     g_bossDead = 1;
     return 0;
@@ -1204,9 +1204,9 @@ int Queen2Run(ACTOR *a)
     ai = &body->ai;
     AiSetState(ai, 3);
     if (g_q2LastStraw)
-        Unk4062B0(a, 784.0f, 824.0f);
+        AnimSet(a, 784.0f, 824.0f);
     else
-        Unk4062B0(a, 1248.0f, 1288.0f);
+        AnimSet(a, 1248.0f, 1288.0f);
     a->pathSpeed = 0.4f;
     g_q2Health = 1.0f;
     return 0;
@@ -1222,7 +1222,7 @@ int Queen2Stop(ACTOR *a)
     ai = &body->ai;
     SoundPlay3D(Unk4977F0(2) + 0xDE, -1, 0, 1.0f, 1.0f, a->pos);
     AiSetState(ai, 5);
-    Unk4064E0(a, 1289.0f, 1349.0f, Queen2Roar);
+    AnimPlayThen(a, 1289.0f, 1349.0f, Queen2Roar);
     return 0;
 }
 
@@ -1249,10 +1249,10 @@ int Queen2Roar(ACTOR *a)
     SoundPlay3D(Unk4977F0(4) + 0xE0, -1, 0, 1.0f, 1.0f, g_listenerPos);
     AiSetState(ai, 2);
     if (g_q2LastStraw)
-        Unk4064E0(a, 483.0f, 783.0f, Queen2RunCb);
+        AnimPlayThen(a, 483.0f, 783.0f, Queen2RunCb);
     else
-        Unk4064E0(a, 1350.0f, 1650.0f, Queen2RunCb);
-    Unk406590(a, 2.0f);
+        AnimPlayThen(a, 1350.0f, 1650.0f, Queen2RunCb);
+    AnimSetSpeed(a, 2.0f);
     return 0;
 }
 
@@ -1273,8 +1273,8 @@ int Queen2Bite(ACTOR *a)
     ai = &body->ai;
     AiSetState(ai, 4);
     a->unk1BC = 3;
-    Unk4064E0(a, 1651.0f, 1771.0f, Queen2RoarCb);
-    Unk4067E0(a, 1681.0f, Queen2Strike);
+    AnimPlayThen(a, 1651.0f, 1771.0f, Queen2RoarCb);
+    AnimEventOnce(a, 1681.0f, Queen2Strike);
     return 0;
 }
 
@@ -1296,14 +1296,14 @@ int Queen2Update(ACTOR *a)
         ai->timer++;
     if (g_q2Leave && ai->state != 6) {
         AiSetState(ai, 6);
-        Unk4064E0(a, 1350.0f, 1650.0f, Queen2Die);
+        AnimPlayThen(a, 1350.0f, 1650.0f, Queen2Die);
     }
     switch (ai->state) {
     case 1:
         PathStep(a);
         if (d < 8.0f) {
             AiSetState(ai, 2);
-            Unk4064E0(a, 1350.0f, 1650.0f, Queen2RunCb);
+            AnimPlayThen(a, 1350.0f, 1650.0f, Queen2RunCb);
             g_q2Waiting = 0;
         }
         break;

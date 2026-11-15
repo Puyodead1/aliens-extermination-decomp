@@ -240,8 +240,8 @@ int WarriorInit(ACTOR *a)
     a->prey = PlayerNextAlive(a);
     a->unk198 = 0.75f;
     a->unk19C = a->unk198 * a->unk198;
-    ai->anim.unk04 = 1.0f;
-    Unk4062B0(a, 177.0f, 290.0f);
+    ai->anim.rate = 1.0f;
+    AnimSet(a, 177.0f, 290.0f);
     BodyPose(body);
     AiSetState(ai, 0x200);
     WarriorScript(a);
@@ -267,7 +267,7 @@ int WarriorDeathDone(ACTOR *a)
 
     body = a->body;
     mesh = body->meshes[a->lod];
-    Unk406990(a);
+    AnimStop(a);
     a->unk020 = 1;
     return 0;
 }
@@ -281,7 +281,7 @@ int WarriorWake(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     AiSetState(ai, 0x503);
-    Unk4062B0(a, 177.0f, 290.0f);
+    AnimSet(a, 177.0f, 290.0f);
     return 0;
 }
 
@@ -309,7 +309,7 @@ int WarriorLeap(ACTOR *a)
     a->unk194 = 0;
     a->moving = 1;
     a->pos.y = a->pos.y + 0.5f;
-    Unk406150(a, 9371.0f, 9408.0f);
+    AnimPlay(a, 9371.0f, 9408.0f);
     AiSetState(ai, 0x504);
     return 0;
 }
@@ -588,10 +588,10 @@ int WarriorHit(ACTOR *a, PLAYER *p, HIT *hit)
         } else {
             m = MovePick(g_warDie);
         }
-        Unk4064E0(a, m->start, m->end, WarriorDeathDone);
+        AnimPlayThen(a, m->start, m->end, WarriorDeathDone);
         a->state = 2;
         AiSetState(ai, 0xE01);
-        Unk404FB0(a);
+        ActorStartFall(a);
     } else {
         if (heavy) {
             if (a->health < 0.5f && damage + a->health >= 0.5f) {
@@ -611,7 +611,7 @@ int WarriorHit(ACTOR *a, PLAYER *p, HIT *hit)
         if (ai->unk130 && !(ai->state & 0x1000) && start != 0.0f
             && a->health < 0.5f && damage + a->health >= 0.5f) {
             AiSetState(ai, 0xD01);
-            Unk4066B0(a, start, end, WarriorStaggerDone);
+            AnimInterrupt(a, start, end, WarriorStaggerDone);
             body->unk270 = savedBlink;
         }
     }
@@ -640,14 +640,14 @@ int WarriorAttack(ACTOR *a)
     snd = rand() % 4;
     SoundPlay3D(snd + 0x68, -1, 0, 1.0f, 1.0f, a->pos);
     if (body->ai.unkA0 == 1) {
-        Unk4064E0(a, 2066.0f, 2171.0f, WarriorChase);
-        Unk4067E0(a, 2110.0f, WarriorAttackHit);
+        AnimPlayThen(a, 2066.0f, 2171.0f, WarriorChase);
+        AnimEventOnce(a, 2110.0f, WarriorAttackHit);
         a->unk1BC = 2;
         return 0;
     }
     m = MovePick(g_warAttacks);
-    Unk4064E0(a, m->start, m->end, WarriorChase);
-    Unk4067E0(a, m->event, WarriorAttackHit);
+    AnimPlayThen(a, m->start, m->end, WarriorChase);
+    AnimEventOnce(a, m->event, WarriorAttackHit);
     a->unk1BC = m->next;
     return 0;
 }
@@ -665,14 +665,14 @@ int WarriorAttackLoop(ACTOR *a)
     snd = rand() % 4;
     SoundPlay3D(snd + 0x68, -1, 0, 1.0f, 1.0f, a->pos);
     if (body->ai.unkA0 == 1) {
-        Unk4064E0(a, 2066.0f, 2171.0f, WarriorAttackLoop);
-        Unk4067E0(a, 2110.0f, WarriorAttackHit);
+        AnimPlayThen(a, 2066.0f, 2171.0f, WarriorAttackLoop);
+        AnimEventOnce(a, 2110.0f, WarriorAttackHit);
         a->unk1BC = 2;
         return 0;
     }
     m = MovePick(g_warAttacks);
-    Unk4064E0(a, m->start, m->end, WarriorAttackLoop);
-    Unk4067E0(a, m->event, WarriorAttackHit);
+    AnimPlayThen(a, m->start, m->end, WarriorAttackLoop);
+    AnimEventOnce(a, m->event, WarriorAttackHit);
     a->unk1BC = m->next;
     return 0;
 }
@@ -690,8 +690,8 @@ int WarriorAttackAnim(ACTOR *a)
     AiSetState(&body->ai, 0x300);
     snd = rand() % 4;
     SoundPlay3D(snd + 0x68, -1, 0, 1.0f, 1.0f, a->pos);
-    Unk4064E0(a, q->start, q->end, WarriorAttackAnim);
-    Unk4067E0(a, q->hit, WarriorAttackHit);
+    AnimPlayThen(a, q->start, q->end, WarriorAttackAnim);
+    AnimEventOnce(a, q->hit, WarriorAttackHit);
     a->unk1BC = 3;
     return 0;
 }
@@ -711,11 +711,11 @@ int WarriorRun(ACTOR *a)
     SoundPlay3D(0x6C, -1, 0, 1.0f, 1.0f, a->pos);
     if (body->ai.unkA0 == 1) {
         ai->unk10 = 0.13333334f;
-        Unk406410(a, 291.0f, 370.0f);
+        AnimPlayKeep(a, 291.0f, 370.0f);
         return 0;
     }
     m = MovePick(g_warRun);
-    Unk406410(a, m->start, m->end);
+    AnimPlayKeep(a, m->start, m->end);
     ai->unk10 = m->event;
     return 0;
 }
@@ -797,7 +797,7 @@ int WarriorScript(ACTOR *a)
             a->unk048 = 0;
             break;
         case 1:
-            Unk406410(a, 177.0f, 290.0f);
+            AnimPlayKeep(a, 177.0f, 290.0f);
             AiSetState(ai, 0x200);
             cont = 0;
             break;
@@ -825,7 +825,7 @@ int WarriorScript(ACTOR *a)
         case 7:
             AttackPointLevel(a, &ai->target, 2.8f);
             WarriorSetJump(a, &ai->target);
-            Unk406150(a, 9369.0f, 9417.0f);
+            AnimPlay(a, 9369.0f, 9417.0f);
             AiSetState(ai, 0x1700);
             ai->waitLoops = 1;
             return 1;
@@ -836,10 +836,10 @@ int WarriorScript(ACTOR *a)
         case 0x21:
             if (ai->unkA0 == 1) {
                 a->pathSpeed = 0.13333334f;
-                Unk406150(a, 291.0f, 370.0f);
+                AnimPlay(a, 291.0f, 370.0f);
             } else {
                 a->pathSpeed = 0.23333333f;
-                Unk406150(a, 137.0f, 176.0f);
+                AnimPlay(a, 137.0f, 176.0f);
             }
             AiSetState(ai, 0x408);
             break;
@@ -856,7 +856,7 @@ int WarriorScript(ACTOR *a)
             t = p1 * 0.01f;
             WarriorSetJump(a, &a->pathKeys[(int)(t = (a->pathEnd - a->pathStart) * t)].pos);
             a->pathT = t;
-            Unk406150(a, 9369.0f, 9417.0f);
+            AnimPlay(a, 9369.0f, 9417.0f);
             AiSetState(ai, 0x1700);
             ai->waitLoops = 1;
             return 1;
@@ -919,17 +919,17 @@ int WarriorScript(ACTOR *a)
             break;
         case 0x10030:
             q = WarriorAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             break;
         case 0x10033:
             q = WarriorAnimFind(p1);
-            Unk406360(a, q->start, q->end);
+            AnimSetHold(a, q->start, q->end);
             BodyPose(body);
             AiSetState(ai, 0x600);
             break;
         case 0x10031:
             q = WarriorAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = 1;
             AiSetState(ai, 0x600);
             return 1;
@@ -942,7 +942,7 @@ int WarriorScript(ACTOR *a)
                 start = 9371.0f;
                 end = 9408.0f;
             }
-            Unk406360(a, start, end);
+            AnimSetHold(a, start, end);
             len = end - start;
             remain = a->pathEnd - a->pathT;
             if (ai->onPath)
@@ -950,18 +950,18 @@ int WarriorScript(ACTOR *a)
             else
                 speed = a->pathStep;
             frames = remain / speed;
-            Unk406590(a, len / frames);
+            AnimSetSpeed(a, len / frames);
             ai->waitLoops = 1;
             AiSetState(ai, 0x600);
             return 1;
         case 0x20032:
             q = WarriorAnimFind(p2);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = p1;
             AiSetState(ai, 0x600);
             return 1;
         case 0x10110:
-            Unk404CB0(a, p1);
+            AiScriptGoto(a, p1);
             return 1;
         default:
             DebugPrintf("unknown command in warrior_script");
@@ -1024,7 +1024,7 @@ int WarriorUpdate(ACTOR *a)
     ai = &body->ai;
     ai->timer = ai->timer + 1;
     CamGetPos(&cam);
-    if (ai->unk84)
+    if (ai->anim.saved)
         return 0;
     ai->camDist = VecDist(&cam, &a->pos);
     WarriorScript(a);
@@ -1040,9 +1040,9 @@ int WarriorUpdate(ACTOR *a)
         } else if (ActorWalkTo(a, &ai->target, ai->unk10) == 0.0f) {
             AiSetState(ai, 0x200);
             if (ai->unkA0 == 1)
-                Unk4064E0(a, 520.0f, 580.0f, WarriorChase);
+                AnimPlayThen(a, 520.0f, 580.0f, WarriorChase);
             else
-                Unk4064E0(a, 6687.0f, 6852.0f, WarriorChase);
+                AnimPlayThen(a, 6687.0f, 6852.0f, WarriorChase);
         }
         break;
     case 1:
@@ -1056,7 +1056,7 @@ int WarriorUpdate(ACTOR *a)
             LoaderTurnToward(a, &cam, 0.06981317f);
         break;
     case 0x1700:
-        Unk404DB0(a);
+        AiLeapMove(a);
         break;
     case 0x409:
         break;
@@ -1069,7 +1069,7 @@ int WarriorUpdate(ACTOR *a)
             a->vel.y = 0;
             a->vel.z = 0;
             AiSetState(ai, 0x502);
-            Unk406150(a, 137.0f, 176.0f);
+            AnimPlay(a, 137.0f, 176.0f);
         }
         break;
     case 0xE01:
@@ -1089,7 +1089,7 @@ int WarriorUpdate(ACTOR *a)
         PathSync(a);
         speed = ai->anim.speed;
         ai->anim.speed = 0;
-        Unk406C70(a);
+        AnimStep(a);
         ai->anim.speed = speed;
     }
     return 0;

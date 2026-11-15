@@ -19,7 +19,7 @@
     if (g_debugFlags & 0x20000) {                       \
         AiSetState(ai, 0x200);                          \
         (ai)->unkA4 = 0;                                \
-        Unk406150(a, 582.0f, 682.0f);                   \
+        AnimPlay(a, 582.0f, 682.0f);                   \
         return 0;                                       \
     }                                                   \
     ActorRemove(a);                                     \
@@ -128,7 +128,7 @@ int BurstyLand(ACTOR *a)
         if (g_debugFlags & 0x20000) {
             AiSetState(ai, 0x200);
             ai->unkA4 = 0;
-            Unk406150(a, 582.0f, 682.0f);
+            AnimPlay(a, 582.0f, 682.0f);
             return 0;
         }
         ActorRemove(a);
@@ -136,7 +136,7 @@ int BurstyLand(ACTOR *a)
         if (g_debugFlags & 0x20000) {
             AiSetState(ai, 0x200);
             ai->unkA4 = 0;
-            Unk406150(a, 582.0f, 682.0f);
+            AnimPlay(a, 582.0f, 682.0f);
             return 0;
         }
         ActorRemove(a);
@@ -157,7 +157,7 @@ int BurstyLeap(ACTOR *a)
     SoundPlay3D(Unk4977F0(2) + 0x83, -1, 0, 1.0f, 1.0f, a->pos);
     AiSetState(ai, 0x301);
     AttackPoint(a, &ai->target, 2.0f);
-    Unk4065F0(a, 77.0f, 102.0f, BurstyLand);
+    AnimSetThen(a, 77.0f, 102.0f, BurstyLand);
     body->ai.jumpFrom.x = a->pos.x;
     body->ai.jumpFrom.y = a->pos.y;
     body->ai.jumpFrom.z = a->pos.z;
@@ -174,7 +174,7 @@ int BurstyCrawl(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     AiSetState(ai, 0x502);
-    Unk406150(a, 330.0f, 380.0f);
+    AnimPlay(a, 330.0f, 380.0f);
     return 0;
 }
 
@@ -200,7 +200,7 @@ int BurstyEmerge(ACTOR *a, VEC3 *pos, VEC3 *dir)
     a->pos.x = pos->x;
     a->pos.y = pos->y;
     a->pos.z = pos->z;
-    Unk4064E0(a, 129.0f, 329.0f, BurstyLeap);
+    AnimPlayThen(a, 129.0f, 329.0f, BurstyLeap);
     AiSetState(ai, 0x501);
     a->parent = 0;
     return 0;
@@ -218,7 +218,7 @@ int BurstyEmergeBite(ACTOR *a, VEC3 *pos, VEC3 *dir)
     a->pos.x = pos->x;
     a->pos.y = pos->y;
     a->pos.z = pos->z;
-    Unk406150(a, 51.0f, 128.0f);
+    AnimPlay(a, 51.0f, 128.0f);
     AiSetState(ai, 0x303);
     a->parent = 0;
     return 0;
@@ -254,7 +254,7 @@ int BurstyInit(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     BurstyAim(a);
-    Unk4062B0(a, 582.0f, 682.0f);
+    AnimSet(a, 582.0f, 682.0f);
     BodyPose(body);
     ai->unk10 = 0.1f;
     return 0;
@@ -269,7 +269,7 @@ int BurstyDie(ACTOR *a)
     body = a->body;
     ai = &body->ai;
     a->state = 4;
-    Unk406990(a);
+    AnimStop(a);
     AiSetState(ai, 0xF01);
     ActorRemove(a);
     return 0;
@@ -291,7 +291,7 @@ int BurstyHitTest(ACTOR *a, VEC3 *p, float radius)
         return 0;
     SoundPlay3D(Unk4977F0(2) + 0x85, -1, 0, 1.0f, 1.0f, a->pos);
     a->state = 2;
-    Unk406990(a);
+    AnimStop(a);
     AiSetState(ai, 0xE01);
     PlayerScore(a->owner, 8);
     BURSTY_PIECES();
@@ -369,7 +369,7 @@ int BurstyScript(ACTOR *a)
             if (g_debugFlags & 0x20000) {
                 AiSetState(ai, 0x200);
                 ai->unkA4 = 0;
-                Unk406150(a, 582.0f, 682.0f);
+                AnimPlay(a, 582.0f, 682.0f);
                 return 0;
             }
             ai->unkA4 = 0;
@@ -379,7 +379,7 @@ int BurstyScript(ACTOR *a)
             BurstyDrop(a);
             break;
         case 1:
-            Unk406410(a, 582.0f, 682.0f);
+            AnimPlayKeep(a, 582.0f, 682.0f);
             AiSetState(ai, 0x200);
             ai->unkA4 = 0;
             cont = 0;
@@ -391,7 +391,7 @@ int BurstyScript(ACTOR *a)
         case 0x21:
             a->pathSpeed = 0.1f;
             AiSetState(ai, 0x408);
-            Unk406150(a, 0, 50.0f);
+            AnimPlay(a, 0, 50.0f);
             break;
         case 0x10100:
             if ((int)((t = a->pathT / a->pathEnd) * 100.0f) < (int)p1)
@@ -404,21 +404,21 @@ int BurstyScript(ACTOR *a)
         case 0x10030:
             AiSetState(ai, 0x600);
             q = BurstyAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             break;
         case 0x10033:
             q = BurstyAnimFind(p1);
-            Unk406360(a, q->start, q->end);
+            AnimSetHold(a, q->start, q->end);
             BodyPose(body);
             break;
         case 0x20032:
             q = BurstyAnimFind(p2);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = p1;
             return 1;
         case 0x10031:
             q = BurstyAnimFind(p1);
-            Unk406150(a, q->start, q->end);
+            AnimPlay(a, q->start, q->end);
             ai->waitLoops = 1;
             return 1;
         default:
@@ -454,31 +454,31 @@ int BurstyUpdate(ACTOR *a)
         /* dropping: settles, then hisses and crawls */
         a->ang.x *= 0.8f;
         a->ang.z *= 0.8f;
-        Unk405520(a, &ai->target, 0.05235988f);
+        ActorTurnTo(a, &ai->target, 0.05235988f);
         if (a->unk194 >= 1 || !a->moving) {
             a->vel.x *= 0.2f;
             a->vel.y *= 0.2f;
             a->vel.z *= 0.2f;
             AiSetState(ai, 0x205);
-            Unk4064E0(a, 683.0f, 883.0f, BurstyCrawl);
+            AnimPlayThen(a, 683.0f, 883.0f, BurstyCrawl);
         }
         break;
     case 0x501:
         break;
     case 0x205:
-        Unk405520(a, &ai->target, 0.05235988f);
+        ActorTurnTo(a, &ai->target, 0.05235988f);
         break;
     case 0x502:
         AttackPointLevel(a, &ai->target, 1.1f);
         d = VecDist(&a->pos, &ai->target);
-        Unk405520(a, &ai->target, 0.08726646f);
+        ActorTurnTo(a, &ai->target, 0.08726646f);
         if (d > 4.0f) {
             if (ActorWalkTo(a, &ai->target, ai->unk10) == 0.0f) {
                 if (a->unk12C > 60)
                     ActorMoveTo(a, &ai->target, ai->unk10);
-                Unk406410(a, 381.0f, 581.0f);
+                AnimPlayKeep(a, 381.0f, 581.0f);
             } else {
-                Unk406410(a, 330.0f, 380.0f);
+                AnimPlayKeep(a, 330.0f, 380.0f);
             }
         } else {
             BurstyLeap(a);
@@ -522,7 +522,7 @@ int BurstyUpdate(ACTOR *a)
     case 0x300:
         break;
     case 0x200:
-        Unk406410(a, 0, 884.0f);
+        AnimPlayKeep(a, 0, 884.0f);
         break;
     case 0xE01:
     case 0xF01:

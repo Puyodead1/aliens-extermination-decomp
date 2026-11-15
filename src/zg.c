@@ -384,7 +384,7 @@ void ZgLoadTextures(void)
     ModelsInit();
     SkinInit();
     AnimLoadAll();
-    Unk405910();
+    AiNop();
     EffectsInit();
     HierLoadAll();
     g_unk7163934 = 1;
@@ -776,7 +776,7 @@ void DrawBillboard(IMAGE *img, int tex, VEC3 *pos, float angle, float size,
 
     CamGetPos(&eye);
     TexBindId(tex);
-    Unk4052C0(pos, &eye, angle, m);
+    MatLookAtRoll(pos, &eye, angle, m);
     MatMul(g_viewMatrix, m, mv);
     GlLoadMatrix(mv);
     v = g_billboardVerts;
@@ -823,7 +823,7 @@ void DrawBillboardRect(IMAGE *img, int tex, VEC3 *pos, float angle, float w,
 
     CamGetPos(&eye);
     TexBindId(tex);
-    Unk4052C0(pos, &eye, angle, m);
+    MatLookAtRoll(pos, &eye, angle, m);
     MatMul(g_viewMatrix, m, mv);
     GlLoadMatrix(mv);
     v = g_billboardVerts;
