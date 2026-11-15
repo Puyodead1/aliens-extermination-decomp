@@ -569,7 +569,7 @@ int ScriptPrepare(void)
         if (cmd->type == 0x10003)
             n++;
     }
-    g_locks = PoolAlloc((void *)1, n * sizeof(LOCKDOWN));
+    g_locks = PoolAlloc(1, n * sizeof(LOCKDOWN));
     g_lockCount = 0;
     for (i = 0; i < g_scriptCount; i++) {
         cmd = &g_script[i];
@@ -646,7 +646,7 @@ int ScriptLoad(char *name)
     fseek(fp, 0, SEEK_END);
     g_scriptCount = ftell(fp);
     fseek(fp, 0, SEEK_SET);
-    g_script = PoolAlloc((void *)1, g_scriptCount);
+    g_script = PoolAlloc(1, g_scriptCount);
     fread(g_script, 1, g_scriptCount, fp);
     fclose(fp);
     g_scriptCount /= sizeof(SCRIPT_CMD);

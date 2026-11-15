@@ -467,7 +467,7 @@ typedef struct MESSAGE {
 typedef struct TEXTURE {
     int unk00;
     unsigned int flags;             /* 0x04: bit 0 loaded */
-    void *pool;                     /* 0x08: g_memPool when loaded */
+    int pool;                       /* 0x08: memory pool (g_memPool) when loaded */
     int w, h;                       /* 0x0C */
     char name[64];                  /* 0x14 */
     unsigned int glId;              /* 0x54 */
@@ -917,7 +917,7 @@ extern int g_skinCount;                 /* 0x7163930 */
 extern VEC3 g_unkA05728;               /* owner unknown, a zero vector */
 extern float g_rotY90[4];               /* 0x520F48: Euler angles, quarter turn about Y */
 extern int g_unkA058B8, g_unkA058BC;    /* SpawnActor counters, owner unknown */
-extern void *g_memPool;
+extern int g_memPool;
 extern void (__stdcall *g_glActiveTextureARB)(unsigned int unit);
 extern int g_unk71637CC;
 
@@ -1048,8 +1048,8 @@ float VecDot(float *a, float *b);               /* 0x44B8D0 */
 float FastSin(float x);                         /* 0x44F340, polynomial */
 float FastCos(float x);                         /* 0x44F460, polynomial */
 void  Unk45D4C0(void);
-void *PoolAlloc(void *pool, int size);          /* 0x496000 */
-int   PoolRelease(void *pool, void *top);       /* 0x496100: free back to top */
+void *PoolAlloc(int pool, int size);            /* 0x496000 */
+int   PoolRelease(int pool, void *top);         /* 0x496100: free back to top */
 void  ZsysPowerup(void);                        /* 0x496AC0 */
 void  __cdecl Display(void);                    /* 0x496E10 */
 
@@ -1238,7 +1238,7 @@ void  Unk44C6A0(VEC3 *v, float *m, VEC3 *out, float w);
 void  Unk4243F0(unsigned int level);            /* start a level */
 void *TexUnkData(void);
 void  TexFree(TEXTURE *t);
-void  TexFreePool(void *pool);
+void  TexFreePool(int pool);
 void  TexMakeChecker(void);
 int   TexInit(void);
 TEXTURE *TexLoad(char *file, unsigned int id, int flags);

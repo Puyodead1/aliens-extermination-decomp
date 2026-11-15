@@ -1,0 +1,38 @@
+diff --git a/reccmp/compare/asm/parse.py b/reccmp/compare/asm/parse.py
+index c0188a2..44de378 100644
+--- a/reccmp/compare/asm/parse.py
++++ b/reccmp/compare/asm/parse.py
+@@ -133,6 +133,9 @@ def hex_replace_annotated(self, match: re.Match) -> str:
+         """For replacing immediate value operands. Here we replace the value
+         only if the name lookup returns something. Do not use a placeholder."""
+         value = int(match.group(1), 16)
++        # ABH patch: a value the address test rejects is not a pointer.
++        if not self.is_addr(value, OperandType.IMMEDIATE):
++            return match.group(0)
+         placeholder = self.lookup(value)
+         if placeholder is not None:
+             return placeholder
+diff --git a/reccmp/compare/functions.py b/reccmp/compare/functions.py
+index 7d7b446..ba5cc98 100644
+--- a/reccmp/compare/functions.py
++++ b/reccmp/compare/functions.py
+@@ -48,12 +48,19 @@ def create_valid_addr_lookup(
+         default=0,
+     )
+ 
++    # ABH patch: when the image has a relocation table, every absolute address
++    # in an immediate operand is relocated, so any other immediate is a number.
++    has_relocs = bool(getattr(bin_file, "relocations", None))
++
+     @cache
+     def lookup(addr: int, operand: OperandType) -> bool:
+         # Membership in the reloc set implies the other conditions are true.
+         if bin_file.is_relocated_addr(addr):
+             return True
+ 
++        if has_relocs and operand == OperandType.IMMEDIATE:
++            return False
++
+         if addr < bin_file.imagebase or addr >= image_end:
+             return False
+ 

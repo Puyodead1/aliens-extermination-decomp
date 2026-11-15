@@ -1579,18 +1579,6 @@ void Unk45F2D0(int n)
 {
 }
 
-// STUB: ABH 0x496000
-void *PoolAlloc(void *pool, int size)
-{
-    return 0;
-}
-
-// STUB: ABH 0x496100
-int PoolRelease(void *pool, void *top)
-{
-    return 0;
-}
-
 // STUB: ABH 0x496800
 void SetFrameFn(int (*fn)(int n))
 {

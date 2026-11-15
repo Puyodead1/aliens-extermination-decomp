@@ -87,7 +87,7 @@ prototypes in `abh.h` carry an explicit `__cdecl`.
 
 ## reccmp
 
-Pinned to isledecomp/reccmp `a0f494c` with two patches:
+Pinned to isledecomp/reccmp `a0f494c` with three patches:
 
 - `tools/patches/reccmp-empty-string.patch`. Without it reccmp never
   matches the literal `""`, because the match routine skips empty text.
@@ -97,6 +97,13 @@ Pinned to isledecomp/reccmp `a0f494c` with two patches:
   still compared (both become placeholders), but a function pointer compared
   with `cmp` is only replaced when it has a name, so `if (fn == MenuGamma)`
   showed as a mismatch.
+- `tools/patches/reccmp-reloc-immediates.patch`. Both images have a
+  relocation table, so every address in an immediate operand is relocated.
+  Without the patch reccmp also treated any immediate that fell inside a known
+  variable as its address, so once the 72 MB memory banks existed, colours
+  such as 0xAAAAAA and sizes such as 0x2400000 became `g_permMem[...]` on
+  whichever side had the symbol there. With it, a non-relocated immediate is
+  compared as a number (also in `cmp`).
 
 reccmp already handles VC6 PDBs. The MSVC 6 limitations met so far are all
 in library code, which `--nolib` excludes from the score:

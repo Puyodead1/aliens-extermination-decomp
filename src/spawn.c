@@ -208,7 +208,7 @@ ACTOR *SpawnChild(ACTOR *parent, int type, ACTOR_DEF *def)
     ACTOR_DEF *d;
     ACTOR *a;
 
-    d = PoolAlloc((void *)2, sizeof(ACTOR_DEF));
+    d = PoolAlloc(2, sizeof(ACTOR_DEF));
     memcpy(d, def, sizeof(ACTOR_DEF));
     d->id = parent->unk00C & 0x1000000;
     strcpy(d->name, "CHILD");

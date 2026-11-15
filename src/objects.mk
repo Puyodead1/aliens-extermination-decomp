@@ -31,6 +31,7 @@ OBJECTS := \
 	zg \
 	avi \
 	zio \
+	pool \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).

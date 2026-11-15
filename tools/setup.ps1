@@ -28,7 +28,7 @@ if (-not (Test-Path (Join-Path $vc98 'VC98\Lib\LIBCD.LIB'))) {
 }
 
 # reccmp, pinned, plus the local patches (empty string literal matching,
-# VC6 incremental-link thunk table).
+# VC6 incremental-link thunk table, immediates in relocated images).
 $reccmp = Join-Path $tools 'reccmp'
 $reccmpRev = 'a0f494c0fe4d7fb06e0ae4a7f65f74a628540aec'
 if (-not (Test-Path (Join-Path $reccmp '.git'))) {
@@ -36,6 +36,7 @@ if (-not (Test-Path (Join-Path $reccmp '.git'))) {
     git -C $reccmp checkout $reccmpRev
     git -C $reccmp apply (Join-Path $tools 'patches\reccmp-empty-string.patch')
     git -C $reccmp apply (Join-Path $tools 'patches\reccmp-ilt-thunks.patch')
+    git -C $reccmp apply (Join-Path $tools 'patches\reccmp-reloc-immediates.patch')
 }
 
 # Python environment: reccmp (editable) + capstone for the helper scripts.

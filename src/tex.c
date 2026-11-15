@@ -71,13 +71,13 @@ void TexFree(TEXTURE *t)
     g_texMem -= t->w * t->h * 5;
     g_texCount--;
     t->flags = 0;
-    t->pool = (void *)-1;
+    t->pool = -1;
 }
 
 /* Frees the textures loaded while pool was current, except the select
  * screen. */
 // FUNCTION: ABH 0x47a090
-void TexFreePool(void *pool)
+void TexFreePool(int pool)
 {
     TEXTURE *t;
     int i;
@@ -237,7 +237,7 @@ TEXTURE *TexReload(char *name, int id)
             glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_PRIORITY, 1.0f);
         else
             glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_PRIORITY, 0.5f);
-        PoolRelease((void *)1, t->data);
+        PoolRelease(1, t->data);
         t->pool = g_memPool;
         return t;
     }
@@ -508,7 +508,7 @@ GLuint GlGenList(void)
     GLuint id;
 
     id = glGenLists(1);
-    if (g_memPool != (void *)1)
+    if (g_memPool != 1)
         return id;
     g_glObjs[g_glObjCount].type = 1;
     g_glObjs[g_glObjCount].id = id;
@@ -522,7 +522,7 @@ GLuint GlGenTexture(void)
     GLuint id;
 
     glGenTextures(1, &id);
-    if (g_memPool != (void *)1)
+    if (g_memPool != 1)
         return id;
     g_glObjs[g_glObjCount].type = 2;
     g_glObjs[g_glObjCount].id = id;

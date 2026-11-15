@@ -286,7 +286,7 @@ int g_bossCamTime;
 
 
 // GLOBAL: ABH 0x71638d4
-void *g_memPool;
+int g_memPool;
 
 // GLOBAL: ABH 0x7163904
 int g_unk7163904;

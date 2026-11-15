@@ -27,7 +27,7 @@ int SceneReadA(FILE *fp, int n)
         rec = &g_sceneRecs[g_sceneCount];
         fread(rec, 1, sizeof(SCENE_REC), fp);
         size = rec->count * 32;
-        g_sceneData[g_sceneCount] = PoolAlloc((void *)1, size);
+        g_sceneData[g_sceneCount] = PoolAlloc(1, size);
         fread(g_sceneData[g_sceneCount], 1, size, fp);
         g_sceneCount++;
     }
@@ -45,7 +45,7 @@ int SceneReadB(FILE *fp, int n)
         rec = &g_sceneRecs[g_sceneCount];
         fread(rec, 1, sizeof(SCENE_REC), fp);
         size = rec->count * 24;
-        g_sceneData[g_sceneCount] = PoolAlloc((void *)1, size);
+        g_sceneData[g_sceneCount] = PoolAlloc(1, size);
         fread(g_sceneData[g_sceneCount], 1, size, fp);
         g_sceneCount++;
     }
