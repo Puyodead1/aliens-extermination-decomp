@@ -280,7 +280,7 @@ void SelectDraw(void)
         for (i = 0; i < g_numPlayers; i++) {
             p = &g_players[i];
             if (p->state == PLAYER_DEAD)
-                SpriteDrawColor(1, p->slots[3].x, p->slots[3].y, p->color3);
+                SpriteDrawColor(1, p->cursor.x, p->cursor.y, p->color3);
         }
         secs = t / 60 + 1;
         sprintf(g_tmpStr, "%d", secs);
@@ -297,7 +297,7 @@ void SelectDraw(void)
 // FUNCTION: ABH 0x46eb10
 void SelectCheck(PLAYER *p)
 {
-    PLAYER *in;
+    CONTROL *in;
     int i;
     int hit;
     SELECT *s;
@@ -306,11 +306,11 @@ void SelectCheck(PLAYER *p)
     float y0;
     float y1;
 
-    in = p->unk008;
-    p->slots[3].x = 400.0f * in->unk2C4 + 400.0f;
-    p->slots[3].y = 300.0f * in->unk2C8 + 300.0f;
-    if (p->slots[3].y > 600.0f)
-        p->slots[3].y = 600.0f;
+    in = p->control;
+    p->cursor.x = 400.0f * in->aimX + 400.0f;
+    p->cursor.y = 300.0f * in->aimY + 300.0f;
+    if (p->cursor.y > 600.0f)
+        p->cursor.y = 600.0f;
     hit = 0;
     if (!g_selectShown)
         return;
@@ -323,15 +323,15 @@ void SelectCheck(PLAYER *p)
             x1 = s->x + 210.0f;
             y0 = s->y - 45.0f;
             y1 = s->y + 45.0f;
-            if (x0 < p->slots[3].x && p->slots[3].x <= x1
-                && y0 < p->slots[3].y && p->slots[3].y <= y1) {
+            if (x0 < p->cursor.x && p->cursor.x <= x1
+                && y0 < p->cursor.y && p->cursor.y <= y1) {
                 if (!p->unk0BC) {
                     SoundPlay3D(0xd, -1, 0, 1.0f, 1.0f, g_listenerPos);
                     p->unk0BC = 1;
                 }
                 s->hover = 1;
                 hit = 1;
-                if (p->unk008->unk0C4 & 0x10) {
+                if (p->control->buttons & 0x10) {
                     SoundPlay3D(Unk4977F0(5) + 0x1b, -1, 0, 1.0f, 1.0f, g_listenerPos);
                     g_selectIndex = i;
                     s->pulseDir = 0;

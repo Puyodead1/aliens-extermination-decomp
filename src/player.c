@@ -49,12 +49,12 @@ void PlayerResetStats(PLAYER *p)
         p->unk054[i] = 0;
     memset(p->statsTotal, 0, sizeof(p->statsTotal));
     Unk43D9B0(p);
-    p->unk2C8 = 99.0f;
+    p->guns[0].ammo = 99.0f;
     Unk43DE50(p);
     if (g_gameMode != 16)
-        p->unk2F0 = 100.0f;
+        p->guns[1].ammo = 100.0f;
     else
-        p->unk2F0 = 0;
+        p->guns[1].ammo = 0;
     Unk43D390(p);
 }
 
@@ -120,9 +120,9 @@ void PlayerJoin(PLAYER *p)
     p->unk0B8 = 0;
     g_playerMask &= ~(1 << p->id);
     Unk43D9B0(p);
-    p->unk2C8 = 99.0f;
+    p->guns[0].ammo = 99.0f;
     Unk43DE50(p);
-    p->unk2F0 = 100.0f;
+    p->guns[1].ammo = 100.0f;
     Unk43D390(p);
     p->unk020 = 24.960001f;
     p->unk024 = 574.98f;
@@ -141,23 +141,23 @@ void PlayerJoin(PLAYER *p)
     memset(p->stats, 0, sizeof(p->stats));
     p->unk1B4 = p->stats[0];
     p->unk0A4 = 0;
-    p->unk1B8 = 0;
+    p->popupNext = 0;
     for (i = 0; i < 4; i++)
-        p->slots[i].active = 0;
+        p->popups[i].active = 0;
 }
 
 // FUNCTION: ABH 0x4648b0
 void PlayerSetGameOver(PLAYER *p)
 {
     p->state = PLAYER_GAMEOVER;
-    p->unk2B0 = 0;
+    p->guns[0].unk04 = 0;
 }
 
 // FUNCTION: ABH 0x464900
 void PlayerSetIdle(PLAYER *p)
 {
     p->state = PLAYER_IDLE;
-    p->unk2B0 = 0;
+    p->guns[0].unk04 = 0;
 }
 
 // FUNCTION: ABH 0x464950
@@ -168,9 +168,9 @@ void PlayerResetName(PLAYER *p)
     p->name[2] = 'A';
     p->name[3] = 0;
     p->unk010 = 0;
-    p->slots[3].x = 400.0f;
-    p->slots[3].y = 300.0f;
-    p->slots[3].z = 0;
+    p->cursor.x = 400.0f;
+    p->cursor.y = 300.0f;
+    p->cursor.z = 0;
 }
 
 // FUNCTION: ABH 0x4649e0
@@ -206,16 +206,16 @@ void PlayersInit(void)
             p->unk018 = 25.0f;
             p->unk01C = 1.0f;
             p->color = 0xAA00;
-            p->unk2D0 = 5;
-            p->unk2F8 = 0;
+            p->guns[0].unk24 = 5;
+            p->guns[1].unk24 = 0;
             p->unk030 = 211.99998f;
             p->unk034 = 12.999599f;
         } else {
             p->unk018 = 775.0f;
             p->unk01C = -1.0f;
             p->color = 0xAA0000;
-            p->unk2D0 = 10;
-            p->unk2F8 = 0;
+            p->guns[0].unk24 = 10;
+            p->guns[1].unk24 = 0;
             p->unk030 = 774.0f;
             p->unk034 = 12.999599f;
         }

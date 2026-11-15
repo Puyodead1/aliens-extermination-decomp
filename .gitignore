@@ -16,3 +16,7 @@ reccmp-build.yml
 *.ncb
 *.opt
 *.plg
+# Prepared library archives (copied to a server, not committed)
+/dist/
+# decompdecomp project used as a reading reference only (not part of this source tree)
+/ref/

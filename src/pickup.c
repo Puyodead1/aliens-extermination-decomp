@@ -137,7 +137,7 @@ int PickupTouch(ACTOR *a, PLAYER *p, char *hit)
         break;
     }
     Unk419020(p, 18);
-    Unk47C090(p, a->type, hit + 0x2C);
+    PopupAdd(p, a->type, (VEC3 *)(hit + 0x2C));
     return 0;
 }
 

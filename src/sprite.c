@@ -63,7 +63,7 @@ void SpriteDrawColor379(int id, float x, float y, unsigned int color)
 
 /* Mirrored about the origin unless dir > 0. */
 // FUNCTION: ABH 0x479c30
-void SpriteDrawDir(int id, float x, float y, float dir, unsigned int color)
+void SpriteDrawDir(int id, float x, float y, unsigned int color, float dir)
 {
     IMAGE *e;
 

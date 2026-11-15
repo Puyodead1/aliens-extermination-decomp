@@ -22,6 +22,7 @@ OBJECTS := \
 	spawn \
 	sprite \
 	tex \
+	hud \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).

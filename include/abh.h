@@ -31,17 +31,41 @@ typedef struct INPUT_STATE {
     int joyEnabled;                 /* 0x310 */
 } INPUT_STATE;
 
-/* Player record, 0x394 bytes, array at 0x7164840 (player.c). */
-typedef struct PLAYER_SLOT {
-    int active;                     /* 0x00 */
-    float x, y, z;                  /* 0x04: slot 3 holds the cursor (400, 300) */
-    char unk10[0x30 - 0x10];
-} PLAYER_SLOT;
-
 typedef struct VEC3 {
     float x, y, z;
 } VEC3;
 
+/* Pickup popup of a player (PLAYER+0x1BC, 4-entry ring, hud.c): flies
+   from where the pickup was on screen to the player's HUD corner. */
+typedef struct POPUP {
+    VEC3 from;                      /* 0x00: screen position of the pickup */
+    VEC3 to;                        /* 0x0C */
+    VEC3 delta;                     /* 0x18: to - from */
+    unsigned int type;              /* 0x24: actor type of the pickup, 1 = life lost */
+    unsigned int time;              /* 0x28: frames */
+    int active;                     /* 0x2C */
+} POPUP;
+
+/* Gun of a player (PLAYER+0x2AC), 0x28 bytes. */
+typedef struct GUN {
+    int type;                       /* 0x00: rifle 0 normal, 1 counted ammo */
+    int unk04;
+    char unk08[0x1C - 0x08];
+    float ammo;                     /* 0x1C: rifle 99, flame unit 100 */
+    int unk20;
+    int unk24;
+} GUN;
+
+/* What PLAYER.control points to (gun input). Only the fields used so far. */
+typedef struct CONTROL {
+    char unk000[0xC4];
+    unsigned int buttons;           /* 0x0C4 */
+    char unk0C8[0x2C4 - 0xC8];
+    float aimX;                     /* 0x2C4: -1..1 */
+    float aimY;                     /* 0x2C8 */
+} CONTROL;
+
+/* Player record, 0x394 bytes, array at 0x7164840 (player.c). */
 /* A path or keyframe sample (scene paths, model animation), 0x18 bytes. */
 typedef struct PATH_KEY {
     VEC3 pos;
@@ -63,7 +87,7 @@ typedef struct WEAPON {
 typedef struct PLAYER {
     int id;                        /* 0x000: index in g_players */
     int state;                      /* 0x004: PLAYER_* */
-    struct PLAYER *unk008;          /* 0x008: aim (0x2C4) and buttons (0x0C4) are read here */
+    struct CONTROL *control;        /* 0x008 */
     unsigned int color;            /* 0x00C: 0xAA00 player 1, 0xAA0000 player 2 */
     int unk010;
     char name[4];                   /* 0x014: high-score initials */
@@ -101,28 +125,13 @@ typedef struct PLAYER {
     float unk1AC;
     float unk1B0;
     int unk1B4;
-    int unk1B8;
-    char unk1BC[0x1E8 - 0x1BC];
-    union {
-        PLAYER_SLOT slots[4];       /* 0x1E8 */
-        struct {
-            char unk1E8[0x288 - 0x1E8];
-            VEC3 gunPos;            /* 0x288: inside slots[3] (layout unclear) */
-            char unk294[0x2A0 - 0x294];
-            VEC3 aimDir;            /* 0x2A0: runs past slots[3] */
-        };
-    };
-    char unk2AC[0x2B0 - 0x2AC];
-    int unk2B0;
-    char unk2B4[0x2C4 - 0x2B4];
-    float unk2C4;                   /* 0x2C4: gun aim x, -1..1 */
-    float unk2C8;                   /* 0x2C8: gun aim y, 99 = off screen */
-    int unk2CC;
-    int unk2D0;
-    char unk2D4[0x2F0 - 0x2D4];
-    float unk2F0;
-    int unk2F4;
-    int unk2F8;
+    int popupNext;                  /* 0x1B8: next popups[] entry */
+    POPUP popups[4];                /* 0x1BC */
+    VEC3 cursor;                    /* 0x27C: (400, 300) on the select screen */
+    VEC3 gunPos;                    /* 0x288 */
+    char unk294[0x2A0 - 0x294];
+    VEC3 aimDir;                    /* 0x2A0 */
+    GUN guns[2];                    /* 0x2AC: [0] rifle, [1] flame unit */
     WEAPON weapon;                  /* 0x2FC */
     char unk31C[0x344 - 0x31C];
     int lockState;                  /* 0x344: 2 = rocket target locked */
@@ -560,7 +569,7 @@ extern float g_unk520E28[4];            /* colour, owner unknown */
 extern ACTOR *g_unk716345C;             /* actor picked in the debug view */
 extern float g_unk71636FC[16];          /* camera rotation (editor placement) */
 extern int g_unk71635A0;
-extern unsigned int g_unk71637D0;       /* debug view switches */
+extern int g_unk71637D0;                /* frame counter (blinking, text cycling) */
 extern float g_unk716363C[16];          /* culling view matrix */
 extern int g_unk7163920;
 extern SKIN *g_skinTab;                 /* 0x716392C */
@@ -578,6 +587,7 @@ extern float g_frustLeft, g_frustRight, g_frustBottom, g_frustTop,
              g_frustNear, g_frustFar;
 extern char g_tmpStr[];
 extern int g_unk7162420;                /* frame step */
+extern int g_unk7163820;                /* cursors shown */
 extern unsigned int g_unk7162424;       /* frame counter */
 extern int g_selectShown;               /* 0x7163A14: select screen faded in */
 extern int g_selectChosen;              /* 0x7163A18 */
@@ -678,7 +688,24 @@ void  Unk456B30(ACTOR *a);
 void  Unk456FF0(ACTOR *a);
 void  SoundPlay3D(int id, int channel, int flags, float volume, float pitch,
                   VEC3 pos);                    /* 0x45DC30 */
-void  Unk47C090(PLAYER *p, unsigned int type, char *hit);
+void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
+void  HintShow(PLAYER *p, int hint);
+void  HintUpdate(PLAYER *p);
+void  PopupDraw(PLAYER *p);
+void  HudMarineLabel(PLAYER *p);
+void  HudCreditPrompt(void);
+void  TextDrawOffset(int font, char *text, float x, float y, float dx, float scale);
+void  FormatThousands(char *dst, int value, char sep);
+void  HudHealth(PLAYER *p);
+void  HudCursor(PLAYER *p);
+void  HudAmmo(PLAYER *p);
+void  Unk48F5D0(float x0, float y0, float x1, float y1, unsigned int color);  /* filled rect */
+void  Unk490B40(float fill, float x, float y, float phase, unsigned int color, float dir);  /* health bar */
+char *Unk426DD0(int player);                     /* credit prompt text */
+char *Unk426ED0(int player);                     /* credits text */
+void  Unk48FD20(float x0, float y0, float x1, float y1, unsigned int color);  /* 2D line */
+int   Unk44AE00(float *v, float target, float step);   /* move v toward target, 1 when there */
+VEC3 *Unk489A10(VEC3 *world, VEC3 *screen);       /* world -> screen */
 void  Unk486D60(VEC3 *out);
 void  Unk48A480(void);                          /* MODEL_STATE.onAnimEnd */
 void  ModelDraw(int model);                     /* 0x48EC80 */
@@ -830,7 +857,7 @@ void  SpriteDraw(int id, float x, float y);
 void  SpriteDrawScaled(int id, float x, float y, float scale, unsigned int color);
 void  SpriteDrawColor(int id, float x, float y, unsigned int color);
 void  SpriteDrawColor379(int id, float x, float y, unsigned int color);
-void  SpriteDrawDir(int id, float x, float y, float dir, unsigned int color);
+void  SpriteDrawDir(int id, float x, float y, unsigned int color, float dir);
 void  SpriteDrawRot(int id, float x, float y, float angle, float scale, unsigned int color);
 void  SpriteDrawRot46(int id, float x, float y, float angle, float scale, unsigned int color);
 void  Unk44CEA0(float angle, float *m);            /* rotation about z */

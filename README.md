@@ -36,6 +36,10 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 251 annotated | byte-identical, not compared |
 
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 324 are
+matched so far. reccmp's "Implemented" total counts only the functions that
+have an annotation (matched plus stubs), not the whole program.
+
 Everything else is still a stub ([src/stubs.c](src/stubs.c)). The work
 proceeds outward from the entry point:
 `WinMainCRTStartup` → `WinMain` → `ParseCommandLine`, `DongleStart`, `main`

@@ -68,6 +68,9 @@ char g_tmpStr[256];
 // GLOBAL: ABH 0x7162420
 int g_unk7162420;
 
+// GLOBAL: ABH 0x7163820
+int g_unk7163820;
+
 // GLOBAL: ABH 0x7162424
 unsigned int g_unk7162424;
 
@@ -125,7 +128,7 @@ float g_frustFar;
 
 /* Debug view switches; bit 0x20 outlines the picked actor. */
 // GLOBAL: ABH 0x71637d0
-unsigned int g_unk71637D0;
+int g_unk71637D0;
 
 /* Bit 3 toggles for blinking text. */
 // GLOBAL: ABH 0x71637d4

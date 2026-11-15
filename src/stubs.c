@@ -514,6 +514,18 @@ int Unk4266E0(ACTOR *a, PLAYER *p, char *hit)
     return 0;
 }
 
+// STUB: ABH 0x426dd0
+char *Unk426DD0(int player)
+{
+    return 0;
+}
+
+// STUB: ABH 0x426ed0
+char *Unk426ED0(int player)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4271e0
 void Unk4271E0(int i, int count)
 {
@@ -903,6 +915,12 @@ void Unk44A9D0(ACTOR *a)
 
 // STUB: ABH 0x44aa60
 int __cdecl main(int argc, char **argv)
+{
+    return 0;
+}
+
+// STUB: ABH 0x44ae00
+int Unk44AE00(float *v, float target, float step)
 {
     return 0;
 }
@@ -1325,11 +1343,6 @@ void Unk45E950(int n, int flags)
 {
 }
 
-// STUB: ABH 0x47c090
-void Unk47C090(PLAYER *p, unsigned int type, char *hit)
-{
-}
-
 // STUB: ABH 0x47e120
 int Unk47E120(char *text, int n, float x, float y)
 {
@@ -1439,6 +1452,12 @@ void Unk489930(VEC3 *out, VEC3 *in)
 {
 }
 
+// STUB: ABH 0x489a10
+VEC3 *Unk489A10(VEC3 *world, VEC3 *screen)
+{
+    return screen;
+}
+
 // STUB: ABH 0x48a3f0
 void Unk48A3F0(MESH *mesh)
 {
@@ -1494,6 +1513,16 @@ void Unk48F3B0(MESH *mesh)
 {
 }
 
+// STUB: ABH 0x48f5d0
+void Unk48F5D0(float x0, float y0, float x1, float y1, unsigned int color)
+{
+}
+
+// STUB: ABH 0x48fd20
+void Unk48FD20(float x0, float y0, float x1, float y1, unsigned int color)
+{
+}
+
 // STUB: ABH 0x490380
 void Unk490380(float x0, float y0, float x1, float y1, unsigned int c1, unsigned int c2, float alpha)
 {
@@ -1511,6 +1540,11 @@ void Unk490780(int tex, float x0, float y0, float u0, float v0, float x1, float 
 
 // STUB: ABH 0x490940
 void Unk490940(int tex, float x0, float y0, float u0, float v0, float x1, float y1, float u1, float v1, unsigned int color, float *m)
+{
+}
+
+// STUB: ABH 0x490b40
+void Unk490B40(float fill, float x, float y, float phase, unsigned int color, float dir)
 {
 }
 
