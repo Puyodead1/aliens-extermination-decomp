@@ -15,6 +15,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | Object | Functions | Match |
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
+| egg.c (0x410690..0x41152F) | 10 | 100 % |
 | gunbase.c (0x411530..0x4128BF) | 13 | 100 % |
 | guntri.c (0x4128C0..0x41332F) | 6 | 100 % |
 | hose.c (0x413330..0x41360F) | 4 | 100 % |
@@ -90,7 +91,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | zsys.c (0x496260..0x4979A8) | 14 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,395 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,405 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

@@ -326,10 +326,10 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SkinAttachShadow(body, 0x12);
         break;
     case 0x10002:
-        a->onTouch = Unk410C00;
-        a->onUpdate = Unk411390;
-        a->onInit = Unk410730;
-        a->onHitTest = Unk410A40;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))EggTouch;
+        a->onUpdate = (void (*)(ACTOR *))EggUpdate;
+        a->onInit = EggInit;
+        a->onHitTest = EggHitTest;
         SkinAttachShadow(body, 0x11);
         c = SpawnChild(a, 0x2001E, def);
         c->state = 4;

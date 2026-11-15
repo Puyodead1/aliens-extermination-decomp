@@ -387,7 +387,7 @@ typedef struct AI_CTRL {
     VEC3 jumpTo;                    /* 0xEC */
     float jumpStart;                /* 0xF8: animation frames of the leap */
     float jumpEnd;                  /* 0xFC */
-    char unk100[0x104 - 0x100];
+    int unk100;                     /* 0x100: egg: frames until it opens */
     int unk104;                     /* 0x104: jarhead: 0xFF once shot */
     float camDist;                  /* 0x108 */
     char unk10C[0x118 - 0x10C];
@@ -1653,10 +1653,6 @@ int   Unk40DDC0(ACTOR *a);
 int   Unk40E470(ACTOR *a, VEC3 *p, float radius);
 int   Unk40E630(ACTOR *a, PLAYER *p, char *hit);
 void  Unk40FB40(ACTOR *a);
-int   Unk410730(ACTOR *a);
-int   Unk410A40(ACTOR *a, VEC3 *p, float radius);
-int   Unk410C00(ACTOR *a, PLAYER *p, char *hit);
-void  Unk411390(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -3145,5 +3141,18 @@ int   GuntriHitTest(ACTOR *a, VEC3 *p, float radius);
 int   GuntriTouch(ACTOR *a, PLAYER *p, HIT *hit);
 void  GuntriCharge(ACTOR *a);
 int   GuntriUpdate(ACTOR *a);
+
+
+/* egg.c */
+extern QANIM g_eggAnims[4];
+QANIM *EggAnimFind(int id);
+int   EggInit(ACTOR *a);
+int   EggOpen(ACTOR *a);
+int   EggDie(ACTOR *a);
+int   EggNop(ACTOR *a);
+int   EggHitTest(ACTOR *a, VEC3 *p, float radius);
+int   EggTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   EggScript(ACTOR *a);
+int   EggUpdate(ACTOR *a);
 
 #endif /* ABH_H */

@@ -2,6 +2,7 @@
 # The original link order is being reconstructed from the image layout
 # (see docs/layout.md); stubs.c is temporary and goes away as code is matched.
 OBJECTS := \
+	egg \
 	gunbase \
 	guntri \
 	hose \
