@@ -461,11 +461,11 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SkinAttachShadow(body, 0x2A);
         break;
     case 0x1000D:
-        a->onTouch = Unk41AC70;
-        a->onUpdate = Unk41BB70;
-        a->onInit = Unk41A740;
-        a->onShot = Unk41AA30;
-        a->onHitTest = Unk41AB10;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))SlugTouch;
+        a->onUpdate = SlugUpdate;
+        a->onInit = SlugInit;
+        a->onShot = SlugShot;
+        a->onHitTest = SlugHitTest;
         SkinAttachShadow(body, 0x35);
         break;
     case 0x10012:

@@ -382,7 +382,7 @@ typedef struct AI_CTRL {
     int unkB8;                      /* 0xB8 */
     char unkBC[0xC8 - 0xBC];
     VEC3 target;                    /* 0xC8: point to walk to */
-    char unkD4[0xE0 - 0xD4];
+    VEC3 camPos;                    /* 0xD4: slug: target in camera space while it clings to the screen */
     VEC3 jumpFrom;                  /* 0xE0: leap start (warrior) */
     VEC3 jumpTo;                    /* 0xEC */
     float jumpStart;                /* 0xF8: animation frames of the leap */
@@ -1286,7 +1286,7 @@ void  Unk406590(ACTOR *a, float speed);
 void  Unk4067E0(ACTOR *a, float frame, ACTOR_CB fn);
 void  Unk406860(ACTOR *a, float frame, ACTOR_CB fn);
 void  Unk406990(ACTOR *a);
-void  Unk417AA0(ACTOR *a, float x, int n);
+int   Unk417AA0(ACTOR *a, float x, int n);
 int   Unk4181C0(ACTOR *a);
 void  MatTransform(VEC3 *v, float *m, VEC3 *out);
 void  MatRotate(VEC3 *v, float *m, VEC3 *out);
@@ -1685,11 +1685,6 @@ int   Unk419A40(ACTOR *a);
 int   Unk419DD0(ACTOR *a, VEC3 *p, float radius);
 int   Unk419E90(ACTOR *a, PLAYER *p, char *hit);
 void  Unk41A0D0(ACTOR *a);
-int   Unk41A740(ACTOR *a);
-int   Unk41AA30(ACTOR *a, PLAYER *p, HIT *hit);
-int   Unk41AB10(ACTOR *a, VEC3 *p, float radius);
-int   Unk41AC70(ACTOR *a, PLAYER *p, char *hit);
-void  Unk41BB70(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -3062,5 +3057,24 @@ int   SynthScript(ACTOR *a);
 int   SynthUpdate(ACTOR *a);
 void  SynthFlash(ACTOR *a, VEC3 *pos);
 GUNFX *Unk412010(GUNFX *g);                /* sets up a GUNFX */
+
+/* slug.c */
+extern QANIM g_slugAnims[18];
+QANIM *SlugAnimFind(int id);
+int   SlugInit(ACTOR *a);
+int   SlugCrawl(ACTOR *a);
+int   SlugDeathDone(ACTOR *a);
+int   SlugFall(ACTOR *a);
+int   SlugDraw(ACTOR *a);
+int   SlugShot(ACTOR *a, PLAYER *p, HIT *hit);
+int   SlugHitTest(ACTOR *a, VEC3 *p, float radius);
+int   SlugTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   SlugLeap(ACTOR *a);
+int   SlugBite(ACTOR *a);
+int   SlugLand(ACTOR *a);
+int   SlugScript(ACTOR *a);
+int   SlugUpdate(ACTOR *a);
+int   Unk405520(ACTOR *a, VEC3 *target, float step);       /* turn towards target by up to step; 1 when facing it */
+float *Unk417760(ACTOR *a, VEC3 *out, float dist);
 
 #endif /* ABH_H */

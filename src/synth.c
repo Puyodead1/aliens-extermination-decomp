@@ -4,7 +4,7 @@
  * state machine synth_ai.
  *
  * Original object boundaries: functions 0x41C4C0..0x41E88F, constants
- * 0x511670..0x511717, data 0x51BF00..0x51DBBF.
+ * 0x511678..0x511717, data 0x51BF00..0x51DBBF.
  */
 #include "abh.h"
 #include <string.h>
