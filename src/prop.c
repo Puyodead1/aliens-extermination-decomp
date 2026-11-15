@@ -3,8 +3,8 @@
  * score when shot, knocked away along the shot, break or explode when hit,
  * spin about one axis, ride a path, and the plain and x-ray draws.
  *
- * Original object: functions from 0x455F80 (where it starts is not settled
- * yet; 0x454EF0 probably belongs here too).
+ * Original object boundaries: functions 0x452810..0x45D3BF. The model helpers
+ * just below it (0x450380..0x45280F) look like a separate object.
  */
 #include "abh.h"
 
@@ -237,6 +237,591 @@ void Unk4533F0(int id)
     inst = &a->inst;
     a->pathStep = 1.0f;
     a->onUpdate = (void (*)(ACTOR *))PropPathLoop;
+}
+/* Loses a fifth of its health per shot, then smokes, turns into its broken
+   model and drops eleven pieces below it. */
+// FUNCTION: ABH 0x453480
+int Unk453480(ACTOR *a, PLAYER *p, char *hit)
+{
+    ACTOR_INST *inst;
+    VEC3 pos;
+    VEC3 ang;
+
+    inst = &a->inst;
+    a->wobble = 10;
+    Unk437710(7, a, hit, inst, &a->pos);
+    SoundPlay3D(0x32, -1, 0, 1.0f, 1.0f, a->pos);
+    if (a->state != 1)
+        return 0;
+    a->health = a->health - 0.2f;
+    if (a->health <= 0.0f) {
+        Unk419020(p, 6);
+        a->state = 4;
+        a->onEffect = NULL;
+        Unk437560(8, &a->pos, &a->ang);
+        Unk450480(inst, inst->unk3D0);
+        pos.x = a->pos.x + 0.180022f;
+        pos.y = a->pos.y + -0.894896f;
+        pos.z = a->pos.z + 0.004187f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200b2, 0);
+        pos.x = a->pos.x + 0.295393f;
+        pos.y = a->pos.y + -1.278768f;
+        pos.z = a->pos.z + -0.00288f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200b3, 0);
+        pos.x = a->pos.x + 0.037144f;
+        pos.y = a->pos.y + -1.69975f;
+        pos.z = a->pos.z + -0.016469f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200b4, 0);
+        pos.x = a->pos.x + 0.13587f;
+        pos.y = a->pos.y + -1.277756f;
+        pos.z = a->pos.z + -0.078916f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200b5, 0);
+        pos.x = a->pos.x + 0.125352f;
+        pos.y = a->pos.y + -1.676697f;
+        pos.z = a->pos.z + -0.115314f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200b6, 0);
+        pos.x = a->pos.x + 0.208439f;
+        pos.y = a->pos.y + -2.031677f;
+        pos.z = a->pos.z + -0.068712f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200b7, 0);
+        pos.x = a->pos.x + 0.059062f;
+        pos.y = a->pos.y + -2.007509f;
+        pos.z = a->pos.z + 0.073067f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200b8, 0);
+        pos.x = a->pos.x + 0.325008f;
+        pos.y = a->pos.y + -2.507859f;
+        pos.z = a->pos.z + -0.006562f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200b9, 0);
+        pos.x = a->pos.x + -0.131664f;
+        pos.y = a->pos.y + -2.592936f;
+        pos.z = a->pos.z + -0.038352f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200ba, 0);
+        pos.x = a->pos.x + 0.108407f;
+        pos.y = a->pos.y + -2.799317f;
+        pos.z = a->pos.z + 0.0f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200bb, 0);
+        pos.x = a->pos.x + 0.287593f;
+        pos.y = a->pos.y + -2.821807f;
+        pos.z = a->pos.z + 0.0f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x200bc, 0);
+    }
+    return 0;
+}
+/* Loses a fifth of its health per shot, then breaks into eight pieces and
+   turns into its broken model. */
+// FUNCTION: ABH 0x453c10
+int Unk453C10(ACTOR *a, PLAYER *p, char *hit)
+{
+    ACTOR_INST *inst;
+    VEC3 pos;
+    VEC3 ang;
+
+    inst = &a->inst;
+    a->wobble = 10;
+    SoundPlay3D(0x32, -1, 0, 1.0f, 1.0f, a->pos);
+    if (a->state != 1)
+        return 0;
+    a->health = a->health - 0.2f;
+    if (a->health <= 0.0f) {
+        Unk419020(p, 6);
+        a->state = 4;
+        a->onEffect = NULL;
+        Unk450480(inst, inst->unk3D0);
+        pos.x = a->pos.x + 0.081368f;
+        pos.y = a->pos.y + 1.061737f;
+        pos.z = a->pos.z + 0.062297f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x20126, 0);
+        pos.x = a->pos.x + -0.087736f;
+        pos.y = a->pos.y + 0.956509f;
+        pos.z = a->pos.z + 0.184551f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x20127, 0);
+        pos.x = a->pos.x + -0.051647f;
+        pos.y = a->pos.y + 0.368537f;
+        pos.z = a->pos.z + -0.136332f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x20128, 0);
+        pos.x = a->pos.x + -0.213216f;
+        pos.y = a->pos.y + 0.260815f;
+        pos.z = a->pos.z + 0.268469f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x20129, 0);
+        pos.x = a->pos.x + 0.114944f;
+        pos.y = a->pos.y + 0.539348f;
+        pos.z = a->pos.z + 0.214822f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x2012a, 0);
+        pos.x = a->pos.x + 0.178554f;
+        pos.y = a->pos.y + 0.393221f;
+        pos.z = a->pos.z + -0.062961f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x2012b, 0);
+        pos.x = a->pos.x + -0.04142f;
+        pos.y = a->pos.y + 0.424032f;
+        pos.z = a->pos.z + 0.25058f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x2012c, 0);
+        pos.x = a->pos.x + -0.01613f;
+        pos.y = a->pos.y + 0.983972f;
+        pos.z = a->pos.z + 0.085863f;
+        ang.x = a->ang.x + 0.0f;
+        ang.y = a->ang.y + 0.0f;
+        ang.z = a->ang.z + 0.0f;
+        Unk435CD0(1, &pos, &ang, 0x20133, 0);
+    }
+    return 0;
+}
+/* Shot: wobbles and sheds five pieces each time; dies when its health
+   (a fifth per shot) is gone. */
+// FUNCTION: ABH 0x4541b0
+int Unk4541B0(ACTOR *a, PLAYER *p, char *hit)
+{
+    ACTOR_INST *inst;
+    VEC3 pos;
+    VEC3 ang;
+
+    inst = &a->inst;
+    a->wobble = 5;
+    SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
+    if (a->state != 1)
+        return 0;
+    pos.x = a->pos.x + 0.0f;
+    pos.y = a->pos.y + 0.0f;
+    pos.z = a->pos.z + 0.435225f;
+    ang.x = a->ang.x + 0.0f;
+    ang.y = a->ang.y + 0.0f;
+    ang.z = a->ang.z + 0.0f;
+    Unk435CD0(1, &pos, &ang, 0x2012e, 0);
+    pos.x = a->pos.x + 0.0f;
+    pos.y = a->pos.y + 0.0f;
+    pos.z = a->pos.z + 0.330535f;
+    ang.x = a->ang.x + 0.0f;
+    ang.y = a->ang.y + 0.0f;
+    ang.z = a->ang.z + 0.0f;
+    Unk435CD0(1, &pos, &ang, 0x2012f, 0);
+    pos.x = a->pos.x + 0.0f;
+    pos.y = a->pos.y + 0.0f;
+    pos.z = a->pos.z + 0.255776f;
+    ang.x = a->ang.x + 0.0f;
+    ang.y = a->ang.y + 0.0f;
+    ang.z = a->ang.z + 0.0f;
+    Unk435CD0(1, &pos, &ang, 0x20130, 0);
+    pos.x = a->pos.x + 0.0f;
+    pos.y = a->pos.y + 0.0f;
+    pos.z = a->pos.z + 0.387909f;
+    ang.x = a->ang.x + 0.0f;
+    ang.y = a->ang.y + 0.0f;
+    ang.z = a->ang.z + 0.0f;
+    Unk435CD0(1, &pos, &ang, 0x20131, 0);
+    pos.x = a->pos.x + 0.0f;
+    pos.y = a->pos.y + 0.0f;
+    pos.z = a->pos.z + 0.178269f;
+    ang.x = a->ang.x + 0.0f;
+    ang.y = a->ang.y + 0.0f;
+    ang.z = a->ang.z + 0.0f;
+    Unk435CD0(1, &pos, &ang, 0x20132, 0);
+    a->health = a->health - 0.2f;
+    if (a->health <= 0.0f) {
+        Unk419020(p, 4);
+        a->state = 4;
+        a->onEffect = NULL;
+    }
+    return 0;
+}
+
+/* Loses a fifth of its health per shot, then explodes into its broken
+   model and drops the part 0x2000E riding on it, which tumbles away. */
+// FUNCTION: ABH 0x4545a0
+int Unk4545A0(ACTOR *a, PLAYER *p, char *hit)
+{
+    ACTOR_INST *inst;
+
+    inst = &a->inst;
+    a->wobble = 10;
+    Unk437710(2, a, hit, inst, &a->pos);
+    SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
+    if (a->state != 1)
+        return 0;
+    a->health = a->health - 0.2f;
+    if (a->health <= 0.0f) {
+        Unk419020(p, 5);
+        a->state = 4;
+        a->onEffect = NULL;
+        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
+        Unk450480(inst, inst->unk3D0);
+        a = Unk439880(a, 0x2000e);
+        if (a != NULL) {
+            a->moving = 1;
+            a->unk194 = 0;
+            a->gravity = -0.005f;
+            a->vel.y = -0.1f;
+            a->unk15C = 0.034906585f;
+            a->unk158 = 0.017453292f;
+            a->onUpdate = (void (*)(ACTOR *))PropMatrix;
+        }
+    }
+    return 0;
+}
+/* Loses a fifth of its health per shot, then explodes and is taken away
+   by Unk431370. */
+// FUNCTION: ABH 0x454800
+int Unk454800(ACTOR *a, PLAYER *p, char *hit)
+{
+    ACTOR_INST *inst;
+
+    inst = &a->inst;
+    a->wobble = 10;
+    Unk437710(2, a, hit, inst, &a->pos);
+    if (a->state != 1)
+        return 0;
+    a->health = a->health - 0.2f;
+    if (a->health <= 0.0f) {
+        Unk419020(p, 5);
+        a->state = 4;
+        a->onEffect = NULL;
+        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        SoundPlay3D(Unk4977F0(4) + 0x28, -1, 0, 1.0f, 1.0f, a->pos);
+        Unk431370(a);
+    }
+    return 0;
+}
+
+/* As Unk454800, but switches to the broken model first. */
+// FUNCTION: ABH 0x454970
+int Unk454970(ACTOR *a, PLAYER *p, char *hit)
+{
+    ACTOR_INST *inst;
+
+    inst = &a->inst;
+    a->wobble = 10;
+    Unk437710(2, a, hit, inst, &a->pos);
+    if (a->state != 1)
+        return 0;
+    a->health = a->health - 0.2f;
+    if (a->health <= 0.0f) {
+        Unk419020(p, 5);
+        a->state = 4;
+        a->onEffect = NULL;
+        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        SoundPlay3D(Unk4977F0(4) + 0x28, -1, 0, 1.0f, 1.0f, a->pos);
+        Unk450480(inst, inst->unk3D0);
+        Unk431370(a);
+    }
+    return 0;
+}
+
+/* Loses a fifth of its health per shot, then turns into its broken model
+   (no explosion). */
+// FUNCTION: ABH 0x454b00
+int Unk454B00(ACTOR *a, PLAYER *p, char *hit)
+{
+    ACTOR_INST *inst;
+
+    inst = &a->inst;
+    a->wobble = 10;
+    Unk437710(2, a, hit, inst, &a->pos);
+    SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
+    if (a->state != 1)
+        return 0;
+    a->health = a->health - 0.2f;
+    if (a->health <= 0.0f) {
+        Unk419020(p, 5);
+        a->state = 4;
+        a->onEffect = NULL;
+        SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
+        Unk450480(inst, inst->unk3D0);
+    }
+    return 0;
+}
+
+/* Two-stage break: at half health it blows a hole and changes to its
+   damaged model, at zero it explodes into its wreck model. */
+// FUNCTION: ABH 0x454cb0
+int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
+{
+    ACTOR_INST *inst;
+    float old;
+
+    inst = &a->inst;
+    a->wobble = 10;
+    Unk437710(2, a, hit, inst, &a->pos);
+    SoundPlay3D(Unk4977F0(4) + 0x2C, -1, 0, 1.0f, 1.0f, a->pos);
+    if (a->state != 1)
+        return 0;
+    old = a->health;
+    a->health = a->health - 0.2f;
+    if (old > 0.5f && a->health <= 0.5f) {
+        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        Unk450480(inst, inst->unk3D0);
+    }
+    if (a->health <= 0.0f) {
+        Unk419020(p, 5);
+        a->state = 4;
+        a->onEffect = NULL;
+        Unk4335D0(HIT_POS(hit), 3.0f, 1.0f, p);
+        SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
+        Unk450480(inst, inst->unk3D4);
+    }
+    return 0;
+}
+
+/* Blows the prop apart: the cap (0x10001) is tossed towards the camera,
+   one part is swapped for its debris, another bursts into 21 pieces, then
+   an explosion and the broken model. */
+// FUNCTION: ABH 0x454ef0
+int Unk454EF0(ACTOR *a)
+{
+    ACTOR_INST *inst;
+    VEC3 pos;
+    VEC3 ang;
+    void *piece;
+    ACTOR *part;
+    VEC3 at;
+
+    if (a->state != 1)
+        return 0;
+    inst = &a->inst;
+    SoundPlay3D(Unk4977F0(2) + 0x20, -1, 0, 1.0f, 1.0f, a->pos);
+    a->state = 8;
+    part = Unk439880(a, 0x10001);
+    if (part) {
+        Unk413960(part);
+        part->parent = NULL;
+    }
+    part = Unk439880(a, 0x20189);
+    if (part) {
+        Unk435CD0(1, &part->pos, &part->ang, 0x20189, 0);
+        ActorRemove(part);
+    }
+    part = Unk439880(a, 0x2018a);
+    if (part) {
+    pos.x = part->pos.x + 0.075f;
+    pos.y = part->pos.y + 2.197701f;
+    pos.z = part->pos.z + -0.15f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x2018d, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.15f;
+    pos.y = part->pos.y + 2.172305f;
+    pos.z = part->pos.z + 0.15f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x2018e, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + -0.15f;
+    pos.y = part->pos.y + 2.225065f;
+    pos.z = part->pos.z + 0.075f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x2018f, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + -0.15f;
+    pos.y = part->pos.y + 2.094562f;
+    pos.z = part->pos.z + -0.15f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20190, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + -0.15f;
+    pos.y = part->pos.y + 1.449587f;
+    pos.z = part->pos.z + 0.15f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20191, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + -0.15f;
+    pos.y = part->pos.y + 1.587368f;
+    pos.z = part->pos.z + -0.15f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20192, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.054904f;
+    pos.y = part->pos.y + 1.506559f;
+    pos.z = part->pos.z + -0.225f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20193, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.129904f;
+    pos.y = part->pos.y + 1.498284f;
+    pos.z = part->pos.z + 0.225f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20194, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.225f;
+    pos.y = part->pos.y + 1.613117f;
+    pos.z = part->pos.z + -0.054904f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20195, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.204904f;
+    pos.y = part->pos.y + 1.654543f;
+    pos.z = part->pos.z + 0.204904f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20196, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.0f;
+    pos.y = part->pos.y + 1.637148f;
+    pos.z = part->pos.z + 0.279904f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20197, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + -0.225f;
+    pos.y = part->pos.y + 1.632231f;
+    pos.z = part->pos.z + 0.054904f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20198, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.054904f;
+    pos.y = part->pos.y + 1.734122f;
+    pos.z = part->pos.z + -0.225f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x20199, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.15f;
+    pos.y = part->pos.y + 1.953527f;
+    pos.z = part->pos.z + 0.15f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x2019a, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.279904f;
+    pos.y = part->pos.y + 1.781083f;
+    pos.z = part->pos.z + 0.0f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x2019b, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.225f;
+    pos.y = part->pos.y + 2.137975f;
+    pos.z = part->pos.z + -0.054904f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x2019c, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.129904f;
+    pos.y = part->pos.y + 1.987908f;
+    pos.z = part->pos.z + -0.225f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x2019d, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + -0.15f;
+    pos.y = part->pos.y + 1.912193f;
+    pos.z = part->pos.z + -0.15f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x2019e, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + -0.279904f;
+    pos.y = part->pos.y + 2.053885f;
+    pos.z = part->pos.z + 0.075f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x2019f, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + -0.129904f;
+    pos.y = part->pos.y + 1.876269f;
+    pos.z = part->pos.z + 0.225f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x201a0, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+    pos.x = part->pos.x + 0.0f;
+    pos.y = part->pos.y + 1.980602f;
+    pos.z = part->pos.z + 0.279904f;
+    ang.x = part->ang.x + 0.0f;
+    ang.y = part->ang.y + 0.0f;
+    ang.z = part->ang.z + 0.0f;
+    piece = Unk435CD0(1, &pos, &ang, 0x201a1, 0);
+    Unk435DE0(piece, *(MATRIX *)inst->matrix);
+        ActorRemove(part);
+    }
+    at = a->pos;
+    at.y = at.y + 0.5;
+    a->state = 4;
+    a->onEffect = NULL;
+    Unk4335D0(&at, 3.0f, 1.0f, a->owner);
+    SoundPlay3D(Unk4977F0(5) + 0x1B, -1, 0, 1.0f, 1.0f, a->pos);
+    Unk450480(inst, inst->unk3D0);
+    return 0;
 }
 // FUNCTION: ABH 0x455f80
 int Unk455F80(ACTOR *a, PLAYER *p, char *hit)

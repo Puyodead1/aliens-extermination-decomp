@@ -369,7 +369,8 @@ struct ACTOR {
     float unk140;
     float gravity;                  /* 0x144 */
     float unk148;
-    char unk14C[0x15C - 0x14C];
+    char unk14C[0x158 - 0x14C];
+    float unk158;
     float unk15C;
     char unk160[0x180 - 0x160];
     float unk180;                   /* 0x180: ground height below the spawn point */
@@ -2082,7 +2083,8 @@ void  *Unk42BE50(int n);
 void  Unk44CD00(float ang, float *m);           /* rotation matrix */
 void  Unk44DC30(float *out, float *m);
 void  Unk450480(ACTOR_INST *inst, int id);
-void  Unk454EF0(ACTOR *a);
+int   Unk454EF0(ACTOR *a);
+int   Unk413960(ACTOR *a);
 int   Unk452810(ACTOR *a, PLAYER *p, char *hit);
 int   Unk452900(ACTOR *a);
 int   Unk4529A0(ACTOR *a);
@@ -2091,6 +2093,7 @@ int   Unk452A90(ACTOR *a);
 ACTOR *Unk439760(int id);              /* actor of record id, any kind */
 void  Unk412F50(ACTOR *a);
 void  Unk407E70(ACTOR *a);
+void  Unk431370(ACTOR *a);
 void  Unk4363D0(ACTOR *a);               /* burst into generic debris */
 ACTOR *Unk439880(ACTOR *a, int type);   /* child of a with that type */
 void  Unk41FDA0(ACTOR *a);               /* creature leaps at the camera */

@@ -1519,54 +1519,6 @@ void Unk452020(int type, int tex1, int tex2)
 {
 }
 
-// STUB: ABH 0x453480
-int Unk453480(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x453c10
-int Unk453C10(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4541b0
-int Unk4541B0(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x4545a0
-int Unk4545A0(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x454800
-int Unk454800(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x454970
-int Unk454970(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x454b00
-int Unk454B00(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x454cb0
-int Unk454CB0(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
 // STUB: ABH 0x437710
 int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
 {
@@ -1591,11 +1543,6 @@ void Unk44DC30(float *out, float *m)
 
 // STUB: ABH 0x450480
 void Unk450480(ACTOR_INST *inst, int id)
-{
-}
-
-// STUB: ABH 0x454ef0
-void Unk454EF0(ACTOR *a)
 {
 }
 
@@ -1634,4 +1581,15 @@ void Unk412F50(ACTOR *a)
 // STUB: ABH 0x407e70
 void Unk407E70(ACTOR *a)
 {
+}
+
+// STUB: ABH 0x431370
+void Unk431370(ACTOR *a)
+{
+}
+
+// STUB: ABH 0x413960
+int Unk413960(ACTOR *a)
+{
+    return 0;
 }
