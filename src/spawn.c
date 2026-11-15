@@ -357,9 +357,9 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SpawnAttach20043_477ED0(a);
         break;
     case 0x10004:
-        a->onTouch = Unk416120;
-        a->onUpdate = Unk416B40;
-        a->onInit = Unk415F70;
+        a->onTouch = JarheadTouch;
+        a->onUpdate = (void (*)(ACTOR *))JarheadUpdate;
+        a->onInit = JarheadInit;
         SkinAttachExtra(body, 5);
         SkinAttachShadow(body, 10);
         SpawnAttach20043_477FD0(a);
@@ -381,9 +381,9 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SpawnAttach20044(a);
         break;
     case 0x10005:
-        a->onTouch = Unk416120;
-        a->onUpdate = Unk416B40;
-        a->onInit = Unk415F70;
+        a->onTouch = JarheadTouch;
+        a->onUpdate = (void (*)(ACTOR *))JarheadUpdate;
+        a->onInit = JarheadInit;
         SkinAttachExtra(body, 0xC);
         SkinAttachShadow(body, 10);
         SpawnAttach20043_477FD0(a);
@@ -393,9 +393,9 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SpawnAttach20072(a);
         break;
     case 0x10009:
-        a->onTouch = Unk416120;
-        a->onUpdate = Unk416B40;
-        a->onInit = Unk415F70;
+        a->onTouch = JarheadTouch;
+        a->onUpdate = (void (*)(ACTOR *))JarheadUpdate;
+        a->onInit = JarheadInit;
         SkinAttachExtra(body, 0xD);
         SkinAttachShadow(body, 10);
         SpawnAttach20043_477FD0(a);
@@ -403,9 +403,9 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SpawnAttach20041(a);
         break;
     case 0x1000A:
-        a->onTouch = Unk416120;
-        a->onUpdate = Unk416B40;
-        a->onInit = Unk415F70;
+        a->onTouch = JarheadTouch;
+        a->onUpdate = (void (*)(ACTOR *))JarheadUpdate;
+        a->onInit = JarheadInit;
         SkinAttachExtra(body, 0xF);
         SkinAttachShadow(body, 10);
         SpawnAttach20043_477FD0(a);

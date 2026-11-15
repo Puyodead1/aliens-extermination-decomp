@@ -479,20 +479,4 @@ void Unk415230(ACTOR *a)
 {
 }
 
-// STUB: ABH 0x415f70
-int Unk415F70(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x416120
-int Unk416120(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x416b40
-void Unk416B40(ACTOR *a)
-{
-}
 

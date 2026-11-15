@@ -387,7 +387,8 @@ typedef struct AI_CTRL {
     VEC3 jumpTo;                    /* 0xEC */
     float jumpStart;                /* 0xF8: animation frames of the leap */
     float jumpEnd;                  /* 0xFC */
-    char unk100[0x108 - 0x100];
+    char unk100[0x104 - 0x100];
+    int unk104;                     /* 0x104: jarhead: 0xFF once shot */
     float camDist;                  /* 0x108 */
     char unk10C[0x118 - 0x10C];
     int waitLoops;                  /* 0x118: script waits until anim.loops reaches it */
@@ -1675,9 +1676,6 @@ int   Unk413C20(ACTOR *a, VEC3 *p, float radius);
 int   Unk413FA0(ACTOR *a, PLAYER *p, char *hit);
 void  Unk414CA0(ACTOR *a);
 void  Unk415230(ACTOR *a);
-int   Unk415F70(ACTOR *a);
-int   Unk416120(ACTOR *a, PLAYER *p, char *hit);
-void  Unk416B40(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -3110,5 +3108,18 @@ void  QueenAnimKeys(INPUT_STATE *in);
 int   PlayerInput(PLAYER *p);
 void  PlayerAddKill(PLAYER *p);
 void  PlayerScore(PLAYER *p, int what);
+
+/* jarhead.c */
+extern QANIM g_jarheadAnims[78];
+int   JarheadFire(ACTOR *a);
+int   JarheadDraw(ACTOR *a);
+QANIM *JarheadAnimFind(int id);
+int   JarheadCarried(ACTOR *a);
+int   JarheadInit(ACTOR *a);
+int   JarheadDeathDone(ACTOR *a);
+int   JarheadTouch(ACTOR *a, PLAYER *p, char *hit);
+int   JarheadIdle(ACTOR *a);
+int   JarheadScript(ACTOR *a);
+int   JarheadUpdate(ACTOR *a);
 
 #endif /* ABH_H */
