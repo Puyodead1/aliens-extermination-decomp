@@ -1539,26 +1539,6 @@ void Unk45F2D0(int n)
 {
 }
 
-// STUB: ABH 0x493880
-void Unk493880(void)
-{
-}
-
-// STUB: ABH 0x493900
-void Unk493900(int n)
-{
-}
-
-// STUB: ABH 0x4939f0
-void Unk4939F0(void)
-{
-}
-
-// STUB: ABH 0x493b30
-void Unk493B30(int n)
-{
-}
-
 // STUB: ABH 0x493c30
 int Unk493C30(void)
 {

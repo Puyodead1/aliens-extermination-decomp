@@ -29,6 +29,7 @@ OBJECTS := \
 	camera \
 	shader \
 	zg \
+	avi \
 	stubs
 
 # Objects compiled without /Gr (cdecl by default).

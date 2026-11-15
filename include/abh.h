@@ -1031,7 +1031,6 @@ float VecDot(float *a, float *b);               /* 0x44B8D0 */
 float FastSin(float x);                         /* 0x44F340, polynomial */
 float FastCos(float x);                         /* 0x44F460, polynomial */
 void  Unk45D4C0(void);
-void  Unk493880(void);
 int   Unk493C30(void);                          /* button bits */
 void  __cdecl MouseButton(int button, int state, int x, int y);   /* 0x493F40 */
 void  __cdecl MouseMotion(int x, int y);                          /* 0x494050 */
@@ -1258,9 +1257,6 @@ void  SpriteDrawRot(int id, float x, float y, unsigned int color, float angle, f
 void  SpriteDrawRot46(int id, float x, float y, unsigned int color, float angle, float scale);
 void  Unk44CEA0(float angle, float *m);            /* rotation about z */
 void  Unk44C8A0(float *m, float x, float y, float z);   /* scale */
-void  Unk493900(int n);
-void  Unk4939F0(void);
-void  Unk493B30(int n);
 void  Unk496840(int flags);
 
 /* Called from pug.c PugHandle; names and return types provisional. */
@@ -1908,5 +1904,15 @@ void  Unk424B90(void);
 void  Unk4312F0(void);
 void  Unk43DEE0(void);
 void  Unk450590(void);
+
+/* avi.c */
+extern int g_unk71633BC;
+
+int   AviPowerup(void);
+void  AviCloseAll(void);
+void  AviSelect(int n);
+int   AviLoops(void);
+int   AviAdvance(void);
+void  AviDraw(int full);
 
 #endif /* ABH_H */

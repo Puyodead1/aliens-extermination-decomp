@@ -306,7 +306,7 @@ int GsShutdown(void)
     SetGamma(0);
     Unk45D4C0();
     Unk4957E0();
-    Unk493880();
+    AviCloseAll();
     glutDestroyWindow(g_window);
     exit(0);
     return 0;

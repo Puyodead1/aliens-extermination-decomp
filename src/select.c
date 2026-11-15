@@ -74,7 +74,7 @@ void SelectStart(void)
         else if (!(g_levelsDone & 2))
             Unk4243F0(2);
     } else if (SettingGet(SET_SELECT_SCREEN)) {
-        Unk493900(2);
+        AviSelect(2);
         TexReload("selectscreen.tga", 0x381);
         Unk423A00(0x4000);
     } else {
@@ -122,8 +122,8 @@ void SelectReset(void)
     int i;
     SELECT *s;
 
-    Unk4939F0();
-    Unk493B30(1);
+    AviAdvance();
+    AviDraw(1);
     for (i = 0; i < NUM_SELECT; i++) {
         s = &g_select[i];
         s->hover = 0;

@@ -128,6 +128,10 @@ unsigned int g_gameFlags;
 // GLOBAL: ABH 0x716243c
 INPUT_STATE g_input[4];
 
+/* Set when a movie frame advanced (AviAdvance). */
+// GLOBAL: ABH 0x71633bc
+int g_unk71633BC;
+
 /* "VERSION 1.0.2", written at 0x423DD0. */
 // GLOBAL: ABH 0x71633c0
 char g_version[32];
