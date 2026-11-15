@@ -780,6 +780,11 @@ int Unk427BF0(ACTOR *a, PLAYER *p, HIT *hit)
     return 0;
 }
 
+// STUB: ABH 0x428330
+void Unk428330(BODY_COLL *c)
+{
+}
+
 // STUB: ABH 0x4283d0
 void Unk4283D0(void)
 {
@@ -882,99 +887,4 @@ int Unk42CE20(int n)
 int Unk42CF50(int n)
 {
     return 0;
-}
-
-// STUB: ABH 0x42cf80
-void Unk42CF80(void)
-{
-}
-
-// STUB: ABH 0x42d0a0
-void Unk42D0A0(void)
-{
-}
-
-// STUB: ABH 0x42d140
-void Unk42D140(void)
-{
-}
-
-// STUB: ABH 0x42d1c0
-void Unk42D1C0(void)
-{
-}
-
-// STUB: ABH 0x42d210
-void Unk42D210(int n)
-{
-}
-
-// STUB: ABH 0x42d330
-void Unk42D330(HIER_HIT *hh, float *m)
-{
-}
-
-// STUB: ABH 0x42e140
-void FloatFixNaN(float *f)
-{
-}
-
-// STUB: ABH 0x42e1c0
-void Unk42E1C0(struct CAMERA *cam, unsigned int color)
-{
-}
-
-// STUB: ABH 0x42e350
-void Unk42E350(struct CAMERA *cam, unsigned int color)
-{
-}
-
-// STUB: ABH 0x42e9f0
-void Unk42E9F0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x42eb70
-void Unk42EB70(BODY *body)
-{
-}
-
-// STUB: ABH 0x42ec90
-void DebugFlagToggle(int bit)
-{
-}
-
-// STUB: ABH 0x42ed20
-void Unk42ED20(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x42f1e0
-void Unk42F1E0(VEC3 *pos, float size, VEC3 *color)
-{
-}
-
-// STUB: ABH 0x42f2e0
-void Unk42F2E0(char *title)
-{
-}
-
-// STUB: ABH 0x42f360
-void Unk42F360(char *line)
-{
-}
-
-// STUB: ABH 0x42f3d0
-void ConsolePrint(char *text)
-{
-}
-
-// STUB: ABH 0x42f430
-void Unk42F430(SCENE_REC *rec, float *color)
-{
-}
-
-// STUB: ABH 0x42f710
-void Unk42F710(void)
-{
 }

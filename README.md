@@ -15,6 +15,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | Object | Functions | Match |
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
+| debug.c (0x42CF80..0x4303CF) | 34 | 100 % |
 | text.c (0x4303D0..0x4312AF) | 11 | 100 % |
 | effects.c (0x4312B0..0x431CFF) | 17 | 100 % |
 | blood.c (0x431D00..0x43284F) | 8 | 100 % |
@@ -74,7 +75,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,094 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,128 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

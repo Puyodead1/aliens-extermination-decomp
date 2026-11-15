@@ -674,16 +674,16 @@ void ScriptDebugDraw(void)
 {
     LOCKDOWN *lock;
 
-    Unk42F2E0("SCRIPT");
+    DebugTitle("SCRIPT");
     if (g_debugFlags & 0x80)
         sprintf(g_tmpStr, "FRAME %.1f LOOP OFF", CamGetTime());
     else
         sprintf(g_tmpStr, "FRAME %.1f LOOP %d", CamGetTime(), g_lockTimer);
-    Unk42F360(g_tmpStr);
+    DebugLine(g_tmpStr);
     if (g_lockIndex >= 0) {
         lock = &g_locks[g_lockIndex];
         sprintf(g_tmpStr, "LOCKDOWN %s", lock->name);
-        Unk42F360(g_tmpStr);
+        DebugLine(g_tmpStr);
     }
 }
 

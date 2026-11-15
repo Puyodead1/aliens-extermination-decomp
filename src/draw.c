@@ -34,43 +34,43 @@ int ActorDrawCreature(ACTOR *a)
 
     body = a->body;
     mesh = body->meshes[a->lod];
-    Unk42D1C0();
+    ProfFrame();
     GlLoadMatrix(g_viewMatrix);
-    Unk42D210(0x10);
+    ProfMark(0x10);
     LightSelect(&body->skel->pos, 1.0f);
     if (a->state != 4) {
         MeshBindCreature(mesh);
-        Unk42D210(0xE);
+        ProfMark(0xE);
         if (g_debugFlags & 0x80000000) {
             SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
-            Unk42D210(0xF);
+            ProfMark(0xF);
             SkinCopySeams2(mesh);
-            Unk42D210(0x11);
+            ProfMark(0x11);
             SkinBinormalsFlat(mesh->verts, mesh->vertCount);
         } else {
             SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
-            Unk42D210(0xF);
+            ProfMark(0xF);
             SkinCopySeams(mesh);
-            Unk42D210(0x11);
+            ProfMark(0x11);
             SkinBinormals(mesh->verts, mesh->vertCount);
         }
     } else {
         MeshBind(mesh);
         ShaderSet(0xB02, mesh->fmt, mesh->verts);
-        Unk42D210(0xE);
+        ProfMark(0xE);
         SkinTransformFast(mesh->skin, body->skel, mesh->verts, mesh->bones);
-        Unk42D210(0xF);
+        ProfMark(0xF);
         SkinCopySeams(mesh);
-        Unk42D210(0x11);
+        ProfMark(0x11);
     }
     if (a == g_unk716345C && (g_unk71637D0 & 0x20)) {
         ShaderSet(0xB01, mesh->fmt, mesh->verts);
     }
-    Unk42D210(0x14);
+    ProfMark(0x14);
     MeshDrawStrips(mesh);
-    Unk42D210(0x12);
+    ProfMark(0x12);
     if (g_debugFlags & 0x10000000) {
-        Unk42EB70(body);
+        DebugDrawBones(body);
     }
     if (body->extra) {
         mesh = body->extra;
@@ -189,10 +189,10 @@ int ActorDrawShadow(ACTOR *a)
     float m[16];
     float view[16];
 
-    Unk42D1C0();
+    ProfFrame();
     body = a->body;
     LightSelect(&body->skel->pos, 1.0f);
-    Unk42D210(0xE);
+    ProfMark(0xE);
     if (body->shadow && LightShadowMatrix(&a->pos, g_lights[0], m, a->unk180)) {
         mesh = body->shadow;
         MatMul(g_viewMatrix, m, view);
@@ -202,6 +202,6 @@ int ActorDrawShadow(ACTOR *a)
         ShaderSet(0x609, mesh->fmt, mesh->verts);
         MeshDrawStrips(mesh);
     }
-    Unk42D210(0x13);
+    ProfMark(0x13);
     return 0;
 }

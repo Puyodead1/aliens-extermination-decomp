@@ -11,11 +11,23 @@
 // GLOBAL: ABH 0x520e18
 float g_unk520E18[4] = { 1.0f, 0, 0, 0 };
 
-/* Shadow colour (green) for the debug shadow-mesh draw; owner unknown. */
+/* Green, for the debug shadow mesh and scene paths (debug.c); owner unknown. */
 // GLOBAL: ABH 0x520e28
 float g_unk520E28[4] = { 0, 1.0f, 0, 0 };
 
-/* Colour for the debug area outlines (scene.c) and 0x42D86B; owner unknown. */
+/* Blue, for normals, rays and second radii in the debug draws (debug.c). */
+// GLOBAL: ABH 0x520e38
+float g_unk520E38[4] = { 0, 0, 1.0f, 0 };
+
+/* White and yellow; unreferenced. */
+// GLOBAL: ABH 0x520e48
+float g_unk520E48[4] = { 1.0f, 1.0f, 1.0f, 0 };
+
+// GLOBAL: ABH 0x520e58
+float g_unk520E58[4] = { 1.0f, 1.0f, 0, 0 };
+
+/* Cyan, for the debug area outlines (scene.c) and triangles (debug.c);
+   owner unknown. */
 // GLOBAL: ABH 0x520e68
 float g_unk520E68[4] = { 0, 1.0f, 1.0f, 0 };
 
@@ -76,10 +88,6 @@ IMAGE g_unk9F06C0[1];
 
 // GLOBAL: ABH 0x71637cc
 int g_unk71637CC;
-
-/* Shared scratch string, used all over the game. Size unknown. */
-// GLOBAL: ABH 0x6a2e1e0
-char g_tmpStr[256];
 
 /* Frames advanced this tick. */
 // GLOBAL: ABH 0x7162420
@@ -424,6 +432,10 @@ int g_unk716393C;
 /* Startup sound load progress, 0..1. */
 // GLOBAL: ABH 0x7163940
 float g_unk7163940;
+
+/* Cheat-code entry (debug.c). */
+// GLOBAL: ABH 0x7163944
+CHEATS g_cheats;
 
 /* Cycles 0..2 to vary the pickup sound. */
 // GLOBAL: ABH 0x7163a10

@@ -66,7 +66,7 @@ void ModelRecStream(MODEL_REC *r)
 
     if (!r->needed)
         return;
-    Unk42D1C0();
+    ProfFrame();
     switch (r->stage) {
     case 0:
         if (r->tex1Id & 0x1000) {
@@ -135,5 +135,5 @@ void ModelRecStream(MODEL_REC *r)
             r->keep = 1;
         break;
     }
-    Unk42D210(0x17);
+    ProfMark(0x17);
 }

@@ -487,7 +487,7 @@ int LoaderUpdate(ACTOR *a)
     case 0x206:
         break;
     case 0xE01:
-        if ((int)ai->frame % 30 == 15)
+        if ((int)ai->anim.frame % 30 == 15)
             LoaderExplode(a);
         break;
     case 0xF01:
@@ -868,7 +868,7 @@ int LoaderDraw(ACTOR *a)
         return LoaderDrawXray(a);
     r = ActorDrawParts(a);
     driver = g_ldDriver->body;
-    driver->ai.frame = body->ai.frame;
+    driver->ai.anim.frame = body->ai.anim.frame;
     g_ldDriver->ang = a->ang;
     seat.x = 0;
     seat.y = -1.6f;
@@ -1087,7 +1087,7 @@ int LoaderDrawXray(ACTOR *a)
     rect[3] = 600.0f - rect[3];
     ActorDrawHighlight(a, rect);
     driver = g_ldDriver->body;
-    driver->ai.frame = body->ai.frame;
+    driver->ai.anim.frame = body->ai.anim.frame;
     g_ldDriver->ang = a->ang;
     seat.x = 0;
     seat.y = -1.6f;

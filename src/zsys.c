@@ -338,8 +338,8 @@ void __cdecl Display(void)
     ACTOR *a;
 
     unk = 1;
-    Unk42D140();
-    Unk42D1C0();
+    ProfReset();
+    ProfFrame();
     start = TimerMicroseconds();
     ZsysModeUpdate();
     GlSetup();
@@ -382,12 +382,12 @@ void __cdecl Display(void)
 
         SetPerspective();
         Unk4283D0();
-        Unk42D210(0);
+        ProfMark(0);
         LightFrame();
-        Unk42D210(1);
+        ProfMark(1);
         if (!(g_debugFlags & 0x200))
             Unk42BC90();
-        Unk42D210(2);
+        ProfMark(2);
         if (g_debugFlags & 8) {
             SetOrtho();
             Unk4249D0();
@@ -411,7 +411,7 @@ void __cdecl Display(void)
             Unk405A10();
         }
         ActorSortVisible();
-        Unk42D210(7);
+        ProfMark(7);
         ZioUpdate();
         if (g_gameFlags == 1 && g_unk7163904) {
             if (g_unk71633E4)
@@ -419,49 +419,49 @@ void __cdecl Display(void)
             else
                 ZioPlay(&g_input[0], &g_input[1]);
         }
-        Unk42D210(3);
+        ProfMark(3);
         Unk418550(&g_players[0]);
-        Unk42D210(4);
+        ProfMark(4);
         Unk418550(&g_players[1]);
-        Unk42D210(5);
+        ProfMark(5);
         LampsUpdate();
-        Unk42D210(6);
+        ProfMark(6);
         if (!(g_debugFlags & 0x100))
             ActorDrawVisible();
-        Unk42D210(8);
+        ProfMark(8);
         if (!(g_debugFlags & 0x800)) {
             if (!g_paused)
                 EffectsUpdate(g_unk7162420);
             EffectsDraw();
         }
-        Unk42D210(9);
+        ProfMark(9);
 
         SetPerspective();
         LightDrawDebug();
         if (g_debugFlags & 0x8000)
-            Unk42E350(CamMain(), 0x80FF0000);
+            DebugDrawFrustum(CamMain(), 0x80FF0000);
         if (g_debugFlags & 0x4000)
-            Unk42E1C0(CamMain(), 0x80FF0000);
+            DebugDrawCamPath(CamMain(), 0x80FF0000);
         if (g_debugFlags & 0x40000)
             SceneDrawAreas();
         if (g_unk7163574)
-            Unk42F430((SCENE_REC *)g_unk7163574, g_unk520E28);
+            DebugDrawPath((SCENE_REC *)g_unk7163574, g_unk520E28);
         RegionDetect();
 
         SetOrtho();
         if (!(g_debugFlags & 0x400))
             HudDraw();
-        Unk42D210(10);
+        ProfMark(10);
         EffectsDrawOverlay();
         if (g_mode.draw)
             g_mode.draw(0);
         VolumeBarDraw();
-        Unk42D210(11);
+        ProfMark(11);
         g_unk716346C = 25;
         if (g_debugFlags & 1) {
             a = ActorFirst();
             while (a) {
-                Unk42ED20(a);
+                DebugLabelActor(a);
                 a = ActorNext(a);
             }
         }
@@ -472,13 +472,13 @@ void __cdecl Display(void)
         if (g_debugFlags & 0x2000)
             LightDrawInfo();
         if (g_freeCam) {
-            Unk42F2E0("CAMERA");
+            DebugTitle("CAMERA");
             CamGetPos(&pos);
             sprintf(g_tmpStr, "%f %f %f   %f", pos.x, pos.y, pos.z, CamGetFov());
-            Unk42F360(g_tmpStr);
+            DebugLine(g_tmpStr);
         }
         if (g_debugFlags & 0x40)
-            Unk42CF80();
+            ProfDraw();
         if (g_debugFlags & 0x800000) {
             TextDraw(0, PugGetStatus(), 130.0f, 10.0f);
             sprintf(g_tmpStr, "%d %d %d", PoolUsed(0), PoolUsed(1), PoolUsed(2));
@@ -501,7 +501,7 @@ void __cdecl Display(void)
             TextColor(0xFFFFFFFF);
         }
         if (g_debugFlags & 0x400000)
-            Unk42F710();
+            DebugDrawTimes();
         if (g_unk7163570 > 0) {
             g_unk7163570--;
             if (g_unk7163570 & 0x10)

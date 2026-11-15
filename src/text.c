@@ -386,6 +386,11 @@ FONT g_fonts[9] = {
 // GLOBAL: ABH 0x6a2dfc0
 VTX2 g_textVerts[4];
 
+/* Shared scratch string for formatting text, used all over the game.
+   0x6A2E000..0x6A2E1DF before it is unreferenced. */
+// GLOBAL: ABH 0x6a2e1e0
+char g_tmpStr[2048];
+
 // GLOBAL: ABH 0x6a2e9e0
 unsigned int g_textSavedColor[4];
 

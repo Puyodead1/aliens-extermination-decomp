@@ -195,6 +195,22 @@ typedef struct FLOAD {
 #define FLOAD_READ    3
 #define FLOAD_DONE    4
 
+/* A triangle of a hit mesh: three vertex indices. */
+typedef struct HIT_TRI {
+    int v[3];
+} HIT_TRI;
+
+/* A hit mesh: triangles over their own vertices (0x18 bytes); a model's
+ * collision mesh or one riding on a hierarchy node. */
+typedef struct HIER_HIT {
+    int vertCount;                  /* 0x00 */
+    VEC3 *verts;                    /* 0x04 */
+    int triCount;                   /* 0x08 */
+    HIT_TRI *tris;                  /* 0x0C */
+    float *matrix;                  /* 0x10: node matrix (node index in the file) */
+    int enabled;                    /* 0x14 */
+} HIER_HIT;
+
 /* A zg model: triangle strips over one vertex buffer, optionally compiled
  * to a display list. Skinned meshes (MESH) share the first 0x2C bytes. */
 typedef struct MODEL {
@@ -211,12 +227,8 @@ typedef struct MODEL {
     void (*bind)();                 /* 0x28: binds program and textures */
     PATH_KEY *keys;                 /* 0x2C: keyframes (PathAnimate) */
     int frames;                     /* 0x30 */
-    int unk34;                      /* 0x34: count of 12-byte records */
-    void *unk38;
-    int unk3C;                      /* 0x3C: count of 12-byte records */
-    void *unk40;
-    char unk44[0x4C - 0x44];
-    float *matrix;                  /* 0x4C: node matrix of a hierarchy mesh (node index in the file) */
+    HIER_HIT hit;                   /* 0x34: collision mesh */
+    float *matrix;                 /* 0x4C: node matrix of a hierarchy mesh (node index in the file) */
     int visible;                    /* 0x50: hierarchy mesh shown */
     unsigned int color;             /* 0x54: RGBA, kC/xraycolor */
     char unk58[0x5C - 0x58];
@@ -299,6 +311,24 @@ typedef struct ACTOR_DEF {
     int lockdownId;                 /* 0x2E0: LockdownFind(lockdown) */
 } ACTOR_DEF;
 
+/* Animation player of a creature (AI_CTRL.anim, 0x60 bytes). */
+typedef struct AI_ANIM {
+    int unk00;
+    float unk04;                    /* 0x04: 1.0 */
+    float frame;                    /* 0x08: current animation frame */
+    char unk0C[0x30 - 0x0C];
+    int unk30;                      /* 0x30 */
+    char unk34[0x40 - 0x34];
+    float *unk40;                   /* 0x40: four floats per bone */
+    float *unk44;                   /* 0x44: three per bone */
+    int blending;                   /* 0x48: blending into the next animation */
+    float *unk4C;                   /* 0x4C: three per bone */
+    float *unk50;                   /* 0x50: three per bone */
+    float *unk54;                   /* 0x54: four per bone */
+    float *unk58;                   /* 0x58: four per bone */
+    float blend;                    /* 0x5C: blend amount */
+} AI_ANIM;
+
 /* AI state machine of a creature (BODY.ai). */
 typedef struct AI_CTRL {
     unsigned int timer;             /* 0x00: frames in the current state */
@@ -308,20 +338,8 @@ typedef struct AI_CTRL {
     float unk10;                    /* 0x10: 1/60 */
     char unk14[0x18 - 0x14];
     float unk18;                    /* 0x18: 1.0 */
-    char unk1C[0x20 - 0x1C];
-    float unk20;                    /* 0x20: 1.0 */
-    float frame;                    /* 0x24: current animation frame */
-    char unk28[0x4C - 0x28];
-    int unk4C;                      /* 0x4C */
-    char unk50[0x5C - 0x50];
-    float *unk5C;                   /* 0x5C: four floats per bone */
-    float *unk60;                   /* 0x60: three per bone */
-    char unk64[0x68 - 0x64];
-    float *unk68;                   /* 0x68: three per bone */
-    float *unk6C;                   /* 0x6C: three per bone */
-    float *unk70;                   /* 0x70: four per bone */
-    float *unk74;                   /* 0x74: four per bone */
-    char unk78[0xA0 - 0x78];
+    AI_ANIM anim;                   /* 0x1C */
+    char unk7C[0xA0 - 0x7C];
     int unkA0;
     int unkA4;
     AI_PARAMS *defParams;           /* 0xA8: the spawn record's */
@@ -352,6 +370,28 @@ typedef struct BODY_PART {
 
 struct MESH;
 
+/* A collision sphere riding on a bone (0x28 bytes). */
+typedef struct BONE_SPHERE {
+    VEC3 ofs;                       /* 0x00: in bone space */
+    float radius;                   /* 0x0C */
+    VEC3 pos;                       /* 0x10: in the world */
+    float radiusSq;                 /* 0x1C */
+    int bone;                       /* 0x20 */
+    float *matrix;                  /* 0x24: the bone's, in BODY.skel */
+} BONE_SPHERE;
+
+/* Collision volume of a creature (BODY.coll, 0x1C bytes): a bounding
+   sphere round the skeleton's root and spheres on the bones. */
+typedef struct BODY_COLL {
+    float radius;                   /* 0x00: Unk428460 */
+    float radiusSq;                 /* 0x04 */
+    float unk08;                    /* 0x08: ACTOR_TYPE.unk1C */
+    int unk0C;
+    int count;                      /* 0x10 */
+    int ready;                      /* 0x14: set by Unk428330 */
+    BONE_SPHERE *spheres;           /* 0x18 */
+} BODY_COLL;
+
 /* Creature body (ACTOR.body). */
 typedef struct BODY {
     char unk000[0x80];
@@ -371,9 +411,8 @@ typedef struct BODY {
     int unk1D8;
     int unk1DC;
     int unk1E0;                     /* 0x1E0: 1 */
-    char unk1E4[0x244 - 0x1E4];
-    float unk244;                   /* 0x244: ACTOR_TYPE.unk1C */
-    char unk248[0x258 - 0x248];
+    char unk1E4[0x23C - 0x1E4];
+    BODY_COLL coll;                 /* 0x23C */
     int unk258;
     int texId;                      /* 0x25C: replacement texture */
     char unk260[0x268 - 0x260];
@@ -1153,7 +1192,6 @@ void  MenuMessage(char *text);
 
 /* ---- not decompiled yet (src/stubs.c) ---------------------------------- */
 void  Unk4271E0(int i, int count);
-void  ConsolePrint(char *text);                 /* 0x42F3D0 */
 int   __cdecl main(int argc, char **argv);      /* 0x44AA60 */
 float FastSin(float x);                         /* 0x44F340, polynomial */
 float FastCos(float x);                         /* 0x44F460, polynomial */
@@ -1242,7 +1280,6 @@ void  MatFromAnglesPosScale(float *m, VEC3 *ang, VEC3 *pos, float *scale);
 void  DirToAngles(VEC3 *ang, VEC3 *dir);
 
 /* Called from scene.c; names and return types provisional. */
-void  Unk42F430(SCENE_REC *rec, float *color);
 
 /* Called from script.c; names and return types provisional. */
 void  Unk423A00(int flags);
@@ -1250,8 +1287,6 @@ void  Unk42B200(int n);
 void  Unk42BEF0(int n);
 void  Unk42C040(int n);
 void  Unk42C0C0(int n);
-void  Unk42F2E0(char *title);                   /* debug panel title */
-void  Unk42F360(char *line);                    /* debug panel line */
 void  Unk452E60(int id);                   /* prop.c */
 void  Unk4533F0(int id);                   /* prop.c */
 int   Unk458500(int id);                   /* prop.c */
@@ -1262,9 +1297,6 @@ void  TextMeasureMarkup(char *text, float *w, float *h);   /* text size */
 /* Called from skins.c; names and return types provisional. */
 
 /* Called from draw.c; names and return types provisional. */
-void  Unk42D1C0(void);                                          /* profiler frame start */
-void  Unk42D210(int n);                                         /* profiler mark */
-void  Unk42EB70(BODY *body);
 
 /* Called from skin.c; weighted variants of MatTransform/MatRotate. */
 void  MatTransformScale(VEC3 *v, float *m, VEC3 *out, float w);
@@ -1740,6 +1772,28 @@ typedef struct CAMKEY {
     int unk1C;
 } CAMKEY;
 
+/* Camera, 0x80 bytes. */
+typedef struct CAMERA {
+    VEC3 pos;
+    VEC3 prevPos;                   /* 0x0C: position last frame */
+    VEC3 dir;                       /* 0x18: forward */
+    VEC3 up;                        /* 0x24 */
+    float fov;                      /* 0x30: degrees */
+    VEC3 shake;                     /* 0x34: spring offset (CamShake) */
+    VEC3 shakeVel;                  /* 0x40 */
+    VEC3 shakeRest;                 /* 0x4C */
+    int unk58;
+    float time;                     /* 0x5C: position along the path (key) */
+    float minTime;                  /* 0x60 */
+    float maxTime;                  /* 0x64: number of keys */
+    float speed;                    /* 0x68: keys per frame */
+    CAMKEY *path;                   /* 0x6C */
+    int rampPct;                    /* 0x70: speed percentage to ease to */
+    int rampFrames;                 /* 0x74 */
+    int rampLeft;                   /* 0x78 */
+    float rampFactor;               /* 0x7C */
+} CAMERA;
+
 CAMKEY *CamKey(int i);
 float CamGetTime(void);
 float CamGetEnd(void);
@@ -1941,7 +1995,6 @@ int   KeyboardUpdate(int a, unsigned int *buttons);   /* hid.c */
 void  SetLamps(int bits);                       /* hid.c */
 void  SetDigits(int idx, int value);            /* hid.c */
 void  FreeCamGrab(void);                        /* camera.c */
-void  DebugFlagToggle(int bit);                 /* 0x42EC90 */
 void  Unk405DE0(void);
 void  Unk427330(void);
 
@@ -2013,13 +2066,6 @@ void  Unk42BC90(void);
 void  Unk42CD70(void);
 int   Unk42CE20(int n);
 int   Unk42CF50(int n);
-void  Unk42CF80(void);
-void  Unk42D0A0(void);
-void  Unk42D140(void);
-void  Unk42E1C0(struct CAMERA *cam, unsigned int color);
-void  Unk42E350(struct CAMERA *cam, unsigned int color);
-void  Unk42ED20(ACTOR *a);
-void  Unk42F710(void);
 
 /* ---- audio.c (0x45D3C0..0x45F48F) ------------------------------------ */
 void  AudioCheck(void);                         /* 0x45D3C0 */
@@ -2141,7 +2187,6 @@ float VecLerp(VEC3 *a, VEC3 *b, float t);
 int   SolveQuadratic(float *r1, float *r2, float a, float b, float c);
 void  VecSub(VEC3 *a, VEC3 *b, VEC3 *out);
 void  VecAdd(VEC3 *a, VEC3 *b, VEC3 *out);
-void  FloatFixNaN(float *f);   /* 0x42E140 */
 
 void  MatIdentity(float *m);
 void  MatTranslate(float *m, float x, float y, float z);
@@ -2244,7 +2289,6 @@ int   __cdecl LightCmpWeight(const void *a, const void *b);
 void  LightSort(VEC3 *pos);
 
 /* Not yet matched: used by light.c. */
-void  Unk42F1E0(VEC3 *pos, float size, VEC3 *color);   /* debug sphere */
 
 
 /* ---- special.c (0x440F40..0x443DAF) ------------------------------------ */
@@ -2340,16 +2384,6 @@ typedef struct HIER_NODE {
     float matrix[16];               /* 0x58: world matrix (HierPose) */
 } HIER_NODE;
 
-/* A hit mesh riding on one node (0x18 bytes). */
-typedef struct HIER_HIT {
-    int vertCount;                  /* 0x00 */
-    VEC3 *verts;                    /* 0x04 */
-    int triCount;                   /* 0x08 */
-    int *tris;                      /* 0x0C: three vertex indices each */
-    float *matrix;                  /* 0x10: node matrix (node index in the file) */
-    int enabled;                    /* 0x14 */
-} HIER_HIT;
-
 /* A loaded .mxh hierarchy: nodes, the meshes hung on them and hit meshes
  * (0x4FC bytes). */
 typedef struct HIER {
@@ -2397,7 +2431,6 @@ void  HierDrawNodes(HIER *h);
 void  HierDrawHits(HIER *h);
 void  Unk427960(HIER_HIT *hh, float *m, char *work);    /* moves a hit mesh */
 int   Unk427A00(PLAYER *p, char *work, HIER_HIT *hh, VEC3 *dir, HIT *hit);  /* shot against a hit mesh */
-void  Unk42D330(HIER_HIT *hh, float *m);                /* debug lines of a hit mesh */
 
 
 /* ---- gun.c (0x43CC50..0x43DEDF) ---------------------------------------- */
@@ -2424,7 +2457,7 @@ typedef struct ACTOR_TYPE {
     float lodDist[4];               /* 0x04: 0 = no such LOD */
     int anim;                       /* 0x14: Unk424C60 */
     float radius;                   /* 0x18: Unk428460 */
-    float unk1C;                    /* 0x1C: BODY.unk244 */
+    float unk1C;                    /* 0x1C: BODY.coll.unk08 */
     int (*onDraw)(ACTOR *a);        /* 0x20: 0 = ActorDrawCreature */
     int (*onShot)(ACTOR *a, PLAYER *p, HIT *hit);   /* 0x24: 0 = Unk4277F0 */
 } ACTOR_TYPE;
@@ -2494,7 +2527,6 @@ int   ActorFilter(ACTOR *a, unsigned int filter);
 void  ActorListIds(char **data, int *count, unsigned int filter);
 void  ActorRetype(int type);
 void  Unk422F60(ACTOR **list, int n);          /* resets their lod */
-void  Unk42E9F0(ACTOR *a);                     /* debug overlay of an actor */
 
 /* tv.c */
 extern IMAGE g_tvImages[65];
@@ -2656,5 +2688,66 @@ float TextWidth(int font, char *text);
 float TextCharWidth(int font, char c);
 void  TextDraw(int font, char *text, float x, float y);
 void  TextDrawScaled(int font, char *text, float x, float y, float scale);
+
+
+/* debug.c */
+/* Cheat-code entry state (g_cheats), 0xB0 bytes. A code is three digits,
+   a byte each: the button entering it (1..3) << 4 | the direction held
+   (1..4). */
+typedef struct CHEATS {
+    int entering[4];                /* 0x00: per player, code entry open */
+    unsigned int code[4];           /* 0x10 */
+    int digits[4];                  /* 0x20: entered so far */
+    char msg[4][16];                /* 0x30: result shown */
+    int msgTimer[4];                /* 0x70: frames left to show msg */
+    int blink[4];                   /* 0x80: blinks the digit being entered */
+    int timer;                      /* 0x90: passes left */
+    int anime;                      /* 0x94 */
+    int unk98;
+    int smallCode;                  /* 0x9C: SMALL */
+    int teensy;                     /* 0xA0 */
+    int superfly;                   /* 0xA4 */
+    int cabesa;                     /* 0xA8 */
+    int cabesaGrande;               /* 0xAC */
+} CHEATS;
+
+extern CHEATS g_cheats;
+extern float g_unk520E38[4];        /* blue (game.c) */
+
+void  ProfDraw(void);
+void  Unk42D0A0(void);
+void  DebugShadowMesh(MESH *m);
+void  ProfReset(void);
+void  ProfFrame(void);
+unsigned int ProfMark(int n);
+void  ProfAdd(int n, int t);
+void  DebugDrawHitMesh(HIER_HIT *hh, float *m);
+void  DebugDrawTris(int n, VEC3 *v);
+void  DebugDrawTriEdges(VEC3 *v);
+void  DebugDrawTri(VEC3 *v);
+void  DebugDrawLine(VEC3 *a, VEC3 *b, float *color);
+void  DebugDrawRay(VEC3 *p, VEC3 *d);
+void  DebugDrawBox(float *b, float *color);
+void  FloatFixNaN(float *f);
+void  DebugDrawCamPath(CAMERA *cam, unsigned int color);
+void  DebugDrawFrustum(CAMERA *cam, unsigned int color);
+void  DebugDrawActor(ACTOR *a);
+void  DebugDrawBones(BODY *body);
+void  DebugFlagToggle(int bit);
+void  DebugLabelActor(ACTOR *a);
+void  DebugLabel(ACTOR *a, char *text);
+void  DebugLabelBody(BODY *body);
+void  DebugSphere(VEC3 *pos, float size, VEC3 *color);
+void  DebugTitle(char *title);
+void  DebugLine(char *line);
+void  ConsolePrint(char *text);
+void  DebugDrawPath(SCENE_REC *rec, float *color);
+void  DebugDrawTimes(void);
+void  CheatEntry(void);
+void  CheatDrawCode(unsigned int code, float x, float y, int i);
+void  CheatInput(CHEATS *c, INPUT_STATE *in, PLAYER *p, int i);
+int   CheatDraw(void);
+int   CheatActive(void);
+void  Unk428330(BODY_COLL *c);               /* readies the bone spheres */
 
 #endif /* ABH_H */

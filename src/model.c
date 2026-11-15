@@ -1014,12 +1014,12 @@ char *ModelParse(void *data, MODEL *m, int tex1, int tex2, unsigned int flags)
     m->stripCount = hdr[1];
     m->strips = (int *)p;
     p += hdr[1] * 4;
-    m->unk34 = hdr[2];
-    m->unk38 = p;
-    p += m->unk34 * 12;
-    m->unk3C = hdr[3];
-    m->unk40 = p;
-    p += m->unk3C * 12;
+    m->hit.vertCount = hdr[2];
+    m->hit.verts = (VEC3 *)p;
+    p += m->hit.vertCount * 12;
+    m->hit.triCount = hdr[3];
+    m->hit.tris = (HIT_TRI *)p;
+    p += m->hit.triCount * 12;
     if (hdr[4] > 0) {
         m->frames = hdr[4];
         m->keys = (PATH_KEY *)p;

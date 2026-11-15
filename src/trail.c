@@ -105,7 +105,7 @@ void TrailDraw(void)
     if (t->active) {
         for (i = 0; i < 5; i++) {
             l = &t->links[i];
-            Unk42F1E0(&l->pos, l->size, (VEC3 *)g_unk520E18);
+            DebugSphere(&l->pos, l->size, (VEC3 *)g_unk520E18);
         }
     }
 }

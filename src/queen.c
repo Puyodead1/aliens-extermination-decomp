@@ -186,7 +186,7 @@ int QueenBreath(ACTOR *a)
     Unk406410(a, 483.0f, 783.0f);
     lo = 553;
     hi = 803;
-    frame = body->ai.frame;
+    frame = body->ai.anim.frame;
     if (frame <= lo || frame >= hi)
         return 0;
     frame = hi - frame;

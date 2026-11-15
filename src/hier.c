@@ -124,7 +124,7 @@ int HierLoad(HIER *h, char *file, int tex1, int tex2, unsigned int flags)
         hh->triCount = *q;
         hh->verts = (VEC3 *)p;
         p += hh->vertCount * sizeof(VEC3);
-        hh->tris = (int *)p;
+        hh->tris = (HIT_TRI *)p;
         p += hh->triCount * 12;
         hh->enabled = 1;
     }
@@ -334,7 +334,7 @@ void HierDrawNodes(HIER *h)
 
     for (i = 0; i < h->nodeCount; i++) {
         n = &h->nodes[i];
-        Unk42F1E0((VEC3 *)&n->matrix[12], 0.1f, (VEC3 *)g_unk520E28);
+        DebugSphere((VEC3 *)&n->matrix[12], 0.1f, (VEC3 *)g_unk520E28);
     }
 }
 
@@ -348,6 +348,6 @@ void HierDrawHits(HIER *h)
     for (i = 0; i < h->hitCount; i++) {
         hh = &h->hits[i];
         if (hh->enabled)
-            Unk42D330(hh, hh->matrix);
+            DebugDrawHitMesh(hh, hh->matrix);
     }
 }

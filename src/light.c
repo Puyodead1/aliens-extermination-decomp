@@ -688,8 +688,8 @@ void LightDrawDebug(void)
     for (i = 0; i < g_lightCount; i++) {
         l = &g_lightList[i];
         if ((g_debugFlags & 0x10000) && (l->flags & LIGHT_POINT)) {
-            Unk42F1E0(&l->pos, l->range * 0.01f, &l->color);
-            Unk42F1E0(&l->pos, l->range * 0.1f, &l->color);
+            DebugSphere(&l->pos, l->range * 0.01f, &l->color);
+            DebugSphere(&l->pos, l->range * 0.1f, &l->color);
         }
     }
 }
@@ -703,13 +703,13 @@ void LightDrawInfo(void)
     if (!g_lightSel)
         return;
     l = g_lightSel;
-    Unk42F2E0("LIGHT");
+    DebugTitle("LIGHT");
     sprintf(g_tmpStr, "FLAGS:%08X I:%.1f", l->flags, l->range);
-    Unk42F360(g_tmpStr);
+    DebugLine(g_tmpStr);
     sprintf(g_tmpStr, "X:%.2f Y:%.2f Z:%.2f", l->pos.x, l->pos.y, l->pos.z);
-    Unk42F360(g_tmpStr);
+    DebugLine(g_tmpStr);
     sprintf(g_tmpStr, "R:%.2f G:%.2f B:%.2f", l->color.x, l->color.y, l->color.z);
-    Unk42F360(g_tmpStr);
+    DebugLine(g_tmpStr);
 }
 
 /* Debug flag 13 turns the light editor on and off. */

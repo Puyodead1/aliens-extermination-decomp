@@ -570,17 +570,17 @@ void ActorInit(ACTOR *a, int type)
         body->extra = 0;
         m = body->meshes[0];
         body->skel = PoolAlloc(2, m->bones * 64);
-        body->ai.unk5C = PoolAlloc(2, m->bones * 16);
-        body->ai.unk60 = PoolAlloc(2, m->bones * 12);
-        body->ai.unk70 = PoolAlloc(2, m->bones * 16);
-        body->ai.unk74 = PoolAlloc(2, m->bones * 16);
-        body->ai.unk68 = PoolAlloc(2, m->bones * 12);
-        body->ai.unk6C = PoolAlloc(2, m->bones * 12);
+        body->ai.anim.unk40 = PoolAlloc(2, m->bones * 16);
+        body->ai.anim.unk44 = PoolAlloc(2, m->bones * 12);
+        body->ai.anim.unk54 = PoolAlloc(2, m->bones * 16);
+        body->ai.anim.unk58 = PoolAlloc(2, m->bones * 16);
+        body->ai.anim.unk4C = PoolAlloc(2, m->bones * 12);
+        body->ai.anim.unk50 = PoolAlloc(2, m->bones * 12);
         body->boneData = PoolAlloc(2, m->bones * 0x60);
         body->parts = PoolAlloc(2, m->bones * 8);
         memcpy(body->boneData, body->meshes[0]->boneData, m->bones * 0x60);
         Unk424C60(body, t->anim);
-        body->ai.unk20 = 1.0f;
+        body->ai.anim.unk04 = 1.0f;
         Unk4062B0(a, 0, 10.0f);
         Unk4256D0(body);
         body->unk268 = 0;
@@ -603,9 +603,9 @@ void ActorInit(ACTOR *a, int type)
             part->flash = 0;
         }
         Unk406AE0(body);
-        body->ai.unk4C = 1;
+        body->ai.anim.unk30 = 1;
         Unk428460(body, t->radius);
-        body->unk244 = t->unk1C;
+        body->coll.unk08 = t->unk1C;
         if (t->onDraw)
             a->onDraw = t->onDraw;
         else
@@ -725,7 +725,7 @@ void ActorInitBody(ACTOR *a, int type, void *data)
         m = body->meshes[0];
         memcpy(body->boneData, body->meshes[0]->boneData, m->bones * 0x60);
         Unk424C60(body, t->anim);
-        body->ai.unk20 = 1.0f;
+        body->ai.anim.unk04 = 1.0f;
         Unk4062B0(a, 0, 10.0f);
         Unk4256D0(body);
         body->unk268 = 0;
@@ -748,8 +748,8 @@ void ActorInitBody(ACTOR *a, int type, void *data)
             part->flash = 0;
         }
         Unk406AE0(body);
-        body->ai.unk4C = 1;
-        body->unk244 = t->unk1C;
+        body->ai.anim.unk30 = 1;
+        body->coll.unk08 = t->unk1C;
         if (t->onDraw)
             a->onDraw = t->onDraw;
         else
@@ -908,8 +908,8 @@ void ActorDrawVisible(void)
         if (a->onDraw)
             a->onDraw(a);
         if (a == g_unk716345C && (g_unk71637D0 & 0x10))
-            Unk42F1E0(&a->pos, 0.1f, &color);
-        Unk42E9F0(a);
+            DebugSphere(&a->pos, 0.1f, &color);
+        DebugDrawActor(a);
     }
 }
 
@@ -922,17 +922,17 @@ void ActorDebugInfo(void)
     a = g_unk716345C;
     if (!a)
         return;
-    Unk42F2E0("GAMEOBJ");
+    DebugTitle("GAMEOBJ");
     sprintf(g_tmpStr, "ID:%08X  %s", a->type, a->def->name);
-    Unk42F360(g_tmpStr);
+    DebugLine(g_tmpStr);
     sprintf(g_tmpStr, "X:%.3f Y:%.3f Z:%.3f", a->pos.x, a->pos.y, a->pos.z);
-    Unk42F360(g_tmpStr);
+    DebugLine(g_tmpStr);
     if (a->pathKeys) {
         sprintf(g_tmpStr, "%s %f", a->def->path, 100.0f * a->pathT / a->pathEnd);
-        Unk42F360(g_tmpStr);
+        DebugLine(g_tmpStr);
     } else {
         sprintf(g_tmpStr, "ROTY:%.3f", a->ang.y);
-        Unk42F360(g_tmpStr);
+        DebugLine(g_tmpStr);
     }
 }
 

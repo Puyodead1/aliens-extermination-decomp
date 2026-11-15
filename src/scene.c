@@ -200,6 +200,6 @@ void SceneDrawAreas(void)
     for (i = 0; i < g_sceneCount; i++) {
         rec = &g_sceneRecs[i];
         if (rec->type == 1)
-            Unk42F430(rec, g_unk520E68);
+            DebugDrawPath(rec, g_unk520E68);
     }
 }

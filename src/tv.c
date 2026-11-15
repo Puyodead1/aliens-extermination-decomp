@@ -302,7 +302,7 @@ void TvDraw(void)
 
     if (!g_tvCount)
         return;
-    Unk42D1C0();
+    ProfFrame();
     TexBindId(0x37F);
     GlLoadMatrix(g_viewMatrix);
     for (i = 0; i < 64; i++) {
@@ -312,7 +312,7 @@ void TvDraw(void)
             ShaderDrawStrip(4);
         }
     }
-    Unk42D210(0x18);
+    ProfMark(0x18);
 }
 
 /* Adds a screen of w x h at pos/ang (on inst's matrix if given) playing

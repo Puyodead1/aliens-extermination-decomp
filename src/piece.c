@@ -71,7 +71,7 @@ void PieceUpdate(void)
     float d;
     VEC3 refl;
 
-    Unk42D1C0();
+    ProfFrame();
     for (i = 0; i < 64; i++) {
         p = &g_pieces[i];
         if (p->active) {
@@ -116,7 +116,7 @@ void PieceUpdate(void)
             MatFromAnglesPosScale(p->matrix, &p->ang, &p->pos, &p->scale.x);
         }
     }
-    Unk42D210(0x15);
+    ProfMark(0x15);
 }
 
 // FUNCTION: ABH 0x4358b0
@@ -138,7 +138,7 @@ void PieceDraw(void)
     light.y += eye.y;
     light.z += eye.z;
     LightSelect(&light, 1.0f);
-    Unk42D1C0();
+    ProfFrame();
     for (i = 0; i < 64; i++) {
         p = &g_pieces[i];
         if (p->active) {
@@ -148,7 +148,7 @@ void PieceDraw(void)
             ModelDraw(model);
         }
     }
-    Unk42D210(0x16);
+    ProfMark(0x16);
 }
 
 /* Takes the next slot of the ring, cutting short the piece in it. */

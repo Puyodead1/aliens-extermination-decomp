@@ -17,28 +17,6 @@
 #include <string.h>
 #include "abh.h"
 
-/* Camera, 0x80 bytes. */
-typedef struct CAMERA {
-    VEC3 pos;
-    VEC3 prevPos;                   /* 0x0C: position last frame */
-    VEC3 dir;                       /* 0x18: forward */
-    VEC3 up;                        /* 0x24 */
-    float fov;                      /* 0x30: degrees */
-    VEC3 shake;                     /* 0x34: spring offset (CamShake) */
-    VEC3 shakeVel;                  /* 0x40 */
-    VEC3 shakeRest;                 /* 0x4C */
-    int unk58;
-    float time;                     /* 0x5C: position along the path (key) */
-    float minTime;                  /* 0x60 */
-    float maxTime;                  /* 0x64: number of keys */
-    float speed;                    /* 0x68: keys per frame */
-    CAMKEY *path;                   /* 0x6C */
-    int rampPct;                    /* 0x70: speed percentage to ease to */
-    int rampFrames;                 /* 0x74 */
-    int rampLeft;                   /* 0x78 */
-    float rampFactor;               /* 0x7C */
-} CAMERA;
-
 /* Boss introduction camera, 0x12C bytes. The rectangle is the gap between
  * the letterbox bars; it moves between three targets. */
 typedef struct BOSSCAM {
