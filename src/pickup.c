@@ -132,7 +132,7 @@ int PickupTouch(ACTOR *a, PLAYER *p, char *hit)
         break;
     case 0x20141:
         p->stats[16]++;
-        Unk435390(p);
+        FlameAddFuel(p);
         SoundPlay3D(0xAB, -1, 0, 1.0f, 1.0f, g_listenerPos);
         break;
     }

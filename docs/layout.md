@@ -33,6 +33,7 @@ The original object files are not known. Signals, from best to worst:
 |---|---|---|---|
 | win32.c | 0x4625B0..0x463670 | 0x68F95E4..0x68FAA30, g_pugBuf 0x68FDD80 | done |
 | game.c (provisional) | 0x423C30, 0x423DA0 | options 0x7163F48..0x7163F58 | part of a large object using 0x7162000..0x7165000 |
+| flame.c | 0x433FB0..0x43540F | .data 0x528EF8..0x5296D7 (42 flame sprite frames); bss 0x69FE460..0x69FF05F (two player flames of 0x4CC bytes, 4 sprite vertices); data 0xA05744 (sprite roll) | done: the flame unit's fire stream, a 30-link particle chain per player drawn as flame sprites along a curve, lighting both ends and setting alight what it reaches |
 | piece.c | 0x435410..0x435EDF | bss 0x69FB320..0x69FE45F (ring index; 64 pieces of 0xA4 bytes at 0x69FBB60) | done: whole-model chunks of broken props, hierarchy meshes and the queen, tumbling and bouncing, optionally trailing smoke (0x432320) |
 | shard.c | 0x435EE0..0x4368DF | bss 0x69FB300..0x69FB31F (ring counters and the pooled shard and vertex buffers) | done: a bursting prop's model broken into its strip triangles, flung out spinning and fading |
 | muzzle.c | 0x4368E0..0x436E0F | bss 0x69FAF18..0x69FB2FF (ring index, 16 flashes of 0x2C bytes, 4 vertices); .data 0xA05748 (spin angle, in the zero tail of .data) | done: screen-space muzzle flashes for rifle shots, spinning and shrinking quads |

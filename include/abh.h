@@ -1157,7 +1157,6 @@ void  __cdecl Display(void);                    /* 0x496E10 */
 
 void  Unk417A30(PLAYER *p, float x);
 void  Unk419020(PLAYER *p, int n);
-void  Unk435390(PLAYER *p);
 void  MatMul(float *a, float *b, float *out);   /* 0x44B950 */
 void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
 void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
@@ -2255,7 +2254,6 @@ void  LightSort(VEC3 *pos);
 /* Not yet matched: used by light.c. */
 void  Unk42F1E0(VEC3 *pos, float size, VEC3 *color);   /* debug sphere */
 void  Unk432E00(void);
-void  Unk4352B0(void);
 
 
 /* ---- special.c (0x440F40..0x443DAF) ------------------------------------ */
@@ -2586,5 +2584,16 @@ PIECE *PieceFromMatrix(float *m, MODEL *model, int flags);
 void  PieceFling(PIECE *p, MATRIX m);   /* random fling in m's frame */
 void  Unk432320(VEC3 *pos, VEC3 *vel, float *rgb, float *range);   /* smoke puff */
 extern float g_unk520E88[4], g_unk520E98[4], g_unk520EC8[4], g_unk520ED8[4];   /* smoke colours, owner unknown */
+
+/* flame.c */
+void  FlameInit(void);
+void  FlameReset(void);
+void  FlameDraw(void);
+void  FlameUpdate(void);
+void  FlameLights(void);
+void  FlameFire(PLAYER *p);
+void  FlameAddFuel(PLAYER *p);
+int   Unk427470(PLAYER *p, HIT *hit, VEC3 *origin, VEC3 *dir);   /* traces a shot ray into hit; nonzero if it hit */
+void  Unk433E40(VEC3 *pos, float scale);   /* fire ring */
 
 #endif /* ABH_H */

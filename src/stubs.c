@@ -751,6 +751,12 @@ void Unk427330(void)
 {
 }
 
+// STUB: ABH 0x427470
+int Unk427470(PLAYER *p, HIT *hit, VEC3 *origin, VEC3 *dir)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4277f0
 int Unk4277F0(ACTOR *a, PLAYER *p, HIT *hit)
 {
@@ -1066,12 +1072,7 @@ BLAST *Unk4335D0(VEC3 *pos, float radius, float damage, PLAYER *owner)
     return 0;
 }
 
-// STUB: ABH 0x4352b0
-void Unk4352B0(void)
-{
-}
-
-// STUB: ABH 0x435390
-void Unk435390(PLAYER *p)
+// STUB: ABH 0x433e40
+void Unk433E40(VEC3 *pos, float scale)
 {
 }

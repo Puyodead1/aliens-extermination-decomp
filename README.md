@@ -15,6 +15,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | Object | Functions | Match |
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
+| flame.c (0x433FB0..0x43540F) | 11 | 100 % |
 | piece.c (0x435410..0x435EDF) | 10 | 100 % |
 | shard.c (0x435EE0..0x4368DF) | 5 | 100 % |
 | muzzle.c (0x4368E0..0x436E0F) | 5 | 100 % |
@@ -67,7 +68,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,030 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 1,041 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

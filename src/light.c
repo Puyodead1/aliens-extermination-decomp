@@ -376,7 +376,7 @@ void LightFrame(void)
         a = ActorNext(a);
     }
     Unk432E00();
-    Unk4352B0();
+    FlameLights();
     for (i = 0; i < g_lightCount; i++) {
         l = &g_lightList[i];
         l->age += g_unk7162420;
