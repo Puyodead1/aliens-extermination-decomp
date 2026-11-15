@@ -790,6 +790,12 @@ int Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move)
     return 0;
 }
 
+// STUB: ABH 0x42aaa0
+int Unk42AAA0(VTX0 *verts, int n, HIT *hit, VEC3 *origin, VEC3 *dir)
+{
+    return 0;
+}
+
 // STUB: ABH 0x42ac60
 void Unk42AC60(void)
 {
@@ -1111,20 +1117,5 @@ int Unk4377E0(int kind, char *hit)
 
 // STUB: ABH 0x4380f0
 void Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float size)
-{
-}
-
-// STUB: ABH 0x438640
-void Unk438640(VEC3 *pos, char *p)
-{
-}
-
-// STUB: ABH 0x4387c0
-void Unk4387C0(char *hit)
-{
-}
-
-// STUB: ABH 0x4391b0
-void Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h, int n)
 {
 }

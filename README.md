@@ -15,6 +15,8 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | Object | Functions | Match |
 |---|---|---|
 | win32.c (0x4625B0..0x463670) | 18 | 100 % |
+| hitfx.c (0x438230..0x43875F) | 4 | 100 % |
+| tv.c (0x438760..0x43943F) | 10 | 100 % |
 | gameobj.c (0x439440..0x43CC4F) | 48 | 100 % |
 | gun.c (0x43CC50..0x43DEDF) | 13 | 100 % |
 | hier.c (0x43DEE0..0x43EFCF) | 14 | 100 % |
@@ -60,7 +62,7 @@ not decompiled; it is replaced by stand-ins (see docs/libraries.md).
 | game.c (provisional) | 2 | 100 % |
 | C runtime (LIBCD.LIB, VC6 SP6) | 397 annotated | byte-identical, not compared |
 
-The game's own code (0x401000..0x497C5F) has about 1,617 functions; 977 are
+The game's own code (0x401000..0x497C5F) has about 1,617 functions; 991 are
 matched so far. reccmp's "Implemented" total counts only the functions that
 have an annotation (matched plus stubs), not the whole program.
 

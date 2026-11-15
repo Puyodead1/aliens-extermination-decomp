@@ -315,7 +315,7 @@ int GunShoot(PLAYER *p)
             Unk4377E0(2, (char *)&p->shot);
             break;
         case 3:
-            Unk4387C0((char *)&p->shot);
+            TvShot(&p->shot);
             break;
         }
         Unk436CB0(&p->gunPos, &p->aimDir, p->shot.dist);

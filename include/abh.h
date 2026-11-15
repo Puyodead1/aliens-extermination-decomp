@@ -104,9 +104,11 @@ typedef struct GUN {
 
 /* What a shot hit, 0x6C bytes (PLAYER.shot, the onTouch hit record). */
 typedef struct HIT {
-    char unk00[0x1C];
+    VEC3 origin;                    /* 0x00: shot ray */
+    VEC3 dir;                       /* 0x0C */
+    int unk18;
     int unk1C;                      /* 0x1C: set when fired at */
-    int kind;                       /* 0x20: 1 scenery, 2 an actor (onTouch), 3 Unk4387C0 */
+    int kind;                       /* 0x20: 1 scenery, 2 an actor (onTouch), 3 a screen (TvShot) */
     struct ACTOR *actor;            /* 0x24 */
     int part;                       /* 0x28: BODY.parts index, hier.c hit mesh */
     VEC3 pos;                       /* 0x2C */
@@ -1200,7 +1202,6 @@ void  Unk430580(unsigned int color);
 void  Unk430E80(int font, char *text, float x, float y);
 void  *Unk435CD0(int n, VEC3 *pos, void *p, int type, int m);  /* spawns a model piece */
 void  Unk4380F0(VEC3 *pos, VEC3 *dir, float speed, float *c1, float *c2, float size);
-void  Unk438640(VEC3 *pos, char *p);
 void  MatTransform(VEC3 *v, float *m, VEC3 *out);
 void  MatRotate(VEC3 *v, float *m, VEC3 *out);
 void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
@@ -1642,7 +1643,6 @@ int   Unk4266E0(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42B150(VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
-void  Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h, int n);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
 void  Unk452B90(ACTOR *a);
 void  Unk452C60(ACTOR *a);
@@ -2436,7 +2436,6 @@ int   GunShoot(PLAYER *p);
 void  GunAim(PLAYER *p);
 int   GunFlamerReset(PLAYER *p);
 void  Unk436CB0(VEC3 *from, VEC3 *dir, float len);     /* shot tracer */
-void  Unk4387C0(char *hit);
 
 
 /* ---- gameobj.c (0x439440..0x43CC4F) ------------------------------------ */
@@ -2518,5 +2517,29 @@ void  ActorListIds(char **data, int *count, unsigned int filter);
 void  ActorRetype(int type);
 void  Unk422F60(ACTOR **list, int n);          /* resets their lod */
 void  Unk42E9F0(ACTOR *a);                     /* debug overlay of an actor */
+
+/* tv.c */
+extern IMAGE g_tvImages[65];
+extern int g_tvAnims[10][64];
+extern int g_tvNext;
+extern int g_tvCount;
+struct TV;
+void  TvRemove(struct TV *tv);
+void  TvShot(HIT *hit);
+void  TvHitTest(int unused, HIT *hit);
+void  TvInit(void);
+void  TvReset(void);
+void  TvUpdate(int frames);
+void  TvDraw(void);
+void  TvAdd(ACTOR *a, ACTOR_INST *inst, VEC3 *pos, VEC3 *ang, float w, float h, int anim);
+void  TvRemoveActor(ACTOR *a);
+void  TvRemoveAll(void);
+int   Unk42AAA0(VTX0 *verts, int n, HIT *hit, VEC3 *origin, VEC3 *dir);  /* ray against a strip */
+
+/* hitfx.c */
+void  HitFxInit(void);
+void  HitFxReset(void);
+void  HitFxDraw(void);
+void  HitFxAdd(VEC3 *pos, VEC3 *dir);
 
 #endif /* ABH_H */

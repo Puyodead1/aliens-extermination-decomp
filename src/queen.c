@@ -496,7 +496,7 @@ int QueenHit(ACTOR *a, char *src, HIT *hit)
     if (!g_qActive)
         return 0;
     SoundPlay3D(Unk4977F0(3) + 0x6F, -1, 0, 1.0f, 1.0f, a->pos);
-    Unk438640(&hit->pos, src + 0x2A0);
+    HitFxAdd(&hit->pos, (VEC3 *)(src + 0x2A0));
     if (a->state & 6)
         return 0;
     body = a->body;

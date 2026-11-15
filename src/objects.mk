@@ -3,6 +3,8 @@
 # (see docs/layout.md); stubs.c is temporary and goes away as code is matched.
 OBJECTS := \
 	game \
+	hitfx \
+	tv \
 	gameobj \
 	gun \
 	hier \

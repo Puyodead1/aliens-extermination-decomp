@@ -660,7 +660,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         inst = &a->inst;
         inst->unk3D0 = 0x20059;
         a->onTouch = Unk454970;
-        Unk4391B0(a, inst, &g_unkA05728, (VEC3 *)g_rotY90, 0.41f, 0.41f, g_unkA058BC);
+        TvAdd(a, inst, &g_unkA05728, (VEC3 *)g_rotY90, 0.41f, 0.41f, g_unkA058BC);
         g_unkA058BC++;
         g_unkA058BC %= 5;
         break;
@@ -670,7 +670,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 0.068f;
-        Unk4391B0(a, inst, &v, &g_unkA05728, 0.351f, 0.351f, g_unkA058BC);
+        TvAdd(a, inst, &v, &g_unkA05728, 0.351f, 0.351f, g_unkA058BC);
         g_unkA058BC++;
         g_unkA058BC %= 5;
         break;
@@ -680,7 +680,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = 0.128f;
-        Unk4391B0(a, inst, &v, &g_unkA05728, 0.595f, 0.595f, g_unkA058BC);
+        TvAdd(a, inst, &v, &g_unkA05728, 0.595f, 0.595f, g_unkA058BC);
         g_unkA058BC++;
         g_unkA058BC %= 5;
         break;
