@@ -55,10 +55,14 @@ typedef struct PFX {
     int loop;                       /* 0x84 */
 } PFX;
 
-/* The initialiser (and the frame data it points to) is not reproduced
-   yet; see the header comment. */
+/* The frames and point sprites, generated from the original by
+   tools/gen_pfx.py; they fill .data 0x529870..0x8EC98F. */
+#include "pfxdata.h"
+
 // GLOBAL: ABH 0x8ec990
-PFX_DEF g_pfxDefs[11];
+PFX_DEF g_pfxDefs[11] = {
+    PFX_DEFS_INIT
+};
 
 // GLOBAL: ABH 0x69e68a0
 PFX g_pfx[512];

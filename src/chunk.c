@@ -109,6 +109,15 @@ CHUNK g_chunks5[2] = {
     { -1, "EOCHUNK", "EOCHUNK", 5 },
 };
 
+/* Unreferenced: a full-screen image entry (the same as g_sprites[0]) and
+   seven colours. Owner unknown; they sit between the chunk tables and
+   debug.c's timers. */
+// GLOBAL: ABH 0x5247c0
+IMAGE g_unk5247C0 = { 0.0f, 0.0f, 800.0f, 600.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.000488f, 0.999512f, 0.780762f, 0.414551f };
+
+// GLOBAL: ABH 0x524800
+unsigned int g_unk524800[7] = { 0xFFFFFFFF, 0xFF00FFFF, 0xFFFF00FF, 0xFFFFFF00, 0xFF0000FF, 0xFFFF0000, 0xFF00FF00 };
+
 // GLOBAL: ABH 0x6a2eb34
 int g_chunkCount;
 

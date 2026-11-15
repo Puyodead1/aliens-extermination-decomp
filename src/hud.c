@@ -440,7 +440,7 @@ char g_missionComplete[] = "fsMISSION COMPLETEe";
 float g_radarSweep = 1.0f;
 
 // GLOBAL: ABH 0x9f24a0
-char g_hintPedal[] = "sHOLD DOWNnrnbTHREAT PEDALnwbFOR ALTERNATE VIEWe";
+char g_hintPedal[] = "sHOLD DOWNnrbTHREAT PEDALnwbFOR ALTERNATE VIEWe";
 
 /* Radar at the bottom of the screen: rotates with the camera (9 frames
    late), plots the creatures behind the player, fading after the sweep

@@ -104,6 +104,14 @@ every one is byte-identical except ActorTurnTo (ai.c), where one register
 choice differs. The C runtime and the other libraries are linked as in
 the original (see docs/libraries.md).
 
+The initialised data matches as well. `reccmp-datacmp` reports all of the
+game's 2,073 annotated variables as matching: the tables, atlases and texts,
+and the 3.9 MB of baked particle effects that `tools/gen_pfx.py` generates
+into `src/pfxdata.h`. It flags only three menus, whose `arg` fields hold
+small integers in a pointer slot (reccmp flags these even though the values
+are equal), and four C runtime variables. Every non-zero byte of the game's
+.data lies inside an annotated variable.
+
 ## Building
 
 ```
@@ -117,7 +125,9 @@ reccmp (pinned + three patches) and a Python venv. Third-party SDK files the
 game links against are checked in under `3rdparty/`.
 
 `mingw32-make compare` builds `build/abh.exe` and runs reccmp with
-`--nolib`, so only our own code is scored. For one function's diff:
+`--nolib`, so only our own code is scored. To compare the data, run
+`..\tools\venv\Scripts\reccmp-datacmp.exe --target ABH` from `build`. For one
+function's diff:
 
 ```
 cd build
@@ -144,7 +154,7 @@ key-less copy of it with `tools/patch_dongle.py` (docs/libraries.md).
 | `src/lib/libcd.h` | generated CRT annotations, never compiled |
 | `include/abh.h` | shared prototypes and structures |
 | `3rdparty/` | GLUT, freealut, OpenAL, HID headers/libs |
-| `tools/` | setup script, helper scripts (`disasm.py`, `dumpdata.py`, `layout.py`, `patch_dongle.py`), reccmp patches |
+| `tools/` | setup script, helper scripts (`disasm.py`, `dumpdata.py`, `gen_pfx.py`, `layout.py`, `patch_dongle.py`), reccmp patches |
 | `docs/` | findings and conventions |
 
 ## Documentation

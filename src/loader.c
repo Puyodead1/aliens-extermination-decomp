@@ -23,6 +23,10 @@ typedef struct LSTAGE {
     char path[0x40];
 } LSTAGE;
 
+/* Unreferenced; owner unknown. */
+// GLOBAL: ABH 0x9b28d0
+float g_unk9B28D0 = 1.0f;
+
 // GLOBAL: ABH 0x9b28d8
 LSTAGE g_ldStages[8] = {
     { 6780.0f, "BOSS_Entrance_01" },

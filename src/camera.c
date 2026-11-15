@@ -48,6 +48,10 @@ typedef struct BOSSCAM {
 // GLOBAL: ABH 0xa01980
 VEC3 g_camUp = { 0, -1.0f, 0 };
 
+/* Unreferenced; follows g_camUp. */
+// GLOBAL: ABH 0xa0198c
+VEC3 g_unkA0198C = { 0, 0, 1.0f };
+
 /* What is drawn this frame. */
 // GLOBAL: ABH 0x60914a0
 CAMERA g_camRender;
