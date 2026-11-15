@@ -98,7 +98,7 @@ int RocketHitAliens(ACTOR *a)
         case 0x10000:
         case 0x10001:
         case 0x10002:
-            if (Unk42A580(b, &a->pos, &a->vel))
+            if (ActorSegHit(b, &a->pos, &a->vel))
                 return 1;
             break;
         }

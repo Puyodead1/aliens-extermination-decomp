@@ -289,7 +289,7 @@ int HierTouch(ACTOR *a, PLAYER *p, char *hit)
 // FUNCTION: ABH 0x43ec50
 int HierHitTest(ACTOR *a, PLAYER *p, HIT *hit)
 {
-    char *work;
+    HIT_WORK *work;
     HIER *h;
     VEC3 dir;
     HIT best;
@@ -300,7 +300,7 @@ int HierHitTest(ACTOR *a, PLAYER *p, HIT *hit)
     float d;
 
     h = a->hier;
-    work = h->hitWork;
+    work = &h->hitWork;
     dir.x = p->aimEnd.x - p->gunPos.x;
     dir.y = p->aimEnd.y - p->gunPos.y;
     dir.z = p->aimEnd.z - p->gunPos.z;
@@ -309,8 +309,8 @@ int HierHitTest(ACTOR *a, PLAYER *p, HIT *hit)
     for (i = 0; i < h->hitCount; i++) {
         hh = &h->hits[i];
         if (hh->enabled) {
-            Unk427960(hh, hh->matrix, work);
-            if (Unk427A00(p, work, hh, &dir, hit) && (d = VecDist(&hit->pos, &cam)) < bestDist) {
+            HitMeshMove(hh, hh->matrix, work);
+            if (HitMeshShot(p, work, hh, &dir, hit) && (d = VecDist(&hit->pos, &cam)) < bestDist) {
                 hit->part = i;
                 hit->actor = a;
                 memcpy(&best, hit, sizeof(HIT));

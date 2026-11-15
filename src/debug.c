@@ -517,7 +517,7 @@ void DebugDrawActor(ACTOR *a)
             DebugSphere(&body->skel->pos, body->coll.radius, &color);
             DebugSphere(&body->skel->pos, body->coll.unk08, (VEC3 *)g_unk520E38);
             if (!body->coll.ready)
-                Unk428330(&body->coll);
+                BodyCollUpdate(&body->coll);
             for (i = 0; i < body->coll.count; i++)
                 s = &body->coll.spheres[i];
             break;

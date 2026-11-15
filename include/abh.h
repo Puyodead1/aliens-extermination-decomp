@@ -211,6 +211,13 @@ typedef struct HIER_HIT {
     int enabled;                    /* 0x14 */
 } HIER_HIT;
 
+/* A hit mesh's vertices moved into place for a shot test (HitMeshMove),
+ * 0x30C bytes. */
+typedef struct HIT_WORK {
+    char unk00[0xC];
+    VEC3 verts[64];                 /* 0x0C */
+} HIT_WORK;
+
 /* A zg model: triangle strips over one vertex buffer, optionally compiled
  * to a display list. Skinned meshes (MESH) share the first 0x2C bytes. */
 typedef struct MODEL {
@@ -256,7 +263,8 @@ typedef struct ACTOR_INST {
     float matrix[16];               /* 0x000 */
     float matrix2[16];              /* 0x040 */
     MODEL *model;                   /* 0x080 */
-    char unk084[0x394 - 0x84];
+    HIT_WORK work;                  /* 0x084: model hit mesh moved into place */
+    char unk390[0x394 - 0x390];
     struct ACTOR *attach;           /* 0x394: actor this part rides on */
     int bone;                       /* 0x398: bone of attach */
     VEC3 attachOfs;                 /* 0x39C: offset in bone space */
@@ -383,12 +391,12 @@ typedef struct BONE_SPHERE {
 /* Collision volume of a creature (BODY.coll, 0x1C bytes): a bounding
    sphere round the skeleton's root and spheres on the bones. */
 typedef struct BODY_COLL {
-    float radius;                   /* 0x00: Unk428460 */
+    float radius;                   /* 0x00: BodyCollInit */
     float radiusSq;                 /* 0x04 */
     float unk08;                    /* 0x08: ACTOR_TYPE.unk1C */
     int unk0C;
     int count;                      /* 0x10 */
-    int ready;                      /* 0x14: set by Unk428330 */
+    int ready;                      /* 0x14: set by BodyCollUpdate */
     BONE_SPHERE *spheres;           /* 0x18 */
 } BODY_COLL;
 
@@ -946,6 +954,13 @@ typedef struct MESH_VERT {
     VEC3 binormal;                  /* 0x34 */
 } MESH_VERT;
 
+/* A collision sphere on a bone in a .mxs file, 0x14 bytes. */
+typedef struct MESH_SPHERE {
+    int bone;                       /* 0x00 */
+    VEC3 ofs;                       /* 0x04: in bone space */
+    float radius;                   /* 0x10 */
+} MESH_SPHERE;
+
 /* Skinned mesh (skins.c), 0x4C bytes; the arrays point into the loaded
  * .mxs file. */
 typedef struct MESH {
@@ -965,8 +980,8 @@ typedef struct MESH {
     int seamCount;                  /* 0x34 */
     int *seams;                     /* 0x38: (source, copy) vertex index pairs */
     int *skin;                      /* 0x3C: skin stream (SkinTransform) */
-    int unk40;
-    char *unk44;
+    int sphereCount;                /* 0x40 */
+    struct MESH_SPHERE *spheres;    /* 0x44: collision spheres (BodyCollInit) */
     float lodDist;                  /* 0x48: set by SkinAttach */
 } MESH;
 
@@ -1274,7 +1289,6 @@ void  Unk481840(void);
 unsigned int Crc32(unsigned char *p, int len);
 
 /* Called from rocket.c; names and return types provisional. */
-int   Unk42A580(ACTOR *a, VEC3 *pos, VEC3 *move);       /* hit test */
 void  MatRotateInv(VEC3 *v, float *m, VEC3 *out);
 void  MatFromAnglesPosScale(float *m, VEC3 *ang, VEC3 *pos, float *scale);
 void  DirToAngles(VEC3 *ang, VEC3 *dir);
@@ -2054,7 +2068,6 @@ void  Unk426400(void);
 int   Unk426590(int n);
 int   Unk4265E0(int n);
 void  Unk426A30(void);
-void  Unk4283D0(void);
 void  Unk42CD70(void);
 int   Unk42CE20(int n);
 int   Unk42CF50(int n);
@@ -2389,7 +2402,7 @@ typedef struct HIER {
     int unk05C;
     struct ACTOR *actor;            /* 0x060 */
     char unk064[0x1F0 - 0x64];
-    char hitWork[0x4FC - 0x1F0];    /* 0x1F0: a hit mesh moved into place (Unk427960) */
+    HIT_WORK hitWork;               /* 0x1F0: a hit mesh moved into place */
 } HIER;
 
 /* Hierarchy table entry (0x5CC bytes). */
@@ -2420,8 +2433,6 @@ int   HierTouch(ACTOR *a, PLAYER *p, char *hit);
 int   HierHitTest(ACTOR *a, PLAYER *p, HIT *hit);
 void  HierDrawNodes(HIER *h);
 void  HierDrawHits(HIER *h);
-void  Unk427960(HIER_HIT *hh, float *m, char *work);    /* moves a hit mesh */
-int   Unk427A00(PLAYER *p, char *work, HIER_HIT *hh, VEC3 *dir, HIT *hit);  /* shot against a hit mesh */
 
 
 /* ---- gun.c (0x43CC50..0x43DEDF) ---------------------------------------- */
@@ -2447,10 +2458,10 @@ typedef struct ACTOR_TYPE {
     int skin;                       /* 0x00: SKIN of LOD 0; LOD n is skin + n */
     float lodDist[4];               /* 0x04: 0 = no such LOD */
     int anim;                       /* 0x14: Unk424C60 */
-    float radius;                   /* 0x18: Unk428460 */
+    float radius;                   /* 0x18: BodyCollInit */
     float unk1C;                    /* 0x1C: BODY.coll.unk08 */
     int (*onDraw)(ACTOR *a);        /* 0x20: 0 = ActorDrawCreature */
-    int (*onShot)(ACTOR *a, PLAYER *p, HIT *hit);   /* 0x24: 0 = Unk4277F0 */
+    int (*onShot)(ACTOR *a, PLAYER *p, HIT *hit);   /* 0x24: 0 = ActorShotBody */
 } ACTOR_TYPE;
 
 extern ACTOR g_actors[256];
@@ -2486,9 +2497,6 @@ void  ActorInit(ACTOR *a, int type);
 void  ActorInitBody(ACTOR *a, int type, void *data);
 void  Unk406AE0(BODY *body);
 void  Unk424C60(BODY *body, int anim);
-void  Unk428460(BODY *body, float radius);
-int   Unk4277F0(ACTOR *a, PLAYER *p, HIT *hit);    /* shot against a creature */
-int   Unk427BF0(ACTOR *a, PLAYER *p, HIT *hit);    /* shot against a prop */
 
 
 /* gameobj.c, the visible list and the editor */
@@ -2535,7 +2543,6 @@ void  TvDraw(void);
 void  TvAdd(ACTOR *a, ACTOR_INST *inst, VEC3 *pos, VEC3 *ang, float w, float h, int anim);
 void  TvRemoveActor(ACTOR *a);
 void  TvRemoveAll(void);
-int   Unk42AAA0(VTX0 *verts, int n, HIT *hit, VEC3 *origin, VEC3 *dir);  /* ray against a strip */
 
 /* hitfx.c */
 void  HitFxInit(void);
@@ -2604,7 +2611,6 @@ void  FlameUpdate(void);
 void  FlameLights(void);
 void  FlameFire(PLAYER *p);
 void  FlameAddFuel(PLAYER *p);
-int   Unk427470(PLAYER *p, HIT *hit, VEC3 *origin, VEC3 *dir);   /* traces a shot ray into hit; nonzero if it hit */
 
 /* firering.c */
 extern IMAGE g_flameImages[42];   /* flame.c */
@@ -2662,7 +2668,6 @@ void  BloodDraw(void);
 void  BloodAdd(VEC3 *pos, VEC3 *vel, float *rgb, float *range);
 void  BloodBurst(VEC3 *pos, VEC3 *vel, float speed, float *rgb, float *range);
 void  BloodTest(void);
-int   Unk42A4B0(VEC3 *pos, VEC3 *vel);    /* pos + vel crosses the near plane */
 
 
 /* text.c */
@@ -2739,7 +2744,6 @@ void  CheatDrawCode(unsigned int code, float x, float y, int i);
 void  CheatInput(CHEATS *c, INPUT_STATE *in, PLAYER *p, int i);
 int   CheatDraw(void);
 int   CheatActive(void);
-void  Unk428330(BODY_COLL *c);               /* readies the bone spheres */
 
 
 /* chunk.c */
@@ -2769,7 +2773,7 @@ typedef struct GRID {
 typedef struct GRID_CELL {
     VEC3 min;                       /* 0x00 */
     VEC3 max;                       /* 0x0C */
-    VEC3 *tris;                     /* 0x18: count triangles of 3 vertices */
+    VEC3 *tris;                     /* 0x18: count triangles, each a vertex and two edges */
     int count;                      /* 0x1C */
     float size;                     /* 0x20 */
     int x, y, z;                    /* 0x24: place in the grid */
@@ -2829,6 +2833,49 @@ void  ChunkUpdate(int ms);
 void  ChunkCellsReset(void);
 void  ChunkCellAdd(GRID_CELL *c);
 void  ChunkCellsDraw(void);
-int   Unk429D50(CHUNK_SLOT *s, VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal);  /* trace through a grid */
+
+
+/* collide.c */
+
+/* A cone: apex, unit axis and the cosine and sine of its half angle. */
+typedef struct CONE {
+    float cos;                      /* 0x00 */
+    VEC3 apex;                      /* 0x04 */
+    VEC3 axis;                      /* 0x10 */
+    char unk1C[0x5C - 0x1C];
+    float sin;                      /* 0x5C */
+} CONE;
+
+int   CollTrace(PLAYER *p, HIT *hit, VEC3 *origin, VEC3 *dir);   /* traces a shot ray into hit; nonzero if it hit */
+int   RayTriEdges(float *orig, float *dir, float *vert0, float *edge1, float *edge2, float *t, float *u, float *v);
+int   ActorShotBody(ACTOR *a, PLAYER *p, HIT *hit);    /* shot against a creature */
+void  HitMeshMove(HIER_HIT *hh, float *m, HIT_WORK *w);    /* moves a hit mesh */
+int   HitMeshShot(PLAYER *p, HIT_WORK *w, HIER_HIT *hh, VEC3 *dir, HIT *hit);  /* shot against a hit mesh */
+int   ActorShotModel(ACTOR *a, PLAYER *p, HIT *hit);    /* shot against a prop */
+int   CollActors(PLAYER *p, HIT *hit);
+int   Unk427E10(int a, int b);
+float Sq(float x);
+int   RaySphere(VEC3 *p1, VEC3 *p2, VEC3 *sc, float r);
+int   SegSphere(VEC3 *p1, VEC3 *p2, VEC3 *sc, float r);
+int   BodyCollOverlap(BODY_COLL *a, BODY_COLL *b);
+void  BodyCollUpdate(BODY_COLL *c);               /* readies the bone spheres */
+void  BodyCollResetAll(void);
+void  BodyCollInit(BODY *body, float radius);
+int   ConeHasPoint(VEC3 *p, CONE *c);
+int   ConeHasSphere(VEC3 *p, CONE *c, float r);
+int   EllipseHasPoint(VEC3 *p, VEC3 *c, float rx, float rz);
+int   RayTri(VEC3 *orig, VEC3 *dir, VEC3 *v0, VEC3 *v1, VEC3 *v2, float *t, float *u, float *v);
+int   ActorNearest(ACTOR *self, VEC3 *pos);
+int   MeshShot(MESH *mesh, float *m, HIT *hit, PLAYER *p);
+int   RayPlane(float *plane, VEC3 *orig, VEC3 *dir, VEC3 *out);
+int   RayBox(VEC3 *box, VEC3 *orig, VEC3 *dir, VEC3 *out);
+GRID_CELL *GridStep(CHUNK_SLOT *s, GRID *g, GRID_CELL *cell, VEC3 *from, VEC3 *dir);
+int   GridTrace(CHUNK_SLOT *s, VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal);  /* trace through a grid */
+int   CellTrace(GRID_CELL *c, float *orig, float *dir, float *hit, float *normal);
+int   NearPlaneCross(VEC3 *pos, VEC3 *vel);    /* pos + vel crosses the near plane */
+int   ActorSegHit(ACTOR *a, VEC3 *pos, VEC3 *move);       /* hit test */
+int   ActorSegHitMesh(ACTOR *a, VEC3 *pos, VEC3 *move);
+int   MeshSegHit(MESH *mesh, float *m, HIT *hit, VEC3 *orig, VEC3 *dir);
+int   StripShot(VTX0 *verts, int n, HIT *hit, VEC3 *origin, VEC3 *dir);  /* ray against a strip */
 
 #endif /* ABH_H */

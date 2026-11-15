@@ -33,7 +33,7 @@ int GrenadeHit(ACTOR *a)
         case 0x1000D:
         case 0x10010:
         case 0x10011:
-            if (Unk42A580(o, &a->pos, &a->vel))
+            if (ActorSegHit(o, &a->pos, &a->vel))
                 return 1;
             break;
         case 0x40004:
@@ -61,11 +61,11 @@ int GrenadeHit(ACTOR *a)
                 return 1;
             break;
         case 0x1000C:
-            if (Unk42A580(o, &a->pos, &a->vel))
+            if (ActorSegHit(o, &a->pos, &a->vel))
                 return 1;
             break;
         case 0x1000F:
-            if (Unk42A580(o, &a->pos, &a->vel))
+            if (ActorSegHit(o, &a->pos, &a->vel))
                 return 1;
             break;
         case 0x20061:

@@ -381,7 +381,7 @@ void __cdecl Display(void)
         }
 
         SetPerspective();
-        Unk4283D0();
+        BodyCollResetAll();
         ProfMark(0);
         LightFrame();
         ProfMark(1);

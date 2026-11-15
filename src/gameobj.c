@@ -604,7 +604,7 @@ void ActorInit(ACTOR *a, int type)
         }
         Unk406AE0(body);
         body->ai.anim.unk30 = 1;
-        Unk428460(body, t->radius);
+        BodyCollInit(body, t->radius);
         body->coll.unk08 = t->unk1C;
         if (t->onDraw)
             a->onDraw = t->onDraw;
@@ -614,7 +614,7 @@ void ActorInit(ACTOR *a, int type)
         if (t->onShot)
             a->onShot = t->onShot;
         else
-            a->onShot = Unk4277F0;
+            a->onShot = ActorShotBody;
         break;
     case 0x20000:
         inst = &a->inst;
@@ -624,7 +624,7 @@ void ActorInit(ACTOR *a, int type)
         InstSetModel(inst, a->type);
         a->onUpdate = (void (*)(ACTOR *))PropMatrix;
         a->onDraw = PropDraw;
-        a->onShot = Unk427BF0;
+        a->onShot = ActorShotModel;
         a->onTouch = Unk456840;
         a->onHitTest = PropHitKnock;
         break;
@@ -758,7 +758,7 @@ void ActorInitBody(ACTOR *a, int type, void *data)
         if (t->onShot)
             a->onShot = t->onShot;
         else
-            a->onShot = Unk4277F0;
+            a->onShot = ActorShotBody;
         break;
     case 0x20000:
         inst = &a->inst;
@@ -768,7 +768,7 @@ void ActorInitBody(ACTOR *a, int type, void *data)
         InstSetModel(inst, a->type);
         a->onUpdate = (void (*)(ACTOR *))PropMatrix;
         a->onDraw = PropDraw;
-        a->onShot = Unk427BF0;
+        a->onShot = ActorShotModel;
         a->onTouch = Unk456840;
         a->onHitTest = PropHitKnock;
         break;

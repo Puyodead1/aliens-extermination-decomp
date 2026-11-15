@@ -565,8 +565,8 @@ int SkinLoadFile(MESH *mesh, char *file)
         mesh->seamCount = hdr[2];
         mesh->seams = (int *)p;
         p += mesh->seamCount * 8;
-        mesh->unk40 = hdr[4];
-        mesh->unk44 = p;
+        mesh->sphereCount = hdr[4];
+        mesh->spheres = (MESH_SPHERE *)p;
     } else {
         DebugPrintf("skin_load could not load file %s", file);
     }

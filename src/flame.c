@@ -361,7 +361,7 @@ void FlameStep(FLAME *f)
             p->vel.z = prev->vel.z;
             if (g_unk7162424 % 5 == 0 && p->active && i == 29) {
                 hit.unk1C = 2;
-                if (Unk427470(f->player, &hit, &p->pos, &p->vel) && hit.actor) {
+                if (CollTrace(f->player, &hit, &p->pos, &p->vel) && hit.actor) {
                     switch (hit.kind) {
                     case 2:
                         actor = hit.actor;

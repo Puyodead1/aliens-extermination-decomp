@@ -77,7 +77,7 @@ void BloodUpdate(void)
         b = &g_blood[i];
         if (b->life > 0) {
             v = &g_bloodVerts[i];
-            if (b->stick == 1 && Unk42A4B0(&v->pos, &b->vel)) {
+            if (b->stick == 1 && NearPlaneCross(&v->pos, &b->vel)) {
                 CamWorldToScreen(&v->pos, &s);
                 if (s.x > 0.0f && s.x < 800.0f && s.y > 0.0f && s.y < 600.0f) {
                     b->vel.x = 0.0f;

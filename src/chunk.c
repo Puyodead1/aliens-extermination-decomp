@@ -190,7 +190,7 @@ int ChunkTrace(PLAYER *p, HIT *hit)
     for (i = 0; i < 8; i++) {
         s = &g_slots[i];
         if (s->grid) {
-            if (Unk429D50(s, &hit->origin, &hit->dir, &hit->pos, &hit->normal)) {
+            if (GridTrace(s, &hit->origin, &hit->dir, &hit->pos, &hit->normal)) {
                 hit->kind = 1;
                 hit->actor = (ACTOR *)s;
                 hit->dist = VecDist(&hit->pos, &hit->origin);
@@ -225,7 +225,7 @@ int ChunkRay(VEC3 *from, VEC3 *dir, VEC3 *hit, VEC3 *normal)
     for (i = 0; i < 8; i++) {
         s = &g_slots[i];
         if (s->grid) {
-            if (Unk429D50(s, from, dir, hit, normal))
+            if (GridTrace(s, from, dir, hit, normal))
                 return 1;
         }
     }

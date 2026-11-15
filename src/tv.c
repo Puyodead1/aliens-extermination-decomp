@@ -157,7 +157,7 @@ void TvHitTest(int unused, HIT *hit)
         if (tv->active) {
             d = VecDist(&hit->origin, &tv->center);
             if (d < hit->dist) {
-                if (Unk42AAA0(tv->verts, 4, hit, &hit->origin, &hit->dir)) {
+                if (StripShot(tv->verts, 4, hit, &hit->origin, &hit->dir)) {
                     hit->kind = 3;
                     hit->dist = d;
                     hit->actor = (ACTOR *)tv;
