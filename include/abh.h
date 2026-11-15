@@ -905,9 +905,9 @@ extern int g_missionTime;
 extern int g_volumeShow;
 extern int g_unkA0A594;
 extern unsigned int g_unk7163818;
-extern float g_unk7163808;
-extern float g_unk716380C;
-extern float g_unk7163810;
+extern float g_gameVolume;
+extern float g_attractVolume;
+extern float g_attractPercent;
 extern int g_unk71638C4;
 extern int g_unk71638C8;
 extern unsigned int g_unk71638F0;          /* culling view matrix */
@@ -1047,7 +1047,6 @@ float VecLength(float *v);                      /* 0x44B750 */
 float VecDot(float *a, float *b);               /* 0x44B8D0 */
 float FastSin(float x);                         /* 0x44F340, polynomial */
 float FastCos(float x);                         /* 0x44F460, polynomial */
-void  Unk45D4C0(void);
 void *PoolAlloc(int pool, int size);            /* 0x496000 */
 int   PoolRelease(int pool, void *top);         /* 0x496100: free back to top */
 int   ZsysPowerup(void);                        /* 0x496AC0 */
@@ -1073,8 +1072,6 @@ void  MatrixFromEuler(float *m, VEC3 *ang);     /* 0x44DA10 */
 MODEL *ModelGet(int id);                       /* 0x4503D0 */
 void  Unk456B30(ACTOR *a);
 void  Unk456FF0(ACTOR *a);
-void  SoundPlay3D(int id, int channel, int flags, float volume, float pitch,
-                  VEC3 pos);                    /* 0x45DC30 */
 void  PopupAdd(PLAYER *p, unsigned int type, VEC3 *pos);
 void  HintShow(PLAYER *p, int hint);
 void  HintUpdate(PLAYER *p);
@@ -1090,7 +1087,6 @@ void  HudRadar(void);
 int   HudDraw(void);
 float Unk4306D0(int font, char c, float x, float y); /* draws a glyph, returns its advance */
 float Unk430D80(int font, char c);              /* glyph advance */
-void  Unk45E8B0(int a, int b);
 void  HudGameOver(void);
 void  HudFadeOut(void);
 void  HudStatsSkip(PLAYER *p);
@@ -1099,8 +1095,6 @@ void  Unk4319A0(unsigned int color);              /* full screen overlay */
 void  Unk424920(void);
 void  Unk426380(void);
 ACTOR *Unk439470(void);                         /* boss actor of the current stage */
-float Unk45EB60(void);                          /* listener gain */
-void  Unk45F2D0(int n);                          /* sound source debug */
 char *Unk426DD0(int player);                     /* credit prompt text */
 char *Unk426ED0(int player);                     /* credits text */
 int   Unk44AE00(float *v, float target, float step);   /* move v toward target, 1 when there */
@@ -1127,8 +1121,6 @@ void  Unk44A9D0(ACTOR *a);
 float Unk44B560(VEC3 *a, VEC3 *b);                              /* distance */
 void  Unk44BFE0(VEC3 *v, float *m, VEC3 *out);
 void  Unk44C4D0(VEC3 *v, float *m, VEC3 *out);
-void  Unk45D530(int n);
-void  Unk45DA10(int n);
 void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
 void  BossBarResetTrail(int bar, float health, float armor);
 void  BossBarHold(void);
@@ -1208,11 +1200,6 @@ void  Unk452E60(int n);
 void  Unk4533F0(int n);
 void  Unk458500(int n);
 void  Unk459450(int n);
-void  Unk45D860(int n);
-void  Unk45D8D0(int n, int m);
-void  Unk45D950(int id, int n);
-void  Unk45DAC0(int n);
-void  Unk45E950(int n, int flags);
 int   TextDrawMarkup(char *text, int n, float x, float y);
 void  TextMeasureMarkup(char *text, float *w, float *h);   /* text size */
 
@@ -1278,8 +1265,6 @@ void  Unk43CB10(char **data, int *count, int arg);
 /* Called from menu.c; names and return types provisional. */
 float TextWidth(int font, char *text);          /* 0x430C50 */
 void  TextDrawScaled(int font, char *text, float x, float y, float scale);  /* 0x430F90 */
-void  SetListenerGain(float gain);              /* 0x45E9B0 */
-void  SetMasterGain(float gain);                /* 0x45EC20 */
 
 /* ---- player.c (0x464230..0x464E3D) ----------------------------------- */
 int  PlayersStartContinue(void);
@@ -2044,10 +2029,35 @@ void  Unk443FB0(void);
 void  Unk444D40(void);
 void  Unk445F20(void);
 void  Unk446010(void);
-void  Unk45D720(void);
-void  Unk45D7C0(void);
-void  Unk45E1F0(void);
-void  Unk45EC90(void);
-float Unk45F3F0(void);                          /* loads the next startup sound */
+
+/* ---- audio.c (0x45D3C0..0x45F48F) ------------------------------------ */
+void  AudioCheck(void);                         /* 0x45D3C0 */
+int   SoundStopAll(void);                       /* 0x45D4C0 */
+void  SoundStop(int n);                         /* 0x45D530 */
+int   SoundNextChannel(void);                   /* 0x45D5D0 */
+void  SoundTogglePause(int n);                  /* 0x45D650 */
+void  SoundPauseAll(void);                      /* 0x45D720 */
+void  SoundResumeAll(void);                     /* 0x45D7C0 */
+void  SoundStart(int n);                        /* 0x45D860 */
+void  SoundSetLooping(int n, int loop);         /* 0x45D8D0 */
+void  SoundQueue(int id, int n);                /* 0x45D950 */
+int   SoundUnqueue(int n);                      /* 0x45DA10 */
+void  SoundFlush(int n);                        /* 0x45DAC0 */
+void  SoundSetPos(int n, float *pos);           /* 0x45DB80 */
+void  SoundPlay3D(int id, int channel, int flags, float volume, float pitch,
+                  VEC3 pos);                    /* 0x45DC30 */
+int   AudioPowerup(void);                       /* 0x45E1F0 */
+void  SoundPlayLooped(int id, int channel);     /* 0x45E8B0 */
+void  SoundSetFlags(int n, int flags);          /* 0x45E950 */
+void  SetListenerGain(float gain);              /* 0x45E9B0 */
+void  VolumeAdjust(float delta);                /* 0x45EA50 */
+float ListenerGetGain(void);                    /* 0x45EB60 */
+void  VolumeSet(float volume);                  /* 0x45EBC0 */
+void  SetMasterGain(float gain);                /* 0x45EC20: attract percent */
+void  AudioUpdate(void);                        /* 0x45EC90 */
+void  Unk45F240(void);                          /* 0x45F240: empty */
+void  SoundFlushAll(void);                      /* 0x45F270 */
+void  SoundDebugState(int n);                   /* 0x45F2D0 */
+float SoundLoadNext(void);                      /* 0x45F3F0: fraction loaded */
 
 #endif /* ABH_H */

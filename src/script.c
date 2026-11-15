@@ -188,7 +188,7 @@ void ScriptSpecial(int n)
 void MessageEnd(void)
 {
     g_msg = 0;
-    Unk45D530(9);
+    SoundStop(9);
 }
 
 // FUNCTION: ABH 0x46c1f0
@@ -397,28 +397,28 @@ int ScriptExec(SCRIPT_CMD *cmd)
     case 0x50004:
         if ((g_gameFlags == 0x200000 || g_unk7163904) && !g_unk7163814)
             break;
-        Unk45E950(cmd->a24 + 0xb, cmd->flags);
+        SoundSetFlags(cmd->a24 + 0xb, cmd->flags);
         if (cmd->flags & 4)
             SoundPlay3D(cmd->a20 + 0x3f, cmd->a24 + 0xb, 1, 1.0f, 1.0f, g_listenerPos);
         else if (cmd->flags & 8)
-            Unk45D950(cmd->a20 + 0x3f, cmd->a24 + 0xb);
+            SoundQueue(cmd->a20 + 0x3f, cmd->a24 + 0xb);
         else if (cmd->flags & 0x10) {
-            Unk45D8D0(cmd->a24 + 0xb, 0);
-            Unk45DA10(cmd->a24 + 0xb);
+            SoundSetLooping(cmd->a24 + 0xb, 0);
+            SoundUnqueue(cmd->a24 + 0xb);
         } else if (cmd->flags & 0x20)
-            Unk45D860(cmd->a24 + 0xb);
+            SoundStart(cmd->a24 + 0xb);
         else if (cmd->flags & 0x40)
-            Unk45D530(cmd->a24 + 0xb);
+            SoundStop(cmd->a24 + 0xb);
         else if (cmd->flags & 0x80)
-            Unk45DAC0(cmd->a24 + 0xb);
+            SoundFlush(cmd->a24 + 0xb);
         else
             SoundPlay3D(cmd->a20 + 0x3f, cmd->a24 + 0xb, 0, 1.0f, 1.0f, g_listenerPos);
         break;
     case 0x50002:
-        Unk45D530(cmd->a20);
+        SoundStop(cmd->a20);
         break;
     case 0x50003:
-        Unk45E950(cmd->a20 + 0xb, 1);
+        SoundSetFlags(cmd->a20 + 0xb, 1);
         break;
     case 0x10002:
         g_bossDead = 1;

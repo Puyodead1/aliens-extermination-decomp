@@ -304,7 +304,7 @@ int gs_init(int argc, char **argv)
 int GsShutdown(void)
 {
     SetGamma(0);
-    Unk45D4C0();
+    SoundStopAll();
     Unk4957E0();
     AviCloseAll();
     glutDestroyWindow(g_window);

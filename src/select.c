@@ -39,7 +39,7 @@ void SelectStart(void)
     SELECT *s;
     int i;
 
-    Unk45D4C0();
+    SoundStopAll();
     g_selectShown = 0;
     g_selectChosen = 0;
     SoundPlay3D(0x40, 0xb, 0, 1.0f, 1.0f, g_listenerPos);

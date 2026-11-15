@@ -121,7 +121,7 @@ void VolumeBarDraw(void)
         y0 = 525;
         x1 = x0 + 400;
         y1 = y0 + 20;
-        vol = g_unk7163808;
+        vol = g_gameVolume;
         DrawBorderRect((float)x0, (float)y0, (float)x1, (float)y1, 0xFF00, 0xFF000000, 1.0f);
         w = x1 - x0;
         w = w * vol;

@@ -583,7 +583,7 @@ void MenuOpen(MENU *m)
     MENUITEM *it;
     SETTING *s;
 
-    Unk45D4C0();
+    SoundStopAll();
     g_menu = m;
     g_menu->frames = 0;
     g_menu->count = 0;
@@ -761,7 +761,7 @@ void MenuVolume(int op, MENUITEM *item)
             break;
         case MENU_SELECT:
             item->editing = 1;
-            Unk45D4C0();
+            SoundStopAll();
             gain = s->value / 100.0f;
             SoundPlay3D(0x40, 0xB, 1, 1.0f, 1.0f, g_listenerPos);
             if (item->index == 0)
@@ -782,7 +782,7 @@ void MenuVolume(int op, MENUITEM *item)
                 s->value = s->min;
             gain = s->value / 100.0f;
             if (item->index == 0) {
-                g_unk7163808 = gain;
+                g_gameVolume = gain;
                 SetListenerGain(gain);
             } else {
                 SetMasterGain(gain);
@@ -794,7 +794,7 @@ void MenuVolume(int op, MENUITEM *item)
                 s->value = s->max;
             gain = s->value / 100.0f;
             if (item->index == 0) {
-                g_unk7163808 = gain;
+                g_gameVolume = gain;
                 SetListenerGain(gain);
             } else {
                 SetMasterGain(gain);
@@ -802,12 +802,12 @@ void MenuVolume(int op, MENUITEM *item)
             break;
         case MENU_BACK:
             item->editing = 0;
-            Unk45D4C0();
+            SoundStopAll();
             MenuLast();
             break;
         case MENU_SELECT:
             item->editing = 0;
-            Unk45D4C0();
+            SoundStopAll();
             break;
         case MENU_DRAW:
             item->highlight = 0;
@@ -928,11 +928,11 @@ void MenuSound(int op, MENUITEM *item)
             MenuNext();
             break;
         case MENU_BACK:
-            Unk45D4C0();
+            SoundStopAll();
             MenuLast();
             break;
         case MENU_SELECT:
-            Unk45D4C0();
+            SoundStopAll();
             id = (int)item->arg;
             SoundPlay3D(id, 0xB, 1, 1.0f, 1.0f, g_listenerPos);
             break;
@@ -1151,7 +1151,7 @@ void MenuEnter(void)
     for (i = 0; i < g_numPlayers; i++)
         PlayerSetIdle(&g_players[i]);
     Unk424920();
-    Unk45D4C0();
+    SoundStopAll();
     g_menuMsgTime = 0;
     SettingSet(SET_TOTAL_GAMES, SettingSum(SET_PLAYER_1_FINISHES, SET_PLAYER_4_FINISHES));
     games = SettingGet(SET_TOTAL_GAMES) - SettingGet(SET_GAME_COMPLETED);

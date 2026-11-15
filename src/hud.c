@@ -554,17 +554,17 @@ int HudDraw(void)
     if (g_gameFlags & 0x34C02)
         return 0;
     if (g_debugFlags & 0x40000000) {
-        sprintf(g_tmpStr, "GAME VOLUME %.02f", g_unk7163808);
+        sprintf(g_tmpStr, "GAME VOLUME %.02f", g_gameVolume);
         TextDrawOffset(0x100, g_tmpStr, 100.0f, 300.0f, 0, 1.0f);
-        sprintf(g_tmpStr, "ATTRACT VOLUME %.02f", g_unk716380C);
+        sprintf(g_tmpStr, "ATTRACT VOLUME %.02f", g_attractVolume);
         TextDrawOffset(0x100, g_tmpStr, 100.0f, 320.0f, 0, 1.0f);
-        sprintf(g_tmpStr, "ATTRACT PERCENT %.02f%%", g_unk7163810);
+        sprintf(g_tmpStr, "ATTRACT PERCENT %.02f%%", g_attractPercent);
         TextDrawOffset(0x100, g_tmpStr, 100.0f, 340.0f, 0, 1.0f);
-        sprintf(g_tmpStr, "LISTENER VOLUME %.02f", Unk45EB60());
+        sprintf(g_tmpStr, "LISTENER VOLUME %.02f", ListenerGetGain());
         TextDrawOffset(0x100, g_tmpStr, 100.0f, 360.0f, 0, 1.0f);
         sprintf(g_tmpStr, "CAN PLAY ATTRACT %d", g_unk7163814);
         TextDrawOffset(0x100, g_tmpStr, 100.0f, 380.0f, 0, 1.0f);
-        Unk45F2D0(9);
+        SoundDebugState(9);
     }
     for (i = 0; i < g_numPlayers; i++) {
         p = &g_players[i];
@@ -705,7 +705,7 @@ int TextDrawMarkup(char *text, int n, float x0, float y0)
         case 'e':
             if (count > 1)
                 break;
-            Unk45D530(9);
+            SoundStop(9);
             g_unkA0A594 = 0;
             break;
         case 'f':
@@ -736,7 +736,7 @@ int TextDrawMarkup(char *text, int n, float x0, float y0)
             if (count > 1)
                 break;
             if (!g_unkA0A594) {
-                Unk45E8B0(0x14, 9);
+                SoundPlayLooped(0x14, 9);
                 g_unkA0A594 = 1;
             }
             break;

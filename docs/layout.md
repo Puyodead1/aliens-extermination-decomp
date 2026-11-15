@@ -33,6 +33,7 @@ The original object files are not known. Signals, from best to worst:
 |---|---|---|---|
 | win32.c | 0x4625B0..0x463670 | 0x68F95E4..0x68FAA30, g_pugBuf 0x68FDD80 | done |
 | game.c (provisional) | 0x423C30, 0x423DA0 | options 0x7163F48..0x7163F58 | part of a large object using 0x7162000..0x7165000 |
+| audio.c | 0x45D3C0..0x45F48F | .data 0x9E3060..0x9E7F70 (230 wave records of 0x58 bytes: file name, gain, then the loader's format/data/size/frequency); bss 0x6910680 (AUDIO: device, context, listener, 230 buffers, 24 sources, fade flags and targets, channel counter, load progress); game block 0x7163808..0x7163810 (game volume, attract volume and percent) | done; OpenAL: error report, stop/pause/resume/flush channels, buffer queueing, 3D playback (relative at the listener, fade-in to the wave's gain), wave loading through alutLoadWAVFile, powerup, volume, per-frame listener and fades, and trimming the music queue once a loop's intro has played. 0x6910C90 (g_listenerPos) is used here and still provisionally in game.c |
 | dongle.c | 0x45F490..0x45F7D0 | 0xA05750..0xA05878 | done; compiled **without /Gr** |
 | gs.c | 0x45F800..0x46087D | 0x690F098..0x690FE80 | done; DebugPrintf, data files, gamma, GL/GLUT setup, `gs_init` |
 | hid.c | 0x4608C0..0x462521 | bss 0x690DD80..0x690F098, .data 0x9E8F40..0x9E9008 | done; USB HID guns/I-O board, trigger-key thread, keyboard mapping, Scroll Lock service sequence |

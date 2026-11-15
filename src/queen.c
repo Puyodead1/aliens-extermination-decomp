@@ -442,8 +442,8 @@ int QueenHurt(ACTOR *a, float dmg, float armorDmg)
         a->state = 2;
         AiSetState(&body->ai, 0xE01);
         Unk4064E0(a, 0, 210.0f, QueenDie);
-        Unk45D530(0xF);
-        Unk45DA10(0xF);
+        SoundStop(0xF);
+        SoundUnqueue(0xF);
         SoundPlay3D(0x5F, 0xB, 0, 1.0f, 1.0f, g_listenerPos);
         g_qHurt = 1;
         a->health = 0;

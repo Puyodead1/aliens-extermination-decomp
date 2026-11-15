@@ -59,7 +59,7 @@ int ZsysLoadUpdate(int n)
     SetOrtho();
     DrawRect(0.0f, 0.0f, 800.0f, 600.0f, 0xFF000000);
     if (!g_unk716393C)
-        g_unk7163940 = Unk45F3F0();
+        g_unk7163940 = SoundLoadNext();
     else if (!g_unk7163934)
         ZgLoadTextures();
     else if (g_unk7163920)
@@ -274,7 +274,7 @@ int ZsysPowerup(void)
     StartLog("player_powerup");
     Unk42D0A0();
     StartLog("debug_powerup");
-    Unk45E1F0();
+    AudioPowerup();
     StartLog("audio_powerup");
     AviPowerup();
     StartLog("zgavi_powerup");
@@ -347,15 +347,15 @@ void __cdecl Display(void)
         img = &g_dongleImages[0];
         if (!g_unk7163828) {
             g_unk7163828 = 1;
-            Unk45D720();
+            SoundPauseAll();
         }
         DrawImage(DONGLE_TEX, 0.0f, 0.0f, img->u0, img->v0, 800.0f, 600.0f, img->u1, img->v1);
     } else {
         if (g_unk7163828) {
             g_unk7163828 = 0;
-            Unk45D7C0();
+            SoundResumeAll();
         }
-        Unk45EC90();
+        AudioUpdate();
         g_unk7162420 = 1;
         g_unk71633BC = 0;
         g_unk71637CC = 0;

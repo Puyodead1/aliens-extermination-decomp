@@ -87,13 +87,13 @@ float g_unk71636BC[16];
 int g_volumeShow;
 
 // GLOBAL: ABH 0x7163808
-float g_unk7163808;
+float g_gameVolume;
 
 // GLOBAL: ABH 0x716380c
-float g_unk716380C;
+float g_attractVolume;
 
 // GLOBAL: ABH 0x7163810
-float g_unk7163810;
+float g_attractPercent;
 
 /* Threat pedal hint: shown while >= 0, frames shown. */
 // GLOBAL: ABH 0x71638c4

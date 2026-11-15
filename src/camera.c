@@ -254,7 +254,7 @@ void CamSeek(float frame)
     ScriptReset();
     ScriptRun(0, frame);
     ScriptStop();
-    Unk45D4C0();
+    SoundStopAll();
     Unk439A20();
     SpawnRewind();
     SpawnUpdate(0, frame);
@@ -740,7 +740,7 @@ void BossCamSkip(int unused)
             break;
         }
         BossCamEnd();
-        Unk45D530(9);
+        SoundStop(9);
     }
 }
 
@@ -882,7 +882,7 @@ void CamUpdate(void)
             if (bc->actor->unk1C4 == 0) {
                 bc->state = 6;
                 AiSetState(ai, 0x104);
-                Unk45D530(9);
+                SoundStop(9);
             }
             break;
         case 6:
