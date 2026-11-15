@@ -1670,12 +1670,6 @@ void  Unk412FC0(ACTOR *a);
 int   Unk413330(ACTOR *a);
 int   Unk413410(ACTOR *a, PLAYER *p, char *hit);
 void  Unk413530(ACTOR *a);
-int   Unk4136B0(ACTOR *a);
-int   Unk413B40(ACTOR *a, PLAYER *p, HIT *hit);
-int   Unk413C20(ACTOR *a, VEC3 *p, float radius);
-int   Unk413FA0(ACTOR *a, PLAYER *p, char *hit);
-void  Unk414CA0(ACTOR *a);
-void  Unk415230(ACTOR *a);
 int   Unk42CA60(ACTOR *a, PLAYER *p, char *hit);
 int   Unk42CBA0(ACTOR *a, PLAYER *p, char *hit);
 void  MatFromEulerPos(float *m, VEC3 *ang, VEC3 *pos);
@@ -2114,7 +2108,6 @@ int   PropHitBreak(ACTOR *a, VEC3 *p, float radius);     /* 0x457310 */
 void  MatRotX(float ang, float *m);           /* rotation about x */
 void  MatGetRotation(float *out, float *m);
 int   Unk454EF0(ACTOR *a);
-int   Unk413960(ACTOR *a);
 int   Unk452810(ACTOR *a, PLAYER *p, char *hit);
 int   Unk452900(ACTOR *a);
 int   Unk4529A0(ACTOR *a);
@@ -3121,5 +3114,24 @@ int   JarheadTouch(ACTOR *a, PLAYER *p, char *hit);
 int   JarheadIdle(ACTOR *a);
 int   JarheadScript(ACTOR *a);
 int   JarheadUpdate(ACTOR *a);
+
+/* huggy.c */
+extern QANIM g_huggyAnims[26];
+QANIM *HuggyAnimFind(int id);
+int   HuggyInit(ACTOR *a);
+int   HuggyCrawl(ACTOR *a);
+int   HuggyHatch(ACTOR *a);
+int   HuggyJumpOut(ACTOR *a);
+int   HuggyDeathDone(ACTOR *a);
+int   HuggyNop(ACTOR *a);
+int   HuggyShot(ACTOR *a, PLAYER *p, HIT *hit);
+int   HuggyHitTest(ACTOR *a, VEC3 *p, float radius);
+int   HuggyTouch(ACTOR *a, PLAYER *p, HIT *hit);
+int   HuggyLeap(ACTOR *a);
+int   HuggyBite(ACTOR *a);
+int   HuggyLand(ACTOR *a);
+int   HuggyInTube(ACTOR *a);
+int   HuggyScript(ACTOR *a);
+int   HuggyUpdate(ACTOR *a);
 
 #endif /* ABH_H */

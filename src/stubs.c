@@ -439,44 +439,4 @@ void Unk413530(ACTOR *a)
 {
 }
 
-// STUB: ABH 0x4136b0
-int Unk4136B0(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x413960
-int Unk413960(ACTOR *a)
-{
-    return 0;
-}
-
-// STUB: ABH 0x413b40
-int Unk413B40(ACTOR *a, PLAYER *p, HIT *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x413c20
-int Unk413C20(ACTOR *a, VEC3 *p, float radius)
-{
-    return 0;
-}
-
-// STUB: ABH 0x413fa0
-int Unk413FA0(ACTOR *a, PLAYER *p, char *hit)
-{
-    return 0;
-}
-
-// STUB: ABH 0x414ca0
-void Unk414CA0(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x415230
-void Unk415230(ACTOR *a)
-{
-}
-
 

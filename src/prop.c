@@ -634,7 +634,7 @@ int Unk454EF0(ACTOR *a)
     a->state = 8;
     part = ActorChild(a, 0x10001);
     if (part) {
-        Unk413960(part);
+        HuggyJumpOut(part);
         part->parent = NULL;
     }
     part = ActorChild(a, 0x20189);

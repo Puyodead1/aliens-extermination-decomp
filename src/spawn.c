@@ -318,11 +318,11 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SkinAttachShadow(body, 0x33);
         break;
     case 0x10001:
-        a->onTouch = Unk413FA0;
-        a->onUpdate = Unk415230;
-        a->onInit = Unk4136B0;
-        a->onHitTest = Unk413C20;
-        a->onShot = Unk413B40;
+        a->onTouch = (int (*)(ACTOR *, PLAYER *, char *))HuggyTouch;
+        a->onUpdate = (void (*)(ACTOR *))HuggyUpdate;
+        a->onInit = HuggyInit;
+        a->onHitTest = HuggyHitTest;
+        a->onShot = HuggyShot;
         SkinAttachShadow(body, 0x12);
         break;
     case 0x10002:
@@ -813,7 +813,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         c->pos.x += ofs.x;
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
-        Unk414CA0(c);
+        HuggyInTube(c);
         c = SpawnChild(a, 0x20189, a->def);
         ofs.x = 0.0f;
         ofs.y = 2.466f;
