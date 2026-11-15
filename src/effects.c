@@ -257,12 +257,12 @@ void VisionDraw(void)
             pulse = 15 - pulse;
         pulse *= 0x11111111;
         pulse -= 0x77777778;
-        Unk430580(pulse);
+        TextColor(pulse);
         if (g_vision == VISION_INFRARED)
-            Unk430E80(0x103, "INFRARED MODE", 400.0f, 9.0f);
+            TextDraw(TEXT_CENTER | 3, "INFRARED MODE", 400.0f, 9.0f);
         else
-            Unk430E80(0x103, "ULTRAVIOLET MODE", 400.0f, 9.0f);
-        Unk430580(0xFFFFFFFF);
+            TextDraw(TEXT_CENTER | 3, "ULTRAVIOLET MODE", 400.0f, 9.0f);
+        TextColor(0xFFFFFFFF);
     }
 }
 

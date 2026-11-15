@@ -540,9 +540,9 @@ unsigned char g_ledOnes[2];
 // FUNCTION: ABH 0x481910
 void MenuText(int x, int y, unsigned int color, char *text, int font)
 {
-    Unk430580(color | 0xFF000000);
-    Unk430E80(font | 3, text, (float)x, (float)y);
-    Unk430580(0xFFFFFFFF);
+    TextColor(color | 0xFF000000);
+    TextDraw(font | 3, text, (float)x, (float)y);
+    TextColor(0xFFFFFFFF);
 }
 
 // FUNCTION: ABH 0x481990
@@ -1012,7 +1012,7 @@ void InfoLine(float *x, float *y, float *w)
     width = TextWidth(0, g_tmpStr);
     if (width > *w)
         *w = width;
-    Unk430E80(0, g_tmpStr, *x, *y);
+    TextDraw(0, g_tmpStr, *x, *y);
     *y += 25.0f;
 }
 
@@ -1039,10 +1039,10 @@ void SystemInfo(void)
     x = x0;
     y = y0;
     w = 0;
-    Unk430580(0xFFFFFFFF);
+    TextColor(0xFFFFFFFF);
     sprintf(g_tmpStr, "SYSTEM INFO");
     InfoLine(&x, &y, &w);
-    Unk430580(0xFF888888);
+    TextColor(0xFF888888);
     sprintf(g_tmpStr, "GAME:%s", GetOemRev1());
     InfoLine(&x, &y, &w);
     sprintf(g_tmpStr, "%s", g_version);
@@ -1066,7 +1066,7 @@ void SystemInfo(void)
     InfoLine(&x, &y, &w);
     sprintf(g_tmpStr, "Hard Disk ID:%08X", g_diskSerial);
     InfoLine(&x, &y, &w);
-    Unk430580(0xFFFFFFFF);
+    TextColor(0xFFFFFFFF);
     DrawBorder(x0 - 10.0f, y0 - 10.0f, x0 + 10.0f + w, y + 10.0f, 0xFFFF0000, 1.0f);
 }
 
@@ -1314,7 +1314,7 @@ int GunCalDraw(int n)
         cal = g_gunCal[0];
     else
         cal = g_gunCal[1];
-    Unk430E80(0x100, "GUN CALIBRATION", 400.0f, 100.0f);
+    TextDraw(TEXT_CENTER, "GUN CALIBRATION", 400.0f, 100.0f);
     for (i = 0; i < 4; i++) {
         c = &cal[i];
         if (i == g_calStep) {
@@ -1326,23 +1326,23 @@ int GunCalDraw(int n)
                       c->x + c->arrow[2], c->y + c->arrow[3], color);
         }
         if (i > g_calStep)
-            Unk430580(0xFF888888);
+            TextColor(0xFF888888);
         else if (i < g_calStep)
-            Unk430580(0xFF00FF00);
+            TextColor(0xFF00FF00);
         else if (g_blinkFlags & 8)
-            Unk430580(0xFFFFFFFF);
+            TextColor(0xFFFFFFFF);
         else
-            Unk430580(0xFF00FFFF);
+            TextColor(0xFF00FFFF);
         sprintf(g_tmpStr, "%s", c->name);
-        Unk430E80(0, g_tmpStr, 100.0f, (float)(i * 20 + 140));
+        TextDraw(0, g_tmpStr, 100.0f, (float)(i * 20 + 140));
         if (i < g_calStep)
             sprintf(g_tmpStr, "%.02f", c->value);
         else if (i == g_calStep)
             sprintf(g_tmpStr, "%d", *c->raw);
         if (i <= g_calStep)
-            Unk430E80(0, g_tmpStr, 380.0f, (float)(i * 20 + 140));
+            TextDraw(0, g_tmpStr, 380.0f, (float)(i * 20 + 140));
     }
-    Unk430580(0xFFFFFFFF);
+    TextColor(0xFFFFFFFF);
     return 0;
 }
 
@@ -1367,41 +1367,41 @@ void GunTestDraw(float x, float y, int gun)
     DrawTri(x, y, x - 20.0f, y - 6.0f, x - 20.0f, y + 6.0f, color);
     DrawTri(x, y, x + 20.0f, y + 6.0f, x + 20.0f, y - 6.0f, color);
     if (gun == 0) {
-        Unk430580(0xFF00FF00);
+        TextColor(0xFF00FF00);
         sprintf(g_tmpStr, "LEFT GUN");
     } else {
-        Unk430580(0xFFFF0000);
+        TextColor(0xFFFF0000);
         sprintf(g_tmpStr, "RIGHT GUN");
     }
-    Unk430E80(0x100, g_tmpStr, x, y + 24.0f);
-    Unk430580(0xFFFFFFFF);
+    TextDraw(TEXT_CENTER, g_tmpStr, x, y + 24.0f);
+    TextColor(0xFFFFFFFF);
     if (gun == 0) {
         x = 30.0f;
         y = 440.0f;
         step = 20.0f;
         sprintf(g_tmpStr, "X: %d", g_input[gun].joyRawX);
-        Unk430E80(0, g_tmpStr, x, y);
+        TextDraw(0, g_tmpStr, x, y);
         y += step;
         sprintf(g_tmpStr, "Y: %d", g_input[gun].joyRawY);
-        Unk430E80(0, g_tmpStr, x, y);
+        TextDraw(0, g_tmpStr, x, y);
         y += step;
         if (g_input[gun].held[0] & 0x10)
-            Unk430580(0xFF00FF00);
+            TextColor(0xFF00FF00);
         else
-            Unk430580(0xFF888888);
-        Unk430E80(0, "TRIGGER", x, y);
+            TextColor(0xFF888888);
+        TextDraw(0, "TRIGGER", x, y);
         y += step;
         if (g_input[gun].held[0] & 0x20)
-            Unk430580(0xFF00FF00);
+            TextColor(0xFF00FF00);
         else
-            Unk430580(0xFF888888);
-        Unk430E80(0, "GRENADES", x, y);
+            TextColor(0xFF888888);
+        TextDraw(0, "GRENADES", x, y);
         y += step;
         if (g_input[gun].held[0] & 0x40)
-            Unk430580(0xFF00FF00);
+            TextColor(0xFF00FF00);
         else
-            Unk430580(0xFF888888);
-        Unk430E80(0, "FLAMETHROWER", x, y);
+            TextColor(0xFF888888);
+        TextDraw(0, "FLAMETHROWER", x, y);
         y += step;
         sprintf(g_tmpStr, "LED:%1X%1X", g_ledTens[0], g_ledOnes[0]);
         p = g_tmpStr;
@@ -1410,36 +1410,36 @@ void GunTestDraw(float x, float y, int gun)
                 *p = 'X';
             p++;
         }
-        Unk430580(0xFF888888);
-        Unk430E80(0, g_tmpStr, x, y);
+        TextColor(0xFF888888);
+        TextDraw(0, g_tmpStr, x, y);
         y += step;
     } else {
         x = 770.0f;
         y = 440.0f;
         step = 20.0f;
         sprintf(g_tmpStr, "X: %d", g_input[gun].joyRawX);
-        Unk430E80(0x200, g_tmpStr, x, y);
+        TextDraw(TEXT_RIGHT, g_tmpStr, x, y);
         y += step;
         sprintf(g_tmpStr, "Y: %d", g_input[gun].joyRawY);
-        Unk430E80(0x200, g_tmpStr, x, y);
+        TextDraw(TEXT_RIGHT, g_tmpStr, x, y);
         y += step;
         if (g_input[gun].held[0] & 0x10)
-            Unk430580(0xFF00FF00);
+            TextColor(0xFF00FF00);
         else
-            Unk430580(0xFF888888);
-        Unk430E80(0x200, "TRIGGER", x, y);
+            TextColor(0xFF888888);
+        TextDraw(TEXT_RIGHT, "TRIGGER", x, y);
         y += step;
         if (g_input[gun].held[0] & 0x20)
-            Unk430580(0xFF00FF00);
+            TextColor(0xFF00FF00);
         else
-            Unk430580(0xFF888888);
-        Unk430E80(0x200, "GRENADES", x, y);
+            TextColor(0xFF888888);
+        TextDraw(TEXT_RIGHT, "GRENADES", x, y);
         y += step;
         if (g_input[gun].held[0] & 0x40)
-            Unk430580(0xFF00FF00);
+            TextColor(0xFF00FF00);
         else
-            Unk430580(0xFF888888);
-        Unk430E80(0x200, "FLAMETHROWER", x, y);
+            TextColor(0xFF888888);
+        TextDraw(TEXT_RIGHT, "FLAMETHROWER", x, y);
         y += step;
         sprintf(g_tmpStr, "LED:%1X%1X", g_ledTens[1], g_ledOnes[1]);
         p = g_tmpStr;
@@ -1448,11 +1448,11 @@ void GunTestDraw(float x, float y, int gun)
                 *p = 'X';
             p++;
         }
-        Unk430580(0xFF888888);
-        Unk430E80(0x200, g_tmpStr, x, y);
+        TextColor(0xFF888888);
+        TextDraw(TEXT_RIGHT, g_tmpStr, x, y);
         y += step;
     }
-    Unk430580(0xFFFFFFFF);
+    TextColor(0xFFFFFFFF);
 }
 
 /* Frame function of the gun test: cross-hairs, kicker, gun LEDs, the
@@ -1494,33 +1494,33 @@ int GunTestUpdate(int n)
     }
     ty = 400.0f;
     step = 20.0f;
-    Unk430E80(0x100, "PRESS LEFT START TO CALIBRATE LEFT GUN", 400.0f, ty);
+    TextDraw(TEXT_CENTER, "PRESS LEFT START TO CALIBRATE LEFT GUN", 400.0f, ty);
     ty += step;
-    Unk430E80(0x100, "PRESS RIGHT START TO CALIBRATE RIGHT GUN", 400.0f, ty);
+    TextDraw(TEXT_CENTER, "PRESS RIGHT START TO CALIBRATE RIGHT GUN", 400.0f, ty);
     ty += step;
-    Unk430E80(0x100, "PULL TRIGGER TO TEST KICKER", 400.0f, ty);
+    TextDraw(TEXT_CENTER, "PULL TRIGGER TO TEST KICKER", 400.0f, ty);
     ty += step;
-    Unk430E80(0x100, "PRESS GRENADES TO CYCLE ONES LEDS", 400.0f, ty);
+    TextDraw(TEXT_CENTER, "PRESS GRENADES TO CYCLE ONES LEDS", 400.0f, ty);
     ty += step;
-    Unk430E80(0x100, "PRESS FLAMETHROWER TO CYCLE TENS LEDS", 400.0f, ty);
+    TextDraw(TEXT_CENTER, "PRESS FLAMETHROWER TO CYCLE TENS LEDS", 400.0f, ty);
     ty = (ty += step) + step;
     SetDigitsRaw(0, g_ledTens[0], g_ledOnes[0]);
     SetDigitsRaw(1, g_ledTens[1], g_ledOnes[1]);
     if (SettingGet(SET_GUN_INPUT_CONTROL)) {
-        Unk430E80(0x100, "GUN INPUT IS FLIPPED. PRESS VOL UP FOR NORMAL", 400.0f, ty);
+        TextDraw(TEXT_CENTER, "GUN INPUT IS FLIPPED. PRESS VOL UP FOR NORMAL", 400.0f, ty);
         ty += step;
     } else {
-        Unk430E80(0x100, "GUN INPUT IS NORMAL. PRESS VOL UP FOR FLIPPED", 400.0f, ty);
+        TextDraw(TEXT_CENTER, "GUN INPUT IS NORMAL. PRESS VOL UP FOR FLIPPED", 400.0f, ty);
         ty += step;
     }
     if (SettingGet(SET_GUN_OUTPUT_CONTROL)) {
-        Unk430E80(0x100, "GUN OUTPUT IS FLIPPED. PRESS VOL DN FOR NORMAL", 400.0f, ty);
+        TextDraw(TEXT_CENTER, "GUN OUTPUT IS FLIPPED. PRESS VOL DN FOR NORMAL", 400.0f, ty);
         ty += step;
     } else {
-        Unk430E80(0x100, "GUN OUTPUT IS NORMAL. PRESS VOL DN FOR FLIPPED", 400.0f, ty);
+        TextDraw(TEXT_CENTER, "GUN OUTPUT IS NORMAL. PRESS VOL DN FOR FLIPPED", 400.0f, ty);
         ty += step;
     }
-    Unk430E80(0x100, "PRESS SELECT TO EXIT", 400.0f, 580.0f);
+    TextDraw(TEXT_CENTER, "PRESS SELECT TO EXIT", 400.0f, 580.0f);
     if (g_input[0].pressed[0] & 0x400000)
         SettingSet(SET_GUN_INPUT_CONTROL, 1 - SettingGet(SET_GUN_INPUT_CONTROL));
     if (g_input[0].pressed[0] & 0x800000) {
@@ -1789,7 +1789,7 @@ void HistogramDraw(void)
         hi = 1.0f;
     range = hi - lo;
     rowH = height / count;
-    Unk430E80(0x103, g_histTitle, 400.0f, 50.0f);
+    TextDraw(TEXT_CENTER | 3, g_histTitle, 400.0f, 50.0f);
     for (i = 0; i < count; i++) {
         s = &g_settings[g_histFirst + i];
         if (i & 1)
@@ -1797,14 +1797,14 @@ void HistogramDraw(void)
         else
             color = 0xFFFFAA88;
         f = s->value / hi;
-        Unk430580(color);
+        TextColor(color);
         DrawRect(left, i * rowH + top, width * f + left, (i + 1) * rowH + top, color);
         sprintf(g_tmpStr, "%s", s->name);
-        Unk430E80(0, g_tmpStr, left, i * rowH + top);
+        TextDraw(0, g_tmpStr, left, i * rowH + top);
         sprintf(g_tmpStr, "%d", s->value);
-        Unk430E80(0, g_tmpStr, left + 150.0f, i * rowH + top);
+        TextDraw(0, g_tmpStr, left + 150.0f, i * rowH + top);
     }
-    Unk430580(0xFFFFFFFF);
+    TextColor(0xFFFFFFFF);
     MenuText(400, 560, 0xAAAAAA, "PRESS SELECT TO EXIT", 0x100);
 }
 

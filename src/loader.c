@@ -1121,19 +1121,19 @@ int LoaderDrawXray(ACTOR *a)
             DrawBorderRect(x, y, x + w, y + h, 0xFF00, 0xB0000000, 1.0f);
             x += 5.0f;
             y += 5.0f;
-            Unk430E80(3, "RENEGADE LOADER", x, y);
+            TextDraw(3, "RENEGADE LOADER", x, y);
             y += line;
-            Unk430E80(3, "SYNTHETIC DRIVER", x, y);
+            TextDraw(3, "SYNTHETIC DRIVER", x, y);
             y += line;
-            Unk430E80(3, "ANALYSIS COMPLETE", x, y);
+            TextDraw(3, "ANALYSIS COMPLETE", x, y);
             y += line;
             if (g_blinkFlags & 8)
-                Unk430580(0xFF0000FF);
+                TextColor(0xFF0000FF);
             else
-                Unk430580(0xFF000088);
-            Unk430E80(3, "WEAK POINT", x, y);
+                TextColor(0xFF000088);
+            TextDraw(3, "WEAK POINT", x, y);
         }
-        Unk430580(0xFFFFFFFF);
+        TextColor(0xFFFFFFFF);
         SetPerspective();
     }
     return 0;

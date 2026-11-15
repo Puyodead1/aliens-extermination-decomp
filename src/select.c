@@ -287,10 +287,10 @@ void SelectDraw(void)
         if (secs <= 5) {
             if (!(t % 60))
                 SoundPlay3D(8, -1, 0, 1.0f, 1.0f, g_listenerPos);
-            Unk430580(0xff0000ff);
+            TextColor(0xff0000ff);
         }
-        Unk430E80(0x108, g_tmpStr, 716.0f, 530.0f);
-        Unk430580(0xffffffff);
+        TextDraw(TEXT_CENTER | 8, g_tmpStr, 716.0f, 530.0f);
+        TextColor(0xffffffff);
     }
 }
 

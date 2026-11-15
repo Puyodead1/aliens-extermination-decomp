@@ -85,37 +85,37 @@ int ZsysLoadDraw(int n)
     x = 50.0f;
     y = 50.0f;
     step = 40.0f;
-    Unk430E80(8, "ALIENS: EXTERMINATION", x, y);
+    TextDraw(8, "ALIENS: EXTERMINATION", x, y);
     y = y + step;
     if (g_unk7163F7C == 0)
         sprintf(g_tmpStr, "%s US", g_version);
     else if (g_unk7163F7C == 1)
         sprintf(g_tmpStr, "%s JP", g_version);
-    Unk430E80(3, g_tmpStr, x, y);
+    TextDraw(3, g_tmpStr, x, y);
     y = y + step;
-    Unk430E80(3, "\"2006 GLOBALVR / PLAYMECHANIX", x, y);
+    TextDraw(3, "\"2006 GLOBALVR / PLAYMECHANIX", x, y);
     y = y + step;
 
     io = IoCount();
     if (io == 1) {
         sprintf(g_tmpStr, "I/O... GVRIO CARD FOUND");
-        Unk430E80(3, g_tmpStr, x, y);
+        TextDraw(3, g_tmpStr, x, y);
         y = y + step;
     } else {
-        Unk430580(0xFF0000FF);
+        TextColor(0xFF0000FF);
         sprintf(g_tmpStr, "I/O ERROR... NO GVRIO CARD FOUND");
-        Unk430E80(3, g_tmpStr, x, y);
+        TextDraw(3, g_tmpStr, x, y);
         y = y + step;
-        Unk430580(0xFFFFFFFF);
+        TextColor(0xFFFFFFFF);
     }
 
     guns = GunCount();
     if (guns == 2) {
         sprintf(g_tmpStr, "I/O... 2 ALIENS GUNS FOUND");
-        Unk430E80(3, g_tmpStr, x, y);
+        TextDraw(3, g_tmpStr, x, y);
         y = y + step;
     } else {
-        Unk430580(0xFF0000FF);
+        TextColor(0xFF0000FF);
         switch (guns) {
         case 0:
             sprintf(g_tmpStr, "I/O ERROR... NO ALIENS GUNS FOUND");
@@ -127,37 +127,37 @@ int ZsysLoadDraw(int n)
             sprintf(g_tmpStr, "I/O ERROR... %d ALIENS GUNS FOUND", guns);
             break;
         }
-        Unk430E80(3, g_tmpStr, x, y);
+        TextDraw(3, g_tmpStr, x, y);
         y = y + step;
-        Unk430580(0xFFFFFFFF);
+        TextColor(0xFFFFFFFF);
     }
 
-    Unk430580(0xFF0000FF);
+    TextColor(0xFF0000FF);
     if (g_settingsReset) {
-        Unk430E80(3, "ADJUSTMENT FILE ERROR: RESTORING DEFAULTS", x, y);
+        TextDraw(3, "ADJUSTMENT FILE ERROR: RESTORING DEFAULTS", x, y);
         y = y + step;
     }
     if (g_unk7162438) {
-        Unk430E80(3, "HIGH SCORE FILE ERROR: RESTORING DEFAULTS", x, y);
+        TextDraw(3, "HIGH SCORE FILE ERROR: RESTORING DEFAULTS", x, y);
         y = y + step;
     }
-    Unk430580(0xFFFFFFFF);
+    TextColor(0xFFFFFFFF);
 
     sprintf(g_tmpStr, "LOADING AUDIO SYSTEMS...  %.f %%", g_unk7163940 * 100.0f);
-    Unk430E80(3, g_tmpStr, x, y);
+    TextDraw(3, g_tmpStr, x, y);
     y = y + step;
     if (g_unk7163940 >= 1.0f) {
         if (!g_unk7163934) {
             sprintf(g_tmpStr, "LOADING PERMANENT MEMORY...");
-            Unk430E80(3, g_tmpStr, x, y);
+            TextDraw(3, g_tmpStr, x, y);
             y = y + step;
         } else {
             sprintf(g_tmpStr, "LOADING PERMANENT MEMORY...COMPLETE");
-            Unk430E80(3, g_tmpStr, x, y);
+            TextDraw(3, g_tmpStr, x, y);
             y = y + step;
             pct = (int)(Unk423110() * 100.0f);
             sprintf(g_tmpStr, "LOADING GRAPHICS SYSTEMS...  %d %%", pct);
-            Unk430E80(3, g_tmpStr, x, y);
+            TextDraw(3, g_tmpStr, x, y);
             y = y + step;
         }
     }
@@ -262,7 +262,7 @@ int ZsysPowerup(void)
     StartLog("zg_powerup");
     TexInit();
     StartLog("tex_powerup");
-    Unk4304D0();
+    FontInit();
     StartLog("font_powerup");
     CamRestart();
     StartLog("zcam_powerup");
@@ -480,44 +480,44 @@ void __cdecl Display(void)
         if (g_debugFlags & 0x40)
             Unk42CF80();
         if (g_debugFlags & 0x800000) {
-            Unk430E80(0, PugGetStatus(), 130.0f, 10.0f);
+            TextDraw(0, PugGetStatus(), 130.0f, 10.0f);
             sprintf(g_tmpStr, "%d %d %d", PoolUsed(0), PoolUsed(1), PoolUsed(2));
-            Unk430E80(0, g_tmpStr, 500.0f, 10.0f);
+            TextDraw(0, g_tmpStr, 500.0f, 10.0f);
             sprintf(g_tmpStr, "%d %d %dMb", TexMemUsed(), ZgListBytes(),
                     (TexMemUsed() + ZgListBytes()) / 0x100000);
-            Unk430E80(0, g_tmpStr, 500.0f, 30.0f);
+            TextDraw(0, g_tmpStr, 500.0f, 30.0f);
             sprintf(g_tmpStr, "%d", TimerMicroseconds() - start);
-            Unk430E80(0, g_tmpStr, 350.0f, 10.0f);
+            TextDraw(0, g_tmpStr, 350.0f, 10.0f);
             elapsed = TimerMicroseconds() - lastFrame;
             if (elapsed != 0)
                 fps = 1000000 / elapsed;
             sprintf(g_tmpStr, "%d", fps);
             if (fps < 50)
-                Unk430580(0xFF0000FF);
+                TextColor(0xFF0000FF);
             if (fps < 10)
-                Unk430580(0xFF00FFFF);
-            Unk430E80(0, g_tmpStr, 450.0f, 10.0f);
+                TextColor(0xFF00FFFF);
+            TextDraw(0, g_tmpStr, 450.0f, 10.0f);
             lastFrame = TimerMicroseconds();
-            Unk430580(0xFFFFFFFF);
+            TextColor(0xFFFFFFFF);
         }
         if (g_debugFlags & 0x400000)
             Unk42F710();
         if (g_unk7163570 > 0) {
             g_unk7163570--;
             if (g_unk7163570 & 0x10)
-                Unk430580(0xFF0000FF);
+                TextColor(0xFF0000FF);
             else
-                Unk430580(0xFF00FFFF);
-            Unk430E80(0x100, g_unk7163470, 400.0f, 300.0f);
-            Unk430580(0xFFFFFFFF);
+                TextColor(0xFF00FFFF);
+            TextDraw(TEXT_CENTER, g_unk7163470, 400.0f, 300.0f);
+            TextColor(0xFFFFFFFF);
         }
         if (g_paused) {
             if (g_blinkFlags & 0x10)
-                Unk430580(0xFF0000FF);
+                TextColor(0xFF0000FF);
             else
-                Unk430580(0xFF00FFFF);
-            Unk430E80(0x100, "PAUSED", 400.0f, 330.0f);
-            Unk430580(0xFFFFFFFF);
+                TextColor(0xFF00FFFF);
+            TextDraw(TEXT_CENTER, "PAUSED", 400.0f, 330.0f);
+            TextColor(0xFFFFFFFF);
         }
         AudUpdate(g_unk7162420);
         if (g_mode.sound)

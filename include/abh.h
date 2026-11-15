@@ -1179,8 +1179,6 @@ void  HudCursor(PLAYER *p);
 void  HudAmmo(PLAYER *p);
 void  HudRadar(void);
 int   HudDraw(void);
-float Unk4306D0(int font, char c, float x, float y); /* draws a glyph, returns its advance */
-float Unk430D80(int font, char c);              /* glyph advance */
 void  HudGameOver(void);
 void  HudFadeOut(void);
 void  HudStatsSkip(PLAYER *p);
@@ -1203,8 +1201,6 @@ void  Unk406860(ACTOR *a, float frame, ACTOR_CB fn);
 void  Unk406990(ACTOR *a);
 void  Unk417AA0(ACTOR *a, float x, int n);
 int   Unk4181C0(ACTOR *a);
-void  Unk430580(unsigned int color);
-void  Unk430E80(int font, char *text, float x, float y);
 void  MatTransform(VEC3 *v, float *m, VEC3 *out);
 void  MatRotate(VEC3 *v, float *m, VEC3 *out);
 void  BossBarDraw(int bar, float health, float armor, int flags, int unused);
@@ -1314,8 +1310,6 @@ void  MatScale(float *m, float x, float y, float z);   /* scale */
 /* Called from pug.c PugHandle; names and return types provisional. */
 
 /* Called from menu.c; names and return types provisional. */
-float TextWidth(int font, char *text);          /* 0x430C50 */
-void  TextDrawScaled(int font, char *text, float x, float y, float scale);  /* 0x430F90 */
 
 /* ---- player.c (0x464230..0x464E3D) ----------------------------------- */
 int  PlayersStartContinue(void);
@@ -2026,7 +2020,6 @@ void  Unk42E1C0(struct CAMERA *cam, unsigned int color);
 void  Unk42E350(struct CAMERA *cam, unsigned int color);
 void  Unk42ED20(ACTOR *a);
 void  Unk42F710(void);
-void  Unk4304D0(void);
 
 /* ---- audio.c (0x45D3C0..0x45F48F) ------------------------------------ */
 void  AudioCheck(void);                         /* 0x45D3C0 */
@@ -2328,7 +2321,6 @@ void  HsDrawEntry(void);
 void  HiscoreReset(void);
 void  HiscoreLoad(void);
 void  HiscoreSave(void);
-void  Unk430920(int font, char c, float x, float y, float scale, unsigned int color);   /* stub */
 void  Unk424600(void);                  /* stub */
 
 
@@ -2648,5 +2640,21 @@ void  BloodAdd(VEC3 *pos, VEC3 *vel, float *rgb, float *range);
 void  BloodBurst(VEC3 *pos, VEC3 *vel, float speed, float *rgb, float *range);
 void  BloodTest(void);
 int   Unk42A4B0(VEC3 *pos, VEC3 *vel);    /* pos + vel crosses the near plane */
+
+
+/* text.c */
+#define TEXT_CENTER     0x100       /* in TextDraw's font: centre on x */
+#define TEXT_RIGHT      0x200       /* in TextDraw's font: end at x */
+void  FontLoad(int i);
+void  FontInit(void);
+void  TextColor(unsigned int color);
+void  TextPushColor(void);
+void  TextPopColor(void);
+float TextGlyph(int font, char c, float x, float y);   /* returns the advance */
+void  TextGlyphCentered(int font, char c, float x, float y, float scale, unsigned int color);
+float TextWidth(int font, char *text);
+float TextCharWidth(int font, char c);
+void  TextDraw(int font, char *text, float x, float y);
+void  TextDrawScaled(int font, char *text, float x, float y, float scale);
 
 #endif /* ABH_H */

@@ -105,14 +105,14 @@ void HsDrawPage(void)
     DrawImage(0x381, -img->ox, -img->oy, img->u0, img->v0,
               -img->ox + img->w, -img->oy + img->h, img->u1, img->v1);
     if (page == 4) {
-        Unk430E80(0x108, c->title, 400.0f, 100.0f);
+        TextDraw(TEXT_CENTER | 8, c->title, 400.0f, 100.0f);
         for (i = 0; i < 3; i++)
-            Unk430920(8, tab->name[i], (i - 1) * 180 + 400, 330.0f, 4.0f, g_unk7163818);
+            TextGlyphCentered(8, tab->name[i], (i - 1) * 180 + 400, 330.0f, 4.0f, g_unk7163818);
     } else {
         x = 40.0f;
         y = 40.0f;
         lineH = 40.0f;
-        Unk430E80(0x108, c->title, 400.0f, y);
+        TextDraw(TEXT_CENTER | 8, c->title, 400.0f, y);
         y += lineH * 1.5f;
         t = g_unk7162424;
         line = 0;
@@ -485,19 +485,19 @@ void HsDrawEntry(void)
     cx = bw * 0.5f + bx;
     cy = bh * 0.5f + by;
     secs = g_hsTimer / 60;
-    Unk430580(g_unk7163818);
+    TextColor(g_unk7163818);
     sprintf(g_tmpStr, "PLAYER %d", g_hsPlayer->id + 1);
-    Unk430E80(0x103, g_tmpStr, cx, by);
-    Unk430580(0xFFFFFFFF);
+    TextDraw(TEXT_CENTER | 3, g_tmpStr, cx, by);
+    TextColor(0xFFFFFFFF);
     if (g_hsCat <= 4) {
         sprintf(g_tmpStr, "%s PLACE RECORD FOR", g_hsPlaces[*g_hsRank]);
-        Unk430E80(0x103, g_tmpStr, cx, by + 40.0f);
+        TextDraw(TEXT_CENTER | 3, g_tmpStr, cx, by + 40.0f);
     } else {
-        Unk430E80(0x103, "YOU ARE THE", cx, by + 40.0f);
+        TextDraw(TEXT_CENTER | 3, "YOU ARE THE", cx, by + 40.0f);
     }
-    Unk430E80(0x103, g_hsCats[g_hsCat].title, cx, by + 75.0f);
+    TextDraw(TEXT_CENTER | 3, g_hsCats[g_hsCat].title, cx, by + 75.0f);
     if (!g_hsPlayer->nameDone)
-        Unk430E80(0x103, "ENTER YOUR INITIALS", cx, by + 110.0f);
+        TextDraw(TEXT_CENTER | 3, "ENTER YOUR INITIALS", cx, by + 110.0f);
     kx = 100.0f;
     ky = 200.0f;
     sel = HsLetterAt(g_hsPlayer->cursor.x, g_hsPlayer->cursor.y);
@@ -513,15 +513,15 @@ void HsDrawEntry(void)
             color = 0xFFFFFFFF;
         switch (ch) {
         case 1:
-            Unk430580(color);
-            Unk430E80(0x103, "DEL", kx, ky - 15.0f);
+            TextColor(color);
+            TextDraw(TEXT_CENTER | 3, "DEL", kx, ky - 15.0f);
             break;
         case 2:
-            Unk430580(color);
-            Unk430E80(0x103, "END", kx, ky - 15.0f);
+            TextColor(color);
+            TextDraw(TEXT_CENTER | 3, "END", kx, ky - 15.0f);
             break;
         default:
-            Unk430920(8, ch, kx, ky, 1.0f, color);
+            TextGlyphCentered(8, ch, kx, ky, 1.0f, color);
             break;
         }
         if ((kx += 100.0f) > 700.0f) {
@@ -541,14 +541,14 @@ void HsDrawEntry(void)
             color = g_unk7163818 | 0xFF00FF00;
         if (g_hsPlayer->nameDone)
             color = g_unk7163818;
-        Unk430920(font, g_hsPlayer->name[i], (i - 1) * 120 + cx, by + 460.0f, 2.5f, color);
+        TextGlyphCentered(font, g_hsPlayer->name[i], (i - 1) * 120 + cx, by + 460.0f, 2.5f, color);
     }
     SpriteDrawColor(1, g_hsPlayer->cursor.x, g_hsPlayer->cursor.y, g_hsPlayer->color3);
-    Unk430580(0xFFFFFFFF);
+    TextColor(0xFFFFFFFF);
     if (!g_hsPlayer->nameDone) {
         sprintf(g_tmpStr, ":%02d", secs);
-        Unk430E80(0x103, g_tmpStr, cx, by + 510.0f);
-        Unk430E80(0x100, "PULL TRIGGER TO SELECT LETTERS", cx, by + 550.0f);
+        TextDraw(TEXT_CENTER | 3, g_tmpStr, cx, by + 510.0f);
+        TextDraw(TEXT_CENTER, "PULL TRIGGER TO SELECT LETTERS", cx, by + 550.0f);
     }
 }
 

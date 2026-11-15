@@ -129,7 +129,7 @@ void VolumeBarDraw(void)
             DrawRect((float)(x0 + 1), (float)(y0 + 1), (float)(x0 + w - 1),
                       (float)(y1 - 1), 0xFFFF0000);
         sprintf(g_tmpStr, "VOLUME %.00f", vol * 100.0f);
-        Unk430E80(0x100, g_tmpStr, 400.0f, (float)y0);
+        TextDraw(TEXT_CENTER, g_tmpStr, 400.0f, (float)y0);
     }
 }
 

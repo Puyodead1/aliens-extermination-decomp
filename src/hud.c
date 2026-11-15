@@ -231,9 +231,9 @@ void PopupDraw(PLAYER *p)
                 if (icon) {
                     SpriteDraw(icon, x, y);
                     if (g_unk7163F7C == 0)
-                        Unk430E80(7, g_tmpStr, x + 40.0f, e->from.y - 9.0f);
+                        TextDraw(7, g_tmpStr, x + 40.0f, e->from.y - 9.0f);
                 } else if (g_unk7163F7C == 0) {
-                    Unk430E80(7, g_tmpStr, x + 20.0f, e->from.y - 9.0f);
+                    TextDraw(7, g_tmpStr, x + 20.0f, e->from.y - 9.0f);
                 }
                 if (e->time > 60
                     && Approach(&e->from.x, e->to.x, FAbs(e->delta.x / 30.0f))
@@ -266,7 +266,7 @@ void HudMarineLabel(PLAYER *p)
         else
             strcpy(g_tmpStr, Unk426ED0(p->id));
     }
-    Unk430E80(0x103, g_tmpStr, x, y);
+    TextDraw(TEXT_CENTER | 3, g_tmpStr, x, y);
 }
 
 // FUNCTION: ABH 0x47c820
@@ -279,7 +279,7 @@ void HudCreditPrompt(void)
         strcpy(g_tmpStr, Unk426DD0(0));
     else
         strcpy(g_tmpStr, Unk426ED0(0));
-    Unk430E80(0x103, g_tmpStr, 400.0f, 558.0f);
+    TextDraw(TEXT_CENTER | 3, g_tmpStr, 400.0f, 558.0f);
 }
 
 /* Text at x + dx * scale; right aligned (0x200) when scale is not positive. */
@@ -289,8 +289,8 @@ void TextDrawOffset(int font, char *text, float x, float y, float dx, float scal
     if (scale > 0.0f)
         font = font;
     else
-        font |= 0x200;
-    Unk430E80(font, text, dx * scale + x, y);
+        font |= TEXT_RIGHT;
+    TextDraw(font, text, dx * scale + x, y);
 }
 
 /* value as decimal text with sep between groups of three digits. */
@@ -348,7 +348,7 @@ void HudHealth(PLAYER *p)
     if (p->unk048 >= 1.0f)
         p->unk048 = 0;
     FormatThousands(g_tmpStr, p->score, ':');
-    Unk430E80(0x205, g_tmpStr, p->unk030, p->unk034 + 16.0f);
+    TextDraw(TEXT_RIGHT | 5, g_tmpStr, p->unk030, p->unk034 + 16.0f);
 }
 
 // FUNCTION: ABH 0x47ccf0
@@ -579,9 +579,9 @@ int HudDraw(void)
                 color |= p->color;
                 SpriteDrawDir(4, 58.0f * p->unk01C + p->unk018, p->unk020 + 100.0f, color, 1.0f);
                 sprintf(g_tmpStr, "%d", p->unk050);
-                Unk430580(color);
+                TextColor(color);
                 TextDrawOffset(4, g_tmpStr, 140.0f * p->unk01C + p->unk018, p->unk020 + 69.0f, 0, p->unk01C);
-                Unk430580(0xFFFFFFFF);
+                TextColor(0xFFFFFFFF);
                 p->unk0A4 -= 3;
             }
             shown = 1;
@@ -609,11 +609,11 @@ int HudDraw(void)
             x = p->x - 100.0f;
             y = 250.0f;
             DrawBorderRect(x, y, x + 200.0f, y + 150.0f, p->color, 0x80000000, 1.0f);
-            Unk430E80(0x103, "CONTINUE ?", p->x, y + 20.0f);
+            TextDraw(TEXT_CENTER | 3, "CONTINUE ?", p->x, y + 20.0f);
             sprintf(g_tmpStr, "%d", p->timer / 60 + 1);
-            Unk430E80(0x108, g_tmpStr, p->x, y + 55.0f);
+            TextDraw(TEXT_CENTER | 8, g_tmpStr, p->x, y + 55.0f);
             if (g_blinkFlags & 0xC)
-                Unk430E80(0x103, Unk426DD0(p->id), p->x, y + 100.0f);
+                TextDraw(TEXT_CENTER | 3, Unk426DD0(p->id), p->x, y + 100.0f);
         }
     }
     if (shown && !(g_debugFlags & 0x1000)) {
@@ -694,7 +694,7 @@ int TextDrawMarkup(char *text, int n, float x0, float y0)
     while (*s && count > 0) {
         switch (*s) {
         case 'a':
-            Unk430580(0xFFFF0000);
+            TextColor(0xFFFF0000);
             break;
         case 'b':
             blink = ~blink;
@@ -712,25 +712,25 @@ int TextDrawMarkup(char *text, int n, float x0, float y0)
             font = 8;
             break;
         case 'g':
-            Unk430580(0xFF00FF00);
+            TextColor(0xFF00FF00);
             break;
         case 'i':
-            Unk430580(g_unk7163818 & 0xFF00FF00);
+            TextColor(g_unk7163818 & 0xFF00FF00);
             break;
         case 'j':
-            Unk430580(g_unk7163818 & 0xFFFF0000);
+            TextColor(g_unk7163818 & 0xFFFF0000);
             break;
         case 'n':
             x = x0;
             y += 30.0f;
             break;
         case 'o':
-            Unk430580(0xFF0088FF);
+            TextColor(0xFF0088FF);
             break;
         case 'p':
             break;
         case 'r':
-            Unk430580(0xFF0000FF);
+            TextColor(0xFF0000FF);
             break;
         case 's':
             if (count > 1)
@@ -741,19 +741,19 @@ int TextDrawMarkup(char *text, int n, float x0, float y0)
             }
             break;
         case 'w':
-            Unk430580(0xFFFFFFFF);
+            TextColor(0xFFFFFFFF);
             break;
         case 'y':
-            Unk430580(0xFF00FFFF);
+            TextColor(0xFF00FFFF);
             break;
         default:
             if (blink) {
                 if (g_unk71637D0 & 8)
-                    x += Unk4306D0(font, *s, x, y);
+                    x += TextGlyph(font, *s, x, y);
                 else
-                    x += Unk430D80(font, *s);
+                    x += TextCharWidth(font, *s);
             } else {
-                x += Unk4306D0(font, *s, x, y);
+                x += TextGlyph(font, *s, x, y);
             }
             break;
         }
@@ -765,11 +765,11 @@ int TextDrawMarkup(char *text, int n, float x0, float y0)
     s--;
     if (count > 0 || *s == 'p') {
         if (cursor && (g_unk71637D0 & 8))
-            Unk4306D0(font, '[', x, y);
+            TextGlyph(font, '[', x, y);
     } else {
-        Unk4306D0(font, '[', x, y);
+        TextGlyph(font, '[', x, y);
     }
-    Unk430580(0xFFFFFFFF);
+    TextColor(0xFFFFFFFF);
     return done;
 }
 
@@ -808,18 +808,18 @@ void TextMeasureMarkup(char *text, float *w, float *h)
             break;
         case 'n':
             lines += 1.0f;
-            lineW += Unk430D80(font, *s);
+            lineW += TextCharWidth(font, *s);
             if (lineW > *w)
                 *w = lineW;
             lineW = 0;
             break;
         default:
-            lineW += Unk430D80(font, *s);
+            lineW += TextCharWidth(font, *s);
             break;
         }
         s++;
     }
-    lineW += Unk430D80(font, *s);
+    lineW += TextCharWidth(font, *s);
     if (lineW > *w)
         *w = lineW;
     *h = lines * 30.0f;
@@ -943,7 +943,7 @@ void HudStats(void)
               -img->ox + img->w, -img->oy + img->h, img->u1, img->v1);
     x = 40.0f;
     y = 40.0f;
-    Unk430E80(0x108, "MISSION COMPLETE", 400.0f, y);
+    TextDraw(TEXT_CENTER | 8, "MISSION COMPLETE", 400.0f, y);
     y += lineH * 1.5f;
     frames = g_missionTime;
     secs = frames / 60;
@@ -951,7 +951,7 @@ void HudStats(void)
     frames %= 60;
     secs %= 60;
     sprintf(g_tmpStr, "MISSION TIME %02d:%02d.%02d", mins, secs, frames);
-    Unk430E80(0x103, g_tmpStr, 400.0f, y);
+    TextDraw(TEXT_CENTER | 3, g_tmpStr, 400.0f, y);
     y += lineH * 1.5f;
     other = 0;
     for (i = 0; i < g_numPlayers; i++) {

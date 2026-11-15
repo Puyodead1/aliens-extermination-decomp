@@ -903,13 +903,13 @@ void SoundDebugState(int n)
     alGetSourcei(src, AL_SOURCE_STATE, &state);
     switch (state) {
     case AL_PAUSED:
-        Unk430E80(0, "PAUSED", x, y);
+        TextDraw(0, "PAUSED", x, y);
         break;
     case AL_PLAYING:
-        Unk430E80(0, "PLAYING", x, y);
+        TextDraw(0, "PLAYING", x, y);
         break;
     case AL_STOPPED:
-        Unk430E80(0, "STOPPED", x, y);
+        TextDraw(0, "STOPPED", x, y);
         break;
     }
 }

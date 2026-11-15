@@ -282,7 +282,7 @@ void MessageDraw(void)
                 m->done = 1;
         }
     } else
-        Unk430E80(0x103, m->text, 400.0f, 300.0f);
+        TextDraw(TEXT_CENTER | 3, m->text, 400.0f, 300.0f);
 }
 
 // FUNCTION: ABH 0x46c760
