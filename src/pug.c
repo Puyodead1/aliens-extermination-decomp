@@ -131,7 +131,7 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
         break;
     case 160:
         memcpy(&arg, data, 4);
-        Unk43CB10(&reply, &n, arg);
+        ActorListIds(&reply, &n, arg);
         if (n > 63)
             n = 63;
         PugSend(0x10, (unsigned char)(n * 4), reply);
@@ -153,7 +153,7 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
         break;
     case 18:
         memcpy(&arg, data, 4);
-        Unk43C0C0(arg);
+        ActorPickId(arg);
         break;
     case 20:
         SpawnEdit((ACTOR_DEF *)data);
@@ -174,13 +174,13 @@ void PugHandle(unsigned char type, char *data, unsigned short len)
         SpawnDuplicate();
         break;
     case 27:
-        Unk43C420();
+        ActorDropDown();
         break;
     case 28:
-        Unk43C4E0();
+        ActorDropUp();
         break;
     case 29:
-        Unk43C5A0();
+        ActorFitPath();
         break;
     case 64:
         memcpy(&arg, data, 4);

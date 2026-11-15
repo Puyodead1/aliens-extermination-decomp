@@ -254,7 +254,7 @@ typedef struct ACTOR_INST {
     VEC3 glowColor;                 /* 0x3C4 */
     int unk3D0;                     /* 0x3D0: a type code (SpawnActor) */
     int unk3D4;
-    int unk3D8;
+    struct ACTOR *actor;            /* 0x3D8: owner */
     unsigned int timer;             /* 0x3DC */
 } ACTOR_INST;
 
@@ -300,9 +300,26 @@ typedef struct ACTOR_DEF {
 /* AI state machine of a creature (BODY.ai). */
 typedef struct AI_CTRL {
     unsigned int timer;             /* 0x00: frames in the current state */
-    char unk04[0x24 - 0x04];
+    float unk04;                    /* 0x04: 200 */
+    int unk08;
+    char unk0C[0x10 - 0x0C];
+    float unk10;                    /* 0x10: 1/60 */
+    char unk14[0x18 - 0x14];
+    float unk18;                    /* 0x18: 1.0 */
+    char unk1C[0x20 - 0x1C];
+    float unk20;                    /* 0x20: 1.0 */
     float frame;                    /* 0x24: current animation frame */
-    char unk28[0xA0 - 0x28];
+    char unk28[0x4C - 0x28];
+    int unk4C;                      /* 0x4C */
+    char unk50[0x5C - 0x50];
+    float *unk5C;                   /* 0x5C: four floats per bone */
+    float *unk60;                   /* 0x60: three per bone */
+    char unk64[0x68 - 0x64];
+    float *unk68;                   /* 0x68: three per bone */
+    float *unk6C;                   /* 0x6C: three per bone */
+    float *unk70;                   /* 0x70: four per bone */
+    float *unk74;                   /* 0x74: four per bone */
+    char unk78[0xA0 - 0x78];
     int unkA0;
     int unkA4;
     AI_PARAMS *defParams;           /* 0xA8: the spawn record's */
@@ -339,17 +356,33 @@ typedef struct BODY {
     struct MESH *meshes[4];         /* 0x080: by ACTOR.lod */
     struct MESH *extra;             /* 0x090: drawn on top (e.g. a held item) */
     struct MESH *shadow;            /* 0x094: shadow volume mesh */
-    char unk098[0x9C - 0x98];
+    char *boneData;                 /* 0x098: copy of meshes[0]->boneData */
     SKEL *skel;                     /* 0x09C */
     BODY_PART *parts;               /* 0x0A0 */
     char unk0A4[0xB0 - 0xA4];
     AI_CTRL ai;                     /* 0x0B0 */
-    char unk184[0x25C - 0x184];
+    char unk184[0x1C8 - 0x184];
+    int unk1C8;
+    int unk1CC;
+    int unk1D0;
+    int unk1D4;
+    int unk1D8;
+    int unk1DC;
+    int unk1E0;                     /* 0x1E0: 1 */
+    char unk1E4[0x244 - 0x1E4];
+    float unk244;                   /* 0x244: ACTOR_TYPE.unk1C */
+    char unk248[0x258 - 0x248];
+    int unk258;
     int texId;                      /* 0x25C: replacement texture */
-    char unk260[0x274 - 0x260];
+    char unk260[0x268 - 0x260];
+    int unk268;
+    char unk26C[0x270 - 0x26C];
+    int unk270;
     VEC3 radarPos;                  /* 0x274: blip position (hud.c) */
     float radarAlpha;               /* 0x280 */
     int radarInside;                /* 0x284: inside the sweep last frame */
+    int unk288;
+    struct ACTOR *actor;            /* 0x28C: owner */
 } BODY;
 
 /* Game object (enemies, pickups, ...). Only the fields used so far are
@@ -362,10 +395,10 @@ struct ACTOR {
     int index;                      /* 0x008: own g_actors index */
     int unk00C;
     ACTOR_DEF *def;                 /* 0x010 */
-    int unk014;                     /* 0x014: 0x10000 = has a skeleton */
+    int unk014;                     /* 0x014: type & 0xFF0000: 0x10000 creature, 0x20000 prop, 0x40000 hierarchy */
     int state;                      /* 0x018 */
     float health;                   /* 0x01C: 1.0 = full */
-    char unk020[0x24 - 0x20];
+    int unk020;
     float pathT;                    /* 0x024: position along pathKeys */
     float pathStart;                /* 0x028: PathStep wraps back to it */
     float pathEnd;                  /* 0x02C: last key */
@@ -375,11 +408,11 @@ struct ACTOR {
     PATH_KEY *pathKeys;             /* 0x03C */
     int unk040;
     ACTOR *parent;                  /* 0x044: SpawnChild */
-    char unk048[0x4C - 0x48];
+    int unk048;
     int unk04C;                     /* 0x04C: was on screen (SpawnUpdate pop-out check) */
-    char unk050[0x54 - 0x50];
+    int unk050;                     /* 0x050: 1 */
     unsigned int type;              /* 0x054 */
-    char unk058[0x5C - 0x58];
+    int unk058;                     /* 0x058: 1 */
     VEC3 pos;                       /* 0x05C */
     VEC3 ang;                       /* 0x068 */
     float scale[3];                 /* 0x074 */
@@ -397,7 +430,7 @@ struct ACTOR {
     ACTOR *target;                  /* 0x118: rocket homing target */
     VEC3 targetOfs;                 /* 0x11C: aim point in target space */
     PLAYER *owner;                  /* 0x128 */
-    char unk12C[0x130 - 0x12C];
+    int unk12C;
     int moving;                     /* 0x130 */
     VEC3 vel;                       /* 0x134 */
     float unk140;
@@ -407,12 +440,23 @@ struct ACTOR {
     float unk158;
     float unk15C;
     float unk160;
-    char unk164[0x180 - 0x164];
+    float unk164;
+    float unk168;
+    float unk16C;
+    char unk170[0x17C - 0x170];
+    int unk17C;
     float unk180;                   /* 0x180: ground height below the spawn point */
-    char unk184[0x190 - 0x184];
+    int unk184;
+    float unk188;                   /* 0x188: 0.75 */
+    char unk18C[0x190 - 0x18C];
     int wobble;                     /* 0x190 */
     int unk194;
-    char unk198[0x1B8 - 0x198];
+    float unk198;                   /* 0x198: 0.3 */
+    float unk19C;                   /* 0x19C: unk198 squared */
+    char unk1A0[0x1AC - 0x1A0];
+    int unk1AC;
+    char unk1B0[0x1B4 - 0x1B0];
+    int channel;                    /* 0x1B4: sound channel (SoundNextChannel) */
     int lod;                        /* 0x1B8: BODY.meshes index */
     int unk1BC;
     unsigned int age;               /* 0x1C0: frames */
@@ -425,11 +469,11 @@ struct ACTOR {
     ACTOR_INST inst;                /* 0x1E0 */
     int  (*onInit)(ACTOR *a);       /* 0x5C0 */
     int  (*unk5C4)(ACTOR *a);       /* 0x5C4: ActorCallType */
-    int  (*unk5C8)(ACTOR *a);       /* 0x5C8 */
+    int  (*onShot)(ACTOR *a, PLAYER *p, HIT *hit);    /* 0x5C8: the player's shot against it */
     int  (*onTouch)(ACTOR *a, PLAYER *p, char *hit);   /* 0x5CC */
     void (*onUpdate)(ACTOR *a);     /* 0x5D0 */
     int  (*onDraw)(ACTOR *a);       /* 0x5D4 */
-    int unk5D8;
+    int  (*onDrawShadow)(ACTOR *a); /* 0x5D8 */
     int  (*onEffect)(ACTOR *a);     /* 0x5DC */
     int unk5E0;
     int  (*onHitTest)(ACTOR *a, VEC3 *p, float radius);   /* 0x5E4 */
@@ -875,7 +919,7 @@ typedef struct MESH {
     int *skin;                      /* 0x3C: skin stream (SkinTransform) */
     int unk40;
     char *unk44;
-    int unk48;                      /* 0x48: set by SkinAttach */
+    float lodDist;                  /* 0x48: set by SkinAttach */
 } MESH;
 
 /* Skin table entry (skins.c), 0x128 bytes. */
@@ -1266,11 +1310,6 @@ void  MatRotZ(float angle, float *m);            /* rotation about z */
 void  MatScale(float *m, float x, float y, float z);   /* scale */
 
 /* Called from pug.c PugHandle; names and return types provisional. */
-void  Unk43C0C0(int arg);
-void  Unk43C420(void);
-void  Unk43C4E0(void);
-void  Unk43C5A0(void);
-void  Unk43CB10(char **data, int *count, int arg);
 
 /* Called from menu.c; names and return types provisional. */
 float TextWidth(int font, char *text);          /* 0x430C50 */
@@ -1431,7 +1470,7 @@ void  SkinPreload(int level);
 int   SkinInit(void);
 int   SkinLevelStart(int level);
 void  SkinUnk471740(void);
-void  SkinAttach(BODY *body, int idx, int lod, int flags);
+void  SkinAttach(BODY *body, int idx, int lod, float dist);
 void  SkinAttachExtra(BODY *body, int idx);
 void  SkinAttachShadow(BODY *body, int idx);
 int   SkinLoadStep(SKIN *s);
@@ -1537,7 +1576,7 @@ int   Unk40AE90(ACTOR *a, VEC3 *p, float radius);
 int   Unk40B320(ACTOR *a, PLAYER *p, char *hit);
 void  Unk40C510(ACTOR *a);
 int   Unk40CD80(ACTOR *a);
-int   Unk40CE40(ACTOR *a);
+int   Unk40CE40(ACTOR *a, PLAYER *p, HIT *hit);
 int   Unk40D320(ACTOR *a, PLAYER *p, char *hit);
 void  Unk40D430(ACTOR *a);
 int   Unk40D9C0(ACTOR *a);
@@ -1563,7 +1602,7 @@ int   Unk413330(ACTOR *a);
 int   Unk413410(ACTOR *a, PLAYER *p, char *hit);
 void  Unk413530(ACTOR *a);
 int   Unk4136B0(ACTOR *a);
-int   Unk413B40(ACTOR *a);
+int   Unk413B40(ACTOR *a, PLAYER *p, HIT *hit);
 int   Unk413C20(ACTOR *a, VEC3 *p, float radius);
 int   Unk413FA0(ACTOR *a, PLAYER *p, char *hit);
 void  Unk414CA0(ACTOR *a);
@@ -1577,7 +1616,7 @@ int   Unk419DD0(ACTOR *a, VEC3 *p, float radius);
 int   Unk419E90(ACTOR *a, PLAYER *p, char *hit);
 void  Unk41A0D0(ACTOR *a);
 int   Unk41A740(ACTOR *a);
-int   Unk41AA30(ACTOR *a);
+int   Unk41AA30(ACTOR *a, PLAYER *p, HIT *hit);
 int   Unk41AB10(ACTOR *a, VEC3 *p, float radius);
 int   Unk41AC70(ACTOR *a, PLAYER *p, char *hit);
 void  Unk41BB70(ACTOR *a);
@@ -1681,8 +1720,6 @@ int   PathAnimateFixed(ACTOR *a);
 void  QuatFromEuler(float *q, VEC3 *ang);    /* quaternion from Euler angles */
 void  QuatSlerp(float *q0, float *q1, float *out, float t);   /* slerp */
 void  QuatToEuler(VEC3 *ang, float *q);    /* Euler angles from quaternion */
-void  Unk43BF50(ACTOR *a);              /* editor: pick */
-void  Unk43CBD0(int type);              /* editor: retype the picked actor */
 
 /* camera.c */
 extern int g_spawnUnk44, g_spawnUnk4C;  /* spawn.c: queued spawn record / placement type */
@@ -1913,9 +1950,6 @@ void  FreeCamGrab(void);                        /* camera.c */
 void  DebugFlagToggle(int bit);                 /* 0x42EC90 */
 void  Unk405DE0(void);
 void  Unk427330(void);
-void  Unk43BFC0(void);
-void  Unk43C3A0(void);
-void  Unk43C660(MOUSE *m);
 
 /* avi.c */
 extern int g_unk71633BC;
@@ -1997,9 +2031,6 @@ void  Unk4312B0(void);
 void  Unk4313D0(void);
 void  Unk4314A0(int frames);
 void  Unk431850(void);
-void  Unk43BA30(void);
-void  Unk43BC60(void);
-void  Unk43BDD0(void);
 
 /* ---- audio.c (0x45D3C0..0x45F48F) ------------------------------------ */
 void  AudioCheck(void);                         /* 0x45D3C0 */
@@ -2351,7 +2382,9 @@ typedef struct HIER {
     HIER_NODE *nodes;               /* 0x050 */
     MODEL *meshes;                  /* 0x054 */
     HIER_HIT *hits;                 /* 0x058 */
-    char unk05C[0x1F0 - 0x5C];
+    int unk05C;
+    struct ACTOR *actor;            /* 0x060 */
+    char unk064[0x1F0 - 0x64];
     char hitWork[0x4FC - 0x1F0];    /* 0x1F0: a hit mesh moved into place (Unk427960) */
 } HIER;
 
@@ -2408,7 +2441,19 @@ void  Unk4387C0(char *hit);
 
 /* ---- gameobj.c (0x439440..0x43CC4F) ------------------------------------ */
 
+/* Creature type record (0x28 bytes, g_actorTypes). */
+typedef struct ACTOR_TYPE {
+    int skin;                       /* 0x00: SKIN of LOD 0; LOD n is skin + n */
+    float lodDist[4];               /* 0x04: 0 = no such LOD */
+    int anim;                       /* 0x14: Unk424C60 */
+    float radius;                   /* 0x18: Unk428460 */
+    float unk1C;                    /* 0x1C: BODY.unk244 */
+    int (*onDraw)(ACTOR *a);        /* 0x20: 0 = ActorDrawCreature */
+    int (*onShot)(ACTOR *a, PLAYER *p, HIT *hit);   /* 0x24: 0 = Unk4277F0 */
+} ACTOR_TYPE;
+
 extern ACTOR g_actors[256];
+extern ACTOR_TYPE g_actorTypes[19];
 
 void  Unk439440(void);
 ACTOR *ActorBoss(void);                         /* boss of the current stage */
@@ -2437,6 +2482,41 @@ ACTOR *ActorNext(ACTOR *a);
 int   ActorSetCull(ACTOR *a);
 void  ActorSaveBase(ACTOR *a);
 void  ActorInit(ACTOR *a, int type);
-void  ActorInitBody(ACTOR *a, int type, BODY *body);
+void  ActorInitBody(ACTOR *a, int type, void *data);
+void  Unk406AE0(BODY *body);
+void  Unk424C60(BODY *body, int anim);
+void  Unk428460(BODY *body, float radius);
+int   Unk4277F0(ACTOR *a, PLAYER *p, HIT *hit);    /* shot against a creature */
+int   Unk427BF0(ACTOR *a, PLAYER *p, HIT *hit);    /* shot against a prop */
+
+
+/* gameobj.c, the visible list and the editor */
+extern ACTOR *g_nearCreatures[10];
+extern int g_visCount;
+extern ACTOR *g_visActors[256];
+extern int g_actorIds[256];
+
+void  ActorRemoveDead(void);
+int   __cdecl ActorCompareDepth(const void *x, const void *y);
+void  ActorSortVisible(void);
+void  ActorDrawVisible(void);
+void  ActorDebugInfo(void);
+void  ActorPick(ACTOR *a);
+void  ActorPickToggle(void);
+void  ActorPickNext(int unused);
+void  ActorPickId(int id);
+void  ActorApplyDef(void);
+void  ActorMoveView(float x, float y, float z);
+void  ActorRotate(float x, float y, float z);
+void  ActorClearRot(void);
+void  ActorDropDown(void);
+void  ActorDropUp(void);
+void  ActorFitPath(void);
+void  ActorMouse(MOUSE *m);
+int   ActorFilter(ACTOR *a, unsigned int filter);
+void  ActorListIds(char **data, int *count, unsigned int filter);
+void  ActorRetype(int type);
+void  Unk422F60(ACTOR **list, int n);          /* resets their lod */
+void  Unk42E9F0(ACTOR *a);                     /* debug overlay of an actor */
 
 #endif /* ABH_H */

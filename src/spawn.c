@@ -322,7 +322,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onUpdate = Unk415230;
         a->onInit = Unk4136B0;
         a->onHitTest = Unk413C20;
-        a->unk5C8 = Unk413B40;
+        a->onShot = Unk413B40;
         SkinAttachShadow(body, 0x12);
         break;
     case 0x10002:
@@ -344,7 +344,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         SkinAttachShadow(body, 0x1B);
         break;
     case 0x1000E:
-        a->unk5C8 = NULL;
+        a->onShot = NULL;
         break;
     case 0x10011:
         a->onTouch = Unk41D0E0;
@@ -457,14 +457,14 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onTouch = Unk40D320;
         a->onUpdate = Unk40D430;
         a->onInit = Unk40CD80;
-        a->unk5C8 = Unk40CE40;
+        a->onShot = Unk40CE40;
         SkinAttachShadow(body, 0x2A);
         break;
     case 0x1000D:
         a->onTouch = Unk41AC70;
         a->onUpdate = Unk41BB70;
         a->onInit = Unk41A740;
-        a->unk5C8 = Unk41AA30;
+        a->onShot = Unk41AA30;
         a->onHitTest = Unk41AB10;
         SkinAttachShadow(body, 0x35);
         break;
@@ -472,7 +472,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         a->onTouch = Unk41F3A0;
         a->onUpdate = Unk41F890;
         a->onInit = Unk41F210;
-        a->unk5C8 = NULL;
+        a->onShot = NULL;
         break;
     case 0x40004:
         a->onUpdate = Unk40C510;
@@ -615,7 +615,7 @@ ACTOR *SpawnActor(ACTOR_DEF *def)
         c->pos.y += ofs.y;
         c->pos.z += ofs.z;
         c->onTouch = NULL;
-        c->unk5C8 = NULL;
+        c->onShot = NULL;
         c = SpawnChild(a, 0x20151, a->def);
         ofs.x = -0.101939f;
         ofs.y = 1.341069f;
@@ -1158,7 +1158,7 @@ void SpawnEdit(ACTOR_DEF *src)
     memcpy(d, src, sizeof(ACTOR_DEF));
     if (g_unk716345C) {
         if (g_unk716345C->def == d && src->type != type)
-            Unk43CBD0(src->type);
+            ActorRetype(src->type);
         g_unk716345C->pos.x = d->pos.x;
         g_unk716345C->pos.y = d->pos.y;
         g_unk716345C->pos.z = d->pos.z;
@@ -1198,7 +1198,7 @@ void SpawnPlace(int type)
         type = 0x20000;
     a = SpawnAtCamera(type);
     if (a)
-        Unk43BF50(a);
+        ActorPick(a);
 }
 
 /* Editor (PUG 25): clones the picked actor half a unit to its right. */
@@ -1609,7 +1609,7 @@ ACTOR *SpawnActorBody(ACTOR_DEF *def, BODY *body)
         a->onTouch = Unk40D320;
         a->onUpdate = Unk40D430;
         a->onInit = Unk40CD80;
-        a->unk5C8 = Unk40CE40;
+        a->onShot = Unk40CE40;
         SkinAttachShadow(b, 0x2A);
         break;
     case 0x40000:

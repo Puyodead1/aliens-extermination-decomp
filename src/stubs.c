@@ -88,6 +88,11 @@ void Unk406990(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x406ae0
+void Unk406AE0(BODY *body)
+{
+}
+
 // STUB: ABH 0x4073e0
 int Unk4073E0(BODY *body)
 {
@@ -175,7 +180,7 @@ int Unk40CD80(ACTOR *a)
 }
 
 // STUB: ABH 0x40ce40
-int Unk40CE40(ACTOR *a)
+int Unk40CE40(ACTOR *a, PLAYER *p, HIT *hit)
 {
     return 0;
 }
@@ -347,7 +352,7 @@ int Unk413960(ACTOR *a)
 }
 
 // STUB: ABH 0x413b40
-int Unk413B40(ACTOR *a)
+int Unk413B40(ACTOR *a, PLAYER *p, HIT *hit)
 {
     return 0;
 }
@@ -471,7 +476,7 @@ int Unk41A740(ACTOR *a)
 }
 
 // STUB: ABH 0x41aa30
-int Unk41AA30(ACTOR *a)
+int Unk41AA30(ACTOR *a, PLAYER *p, HIT *hit)
 {
     return 0;
 }
@@ -607,6 +612,11 @@ void Unk422AF0(ACTOR *a)
 {
 }
 
+// STUB: ABH 0x422f60
+void Unk422F60(ACTOR **list, int n)
+{
+}
+
 // STUB: ABH 0x423110
 float Unk423110(void)
 {
@@ -676,6 +686,11 @@ void Unk424B90(void)
 {
 }
 
+// STUB: ABH 0x424c60
+void Unk424C60(BODY *body, int anim)
+{
+}
+
 // STUB: ABH 0x4256d0
 void Unk4256D0(BODY *body)
 {
@@ -736,6 +751,12 @@ void Unk427330(void)
 {
 }
 
+// STUB: ABH 0x4277f0
+int Unk4277F0(ACTOR *a, PLAYER *p, HIT *hit)
+{
+    return 0;
+}
+
 // STUB: ABH 0x427960
 void Unk427960(HIER_HIT *hh, float *m, char *work)
 {
@@ -747,8 +768,19 @@ int Unk427A00(PLAYER *p, char *work, HIER_HIT *hh, VEC3 *dir, HIT *hit)
     return 0;
 }
 
+// STUB: ABH 0x427bf0
+int Unk427BF0(ACTOR *a, PLAYER *p, HIT *hit)
+{
+    return 0;
+}
+
 // STUB: ABH 0x4283d0
 void Unk4283D0(void)
+{
+}
+
+// STUB: ABH 0x428460
+void Unk428460(BODY *body, float radius)
 {
 }
 
@@ -876,6 +908,11 @@ void Unk42E1C0(struct CAMERA *cam, unsigned int color)
 
 // STUB: ABH 0x42e350
 void Unk42E350(struct CAMERA *cam, unsigned int color)
+{
+}
+
+// STUB: ABH 0x42e9f0
+void Unk42E9F0(ACTOR *a)
 {
 }
 
@@ -1089,80 +1126,5 @@ void Unk4387C0(char *hit)
 
 // STUB: ABH 0x4391b0
 void Unk4391B0(ACTOR *a, ACTOR_INST *inst, VEC3 *p1, VEC3 *p2, float w, float h, int n)
-{
-}
-
-// STUB: ABH 0x43a5a0
-void ActorInit(ACTOR *a, int type)
-{
-}
-
-// STUB: ABH 0x43afc0
-void ActorInitBody(ACTOR *a, int type, BODY *body)
-{
-}
-
-// STUB: ABH 0x43ba30
-void Unk43BA30(void)
-{
-}
-
-// STUB: ABH 0x43bc60
-void Unk43BC60(void)
-{
-}
-
-// STUB: ABH 0x43bdd0
-void Unk43BDD0(void)
-{
-}
-
-// STUB: ABH 0x43bf50
-void Unk43BF50(ACTOR *a)
-{
-}
-
-// STUB: ABH 0x43bfc0
-void Unk43BFC0(void)
-{
-}
-
-// STUB: ABH 0x43c0c0
-void Unk43C0C0(int arg)
-{
-}
-
-// STUB: ABH 0x43c3a0
-void Unk43C3A0(void)
-{
-}
-
-// STUB: ABH 0x43c420
-void Unk43C420(void)
-{
-}
-
-// STUB: ABH 0x43c4e0
-void Unk43C4E0(void)
-{
-}
-
-// STUB: ABH 0x43c5a0
-void Unk43C5A0(void)
-{
-}
-
-// STUB: ABH 0x43c660
-void Unk43C660(MOUSE *m)
-{
-}
-
-// STUB: ABH 0x43cb10
-void Unk43CB10(char **data, int *count, int arg)
-{
-}
-
-// STUB: ABH 0x43cbd0
-void Unk43CBD0(int type)
 {
 }

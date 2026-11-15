@@ -449,7 +449,7 @@ void SkinUnk471740(void)
 }
 
 // FUNCTION: ABH 0x471770
-void SkinAttach(BODY *body, int idx, int lod, int flags)
+void SkinAttach(BODY *body, int idx, int lod, float dist)
 {
     SKIN *s;
 
@@ -462,7 +462,7 @@ void SkinAttach(BODY *body, int idx, int lod, int flags)
         }
     }
     body->meshes[lod] = &s->mesh;
-    body->meshes[lod]->unk48 = flags;
+    body->meshes[lod]->lodDist = dist;
 }
 
 // FUNCTION: ABH 0x471850

@@ -10,9 +10,52 @@
  * 0x9AFD18..0x9B00A7 (the type table), .rdata up to 0x511E53 ("GAMEOBJ").
  */
 #include "abh.h"
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 // GLOBAL: ABH 0x69423c0
 ACTOR g_actors[256];
+
+/* The first ten creatures on screen (full detail). */
+// GLOBAL: ABH 0x69b3ca0
+ACTOR *g_nearCreatures[10];
+
+/* Actors on screen this frame, drawn in this order. */
+// GLOBAL: ABH 0x69b3cc8
+int g_visCount;
+
+// GLOBAL: ABH 0x69b3ce0
+ACTOR *g_visActors[256];
+
+/* Reply buffer of ActorListIds. */
+// GLOBAL: ABH 0x69b40e0
+int g_actorIds[256];
+
+/* Creature types (ACTOR.type & 0xFF for class 0x10000): skin and LOD
+ * distances, animation set, radius. */
+// GLOBAL: ABH 0x9afd18
+ACTOR_TYPE g_actorTypes[19] = {
+    { 0x00, { 9999999.0f, 0, 0, 0 }, 0x0, 1.4f, 0.8f },
+    { 0x01, { 9999999.0f, 0, 0, 0 }, 0x1, 0.6f, 0.2f },
+    { 0x02, { 9999999.0f, 0, 0, 0 }, 0x2, 1.0f, 0.6f },
+    { 0x03, { 9999999.0f, 0, 0, 0 }, 0x3, 2.1f, 1.8f },
+    { 0x04, { 9999999.0f, 0, 0, 0 }, 0x4, 1.0f, 1.0f },
+    { 0x04, { 9999999.0f, 0, 0, 0 }, 0x4, 1.0f, 1.0f },
+    { 0x06, { 9999999.0f, 0, 0, 0 }, 0x5, 1.0f, 0.5f },
+    { 0x08, { 9999999.0f, 0, 0, 0 }, 0x6, 3.1f, 2.1f },
+    { 0x09, { 9999999.0f, 0, 0, 0 }, 0x7, 2.3f, 1.0f },
+    { 0x0E, { 9999999.0f, 0, 0, 0 }, 0x4, 1.0f, 1.0f },
+    { 0x04, { 9999999.0f, 0, 0, 0 }, 0x4, 1.0f, 1.0f },
+    { 0x16, { 9999999.0f, 0, 0, 0 }, 0x8, 1.1f, 0.5f },
+    { 0x1A, { 9999999.0f, 0, 0, 0 }, 0x9, 5.5f, 2.0f },
+    { 0x1C, { 9999999.0f, 0, 0, 0 }, 0xA, 0.6f, 0.5f },
+    { 0x1D, { 9999999.0f, 0, 0, 0 }, 0xB, 1.0f, 1.0f },
+    { 0x26, { 9999999.0f, 0, 0, 0 }, 0xC, 0.6f, 0.2f },
+    { 0x27, { 9999999.0f, 0, 0, 0 }, 0x0, 1.4f, 0.8f },
+    { 0x28, { 9999999.0f, 0, 0, 0 }, 0x4, 1.0f, 1.0f },
+    { 0x34, { 9999999.0f, 0, 0, 0 }, 0xD, 1.0f, 1.0f },
+};
 
 // FUNCTION: ABH 0x439440
 void Unk439440(void)
@@ -446,4 +489,756 @@ int ActorSetCull(ACTOR *a)
 void ActorSaveBase(ACTOR *a)
 {
     memcpy(&a->basePos, &a->pos, 0x24);
+}
+
+/* Resets an actor and sets it up by type class: a creature gets a new
+ * body with its skins, a prop its model, a hierarchy its copy. */
+// FUNCTION: ABH 0x43a5a0
+void ActorInit(ACTOR *a, int type)
+{
+    int i;
+    MESH *m;
+    BODY *body;
+    ACTOR_TYPE *t;
+    ACTOR_INST *inst;
+    HIER *h;
+    BODY_PART *part;
+
+    a->unk058 = 1;
+    a->unk048 = 0;
+    a->unk050 = 1;
+    a->age = 0;
+    a->parent = 0;
+    a->pos.x = 0;
+    a->pos.y = 0;
+    a->pos.z = 0;
+    a->ang.x = a->ang.y = a->ang.z = 0;
+    a->scale[0] = a->scale[1] = a->scale[2] = 1.0f;
+    a->unkA4 = 2.0f;
+    a->unkA8 = 2.0f;
+    a->unkAC = -2.0f;
+    a->unk17C = 0;
+    a->unk180 = a->pos.y;
+    a->unk184 = 0;
+    a->type = type;
+    a->unk014 = type & 0xFF0000;
+    a->unk020 = 0;
+    a->unk00C = -1;
+    a->pathT = 0;
+    a->pathKeys = 0;
+    a->onUpdate = 0;
+    a->onShot = 0;
+    a->onDraw = 0;
+    a->unk5C4 = 0;
+    a->onInit = 0;
+    a->unk5E0 = 0;
+    a->onTouch = 0;
+    a->onDrawShadow = 0;
+    a->onHitTest = 0;
+    a->onEffect = 0;
+    a->unk1AC = 0;
+    a->moving = 0;
+    a->unk194 = 0;
+    a->vel.x = 0;
+    a->vel.y = 0;
+    a->vel.z = 0;
+    a->unk140 = a->gravity = a->unk148 = 0;
+    a->unk158 = a->unk15C = a->unk160 = 0;
+    a->unk164 = a->unk168 = a->unk16C = 0;
+    a->pathKeys = 0;
+    a->health = 1.0f;
+    a->unk12C = 0;
+    a->unk1C8 = 0;
+    a->unk1CC = 0;
+    a->spin[0] = 0;
+    a->spin[1] = 0;
+    a->unk188 = 0.75f;
+    a->channel = SoundNextChannel();
+    a->unk198 = 0.3f;
+    a->unk19C = a->unk198 * a->unk198;
+    switch (a->unk014) {
+    case 0x10000:
+        t = &g_actorTypes[a->type & 0xFF];
+        a->body = PoolAlloc(2, sizeof(BODY));
+        body = a->body;
+        body->actor = a;
+        for (i = 0; i < 4; i++) {
+            if (t->lodDist[i] != 0.0f)
+                SkinAttach(body, t->skin + i, i, t->lodDist[i]);
+        }
+        body->shadow = 0;
+        body->extra = 0;
+        m = body->meshes[0];
+        body->skel = PoolAlloc(2, m->bones * 64);
+        body->ai.unk5C = PoolAlloc(2, m->bones * 16);
+        body->ai.unk60 = PoolAlloc(2, m->bones * 12);
+        body->ai.unk70 = PoolAlloc(2, m->bones * 16);
+        body->ai.unk74 = PoolAlloc(2, m->bones * 16);
+        body->ai.unk68 = PoolAlloc(2, m->bones * 12);
+        body->ai.unk6C = PoolAlloc(2, m->bones * 12);
+        body->boneData = PoolAlloc(2, m->bones * 0x60);
+        body->parts = PoolAlloc(2, m->bones * 8);
+        memcpy(body->boneData, body->meshes[0]->boneData, m->bones * 0x60);
+        Unk424C60(body, t->anim);
+        body->ai.unk20 = 1.0f;
+        Unk4062B0(a, 0, 10.0f);
+        Unk4256D0(body);
+        body->unk268 = 0;
+        body->unk258 = 0;
+        body->ai.unk10 = 0.016666668f;
+        body->ai.unk04 = 200.0f;
+        body->ai.unk18 = 1.0f;
+        body->ai.unk08 = 0;
+        body->unk1C8 = 0;
+        body->unk1CC = 0;
+        body->unk1D0 = 0;
+        body->unk1D4 = 0;
+        body->unk1DC = 0;
+        body->unk1D8 = 0;
+        body->unk1E0 = 1;
+        body->unk270 = 0;
+        for (i = 0; i < m->bones; i++) {
+            part = &body->parts[i];
+            part->unk0 = 0;
+            part->flash = 0;
+        }
+        Unk406AE0(body);
+        body->ai.unk4C = 1;
+        Unk428460(body, t->radius);
+        body->unk244 = t->unk1C;
+        if (t->onDraw)
+            a->onDraw = t->onDraw;
+        else
+            a->onDraw = ActorDrawCreature;
+        a->onDrawShadow = ActorDrawShadow;
+        if (t->onShot)
+            a->onShot = t->onShot;
+        else
+            a->onShot = Unk4277F0;
+        break;
+    case 0x20000:
+        inst = &a->inst;
+        memset(inst, 0, sizeof(ACTOR_INST));
+        inst->texFlags = 0;
+        inst->actor = a;
+        InstSetModel(inst, a->type);
+        a->onUpdate = (void (*)(ACTOR *))PropMatrix;
+        a->onDraw = PropDraw;
+        a->onShot = Unk427BF0;
+        a->onTouch = Unk456840;
+        a->onHitTest = PropHitKnock;
+        break;
+    case 0x40000:
+        a->hier = PoolAlloc(2, sizeof(HIER));
+        h = a->hier;
+        h->unk05C = 0;
+        h->actor = a;
+        HierCopy(h, a->type);
+        a->onUpdate = (void (*)(ACTOR *))HierPose;
+        a->onDraw = HierDraw;
+        a->onShot = HierHitTest;
+        a->onTouch = HierTouch;
+        break;
+    default:
+        DebugPrintf("Unknown type in gameobj_init");
+        break;
+    }
+    ActorSetCull(a);
+}
+
+/* ActorInit onto an existing body (or hierarchy, for class 0x40000). */
+// FUNCTION: ABH 0x43afc0
+void ActorInitBody(ACTOR *a, int type, void *data)
+{
+    int i;
+    MESH *m;
+    BODY *body;
+    ACTOR_TYPE *t;
+    ACTOR_INST *inst;
+    HIER *h;
+    BODY_PART *part;
+
+    a->unk058 = 1;
+    a->unk048 = 0;
+    a->unk050 = 1;
+    a->age = 0;
+    a->parent = 0;
+    a->pos.x = 0;
+    a->pos.y = 0;
+    a->pos.z = 0;
+    a->ang.x = a->ang.y = a->ang.z = 0;
+    a->scale[0] = a->scale[1] = a->scale[2] = 1.0f;
+    a->unkA4 = 2.0f;
+    a->unkA8 = 2.0f;
+    a->unkAC = -2.0f;
+    a->unk17C = 0;
+    a->unk180 = a->pos.y;
+    a->unk184 = 0;
+    a->type = type;
+    a->unk014 = type & 0xFF0000;
+    a->unk020 = 0;
+    a->unk00C = -1;
+    a->pathT = 0;
+    a->pathKeys = 0;
+    a->onUpdate = 0;
+    a->onShot = 0;
+    a->onDraw = 0;
+    a->unk5C4 = 0;
+    a->onInit = 0;
+    a->unk5E0 = 0;
+    a->onTouch = 0;
+    a->onDrawShadow = 0;
+    a->onHitTest = 0;
+    a->onEffect = 0;
+    a->unk1AC = 0;
+    a->moving = 0;
+    a->unk194 = 0;
+    a->vel.x = 0;
+    a->vel.y = 0;
+    a->vel.z = 0;
+    a->unk140 = a->gravity = a->unk148 = 0;
+    a->unk158 = a->unk15C = a->unk160 = 0;
+    a->unk164 = a->unk168 = a->unk16C = 0;
+    a->pathKeys = 0;
+    a->health = 1.0f;
+    a->unk12C = 0;
+    a->unk1C8 = 0;
+    a->unk1CC = 0;
+    a->spin[0] = 0;
+    a->spin[1] = 0;
+    a->unk188 = 0.75f;
+    a->channel = SoundNextChannel();
+    a->unk198 = 0.3f;
+    a->unk19C = a->unk198 * a->unk198;
+    switch (a->unk014) {
+    case 0x10000:
+        t = &g_actorTypes[a->type & 0xFF];
+        a->body = data;
+        body = a->body;
+        body->actor = a;
+        for (i = 0; i < 4; i++) {
+            if (t->lodDist[i] != 0.0f)
+                SkinAttach(body, t->skin + i, i, t->lodDist[i]);
+        }
+        body->shadow = 0;
+        body->extra = 0;
+        m = body->meshes[0];
+        memcpy(body->boneData, body->meshes[0]->boneData, m->bones * 0x60);
+        Unk424C60(body, t->anim);
+        body->ai.unk20 = 1.0f;
+        Unk4062B0(a, 0, 10.0f);
+        Unk4256D0(body);
+        body->unk268 = 0;
+        body->unk258 = 0;
+        body->ai.unk10 = 0.016666668f;
+        body->ai.unk04 = 200.0f;
+        body->ai.unk18 = 1.0f;
+        body->ai.unk08 = 0;
+        body->unk1C8 = 0;
+        body->unk1CC = 0;
+        body->unk1D0 = 0;
+        body->unk1D4 = 0;
+        body->unk1DC = 0;
+        body->unk1D8 = 0;
+        body->unk1E0 = 1;
+        body->unk270 = 0;
+        for (i = 0; i < m->bones; i++) {
+            part = &body->parts[i];
+            part->unk0 = 0;
+            part->flash = 0;
+        }
+        Unk406AE0(body);
+        body->ai.unk4C = 1;
+        body->unk244 = t->unk1C;
+        if (t->onDraw)
+            a->onDraw = t->onDraw;
+        else
+            a->onDraw = ActorDrawCreature;
+        a->onDrawShadow = ActorDrawShadow;
+        if (t->onShot)
+            a->onShot = t->onShot;
+        else
+            a->onShot = Unk4277F0;
+        break;
+    case 0x20000:
+        inst = &a->inst;
+        memset(inst, 0, sizeof(ACTOR_INST));
+        inst->texFlags = 0;
+        inst->actor = a;
+        InstSetModel(inst, a->type);
+        a->onUpdate = (void (*)(ACTOR *))PropMatrix;
+        a->onDraw = PropDraw;
+        a->onShot = Unk427BF0;
+        a->onTouch = Unk456840;
+        a->onHitTest = PropHitKnock;
+        break;
+    case 0x40000:
+        a->hier = data;
+        h = a->hier;
+        h->unk05C = 0;
+        h->actor = a;
+        HierCopy(h, a->type);
+        a->onUpdate = (void (*)(ACTOR *))HierPose;
+        a->onDraw = HierDraw;
+        a->onShot = HierHitTest;
+        a->onTouch = HierTouch;
+        break;
+    default:
+        DebugPrintf("Unknown type in gameobj_init");
+        break;
+    }
+    ActorSetCull(a);
+}
+
+/* Removes the actors that have finished dying. */
+// FUNCTION: ABH 0x43b880
+void ActorRemoveDead(void)
+{
+    ACTOR *a;
+
+    a = ActorFirst();
+    while (a) {
+        if (a->state == 4)
+            ActorRemove(a);
+        a = ActorNext(a);
+    }
+}
+
+/* qsort order of the visible actors: two prop types first, children
+ * before their parents, then far to near. */
+// FUNCTION: ABH 0x43b8f0
+int __cdecl ActorCompareDepth(const void *x, const void *y)
+{
+    ACTOR **pa;
+    ACTOR **pb;
+
+    pa = (ACTOR **)x;
+    pb = (ACTOR **)y;
+    if ((*pa)->type == 0x20031)
+        return 1;
+    if ((*pb)->type == 0x20031)
+        return -1;
+    if ((*pa)->type == 0x2018A)
+        return 1;
+    if ((*pb)->type == 0x2018A)
+        return -1;
+    if ((*pa)->parent == *pb)
+        return 1;
+    if ((*pb)->parent == *pa)
+        return -1;
+    if ((*pa)->viewPos.z > (*pb)->viewPos.z)
+        return -1;
+    if ((*pa)->viewPos.z < (*pb)->viewPos.z)
+        return 1;
+    return 0;
+}
+
+/* Collects and sorts the actors on screen; the first ten creatures get
+ * full detail. Off-screen actors flagged unk020 are removed. */
+// FUNCTION: ABH 0x43ba30
+void ActorSortVisible(void)
+{
+    ACTOR *a;
+    int n;
+    BODY *body;
+    MESH *m;
+
+    g_visCount = 0;
+    a = ActorFirst();
+    while (a) {
+        a->unk04C = 0;
+        a->lod = 0;
+        if (a->unk058 && !ActorCulled(a)) {
+            a->unk04C = 1;
+            if (g_unk71638DC == a) {
+                g_unk71638DC = 0;
+                g_unk71638E0 = 0;
+            }
+            g_visActors[g_visCount] = a;
+            g_visCount++;
+        } else if (a->unk020) {
+            ActorRemove(a);
+        }
+        a = ActorNext(a);
+    }
+    if (g_visCount)
+        qsort(g_visActors, g_visCount, 4, ActorCompareDepth);
+    a = ActorFirst();
+    n = 0;
+    while (a) {
+        if (a->unk04C && a->type == 0x10000) {
+            if (n < 10) {
+                g_nearCreatures[n] = a;
+                n++;
+            } else {
+                a->lod = 0;
+            }
+        }
+        if (a->unk04C && a->type == 0x10001) {
+            body = a->body;
+            m = body->meshes[0];
+            a->lod = 0;
+        }
+        a = ActorNext(a);
+    }
+    if (n)
+        Unk422F60(g_nearCreatures, n);
+}
+
+/* Draws the shadows, then the visible actors. */
+// FUNCTION: ABH 0x43bc60
+void ActorDrawVisible(void)
+{
+    int i;
+    ACTOR *a;
+    VEC3 color;
+
+    color.x = 0;
+    color.y = 1.0f;
+    color.z = 0;
+    if (!g_clearBlack) {
+        for (i = 0; i < g_visCount; i++) {
+            a = g_visActors[i];
+            if (a->onDrawShadow && !a->unk1C8)
+                a->onDrawShadow(a);
+        }
+    }
+    for (i = 0; i < g_visCount; i++) {
+        a = g_visActors[i];
+        if (a->onDraw)
+            a->onDraw(a);
+        if (a == g_unk716345C && (g_unk71637D0 & 0x10))
+            Unk42F1E0(&a->pos, 0.1f, &color);
+        Unk42E9F0(a);
+    }
+}
+
+/* Debug panel for the picked actor. */
+// FUNCTION: ABH 0x43bdd0
+void ActorDebugInfo(void)
+{
+    ACTOR *a;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    Unk42F2E0("GAMEOBJ");
+    sprintf(g_tmpStr, "ID:%08X  %s", a->type, a->def->name);
+    Unk42F360(g_tmpStr);
+    sprintf(g_tmpStr, "X:%.3f Y:%.3f Z:%.3f", a->pos.x, a->pos.y, a->pos.z);
+    Unk42F360(g_tmpStr);
+    if (a->pathKeys) {
+        sprintf(g_tmpStr, "%s %f", a->def->path, 100.0f * a->pathT / a->pathEnd);
+        Unk42F360(g_tmpStr);
+    } else {
+        sprintf(g_tmpStr, "ROTY:%.3f", a->ang.y);
+        Unk42F360(g_tmpStr);
+    }
+}
+
+/* Editor: picks an actor and sends its spawn record to the tool. */
+// FUNCTION: ABH 0x43bf50
+void ActorPick(ACTOR *a)
+{
+    g_debugFlags |= 0x80000;
+    g_unk716345C = a;
+    PugSend(0x13, 0x2E4, (char *)a->def);
+}
+
+// FUNCTION: ABH 0x43bfc0
+void ActorPickToggle(void)
+{
+    DebugFlagToggle(0x13);
+    if (g_debugFlags & 0x80000)
+        ActorPick(ActorFirst());
+    else
+        g_unk716345C = 0;
+}
+
+// FUNCTION: ABH 0x43c040
+void ActorPickNext(int unused)
+{
+    ACTOR *a;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    a = ActorNext(a);
+    if (!a)
+        a = ActorFirst();
+    g_unk716345C = a;
+}
+
+// FUNCTION: ABH 0x43c0c0
+void ActorPickId(int id)
+{
+    ACTOR *a;
+
+    a = ActorFirst();
+    while (a) {
+        if (a->unk00C == id) {
+            ActorPick(a);
+            break;
+        }
+        a = ActorNext(a);
+    }
+}
+
+/* Moves the picked actor to its (edited) spawn record and sends it. */
+// FUNCTION: ABH 0x43c140
+void ActorApplyDef(void)
+{
+    ACTOR *a;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    a->pos.x = a->def->pos.x;
+    a->pos.y = a->def->pos.y;
+    a->pos.z = a->def->pos.z;
+    a->ang.x = a->def->ang.x;
+    a->ang.y = a->def->ang.y;
+    a->ang.z = a->def->ang.z;
+    ActorSaveBase(a);
+    PugSend(0x13, 0x2E4, (char *)a->def);
+}
+
+/* Editor: moves the picked actor along the camera axes. */
+// FUNCTION: ABH 0x43c220
+void ActorMoveView(float x, float y, float z)
+{
+    ACTOR *a;
+    VEC3 v;
+    VEC3 w;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    v.x = x;
+    v.y = y;
+    v.z = z;
+    MatTransform(&v, g_unk71636FC, &w);
+    a->def->pos.x = w.x + a->def->pos.x;
+    a->def->pos.y = w.y + a->def->pos.y;
+    a->def->pos.z = w.z + a->def->pos.z;
+    ActorApplyDef();
+}
+
+// FUNCTION: ABH 0x43c2f0
+void ActorRotate(float x, float y, float z)
+{
+    ACTOR *a;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    a->def->ang.x = x + a->def->ang.x;
+    a->def->ang.y = y + a->def->ang.y;
+    a->def->ang.z = z + a->def->ang.z;
+    ActorApplyDef();
+}
+
+// FUNCTION: ABH 0x43c3a0
+void ActorClearRot(void)
+{
+    ACTOR *a;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    a->def->ang.x = 0;
+    a->def->ang.y = 0;
+    a->def->ang.z = 0;
+    ActorApplyDef();
+}
+
+/* Editor: drops the picked actor onto the ground below. */
+// FUNCTION: ABH 0x43c420
+void ActorDropDown(void)
+{
+    ACTOR *a;
+    VEC3 dir;
+    VEC3 hit;
+    VEC3 normal;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    dir.x = 0;
+    dir.y = -100.0f;
+    dir.z = 0;
+    if (Unk42B150(&a->pos, &dir, &hit, &normal)) {
+        a->def->pos.x = hit.x;
+        a->def->pos.y = hit.y;
+        a->def->pos.z = hit.z;
+        ActorApplyDef();
+    }
+}
+
+/* Editor: lifts the picked actor to the ceiling above. */
+// FUNCTION: ABH 0x43c4e0
+void ActorDropUp(void)
+{
+    ACTOR *a;
+    VEC3 dir;
+    VEC3 hit;
+    VEC3 normal;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    dir.x = 0;
+    dir.y = 100.0f;
+    dir.z = 0;
+    if (Unk42B150(&a->pos, &dir, &hit, &normal)) {
+        a->def->pos.x = hit.x;
+        a->def->pos.y = hit.y;
+        a->def->pos.z = hit.z;
+        ActorApplyDef();
+    }
+}
+
+/* Editor: times the picked actor's spawn to its path. */
+// FUNCTION: ABH 0x43c5a0
+void ActorFitPath(void)
+{
+    ACTOR *a;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    a->def->time = SceneGetUnk4C(a->def->path);
+    a->def->endTime = a->def->time + (SceneGetCountB(a->def->path) - 1) + 1000.0f;
+    ActorApplyDef();
+}
+
+/* Editor: left drag moves the picked actor across the view, middle drag
+ * moves it up and down, right drag turns it, left and middle together
+ * tilt it. */
+// FUNCTION: ABH 0x43c660
+void ActorMouse(MOUSE *m)
+{
+    float move;
+    float rot;
+    float dx;
+    float dy;
+    ACTOR *a;
+    VEC3 v;
+
+    a = g_unk716345C;
+    if (!a)
+        return;
+    MatTransform(&a->pos, g_unk716363C, &v);
+    move = 0.02f;
+    rot = 0.01f;
+    dx = m->prevX - m->x;
+    dy = m->prevY - m->y;
+    if (m->left & m->middle) {
+        if (fabs(dx) > fabs(dy))
+            dy = 0;
+        else
+            dx = 0;
+        ActorRotate(dx * rot, 0, 0);
+        ActorRotate(0, 0, dy * rot);
+    } else if (m->left) {
+        ActorMoveView(-dx * move, 0, 0);
+        ActorMoveView(0, 0, dy * move);
+    } else if (m->middle) {
+        ActorMoveView(0, -dy * move, 0);
+    } else if (m->right) {
+        ActorRotate(0, -dx * rot, 0);
+    }
+}
+
+/* Whether an actor passes an editor list filter: a type (top bit set) or
+ * one of the filter bits. */
+// FUNCTION: ABH 0x43c840
+int ActorFilter(ACTOR *a, unsigned int filter)
+{
+    unsigned int type;
+
+    if (filter & 0x80000000) {
+        type = filter & 0x7FFFFFFF;
+        if (a->type == type)
+            return 1;
+        return 0;
+    }
+    switch (filter) {
+    case 1:
+        if (a->parent)
+            return 0;
+        return 1;
+    case 2:
+        if (a->unk014 == 0x10000)
+            return 1;
+        return 0;
+    case 4:
+        if (a->unk014 == 0x20000)
+            return 1;
+        return 0;
+    case 8:
+        return 1;
+    case 16:
+        if (a->type == 0x10000)
+            return 1;
+        if (a->type == 0x10010)
+            return 1;
+        return 0;
+    case 32:
+        if (a->type == 0x10004)
+            return 1;
+        if (a->type == 0x10005)
+            return 1;
+        if (a->type == 0x10009)
+            return 1;
+        if (a->type == 0x1000A)
+            return 1;
+        return 0;
+    case 64:
+        if (a->unk04C)
+            return 1;
+        return 0;
+    case 128:
+        if (a == g_unk716345C)
+            return 1;
+        return 0;
+    }
+    return 0;
+}
+
+/* Editor: ids of the actors passing a filter. */
+// FUNCTION: ABH 0x43cb10
+void ActorListIds(char **data, int *count, unsigned int filter)
+{
+    ACTOR *a;
+    int n;
+
+    a = ActorFirst();
+    *data = (char *)g_actorIds;
+    n = 0;
+    while (a) {
+        if (ActorFilter(a, filter)) {
+            g_actorIds[n] = a->unk00C;
+            n++;
+        }
+        a = ActorNext(a);
+    }
+    *count = n;
+}
+
+/* Editor: gives the picked actor's spawn record another type and has it
+ * respawned. */
+// FUNCTION: ABH 0x43cbd0
+void ActorRetype(int type)
+{
+    ACTOR *a;
+    ACTOR_DEF *d;
+
+    if (!g_unk716345C)
+        return;
+    a = g_unk716345C;
+    d = a->def;
+    d->type = type;
+    g_spawnUnk44 = (int)d;
+    ActorRemove(a);
 }

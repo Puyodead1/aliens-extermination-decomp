@@ -223,7 +223,7 @@ void __cdecl KeyDown(unsigned char key, int x, int y)
     if (key == 'x')
         CamSeek(1300.0f);
     if (key == 'z')
-        Unk43C3A0();
+        ActorClearRot();
     if (key == '\t')
         PugStop();
     if (key == '\b')
@@ -561,7 +561,7 @@ void ZioUpdate(void)
         }
     }
     if (g_input[2].pressed[0] & 0x1000)
-        Unk43BFC0();
+        ActorPickToggle();
     if (g_input[2].held[0] & 0x200)
         g_unk71633EC = 1;
     else
@@ -571,7 +571,7 @@ void ZioUpdate(void)
         FreeCamClearKeys(&g_input[2]);
     }
     if (g_debugFlags & 0x80000)
-        Unk43C660(&g_mouse);
+        ActorMouse(&g_mouse);
     if (g_debugFlags & 0x2000)
         LightEditMouse(&g_mouse);
 }

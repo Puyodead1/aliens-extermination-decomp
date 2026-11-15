@@ -1228,7 +1228,7 @@ int Unk457460(ACTOR *a, PLAYER *p, char *hit)
         child->pos.x = a->pos.x;
         child->pos.y = a->pos.y;
         child->pos.z = a->pos.z;
-        child->unk5C8 = NULL;
+        child->onShot = NULL;
         child = SpawnChild(a, 0x20151, a->def);
         child->pos.x = a->pos.x;
         child->pos.y = a->pos.y;

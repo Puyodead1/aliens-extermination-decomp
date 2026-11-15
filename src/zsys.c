@@ -410,7 +410,7 @@ void __cdecl Display(void)
             g_unk7162424 += g_unk7162420;
             Unk405A10();
         }
-        Unk43BA30();
+        ActorSortVisible();
         Unk42D210(7);
         ZioUpdate();
         if (g_gameFlags == 1 && g_unk7163904) {
@@ -427,7 +427,7 @@ void __cdecl Display(void)
         LampsUpdate();
         Unk42D210(6);
         if (!(g_debugFlags & 0x100))
-            Unk43BC60();
+            ActorDrawVisible();
         Unk42D210(8);
         if (!(g_debugFlags & 0x800)) {
             if (!g_paused)
@@ -468,7 +468,7 @@ void __cdecl Display(void)
         if (g_debugFlags & 2)
             ScriptDebugDraw();
         if (g_debugFlags & 0x80000)
-            Unk43BDD0();
+            ActorDebugInfo();
         if (g_debugFlags & 0x2000)
             LightDrawInfo();
         if (g_freeCam) {
