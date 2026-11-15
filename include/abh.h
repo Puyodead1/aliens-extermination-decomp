@@ -2186,4 +2186,10 @@ void  TriNormal(VEC3 *a, VEC3 *b, VEC3 *c, VEC3 *out);
 void  TriCentroid(VEC3 *a, VEC3 *b, VEC3 *c, VEC3 *out);
 void  MatToEuler(VEC3 *ang, float *m);
 
+/* main.c */
+void  ScreenText(int x, int y, unsigned short color, char *text);
+void  __cdecl ScreenPrintf(int x, int y, unsigned short color, char *fmt, ...);
+void  BootScreen(int unused);
+int   PointOffScreen(VEC3 *p);
+
 #endif /* ABH_H */

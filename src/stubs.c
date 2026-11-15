@@ -1295,12 +1295,6 @@ void Unk44A9D0(ACTOR *a)
 {
 }
 
-// STUB: ABH 0x44aa60
-int __cdecl main(int argc, char **argv)
-{
-    return 0;
-}
-
 // STUB: ABH 0x437710
 int Unk437710(int kind, ACTOR *a, char *hit, ACTOR_INST *inst, VEC3 *pos)
 {
