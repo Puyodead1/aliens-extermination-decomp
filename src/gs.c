@@ -217,7 +217,7 @@ void SetPerspective(void)
     glLoadIdentity();
     glFrustum(g_frustLeft, g_frustRight, g_frustBottom, g_frustTop,
               g_frustNear, g_frustFar);
-    glViewport(0, 0, 800, 600);
+    glViewport(0, 0, g_modResW, g_modResH);   /* mod: was 800x600 */
     glMatrixMode(GL_MODELVIEW);
     glLoadIdentity();
 }
@@ -242,6 +242,7 @@ void GLUTCALLBACK Reshape(int width, int height)
     GLint texUnits;
 
     glViewport(0, 0, width, height);
+    ModResReshape(width, height);   /* mod */
     SetOrtho();
     err = 0;
     err = glGetError();
@@ -260,15 +261,20 @@ void GLUTCALLBACK Reshape(int width, int height)
 // FUNCTION: ABH 0x460310
 int gs_init(int argc, char **argv)
 {
+    int winW, winH;
+
     StartLog("gs_init");
     glutInit(&argc, argv);
     StartLog("glutInit");
-    glutInitWindowSize(800, 600);
+    /* mod: window sized for the screen, fullscreen at the desktop
+       resolution (was 800x600 for both) */
+    ModResWindowSize(&winW, &winH);
+    glutInitWindowSize(winW, winH);
     glutInitWindowPosition(470, 10);
     glutInitDisplayMode(GLUT_RGB | GLUT_DOUBLE | GLUT_DEPTH);
     StartLog("glutInitWindow");
     if (g_optFullscreen) {
-        sprintf(g_tmpStr, "%dx%d:32@60", 800, 600);
+        ModResGameMode(g_tmpStr);
         glutGameModeString(g_tmpStr);
         g_window = glutEnterGameMode();
     } else {
@@ -317,6 +323,7 @@ void GlSetup(void)
 {
     GLfloat color[4];
 
+    ModResBegin();   /* mod: draw the frame off screen */
     color[0] = g_clearRed;
     color[1] = g_clearGreen;
     color[2] = g_clearBlue;
@@ -338,6 +345,7 @@ void GlSetup(void)
 // FUNCTION: ABH 0x460740
 void GsSwapBuffers(void)
 {
+    ModResPresent();   /* mod */
     glutSwapBuffers();
 }
 

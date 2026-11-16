@@ -114,8 +114,8 @@ void __cdecl MouseButton(int button, int state, int x, int y)
     else
         g_mouse.alt = 0;
     g_mouse.moved = 1;
-    g_mouse.rawX = x;
-    g_mouse.rawY = y;
+    g_mouse.rawX = ModResMouseX(x);   /* mod: window to 800x600 */
+    g_mouse.rawY = ModResMouseY(y);
     if (button == GLUT_LEFT_BUTTON) {
         if (state == GLUT_DOWN)
             g_mouse.left = 1;
@@ -143,8 +143,8 @@ void __cdecl MouseMotion(int x, int y)
 
     mods = glutGetModifiers();
     g_mouse.moved = 1;
-    g_mouse.rawX = x;
-    g_mouse.rawY = y;
+    g_mouse.rawX = ModResMouseX(x);   /* mod */
+    g_mouse.rawY = ModResMouseY(y);
 }
 
 /* Debug keyboard: spawn test objects, camera seeks, reloads. */

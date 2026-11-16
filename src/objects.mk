@@ -82,7 +82,10 @@ OBJECTS := \
 	avi \
 	zio \
 	pool \
-	zsys
+	zsys \
+	modres
+
+# modres: source mod, not an original object (mods branch only).
 
 # Objects compiled without /Gr (cdecl by default).
 NOGR_OBJECTS := dongle

@@ -786,7 +786,7 @@ char *ShaderReadFile(char *name)
     g_shaderSrcLen = fread(g_shaderSrc, 1, 0x5000, fp);
     fclose(fp);
     g_shaderSrc[g_shaderSrcLen] = 0;
-    return g_shaderSrc;
+    return ModResPatchShader(g_shaderSrc);   /* mod: pixel sizes follow the render scale */
 }
 
 // FUNCTION: ABH 0x48d9e0

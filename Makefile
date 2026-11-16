@@ -92,7 +92,7 @@ $(BUILD)/%.obj: src/%.c | $(BUILD)
 	@$(CC) $(CFLAGS) -c -Fo"$@" "$<"
 
 # Every source includes abh.h; flag changes need a clean build.
-$(OBJS) $(patsubst %,$(BUILD)/lib_%.obj,$(STUBLIBS)): include/abh.h src/objects.mk
+$(OBJS) $(patsubst %,$(BUILD)/lib_%.obj,$(STUBLIBS)): include/abh.h include/modres.h src/objects.mk
 
 $(BUILD)/lib_%.obj: src/lib/%.c | $(BUILD)
 	@$(CC) $(STUBCFLAGS) -c -Fo"$@" "$<"

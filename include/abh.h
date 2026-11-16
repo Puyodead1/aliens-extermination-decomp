@@ -3248,4 +3248,7 @@ int   AnimLoopBlend(ACTOR *a);
 int   BodyRootYaw(BODY *body);
 void  ActorRootDelta(ACTOR *a, float *q1, float *q2, VEC3 *from, VEC3 *to);
 
+/* Source mods (mods branch only). */
+#include "modres.h"
+
 #endif /* ABH_H */

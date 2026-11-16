@@ -1028,6 +1028,7 @@ void ParseCommandLine(char *cmdline)
         g_optMessages = 1;
     if (strstr(cmdline, "-full"))
         g_optFullscreen = 1;
+    ModResParse(cmdline);   /* mod: -ires <height> */
 }
 
 // FUNCTION: ABH 0x423da0

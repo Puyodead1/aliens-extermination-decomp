@@ -459,16 +459,16 @@ void DrawLine3D(VEC3 *a, VEC3 *b, float alpha, float *color)
     GlSetState(0x605);
     ShaderUse(5);
     ShaderSetKC(alpha, color);
-    glLineWidth(2.0f);
+    glLineWidth(ModResLineWidth(2.0f));   /* mod: line sizes follow the render scale */
     g_stipple0 = rand() & 0xFFFF;
-    glLineStipple(1, g_stipple0);
+    glLineStipple(ModResStipple(), g_stipple0);
     glEnable(GL_LINE_STIPPLE);
     glBlendFunc(GL_ONE, GL_ONE);
     glBegin(GL_LINES);
     glVertex3f(a->x, a->y, a->z);
     glVertex3f(b->x, b->y, b->z);
     glEnd();
-    glLineWidth(1.0f);
+    glLineWidth(ModResLineWidth(1.0f));
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_LINE_STIPPLE);
 }
@@ -480,16 +480,16 @@ void DrawLine3DWidth(VEC3 *a, VEC3 *b, float alpha, float *color, float width)
     GlSetState(0x605);
     ShaderUse(5);
     ShaderSetKC(alpha, color);
-    glLineWidth(width);
+    glLineWidth(ModResLineWidth(width));   /* mod */
     g_stipple1 = rand() & 0xFFFF;
-    glLineStipple(1, g_stipple1);
+    glLineStipple(ModResStipple(), g_stipple1);
     glEnable(GL_LINE_STIPPLE);
     glBlendFunc(GL_ONE, GL_ONE);
     glBegin(GL_LINES);
     glVertex3f(a->x, a->y, a->z);
     glVertex3f(b->x, b->y, b->z);
     glEnd();
-    glLineWidth(1.0f);
+    glLineWidth(ModResLineWidth(1.0f));
     glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_LINE_STIPPLE);
 }

@@ -163,6 +163,7 @@ key-less copy of it with `tools/patch_dongle.py` (docs/libraries.md).
 - [docs/libraries.md](docs/libraries.md): every linked library, its version and how it was identified
 - [docs/conventions.md](docs/conventions.md): how to write matching code, annotations and naming
 - [docs/layout.md](docs/layout.md): image layout, object boundaries, open questions
+- [docs/mods.md](docs/mods.md): source mods on the `mods` branch (not matching), such as rendering at 4K
 
 ## License
 
